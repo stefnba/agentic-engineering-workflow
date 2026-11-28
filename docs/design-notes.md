@@ -24,10 +24,10 @@ The loop end to end, as the items below assume it. The issue state is derived, n
 | Set up | once per repository | `setup` | `docs/workflow/`, `docs/conventions/`, instruction blocks | — |
 | Write the knowledge | once, after setup | `docs-init` | `docs/`, first open questions | — |
 | Capture | any time | the owner, or `triage` | a feature, bug or task issue | Backlog |
-| Choose and shape | the owner picks an item | `interview`, `shape` | spec, ticket sub-issues | Claimed |
+| Choose and shape | the owner picks an item | `interview`, `shape` | spec, slice sub-issues | Claimed |
 | Review the spec | spec written | `review-spec` | findings; the owner approves the spec | Claimed |
-| Build a ticket | per ticket, in parallel | `implement` | code, tests, the list of choices the spec did not cover | Claimed |
-| Review the code | per ticket, and per feature | `review-code` | findings | In review |
+| Build a slice | per slice, in parallel | `implement` | code, tests, the list of choices the spec did not cover | Claimed |
+| Review the code | per slice, and per work item | `review-code` | findings | In review |
 | Ship | review passed | `ship` | lasting knowledge in `docs/`; merge after the owner's yes | Done when merged |
 
 - **Assumed.** The loop has the skills in the table above. The names and the split are not settled.
@@ -66,7 +66,7 @@ One skill text serves both harnesses. Five of the seven reference repositories w
 
 - **Assumed.** Front matter relies only on `name` and `description`, in strict YAML.
 - **Assumed.** Skill text names the action and never a harness tool. It asks the user in plain chat.
-- **Assumed.** A skill asks for a sub-agent in prose, as "a fresh context window", and ships no agent definition file.
+- **Assumed.** A skill asks for a subagent in prose, as "a fresh context window", and ships no agent definition file.
 - **Assumed.** Everything a skill reads sits inside its own folder, and no path uses a harness variable.
 - **Open.** Whether Codex needs its own plugin manifest, and how it treats unknown front matter keys. The repositories disagree, so only a test run settles it.
 
@@ -85,23 +85,23 @@ One skill text serves both harnesses. Five of the seven reference repositories w
 
 - **Assumed.** Discussion before shaping happens in the comments of the work item. Agent scratch notes stay in an ignored local file or in pull request comments, never on the target branch.
 - **Assumed.** One issue carries a work item from backlog to done. Its number names the branch, the spec folder and the final pull request, and no new issue is created for the final spec. Out of date under A-2: the spec is no longer a folder.
-- **Assumed.** A ticket is the agent's work order. It names its parent, what to build, the acceptance criteria as a checklist, the likely files, how to verify, and its spec section.
-- **Assumed.** Each ticket edits only its own section of the spec, so spec conflicts between tickets stay rare. Out of date under A-2: the approved spec is the issue body, not a file each ticket edits.
-- **Assumed.** When shaping shows that a work item is several features, each extra feature gets a new issue. The original issue links to them, as "split into #140, #141", and stays open or closes.
-- **Decided.** The spec gets no pull request of its own. The owner's approval is recorded on the feature issue.
+- **Assumed.** A slice is the agent's work order. It names its parent, what to build, the acceptance criteria as a checklist, the likely files, how to verify, and its spec section.
+- **Assumed.** Each slice edits only its own section of the spec, so spec conflicts between slices stay rare. Out of date under A-2: the approved spec is the issue body, not a file each slice edits.
+- **Assumed.** When shaping shows that a work item is several work items, each extra work item gets a new issue. The original issue links to them, as "split into #140, #141", and stays open or closes.
+- **Decided.** The spec gets no pull request of its own. The owner's approval is recorded on the work item's issue.
 - **Assumed.** Only work that is starting gets a full spec.
 - **Assumed.** Before writing the spec, `shape` checks the work in progress for overlap. It has the owner confirm or change the assumptions in the area, and turns blocking questions into decisions.
-- **Open.** What spec approval means. Proposed in the GitHub draft: a comment on the feature issue, and the tickets created. A change to the plan is noted. A change to the intent pauses the work until the owner approves again.
+- **Open.** What spec approval means. Proposed in the GitHub draft: a comment on the work item's issue, and the slices created. A change to the plan is noted. A change to the intent pauses the work until the owner approves again.
 - **Open.** Whether the interview and the shaping are two skills or one.
-- **Assumed.** A greenfield repository builds a walking skeleton before feature work: one thin end-to-end slice, reviewed by hand, because agents copy its patterns.
+- **Assumed.** A greenfield repository builds a walking skeleton before any other work item: one thin end-to-end slice, reviewed by hand, because agents copy its patterns.
 - **Assumed.** An undecided area gets a throwaway spike on a branch. Only the resulting decision record merges.
-- **Open.** Routing by size: whether a trivial fix needs a work item at all, and a path for bugs and hotfixes. The first draft had three tiers: trivial fix, single ticket, and full feature.
+- **Open.** Routing by size: whether a trivial fix needs a work item at all, and a path for bugs and hotfixes. The first draft had three tiers: trivial fix, small work item, and large work item.
 - **Open.** Greenfield specifics: reversible versus irreversible decisions, spikes, and when a repository leaves greenfield mode.
-- **Open.** Parallel work: slicing tickets so parallel agents do not collide.
+- **Open.** Parallel work: cutting slices so parallel agents do not collide.
 
 ## 5. Implement
 
-The branch model for a feature, as the GitHub draft drew it. Where the spec lives is A-2 in `docs/UNDECIDED.md`:
+The branch model for a large work item, as the GitHub draft drew it. Where the spec lives is A-2 in `docs/UNDECIDED.md`:
 
 ```text
 main (or dev)
@@ -117,14 +117,14 @@ feature/123-slug
   └── task/126-slug   pull request · squash   (parallel, merges in any order)
 ```
 
-- **Assumed.** The feature branch has its own worktree too.
+- **Assumed.** The work branch has its own worktree too.
 - **Assumed.** A worktree is made and removed by two `git worktree` commands written in the skill. The branch naming rule sits in `docs/workflow/git.md`.
-- **Assumed.** A ticket branch never nests under its feature branch, as `feature/123/124` would. Git cannot hold both refs.
-- **Open.** Whether dependent tickets use stacked pull requests (`gh stack`), with the bottom of the stack on the feature branch. Its availability is not verified.
-- **Assumed.** The feature branch takes in the target before each new ticket starts. A feature older than about two weeks is split.
-- **Open.** Whether one orchestrator session per feature holds the context and hands each ticket to a fresh sub-agent, as the GitHub draft proposed. The orchestrator would hold spec, plan and dependencies, integrate the work and record progress on GitHub. A sub-agent would return a pull request or a review.
-- **Open.** What `implement` reads. The first draft gave it `docs/` and its bundle. The GitHub draft gave it only its ticket, its spec section and its branch.
-- **Assumed.** `implement` and `review-code` read the row for the area of their ticket.
+- **Assumed.** A slice branch never nests under its work branch, as `feature/123/124` would. Git cannot hold both refs.
+- **Open.** Whether dependent slices use stacked pull requests (`gh stack`), with the bottom of the stack on the work branch. Its availability is not verified.
+- **Assumed.** The work branch takes in the target before each new slice starts. A work item older than about two weeks is split.
+- **Open.** Whether one orchestrator session per work item holds the context and hands each slice to a fresh subagent, as the GitHub draft proposed. The orchestrator would hold spec, plan and dependencies, integrate the work and record progress on GitHub. A subagent would return a pull request or a review.
+- **Open.** What `implement` reads. The first draft gave it `docs/` and its bundle. The GitHub draft gave it only its slice, its spec section and its branch.
+- **Assumed.** `implement` and `review-code` read the row for the area of their work item.
 - **Assumed.** Code is not precedent. An agent follows a pattern only if a decision record or the reviewed walking skeleton backs it.
 - **Assumed.** Every agent hand-back lists the choices it made that the spec did not cover, sorted by how hard they are to reverse. The owner marks each one accepted, assumed or rejected.
 - **Assumed.** Code built on an assumption is not extended or copied without asking.
@@ -139,10 +139,10 @@ feature/123-slug
   - Spec review, reviewer with the spec and the repository: scope and simplicity, risks and failure modes, fit with the existing code and test coverage of each requirement.
   - Code review: spec compliance, correctness of the diff, tests that prove the behaviour, repository rules, simplicity.
   - Code review, only when the change touches them: security and operations that cannot be undone.
-  - Ticket pull request: one fresh reviewer with two separate verdicts, spec first, then quality.
+  - Slice pull request: one fresh reviewer with two separate verdicts, spec first, then quality.
   - Final pull request: one reviewer with the spec, and one blind reviewer with only the diff and the repository.
 - **Open.** When small work may skip the spec review. The candidate rule below is a proposal of this document and untested. Every line must hold:
-  - It fits one ticket and one pull request.
+  - It fits one slice and one pull request.
   - It changes no public interface, data schema or stored format.
   - It touches no authentication, payment, secret or destructive operation, and a revert undoes it.
   - It adds no concurrency.
@@ -154,8 +154,8 @@ feature/123-slug
 
 ## 7. Ship
 
-- **Assumed.** A ticket squashes into the feature branch. The feature lands with a merge commit, which keeps one commit per ticket.
-- **Open.** Whether the owner approves every ticket pull request or only the final one. The GitHub draft had every merge wait for the owner.
+- **Assumed.** A slice squashes into the work branch. The work item lands with a merge commit, which keeps one commit per slice.
+- **Open.** Whether the owner approves every slice pull request or only the final one. The GitHub draft had every merge wait for the owner.
 - **Open.** Whether `ship` deletes the spec after moving lasting knowledge into `docs/`, or archives it as OpenSpec does. The first draft chose deletion.
   - None of the reference repositories deletes work files. OpenSpec moves a change to `changes/archive/` and updates its living specs, and GSD archives each phase.
   - The Elephant Goldfish Model keeps approved specs and checks them for drift. Spec Kit lets the team choose, and BMAD documents no archive step.
@@ -173,22 +173,22 @@ feature/123-slug
   - an agent works only on an item whose Agent mode is Autonomous, or Assisted with the owner present;
   - each field pinned only to the types where it matters, such as Effort, Priority and Agent mode on a Task;
   - the flag `needs-info`, and the risk labels `breaking-change`, `security`, `tech-debt` and `performance` for extra review attention.
-- **Assumed.** No blocked status and no won't-do status. Order between tickets uses blocked-by links, an outside blocker gets the `blocked` label, and dropped work closes as _not planned_ or _duplicate_.
+- **Assumed.** No blocked status and no won't-do status. Order between slices uses blocked-by links, an outside blocker gets the `blocked` label, and dropped work closes as _not planned_ or _duplicate_.
 - **Assumed.** Milestones only for releases or real deadlines.
 - **Open.** Whether "spec in progress" and "ready for work" need a label, a Project board, or nothing.
   - The GitHub draft proposed a Project Status field: Backlog, Shaping, Ready, In progress, In review, Done. It would store status a second time.
   - Project workflows would then set Backlog when an issue is added, In review when a pull request links, and Done on close.
-  - Another proposal: the feature issue body says "Spec in progress on `feature/123-<slug>`" during shaping.
+  - Another proposal: the work item's issue body says "Spec in progress on `feature/123-<slug>`" during shaping.
 - **Open.** Which GitHub account agents use. For now it is the owner's. Revisit when a team joins, or when GitHub itself should enforce approvals.
 - **Open.** Whether rulesets protect the target and `feature/*`: a pull request, green checks, and one approval for the final pull request.
 - **Open.** How an agent records a side finding. Proposed and not yet discussed: a new work item labelled `triage`, at most two per work item. Only the owner's triage moves it into the backlog, linked to a use case. GSD's capture step, which writes todos to local files, is a precedent. The first draft added these limits:
   - A side issue inside the files being touched is fixed or dropped, not recorded.
-  - A follow-up for the same use case becomes a ticket of the current feature.
+  - A follow-up for the same use case becomes a slice of the current work item.
   - Only a bug, a risk, or something that needs real effort is recorded.
   - Triage deletes by default, and an untriaged finding expires after a set number of days.
 - **Open.** How `setup` migrates a repository after the workflow changes. No prose-driven setup among the references does. Migration needs a recorded workflow version, and no file in `docs/workflow/` holds one yet.
 - **Open.** Updates: how a consuming repository takes in a new version of the workflow.
-- **Open.** Cadence and limits: when triage happens, when an old backlog item expires, and a limit on features in progress. The first draft capped work in progress at about 5, with an age check in CI.
+- **Open.** Cadence and limits: when triage happens, when an old work item in the backlog expires, and a limit on work items in progress. The first draft capped work in progress at about 5, with an age check in CI.
 
 ## 9. Existing knowledge skills
 
@@ -199,8 +199,8 @@ feature/123-slug
 
 ## 10. Still to brainstorm
 
-- **Open.** Drift and learning: keeping `ARCHITECTURE.md` true, where repeated agent mistakes get fixed, and a retro when a feature ships.
-- **Open.** Measuring: rework after merge, feature age, growth of untriaged findings, and how often agents hit an open question.
+- **Open.** Drift and learning: keeping `ARCHITECTURE.md` true, where repeated agent mistakes get fixed, and a retro when a work item ships.
+- **Open.** Measuring: rework after merge, work item age, growth of untriaged findings, and how often agents hit an open question.
 
 ## 11. Local-files option
 
@@ -251,7 +251,7 @@ The option adds these steps around the loop:
 
 | Step | Trigger | What happens | Output |
 | --- | --- | --- | --- |
-| capture | any time, by agents | Append one line about a side issue. No fixing outside scope, no ticket. | line in `INBOX.md` |
+| capture | any time, by agents | Append one line about a side issue. No fixing outside scope, no slice. | line in `INBOX.md` |
 | triage | regularly, by you | Each inbox line is deleted (the default), moved to Later or Next with a UC link, or turned into an open question. | empty inbox |
 | kickoff | when a Next item starts | Claim the bundle, then shape it as this file describes. | bundle, decision records |
 | close | in the merging PR | Distill lasting knowledge into `docs/`. Delete the bundle, or archive it if section 7, "Ship", decides so. Run the ID check. | updated docs, no bundle |
@@ -260,12 +260,12 @@ The option adds these steps around the loop:
 
 A bundle that exists only on your machine or your branch is invisible to everyone else, unlike a GitHub issue. The proposed solution is to announce first, then work:
 
-1. **Claim commit.** The first act of kickoff is a small commit pushed straight to `main`, the one exception to features touching the target only when complete, or an auto-merged PR if the branch is protected. It contains only `work/bundles/<id>-<slug>/SPEC.md` as a stub with front matter: `owner`, `started`, `uc`, `status: claimed`.
-2. **Draft PR.** The feature branch opens a draft PR at once. The spec evolves on the branch, so the PR shows its latest state, and the PR list is the live board.
+1. **Claim commit.** The first act of kickoff is a small commit pushed straight to `main`, the one exception to work items touching the target only when complete, or an auto-merged PR if the branch is protected. It contains only `work/bundles/<id>-<slug>/SPEC.md` as a stub with front matter: `owner`, `started`, `uc`, `status: claimed`.
+2. **Draft PR.** The work branch opens a draft PR at once. The spec evolves on the branch, so the PR shows its latest state, and the PR list is the live board.
 3. **Status check.** A `status` skill runs `git fetch` and lists the bundles on `origin/main` with owner and age. Kickoff runs it first and stops if a new bundle overlaps an active one.
 4. **Collision-free IDs.** Use `YYMMDD-slug` or owner initials, not sequential numbers, since two developers would pick the same next number.
 5. **Fewer merge conflicts.** `INBOX.md` and `BACKLOG.md` are line-based and use `merge=union` in `.gitattributes`.
-6. **Removal.** The feature PR deletes the bundle, including the stub on `main`, when it merges.
+6. **Removal.** The final PR deletes the bundle, including the stub on `main`, when it merges.
 
 The trade-off: `main` shows that a bundle exists and who owns it, but the current spec is on the branch. That is acceptable for one to a few developers. An earlier idea, one thin issue per bundle holding only title, owner and bundle ID, remains if the PR list proves too weak as a board.
 
@@ -277,7 +277,7 @@ Checks in CI:
 
 ### Terms of this option
 
-A fresh-context sub-agent reviewed the terms. Its verdicts on the terms only this option uses:
+A fresh-context subagent reviewed the terms. Its verdicts on the terms only this option uses:
 
 | Term | Verdict | Recommendation | Status |
 | --- | --- | --- | --- |
