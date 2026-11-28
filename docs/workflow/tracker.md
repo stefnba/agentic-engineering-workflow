@@ -26,7 +26,7 @@ Each label below has the meaning after its dash; that meaning is also its descri
 - `P1` — Next up after P0
 - `P2` — Planned, after P1
 - `P3` — When time allows
-- `area:workflow` — Work in .
+- `area:workflow` — Work anywhere in the repository
 - `needs-decision` — Waits on a decision
 - `blocked` — Waits on other work or an outside party
 

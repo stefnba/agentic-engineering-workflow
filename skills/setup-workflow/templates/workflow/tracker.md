@@ -40,7 +40,8 @@ type labels:
 - `P3` — When time allows
 - `area:{{AREA}}` — Work in {{PATH}}
 
-<!-- One line per row of docs/workflow/areas.md. Example:
+<!-- One line per row of docs/workflow/areas.md. For an area at path `.`, write
+"Work anywhere in the repository" in place of "Work in .". Example:
 - `area:web` — Work in apps/web -->
 
 - `needs-decision` — Waits on a decision
