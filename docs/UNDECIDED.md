@@ -190,7 +190,6 @@ One skill text serves both harnesses. Five of the seven reference repositories w
   - The `v2-baseline` wording was corrected against real agent failures.
   - `work/v2-skill-inventory.md` at that tag compares the variants and names what to cut.
   - To read it beside this tree: `git worktree add ../aew-baseline v2-baseline`.
-- **Open.** Whether a session started inside a git worktree finds its skills. [`experiments/harness-tests.md`](experiments/harness-tests.md) lists it as untested, and the worktree per ticket depends on it.
 
 ## 6. Review and verification
 

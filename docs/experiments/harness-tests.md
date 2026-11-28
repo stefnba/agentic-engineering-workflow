@@ -2,7 +2,7 @@
 
 For an agent writing or installing a skill: which behaviour of Claude Code and Codex was tested here, and what is still unknown.
 
-Sources and method: tests of 2026-09-30 on Claude Code 2.1.247 and Codex CLI 0.159.2, in throwaway repositories, with each session started inside a monorepo member directory. One run per harness and scenario, judged from the tool-call trace. This file was `docs/BRIEF.md` until 2026-11-26.
+Sources and method: tests on Claude Code 2.1.247 and Codex CLI 0.159.2, in throwaway repositories. The tests of 2026-09-30 started each session inside a monorepo member directory. The test of 2026-11-28 started each session at the root of a worktree made with `git worktree add`. One run per harness and scenario, judged from the tool-call trace. This file was `docs/BRIEF.md` until 2026-11-26.
 
 **These results might have changed since the tests and need to be re-verified.** The reports in `docs/research/` read sources and ran no harness, so they neither confirm nor replace these results.
 
@@ -25,6 +25,12 @@ Sources and method: tests of 2026-09-30 on Claude Code 2.1.247 and Codex CLI 0.1
 - A path written from the repository root (`.agents/skills/<skill>/…`) resolves for file reads. For script runs it failed with exit 127 in both.
 - `${CLAUDE_*}` variables are substituted only by Claude Code. Codex saw the literal text and guessed a path.
 
+**Worktrees**
+
+- A session started in a worktree finds the skills committed to the repository, in both harnesses. The test used this repository's layout: `.agents/skills/<name>` links to `skills/<name>`, and `.claude/skills` links to `.agents/skills`.
+- Both harnesses loaded the skill from the worktree's own path, not from the main checkout.
+- A skill left uncommitted in the main checkout is missing in the worktree, in both harnesses. A worktree holds only what is committed.
+
 **Testing a setup**
 
 - An agent whose skill did not load often searches the disk, finds the files, and reports success. Judge a probe by its tool trace, never by its answer.
@@ -38,7 +44,7 @@ Sources and method: tests of 2026-09-30 on Claude Code 2.1.247 and Codex CLI 0.1
 
 Do not build on these without testing them first.
 
-- Sessions started inside a git worktree. The design assumes one worktree per ticket, so this test comes first.
+- A Claude Code project plugin in a worktree. Such a plugin loads only at the root it was installed for, and a worktree has its own root.
 - How Codex treats Claude-only front matter such as `disable-model-invocation`, `context: fork` and `hooks`. [`0003-cross-harness-support.md`](../research/0003-cross-harness-support.md) found one data point: `disable-model-invocation` alone does not stop Codex from invoking a skill.
 - Whether Codex needs its own plugin manifest. Two reference repositories report opposite results.
 - Whether Codex keeps symlinks when it copies a plugin into its cache. One reference repository reports that it drops them.
