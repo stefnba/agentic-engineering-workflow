@@ -7,7 +7,9 @@ Branches and worktrees the workflow skills create. Written by the `setup-workflo
 ## Branches
 
 - Target branch: `{{TARGET_BRANCH}}`
+
 <!-- The branch finished work lands on. Example: main -->
+
 - Work branch: `work/<number>-<slug>`, cut from the target branch
 - Slice branch: `slice/<number>-<slug>`, cut from its work branch
 - Small work item branch: `work/<number>-<slug>`, cut from the target branch
