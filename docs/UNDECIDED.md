@@ -1,13 +1,15 @@
-# Agentic Engineering Workflow: design and current state
+# Undecided
+
+The open questions and working assumptions of the workflow's design. Build on nothing in this file without asking the owner, unless its item says **Decided**.
 
 Each item starts with its state. **Decided** means the owner confirmed it. **Assumed** means it is good enough to build on and may change. **Open** means it still needs a decision, and the item says what would settle it.
 
+An item leaves this file when it is decided and has a home: [`PROJECT.md`](PROJECT.md), [`ARCHITECTURE.md`](ARCHITECTURE.md), a decision record, or the skill that implements it. A **Decided** item still listed here has no such home yet.
+
 ## 1. Goal and users
 
-- **Decided.** The product is a set of agent skills, installed into other repositories, for one loop: shape work, implement, review, ship.
-- **Decided.** The main user is a solo developer. A team of up to about five must be able to use it without a redesign.
-- **Decided.** It follows the practices larger teams use, such as pull requests, review and tests, without their overhead. It is not enterprise grade.
-- **Decided.** The skills run under Claude Code and Codex.
+`PROJECT.md` holds what the product is, its users, its use cases and its constraints.
+
 - **Decided.** The main references are Matt Pocock's skills and the Elephant Goldfish Model.
 - **Assumed.** The design joins the two: Pocock's implement and code review loop, a light form of Elephant Goldfish's fresh-context spec review, and a knowledge layer neither has.
 - **Assumed.** The knowledge layer solves this problem. The reference workflows assume the repository already gives the agent something to anchor on. In a greenfield repository that anchor is missing, so:
@@ -18,15 +20,14 @@ Each item starts with its state. **Decided** means the owner confirmed it. **Ass
 
 ## 2. Scripts and deterministic logic
 
-- **Decided.** No scripts that encode the workflow itself, such as claim, publish or land. Version 1 had 10 such scripts with 944 lines, and 28 of their 30 commits fell within five days.
-- **Decided.** A script is allowed where it clearly helps.
+`PROJECT.md`, section "Non-goals", holds the two decided rules: no scripts that encode the workflow itself, and no hooks. A script is allowed where it clearly helps, and the items below say when.
+
 - **Assumed.** A step starts as prose with a few shell commands. Both main references run their whole workflow this way, with no code at workflow time.
 - **Assumed.** A step earns a script only when all four conditions hold. The test is a proposal of this document, drawn from practices reported in `research/0005-scripts-and-deterministic-logic.md`.
   1. It has one right answer per input, and a unit test can check it.
   2. An agent was seen getting it wrong, or working it out again on every run.
   3. It reads state or guards a gate. The agent still makes the edit.
   4. It fits one file in one language and uses no harness variable.
-- **Decided.** The workflow uses no hooks. Three of the reference repositories removed or sidelined theirs.
 - **Open.** Whether a static check of the skills runs in CI: front matter parses, no tool names, no harness variables, links resolve.
 
 ## 3. Work tracking

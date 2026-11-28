@@ -26,7 +26,9 @@ ln -s ../../skills/<name> .agents/skills/<name>
 
 ## More
 
-Both of these are working drafts, not settled decisions.
+These are working drafts, not settled decisions.
 
-- [`docs/workflow-design.md`](docs/workflow-design.md): the design, with each item marked decided, assumed or open.
+- [`docs/PROJECT.md`](docs/PROJECT.md): what the product is, who it is for and what it leaves out.
+- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): the skills that exist, and the files each one writes and reads.
+- [`docs/UNDECIDED.md`](docs/UNDECIDED.md): the open questions and working assumptions of the design.
 - [`docs/research/`](docs/research/): facts about how reference projects solve the same problems.
