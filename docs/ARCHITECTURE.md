@@ -52,7 +52,7 @@ The example is the first description of a repository that already has code.
 3. Because there is code, it runs `write-architecture`, which writes `docs/ARCHITECTURE.md` and returns candidate decisions and terms. `[skills/describe-project/SKILL.md:2. Gather candidates]`
 4. It runs `interview-me`, which asks the user in rounds and ends in a summary the user confirms. `[skills/describe-project/SKILL.md:3. Interview the user]`
 5. It hands the confirmed points to `update-project`, `update-glossary` and `record-decision`, the open points to `update-undecided`, and the written files to `write-repo-readme`. `[skills/describe-project/SKILL.md:4. Write the docs]`
-6. A subagent reads only the written files and restates them, and each gap goes back to the skill that writes the file. `[skills/describe-project/SKILL.md:5. Check with a fresh reader]`
+6. A subagent reads only the written files and restates them, and each gap goes back to the skill that writes the file. `[skills/describe-project/SKILL.md:5. Check with a subagent]`
 
 ## Data and external systems
 

@@ -79,7 +79,7 @@ Done when the user confirmed the interview summary.
 
 Done when each point in the summary sits in exactly one file, or only in the report when it is rejected.
 
-### 5. Check with a fresh reader
+### 5. Check with a subagent
 
 **In a fresh context window, have a reader see only the files written in this run, restate in its own words what they say, then answer three questions:** what is being built and for whom, what is decided, and what is open. A wrong restatement is a gap, even when the answers sound right. When no fresh context window is available, ask the user to run the check in a new session.
 
