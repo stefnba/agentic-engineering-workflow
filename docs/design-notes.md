@@ -84,7 +84,7 @@ feature/123-slug  ◄── spec commit (intent.md + plan.md), removed before th
 
 - **Decided.** Large work is a feature split into tickets. Each ticket is a vertical slice that can be tested and reviewed alone.
 - **Decided.** Ticket pull requests merge into a feature branch. One final pull request lands the feature on the target branch, `main` or `dev`.
-- **Open.** Whether agent work targets `dev`, with releases going from `dev` to `main`. If so, `dev` becomes the default branch, or the release pull request closes the issues.
+- **Open.** Whether the workflow supports work landing on `dev`, with releases from `dev` to `main`, and whether the release pull request then closes the issues. It blocks only the shipping skill, because `setup` asks each repository's user for its target branch; Q-5 in `docs/UNDECIDED.md`.
 - **Decided.** The reason is abandonment: dropping a feature deletes one branch and leaves the target untouched.
 - **Assumed.** Trunk-based work behind feature flags is rejected. A feature touches the target only when it is complete.
 - **Decided.** Small work has a shortcut that skips the spec and the feature branch. The reference tools draw complaints about token cost and ceremony on small changes. Elephant Goldfish's lite mode and BMAD's Quick Flow are precedents.
@@ -105,7 +105,7 @@ feature/123-slug  ◄── spec commit (intent.md + plan.md), removed before th
 - **Open.** Whether the owner approves every ticket pull request or only the final one. The GitHub draft had every merge wait for the owner.
 - **Open.** Whether rulesets protect the target and `feature/*`: a pull request, green checks, and one approval for the final pull request.
 - **Decided.** The spec gets no pull request of its own. The owner's approval is recorded on the feature issue.
-- **Open.** Where the spec lives: the body of the feature issue, or a file on the feature branch that is removed before the final merge. The GitHub draft proposed the file:
+- **Assumed.** Where the spec lives: a local file while shaping iterates it, then the body of the feature issue once the owner approves it; A-2 in `docs/UNDECIDED.md`. The GitHub draft proposed a file on the feature branch instead, removed before the final merge:
   - The spec sits in `specs/123-<slug>/`, as `intent.md` and `plan.md`.
   - The owner reviews the diffs of the spec's commits.
   - The file is the source of truth only while the branch lives. Before and after, the issue is.
