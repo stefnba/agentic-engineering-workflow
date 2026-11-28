@@ -1,0 +1,31 @@
+# Glossary
+
+The words this project uses in its own sense, one meaning each. In code, docs and conversation, use each term as defined here, in place of any word in its Avoid list.
+
+**Area**: one directory of a repository that is built or tested on its own, listed as a row of `docs/workflow/areas.md` with its path, `area:<name>` label and checks, if any; a repository with one app has one area, `.`. Not a commit scope. Avoid: package, workspace, project, module, component.
+
+**Backlog**: the work items nobody has chosen yet, a state of a **Work item** rather than a kind of one. Avoid: backlog item.
+
+**Consuming repository**: a repository the skills are installed into.
+
+**Open question**: a choice no work needs yet, so it waits until work comes to need it and the **User** decides it or makes it a **Working assumption**.
+
+**Owner**: the maintainer of this workflow repository, who decides its design. Not the **User**.
+
+**Shaping**: turning a chosen **Work item** into what can be built, by questioning the **User** and, for a large work item, writing its spec and slices and having the spec reviewed, until the **User** approves what will be built; not Shape Up's shaping, which comes before work is chosen. Avoid: planning, refinement, grooming, specifying.
+
+**Slice**: one vertical part of a large **Work item**, built and reviewed on its own, with its own branch, worktree and pull request into the **Work branch**. Avoid: ticket, task, sub-issue.
+
+**Subagent**: an agent that a skill starts with a fresh context window, so it sees only what its brief gives it. Avoid: sub-agent, fresh reader.
+
+**Target branch**: the branch a **Work item** lands on, usually `main` or a temporary dev branch like `dev`. Not the **Work branch**, which slices merge into.
+
+**Tracker**: the one place that holds every **Work item** and its state, reached only through the commands in `docs/workflow/tracker.md`. Not the **Backlog**, which is one state of the work items in it. Avoid: issue tracker, board, GitHub issues.
+
+**User**: the person who uses the workflow in a **Consuming repository**. Not the **Owner**.
+
+**Work branch**: the branch of one large **Work item**, which its slices merge into and which lands on the **Target branch** in one final pull request.
+
+**Work item**: one piece of work from capture until it ships, meaning its tracker entry plus everything its number names, such as its branch, spec, slices and final pull request; it is large when it has slices and small when it has none. Avoid: feature, ticket, task, issue.
+
+**Working assumption**: a choice made so work can go on before the **User** has thought it through, cheap to reverse and recorded with what reversing it would cost; a hard-to-reverse choice is never one, because the **User** decides it. Not an **Open question**.

@@ -1,6 +1,6 @@
 # Architecture
 
-Built from commit `e93b67b`.
+Built from commit `e68e2f8`.
 
 A set of agent skills, each one folder of Markdown under `skills/`, that an agent reads and follows inside another repository. The skills that exist set up a repository's workflow facts and write its knowledge docs. No skill shapes, implements, reviews or ships work yet. Each skill writes only its own files, and a skill hands work to another skill by name.
 
@@ -15,6 +15,7 @@ flowchart LR
   describe --> glossary[update-glossary]
   describe --> decision[record-decision]
   describe --> undecided[update-undecided]
+  describe --> readme
   setup --> facts[(docs/workflow/ and docs/conventions/)]
   setup --> github[(GitHub labels)]
   arch --> knowledge[(knowledge docs in docs/)]
@@ -50,8 +51,8 @@ The example is the first description of a repository that already has code.
 2. `describe-project` reads the docs that exist and checks whether the repository has code. `[skills/describe-project/SKILL.md:1. Read what exists]`
 3. Because there is code, it runs `write-architecture`, which writes `docs/ARCHITECTURE.md` and returns candidate decisions and terms. `[skills/describe-project/SKILL.md:2. Gather candidates]`
 4. It runs `interview-me`, which asks the user in rounds and ends in a summary the user confirms. `[skills/describe-project/SKILL.md:3. Interview the user]`
-5. It hands the confirmed points to `update-project`, `update-glossary` and `record-decision`, and the open points to `update-undecided`. `[skills/describe-project/SKILL.md:4. Write the docs]`
-6. A fresh context window reads only the written files and restates them, and each gap goes back to the skill that writes the file. `[skills/describe-project/SKILL.md:5. Check with a fresh reader]`
+5. It hands the confirmed points to `update-project`, `update-glossary` and `record-decision`, the open points to `update-undecided`, and the written files to `write-repo-readme`. `[skills/describe-project/SKILL.md:4. Write the docs]`
+6. A subagent reads only the written files and restates them, and each gap goes back to the skill that writes the file. `[skills/describe-project/SKILL.md:5. Check with a fresh reader]`
 
 ## Data and external systems
 
@@ -66,7 +67,7 @@ The only store is the set of files the skills write into the repository they run
 | `docs/ARCHITECTURE.md`                                            | The current shape of the system, each claim with a cite                     | `write-architecture`                | `interview-me`                                                              | `[skills/write-architecture/SKILL.md:Guardrails]`                         |
 | `docs/GLOSSARY.md`                                                | One meaning per domain term                                                 | `update-glossary`                   | `interview-me`, `write-architecture`                                        | `[skills/update-glossary/SKILL.md:Guardrails]`                            |
 | `docs/decisions/NNNN-slug.md`                                     | One decision that passed the bar, with its status                           | `record-decision`                   | `interview-me`, `write-architecture`                                        | `[skills/record-decision/SKILL.md:3. Write the record]`                   |
-| `docs/UNDECIDED.md`                                               | Each open question and each working assumption, and nothing settled         | `update-undecided`                  | no skill                                                                    | `[skills/update-undecided/SKILL.md:Guardrails]`                           |
+| `docs/UNDECIDED.md`                                               | Each open question and each working assumption, and nothing settled         | `update-undecided`                  | `describe-project`                                                          | `[skills/update-undecided/SKILL.md:Guardrails]`                           |
 | `docs/research/NNNN-slug.md`                                      | The sourced answer to one question about outside facts                      | `research`                          | `research`, before a new report                                             | `[skills/research/SKILL.md:1. Look for an existing report]`               |
 | The root README                                                   | What the repository is, how to run it and where to go next                  | `write-repo-readme`                 | `describe-project`                                                          | `[skills/write-repo-readme/SKILL.md:Guardrails]`                          |
 

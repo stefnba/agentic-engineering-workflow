@@ -7,7 +7,7 @@ date: 2026-11-28
 
 ## Context
 
-The workflow needs one place for the backlog and the work items, read and changed by agents and by people. The first draft of 2026-11-25 kept work state in local files under `work/`. The GitHub draft of the same day kept it in GitHub issues. The owner chose between them in the design session of 2026-11-26, before any trial of either. The full comparison, with an example flow of one GitHub work item, is `docs/research/archive/work-tracking-options.md` at commit `ca5a8ea`.
+The workflow needs one place for the backlog and the work items, read and changed by agents and by people. The first draft of 2026-11-25 kept work state in local files under `work/`. The GitHub draft of the same day kept it in GitHub issues. The owner chose between them in the design session of 2026-11-26, before any trial of either.
 
 ## Decision
 
@@ -15,7 +15,7 @@ GitHub issues hold the backlog and the work items. Skills reach them only throug
 
 ## Alternatives
 
-**Local files in `work/`.** Agents read them with no network, login or API. A spec in a file is versioned with the code and shows in the same pull request. A folder suits a spec plus its tickets, and there is less to learn. It lost on these points:
+**Local files in `work/`.** Agents read them with no network, login or API. A spec in a file is versioned with the code and shows in the same pull request. A folder suits a spec plus its slices, and there is less to learn. It lost on these points, all from the comparison of both drafts written for the design session of 2026-11-26:
 
 - The version 1 backlog was one Markdown file that grew fast and could not be labelled.
 - Nothing closes by itself, so deleting finished work must be enforced.
@@ -32,20 +32,20 @@ Easier:
 
 - Labels, filtering, closing and assignment are built in.
 - Discussion and notifications come with the issue.
-- Nothing is synced between branches, and nothing goes stale in the repository. GitHub moves each issue's native status on assignment, a linked pull request, or close.
+- Nothing is synced between branches, and nothing goes stale in the repository. GitHub moves each issue's native status on assignment, a linked pull request, or close, per GitHub's documentation as researched on 2026-11-27.
 
 Harder:
 
 - The skills need a working `gh` login. A sandboxed run without network or login cannot claim, list or close work items.
 - The work state sits outside the repository, so it is not versioned with the code.
-- A long spec in an issue body gets messy, and its edits cannot be diffed with the code. Where the spec lives stays open in `docs/workflow-design.md`, section "Work items, branches and worktrees".
-- `Closes #N` works only on the default branch, so a ticket that merges into a feature branch is closed by command or by an Action.
-- Side findings and assumptions need a GitHub home instead of `INBOX.md` and `OPEN_QUESTIONS.md`. Open questions become work items flagged `needs-decision`.
+- A long spec in an issue body gets messy, and its edits cannot be diffed with the code. Where the spec lives was still open on 2026-11-28.
+- `Closes #N` works only on the default branch, so a slice that merges into its work branch is closed by command or by an Action. Source: GitHub's documentation.
+- Side findings need a GitHub home instead of `INBOX.md`. Open questions and working assumptions stay in the repository, in the list the `update-undecided` skill writes, instead of `OPEN_QUESTIONS.md`. Source: the owner, 2026-11-28.
 
-Changing this later: no skill names a tracker, so the skills stay as they are. Local-file support would add the `work/` folder, the `capture`, `triage` and `status` skills, the claim commit, and ID checks in CI. `docs/workflow-design.md`, section "Local-files option", keeps that design. Existing issues would have to be moved into files.
+Changing this later: no skill names a tracker, so the skills stay as they are. Local-file support would add the `work/` folder, the `capture`, `triage` and `status` skills, the claim commit, and ID checks in CI. The first draft of 2026-11-25 holds that design. Existing issues would have to be moved into files.
 
 ## Revisit if
 
 - Agents must claim, list or close work items in runs that have no network or `gh` login.
-- Specs outgrow issue bodies, and where the spec lives settles on a file on the feature branch.
+- Specs outgrow issue bodies, and where the spec lives settles on a file on the work branch.
 - Work items must be versioned with the code they describe.
