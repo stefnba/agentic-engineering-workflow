@@ -1,6 +1,6 @@
 # Architecture
 
-Built from commit `f8a96f4`.
+Built from commit `6930634`.
 
 A set of agent skills, each one folder of Markdown under `skills/`, that an agent reads and follows inside another repository. The skills that exist set up a repository's workflow facts and write its knowledge docs. No skill shapes, implements, reviews or ships work yet. Each skill writes only its own files, and a skill hands work to another skill by name.
 
@@ -9,6 +9,7 @@ A set of agent skills, each one folder of Markdown under `skills/`, that an agen
 ```mermaid
 flowchart LR
   setup[setup-workflow] -. names as next step .-> describe[describe-project]
+  describe -. names as next step .-> setup
   describe --> arch[write-architecture]
   describe --> interview[interview-me]
   describe --> project[update-project]
@@ -60,15 +61,15 @@ The only store is the set of files the skills write into the repository they run
 
 | Artifact | Holds | Written by | Read by | Cite |
 | --- | --- | --- | --- | --- |
-| `docs/workflow/git.md`, `areas.md`, `tracker.md`, `models.md` | The facts workflow skills read: branches, areas and checks, tracker, models | `setup-workflow` | `describe-project`, for `tracker.md`; no other skill that exists reads them | `[skills/setup-workflow/SKILL.md:4. Write docs/workflow/]` |
+| `docs/workflow/git.md`, `areas.md`, `tracker.md`, `models.md` | The facts workflow skills read: branches, areas and checks, tracker, models | `setup-workflow` | `describe-project`, for `tracker.md`; any agent, before the work each covers, through the workflow block | `[skills/setup-workflow/SKILL.md:4. Write docs/workflow/]`, `[skills/setup-workflow/templates/agents-block.md:Workflow]` |
 | `docs/conventions/git.md`, `naming.md` | The repository's own git and naming rules | `setup-workflow`, only when missing | no skill; the workflow block in `AGENTS.md` names them | `[skills/setup-workflow/SKILL.md:5. Seed docs/conventions/]` |
-| The workflow block in `AGENTS.md`, the import line in `CLAUDE.md` | Which file to read before which kind of work | `setup-workflow` | the harness | `[skills/setup-workflow/SKILL.md:6. Point the instruction files to them]` |
-| `docs/PROJECT.md` | What the project is, its users, use cases, constraints and non-goals | `update-project` | `describe-project`, `interview-me` | `[skills/update-project/SKILL.md:Guardrails]` |
-| `docs/ARCHITECTURE.md` | The current shape of the system, each claim with a cite | `write-architecture` | `interview-me` | `[skills/write-architecture/SKILL.md:Guardrails]` |
-| `docs/GLOSSARY.md` | One meaning per domain term | `update-glossary` | `interview-me`, `write-architecture` | `[skills/update-glossary/SKILL.md:Guardrails]` |
-| `docs/decisions/NNNN-slug.md` | One decision that passed the bar, with its status | `record-decision` | `interview-me`, `write-architecture` | `[skills/record-decision/SKILL.md:3. Write the record]` |
-| `docs/UNDECIDED.md` | Each open question and each working assumption, and nothing settled | `update-undecided` | `describe-project` | `[skills/update-undecided/SKILL.md:Guardrails]` |
-| `docs/research/NNNN-slug.md` | The sourced answer to one question about outside facts | `research` | `research`, before a new report | `[skills/research/SKILL.md:1. Look for an existing report]` |
+| The workflow block in `AGENTS.md`, the import line in `CLAUDE.md` | Which file to read before which kind of work, and how settled each project doc is | `setup-workflow` | the harness | `[skills/setup-workflow/SKILL.md:6. Point the instruction files to them]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
+| `docs/PROJECT.md` | What the project is, its users, use cases, constraints and non-goals | `update-project` | `describe-project`, `interview-me`, any agent, through the workflow block in `AGENTS.md` | `[skills/update-project/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
+| `docs/ARCHITECTURE.md` | The current shape of the system, each claim with a cite | `write-architecture` | `interview-me`, any agent, through the workflow block in `AGENTS.md` | `[skills/write-architecture/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
+| `docs/GLOSSARY.md` | One meaning per domain term | `update-glossary` | `interview-me`, `write-architecture`, any agent, through the workflow block in `AGENTS.md` | `[skills/update-glossary/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
+| `docs/decisions/NNNN-slug.md` | One decision that passed the bar, with its status | `record-decision` | `interview-me`, `write-architecture`, any agent, through the workflow block in `AGENTS.md` | `[skills/record-decision/SKILL.md:3. Write the record]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
+| `docs/UNDECIDED.md` | Each open question and each working assumption, and nothing settled | `update-undecided` | `describe-project`, any agent, through the workflow block in `AGENTS.md` | `[skills/update-undecided/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
+| `docs/research/NNNN-slug.md` | The sourced answer to one question about outside facts | `research` | `research`, before a new report; any agent, through the workflow block in `AGENTS.md` | `[skills/research/SKILL.md:1. Look for an existing report]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
 | The root README | What the repository is, how to run it and where to go next | `write-repo-readme` | `describe-project` | `[skills/write-repo-readme/SKILL.md:Guardrails]` |
 
 GitHub is the one outside system. `setup-workflow` reads the repository, its issue types and its branch protection through `gh`, and creates the tracker labels. `[skills/setup-workflow/SKILL.md:2. Read the repository]`, `[skills/setup-workflow/SKILL.md:7. Create the tracker labels]`
