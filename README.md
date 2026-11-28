@@ -8,11 +8,11 @@ Status: version 2 is in design and not ready for use. The skills for implementin
 
 Each skill is one folder under `skills/`.
 
-| Skill                                                    | What it does                                                                                                                     |
-| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| Skill                                                    | What it does                                                                                                                      |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | [`setup-workflow`](skills/setup-workflow/SKILL.md)       | Records a repository's target branch, check commands, tracker labels and models in `docs/workflow/`, for the other skills to read |
-| [`writing`](skills/writing/SKILL.md)                     | Rules for Markdown that steers an agent or explains something to a reader                                                        |
-| [`write-repo-readme`](skills/write-repo-readme/SKILL.md) | Decides what a root README contains, and runs every command before showing it                                                    |
+| [`writing`](skills/writing/SKILL.md)                     | Rules for Markdown that steers an agent or explains something to a reader                                                         |
+| [`write-repo-readme`](skills/write-repo-readme/SKILL.md) | Decides what a root README contains, and runs every command before showing it                                                     |
 
 ## Work on this repository
 
