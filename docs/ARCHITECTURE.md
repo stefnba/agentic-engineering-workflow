@@ -1,6 +1,6 @@
 # Architecture
 
-Built from commit `6930634`.
+Built from commit `69de523`.
 
 A set of agent skills, each one folder of Markdown under `skills/`, that an agent reads and follows inside another repository. The skills that exist set up a repository's workflow facts and write its knowledge docs. No skill shapes, implements, reviews or ships work yet. Each skill writes only its own files, and a skill hands work to another skill by name.
 
@@ -43,6 +43,8 @@ flowchart LR
 | `writing` | The rules for Markdown that steers or explains; it writes no file itself | no record | `[skills/writing/SKILL.md:Writing]` |
 
 In this repository, `.agents/skills/<name>` links to `skills/<name>`, and `.claude/skills` links to `.agents/skills`, so both harnesses load the same folder. `[AGENTS.md:Guardrails]`
+
+This repository also runs the workflow on itself. `docs/workflow/` and `docs/conventions/` hold its own facts, its one area checks with `uvx rumdl check .`, and the block at the end of `AGENTS.md` is a copy of `skills/setup-workflow/templates/agents-block.md` that the command under Docs compares with the template. `[AGENTS.md:Docs]`, `[docs/workflow/areas.md:Areas]`
 
 ## How a request flows
 
