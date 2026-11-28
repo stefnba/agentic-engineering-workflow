@@ -26,3 +26,6 @@ npm-debug.log*
 .env
 .env.*
 !.env.example
+
+# Workflow worktrees
+/.worktrees/
