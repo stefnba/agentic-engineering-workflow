@@ -9,7 +9,7 @@ description: Use when the user says "describe the project", "write the project d
 
 ## Guardrails
 
-**Write no doc yourself.** `update-project`, `write-architecture`, `update-glossary`, `record-decision` and `update-undecided` write `docs/PROJECT.md`, the architecture, the glossary, the decision records and `docs/UNDECIDED.md`, and own their formats.
+**Write no doc yourself.** `update-project`, `write-architecture`, `update-glossary`, `record-decision`, `update-undecided` and `write-repo-readme` write `docs/PROJECT.md`, the architecture, the glossary, the decision records, `docs/UNDECIDED.md` and the root README, and own their formats.
 
 **Hand the writers only points the user decided, the user left assumed, or the code shows.** An open point goes to `update-undecided` and in the report, never in another doc.
 
@@ -75,6 +75,8 @@ Done when the user confirmed the interview summary.
 
 **Run `update-undecided` with each open point from the summary**, with what would settle it and what it blocks.
 
+**Run `write-repo-readme` last, with the files written in this run.** The README names what the repository is and where to go next, so it goes stale when those files change.
+
 Done when each point in the summary sits in exactly one file, or only in the report when it is rejected.
 
 ### 5. Check with a fresh reader
@@ -102,6 +104,7 @@ Done when the answers match the summary, or each mismatch left after the second 
 - `docs/GLOSSARY.md` — 6 terms
 - `docs/decisions/0001-postgres-for-orders.md` — D-0001, Accepted
 - `docs/UNDECIDED.md` — 1 open question
+- `README.md` — links to the docs above
 
 **Open questions**
 
