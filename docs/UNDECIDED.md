@@ -291,7 +291,14 @@ The former `BRIEF.md` is now [`experiments/harness-tests.md`](experiments/harnes
 - **Assumed.** A durable decision goes into a short decision record or a code comment, not only into an issue, because closed issues are rarely read.
 - **Assumed.** Each assumption records what was chosen, why, and what it would cost to change. Code built on an assumption is not extended or copied without asking.
 - **Assumed.** An open question that blocks work is a work item flagged `needs-decision`.
-- **Open.** Where assumptions live, and how code marks them. The local-files option in section 11 keeps them in `work/OPEN_QUESTIONS.md`, with `ASSUMPTION(A-n)` markers in code.
+- **Assumed.** Open questions and working assumptions live in `docs/UNDECIDED.md`, in two sections, one line each, with the IDs `Q-n` and `A-n`. The experimental skill `update-undecided` writes the file, and `describe-project` hands it the open points.
+- **Open.** Whether this file moves to that format. It is grouped by topic, with a state label on each item, and the format groups by state.
+- **Open.** When a question goes in `docs/UNDECIDED.md` and when it becomes a work item flagged `needs-decision`. Proposed: the work item when it blocks one work item, the file when it concerns the foundation and blocks no single item yet.
+- **Open.** Where a working assumption lives. `update-project` and `record-decision` already write one into their own files, marked "Assumed:", so a second line in `docs/UNDECIDED.md` would repeat it.
+- **Open.** When `docs/UNDECIDED.md` is deleted. Proposed: when it is empty, or when the repository leaves greenfield mode.
+- **Open.** Whether the workflow block in `AGENTS.md` names `docs/UNDECIDED.md`, so every agent knows to ask before building on it.
+- **Open.** Whether one ID series serves both kinds. A question that becomes an assumption changes its ID from `Q-n` to `A-n`.
+- **Open.** How code marks an assumption. The local-files option in section 11 uses `ASSUMPTION(A-n)` markers in code.
 
 ## 10. Still to brainstorm
 

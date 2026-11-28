@@ -12,6 +12,7 @@ Each skill is one folder under `skills/`.
 | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | [`setup-workflow`](skills/setup-workflow/SKILL.md)       | Records a repository's target branch, check commands, tracker labels and models in `docs/workflow/`, for the other skills to read |
 | [`writing`](skills/writing/SKILL.md)                     | Rules for Markdown that steers an agent or explains something to a reader                                                         |
+| [`update-undecided`](skills/update-undecided/SKILL.md)   | Experimental. Keeps open questions and working assumptions in `docs/UNDECIDED.md`, and removes each one when it is decided        |
 | [`write-repo-readme`](skills/write-repo-readme/SKILL.md) | Decides what a root README contains, and runs every command before showing it                                                     |
 
 ## Work on this repository

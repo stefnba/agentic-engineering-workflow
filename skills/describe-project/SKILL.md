@@ -9,9 +9,9 @@ description: Use when the user says "describe the project", "write the project d
 
 ## Guardrails
 
-**Write no doc yourself.** `update-project`, `write-architecture`, `update-glossary` and `record-decision` write `docs/PROJECT.md`, the architecture, the glossary and the decision records, and own their formats.
+**Write no doc yourself.** `update-project`, `write-architecture`, `update-glossary`, `record-decision` and `update-undecided` write `docs/PROJECT.md`, the architecture, the glossary, the decision records and `docs/UNDECIDED.md`, and own their formats.
 
-**Hand the writers only points the user decided, the user left assumed, or the code shows.** An open point goes in the report, never in a doc.
+**Hand the writers only points the user decided, the user left assumed, or the code shows.** An open point goes to `update-undecided` and in the report, never in another doc.
 
 **Treat a file these skills write that already exists as a draft to confirm.** Edit it only after the user approves the change.
 
@@ -32,7 +32,7 @@ description: Use when the user says "describe the project", "write the project d
 
 - Code — 214 source files under `src/`
 - `docs/PROJECT.md` — absent
-- `docs/ARCHITECTURE.md`, `docs/GLOSSARY.md`, `docs/decisions/` — absent
+- `docs/ARCHITECTURE.md`, `docs/GLOSSARY.md`, `docs/decisions/`, `docs/UNDECIDED.md` — absent
 - Other docs — `README.md` describes the problem; `docs/design-notes.md` holds three choices
 ```
 
@@ -73,7 +73,9 @@ Done when the user confirmed the interview summary.
 
 **Run `record-decision` once per decision from the summary, saying whether the user accepted it, left it assumed or rejected it.**
 
-Done when each point in the summary sits in exactly one file, or in the report when it is open or rejected.
+**Run `update-undecided` with each open point from the summary**, with what would settle it and what it blocks.
+
+Done when each point in the summary sits in exactly one file, or only in the report when it is rejected.
 
 ### 5. Check with a fresh reader
 
@@ -82,7 +84,7 @@ Done when each point in the summary sits in exactly one file, or in the report w
 **Compare the restatement and the answers with the interview summary, and sort each gap:**
 
 - **The docs caused it:** a point missing, unclear or in the wrong file. Hand it to the skill that writes the file it belongs in.
-- **Only the user can settle it:** the summary never answered it. List it under open questions in the report.
+- **Only the user can settle it:** the summary never answered it. Hand it to `update-undecided`, and list it under open questions in the report.
 
 **Run the reader once more after the fixes, and no more.** List what still differs in the report.
 
@@ -99,6 +101,7 @@ Done when the answers match the summary, or each mismatch left after the second 
 - `docs/ARCHITECTURE.md` — 5 parts
 - `docs/GLOSSARY.md` — 6 terms
 - `docs/decisions/0001-postgres-for-orders.md` — D-0001, Accepted
+- `docs/UNDECIDED.md` — 1 open question
 
 **Open questions**
 
