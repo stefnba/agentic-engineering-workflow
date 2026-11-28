@@ -1,6 +1,6 @@
 # Agentic Engineering Workflow
 
-Agent skills for one engineering loop: shape work, implement, review and ship. A skill is a folder you install into your own repository, and each one runs under both Claude Code and Codex.
+Agent skills for one engineering loop: shape work, implement, review and ship. A skill is a folder you install into your own repository, and each one runs under both Claude Code and Codex. Its main references are [Matt Pocock's skills](https://github.com/mattpocock/skills) and the [Elephant Goldfish Model](https://github.com/google/elephant-goldfish-model).
 
 Status: version 2 is in design and not ready for use. The skills for implementing, reviewing and shipping do not exist yet, and the way to install a skill is still to come.
 

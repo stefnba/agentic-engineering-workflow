@@ -10,8 +10,7 @@ An item leaves this file when it is decided and has a home: [`PROJECT.md`](PROJE
 
 `PROJECT.md` holds what the product is, its users, its use cases and its constraints.
 
-- **Decided.** The main references are Matt Pocock's skills and the Elephant Goldfish Model.
-- **Assumed.** The design joins the two: Pocock's implement and code review loop, a light form of Elephant Goldfish's fresh-context spec review, and a knowledge layer neither has.
+- **Assumed.** The design joins its two main references, which the README names: Pocock's implement and code review loop, a light form of Elephant Goldfish's fresh-context spec review, and a knowledge layer neither has.
 - **Assumed.** The knowledge layer solves this problem. The reference workflows assume the repository already gives the agent something to anchor on. In a greenfield repository that anchor is missing, so:
   - agents make structural choices nobody decided, and those choices constrain later work;
   - side observations turn into a long, unstructured backlog;
@@ -66,14 +65,14 @@ An item leaves this file when it is decided and has a home: [`PROJECT.md`](PROJE
 
 ## 4. Work items, branches and worktrees
 
-The branch model for a feature, with the spec as a file on the feature branch, which is still open below:
+The branch model for a feature, as the GitHub draft drew it. Where the spec lives is A-2 in `docs/UNDECIDED.md`:
 
 ```text
 main (or dev)
   ▲
   │  final pull request · merge commit · closes the feature issue
   │
-feature/123-slug  ◄── spec commit (intent.md + plan.md), removed before the final merge
+feature/123-slug
   ▲
   ├── task/124-slug   pull request · squash   (bottom of a stack, if stacks are used)
   │     ▲
@@ -84,7 +83,6 @@ feature/123-slug  ◄── spec commit (intent.md + plan.md), removed before th
 
 - **Decided.** Large work is a feature split into tickets. Each ticket is a vertical slice that can be tested and reviewed alone.
 - **Decided.** Ticket pull requests merge into a feature branch. One final pull request lands the feature on the target branch, `main` or `dev`.
-- **Open.** Whether the workflow supports work landing on `dev`, with releases from `dev` to `main`, and whether the release pull request then closes the issues. It blocks only the shipping skill, because `setup` asks each repository's user for its target branch; Q-5 in `docs/UNDECIDED.md`.
 - **Decided.** The reason is abandonment: dropping a feature deletes one branch and leaves the target untouched.
 - **Assumed.** Trunk-based work behind feature flags is rejected. A feature touches the target only when it is complete.
 - **Decided.** Small work has a shortcut that skips the spec and the feature branch. The reference tools draw complaints about token cost and ceremony on small changes. Elephant Goldfish's lite mode and BMAD's Quick Flow are precedents.
@@ -105,12 +103,6 @@ feature/123-slug  ◄── spec commit (intent.md + plan.md), removed before th
 - **Open.** Whether the owner approves every ticket pull request or only the final one. The GitHub draft had every merge wait for the owner.
 - **Open.** Whether rulesets protect the target and `feature/*`: a pull request, green checks, and one approval for the final pull request.
 - **Decided.** The spec gets no pull request of its own. The owner's approval is recorded on the feature issue.
-- **Assumed.** Where the spec lives: a local file while shaping iterates it, then the body of the feature issue once the owner approves it; A-2 in `docs/UNDECIDED.md`. The GitHub draft proposed a file on the feature branch instead, removed before the final merge:
-  - The spec sits in `specs/123-<slug>/`, as `intent.md` and `plan.md`.
-  - The owner reviews the diffs of the spec's commits.
-  - The file is the source of truth only while the branch lives. Before and after, the issue is.
-  - Before the final merge, the spec is posted on the feature issue as "Final spec, as implemented". An optional Action could post it.
-  - An Action fails a pull request into the target while `specs/` still exists.
 
 ## 5. Skills
 
@@ -153,8 +145,6 @@ The loop end to end, as the items below assume it. The issue state is derived, n
   - None of the reference repositories deletes work files. OpenSpec moves a change to `changes/archive/` and updates its living specs, and GSD archives each phase.
   - The Elephant Goldfish Model keeps approved specs and checks them for drift. Spec Kit lets the team choose, and BMAD documents no archive step.
   - Spec drift after implementation is a common complaint.
-- **Decided.** A human approves the spec and the merge.
-- **Decided.** Agents never merge on their own. They report back and wait for approval. If that guardrail fails, a tool-level block on merge commands is the fallback.
 - **Open.** What spec approval means. Proposed in the GitHub draft: a comment on the feature issue, and the tickets created. A change to the plan is noted. A change to the intent pauses the work until the owner approves again.
 - **Open.** Whether one orchestrator session per feature holds the context and hands each ticket to a fresh sub-agent, as the GitHub draft proposed. The orchestrator would hold spec, plan and dependencies, integrate the work and record progress on GitHub. A sub-agent would return a pull request or a review.
 - **Open.** What `implement` reads. The first draft gave it `docs/` and its bundle. The GitHub draft gave it only its ticket, its spec section and its branch.
@@ -181,9 +171,8 @@ One skill text serves both harnesses. Five of the seven reference repositories w
 - **Open.** Whether a skill may depend on invoking another. The first draft ruled it out, because plugin namespaces differ between the harnesses. The rule on shared text in section 7 relies on it.
 - **Assumed.** Everything a skill reads sits inside its own folder, and no path uses a harness variable.
 - **Open.** Whether Codex needs its own plugin manifest, and how it treats unknown front matter keys. The repositories disagree, so only a test run settles it.
-- **Open.** Distribution: a plugin for both harnesses, `npx skills add`, or both. The first draft made the plugin primary, with updates through a version bump, and `npx skills add` the fallback.
 - **Assumed.** The workflow is not a template repository. A template cannot be updated after it is copied.
-- **Open.** The skill name prefix, the workflow's name, and step names such as "distill" for moving lasting knowledge into `docs/`. A unique prefix avoids collisions with harness built-ins, which Pocock's repository records.
+- **Open.** The workflow's name, and step names such as "distill" for moving lasting knowledge into `docs/`.
 - **Open.** Whether skill wording draws on the `v2-baseline` tag once the structure is settled. `AGENTS.md` allows reading the tags only when the owner asks.
   - `v1-final` holds the first version. `v2-baseline` holds the skill variants that evolved in three consuming repositories.
   - The `v2-baseline` wording was corrected against real agent failures.
@@ -193,7 +182,7 @@ One skill text serves both harnesses. Five of the seven reference repositories w
 ## 6. Review and verification
 
 - **Decided.** The spec gets a review and the code gets a review. They are separate skills.
-- **Decided.** A review is done by a fresh sub-agent that sees only the artifact. If the harness has no sub-agents, the skill stops.
+- **Decided.** A review skill stops when the harness has no sub-agents, because UC-7 needs a reviewer that sees only the artifact.
 - **Open.** Which angles each review covers. The candidate below is a proposal of this document, drawn from the practices reported in `research/0006-review-angles.md`. The owner has not reviewed it. The first draft kept each reviewer persona as a file in the review skill's `references/`.
   - Spec review, reviewer with the spec only: can it restate the spec, and where must a builder guess.
   - Spec review, reviewer with the spec and the repository: scope and simplicity, risks and failure modes, fit with the existing code and test coverage of each requirement.
