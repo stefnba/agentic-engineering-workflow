@@ -31,7 +31,7 @@ The sections below hold the evidence for each row.
 
 - The `repo` scope covers every repository-level read and every issue write in the table. Account-level types and fields need `read:user` or `user`. Projects need `read:project` or `project`.
 - Issue statuses carry the most risk. They are a four-day-old preview that the REST docs limit to "accounts enrolled in the preview", and the test repository is enrolled. The discussion's author, who writes for the team building the feature, wrote on 2026-11-27 that statuses will become customizable per team within fixed categories ([discussion #212151][d212151]).
-- The evidence is thin in three places. The test repository has no issues, so no issue-level value was read there. No write was run, so every "Set" route rests on docs and schema alone. No Project was read, because the token lacks `read:project`.
+- The evidence is thin in three places. The test repository has no issues, so no issue-level value was read there. Apart from the sub-issue writes tested on 2026-11-28, every "Set" route rests on docs and schema alone. No Project was read, because the token lacks `read:project`.
 
 ## Which native features classify an issue or track its status in a personal-account repository, where is each defined, is each available to personal accounts, and what limits apply?
 
@@ -301,9 +301,21 @@ Other recent features:
 
 - The GitHub MCP server also reads and sets statuses, and status changes can trigger Copilot automations ([GitHub Changelog, 2026-11-23][cl-1123]).
 
+## Writes tested on 2026-11-28
+
+The owner approved a write test on two throwaway issues in `stefnba/agentic-engineering-workflow`, a parent and its sub-issue, with gh 2.98.0. Both were deleted after the test.
+
+- `gh issue create --parent <n>` made the second issue a sub-issue, and the parent's `subIssues` listed it.
+- Closing the parent with `gh issue close --reason completed`, and with `--reason "not planned"`, left the sub-issue open. GitHub let the parent close while its sub-issue was open.
+- An issue body holds at most 262,144 bytes of UTF-8. An edit of 262,144 ASCII characters saved, and one of 262,145 failed with "Body is too long (updateIssue)".
+- The limit counts bytes, not characters: 131,072 two-byte characters saved, and 131,073 failed.
+- The often cited limit of 65,536 characters did not hold: an edit of 65,537 characters saved.
+- A sub-issue closed as not planned does not count as completed: the parent's `subIssuesSummary` read 0 of 1 completed after it closed.
+- GraphQL `userContentEdits.diff` holds the full text of each version, not a diff; the newest equals the current body (tested 2026-11-28 on `cli/cli#13118`). Anyone with read access sees an issue's edit history, and GitHub keeps at most 100 edits per item ([GitHub Docs, Tracking changes in a comment][docs-edits]).
+
 ## Open questions
 
-- Every write route is untested: status, types, fields, sub-issues, dependencies, "Relates to" and Project values. Each rests on docs and schema introspection, because the run sent no writes.
+- Every write route except creating a sub-issue and closing its parent is untested: status, types, fields, dependencies, "Relates to" and Project values. Each rests on docs and schema introspection.
 - No issue-level value was read on a personal-account repository, because the test repository has no issues. Status was read only on `github/docs`.
 - Whether a fine-grained token can reach a Project owned by a user account: the fine-grained permissions page lists no such endpoint.
 - No Project read was tested with `read:project`.
@@ -325,6 +337,7 @@ Other recent features:
 - Notes 8 covered the account-level API for issue types and fields.
 - Notes 9 covered "Relates to".
 - The section "Findings carried over from the note of 2026-11-26" was added by hand on 2026-11-27 from an earlier note. This run's checker did not see it.
+- The section "Writes tested on 2026-11-28" was added by hand on 2026-11-28 from a test run for Q-4 of `docs/UNDECIDED.md`. No checker saw it.
 - All live checks were read-only `gh` calls on 2026-11-27, with gh 2.98.0 and a token scoped `gist`, `read:org`, `repo` and `workflow`. No write was sent and no Project was read.
 - A source check on 2026-11-27 reopened the changelog entries, the REST, GraphQL and Docs pages, both discussions and the cited `cli/cli` issues, and reran the gh help, introspection and test-repository reads, the board-type schema search and the release-note scan. gh 2.106.0 is still the latest release, and the REST versions are unchanged. It narrowed the Answer's live-check claim and the label-defaults claim, said that #212151's author writes for the team rather than calling the author staff, corrected the dates of two discussion reports, and corrected how #14467 dates the blocked-by flags. Every section was covered except four sources that were not reopened: the two `cli/cli` source files at v2.106.0, the REST Project items page and the GraphQL Projects reference.
 
@@ -377,3 +390,4 @@ Other recent features:
 [rest-field-values]: https://docs.github.com/en/rest/issues/issue-field-values
 [cl-0702]: https://github.blog/changelog/2026-07-02-issue-fields-are-now-generally-available/
 [cl-1028]: https://github.blog/changelog/2026-10-28-issue-artifacts-are-now-in-public-preview/
+[docs-edits]: https://docs.github.com/en/communities/moderating-comments-and-conversations/tracking-changes-in-a-comment
