@@ -12,6 +12,7 @@ This is version 2, designed from an empty tree because version 1 grew too comple
 - **Run the `writing` skill before writing or editing any Markdown file.**
 - **Format every Markdown file you change with `uvx rumdl fmt <file>`.**
 - **Use only mechanisms that both Claude Code and Codex have.** The skills must run under both.
+- **Name the file in `docs/workflow/` that holds a repository fact, never the value (D-0004).** Procedure lives in the skills, and facts live in the repository.
 - **Design without the earlier versions.** Tags `v1-final` and `v2-baseline` hold them; read them only when the owner asks.
 
 ## Docs
