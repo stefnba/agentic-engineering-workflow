@@ -30,6 +30,19 @@ These docs exist only in this repository:
 
 <!-- workflow:start -->
 
+## Workflow
+
+Read these before the work they cover:
+
+- `docs/workflow/git.md` before creating a branch or a worktree for a work item.
+- `docs/workflow/areas.md` before running checks or opening a pull request.
+- `docs/workflow/tracker.md` before creating, claiming or closing a work item.
+- `docs/workflow/models.md` before spawning a subagent.
+- `docs/conventions/git.md` before any commit or pull request.
+- `docs/conventions/naming.md` before naming a new file or folder.
+
+Merge a pull request only after the user approves that merge.
+
 ## Project docs
 
 Settled means the user confirmed it. Change a settled file only through the skill that writes it. When `docs/PROJECT.md` is missing, the project is not described yet: ask the user, and suggest running `describe-project`.
