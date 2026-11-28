@@ -117,6 +117,8 @@ Done when the answers match the summary, or each mismatch left after the second 
 **Subagent check** — matched the summary; one gap fixed in `PROJECT.md`
 ```
 
+**When `AGENTS.md` has no `<!-- workflow:start -->` line, end the report with running `setup-workflow` as the next step.** Its block in `AGENTS.md` names these docs; without it, an agent working outside a skill never reads them.
+
 **Offer to edit each overlapping doc**, and change it only after the user approves.
 
 **When `docs/workflow/tracker.md` exists, offer to create one work item per candidate work item from `update-project`, and one per open question that blocks work, flagged as that file says for a needed decision.** Create them only after the user says yes, because work items are visible to everyone with access.

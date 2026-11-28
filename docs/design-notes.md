@@ -254,6 +254,7 @@ docs/                      knowledge: slow-changing, safe to publish
 - **Assumed.** `models.md` has one row per kind of work and one column per harness, because Claude Code and Codex name models differently.
 - **Assumed.** Each skill that needs a file in `docs/workflow/` says what to do when it is missing: tell the user to run `setup`.
 - **Assumed.** A short block in `AGENTS.md` names each file in both folders with the work it covers. `CLAUDE.md` imports `AGENTS.md` with the line `@AGENTS.md`, because Claude Code does not read `AGENTS.md` itself.
+- **Decided.** The same block, filled from `templates/agents-block.md`, names the project docs: `PROJECT.md`, `GLOSSARY.md`, `decisions/`, `UNDECIDED.md`, `ARCHITECTURE.md` and `research/`, one line each with when to read it and how settled it is. `setup` writes every line even before the doc exists, because the set is fixed by the workflow. The skills that write those docs leave `AGENTS.md` alone. The owner chose this on 2026-11-28.
 - **Open.** Whether the block also carries the rules that hold when no skill runs. The first draft gave it about 15 lines. Agents ignore long rule files, as reported for Spec Kit's constitution, so the important rules belong in CI.
 - **Assumed.** The skill that writes an artifact owns its format. Other skills name the artifact and do not restate the format.
 - **Assumed.** `ship` hands each term that the diff renames or redefines to `update-glossary`. `docs/GLOSSARY.md` is rarely in the diff that makes it wrong, as v1's decision 0014 recorded, and v1 kept it true with this check in every pull request. To do when `ship` is written.
@@ -295,7 +296,7 @@ The former `BRIEF.md` is now [`experiments/harness-tests.md`](experiments/harnes
 - **Open.** When a question goes in `docs/UNDECIDED.md` and when it becomes a work item flagged `needs-decision`. Proposed: the work item when it blocks one work item, the file when it concerns the foundation and blocks no single item yet.
 - **Open.** Where a working assumption lives. `update-project` and `record-decision` already write one into their own files, marked "Assumed:", so a second line in `docs/UNDECIDED.md` would repeat it.
 - **Open.** When `docs/UNDECIDED.md` is deleted. Proposed: when it is empty, or when the repository leaves greenfield mode.
-- **Open.** Whether the workflow block in `AGENTS.md` names `docs/UNDECIDED.md`, so every agent knows to ask before building on it.
+- **Decided.** The workflow block in `AGENTS.md` names `docs/UNDECIDED.md`, so every agent knows to ask before building on it. See section 7.
 - **Open.** Whether one ID series serves both kinds. A question that becomes an assumption changes its ID from `Q-n` to `A-n`.
 - **Open.** How code marks an assumption. The local-files option in section 11 uses `ASSUMPTION(A-n)` markers in code.
 

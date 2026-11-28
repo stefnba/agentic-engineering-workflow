@@ -5,7 +5,7 @@ description: Use when a repository has no `docs/workflow/` folder, when another 
 
 # Set up the workflow
 
-The repository has a `docs/workflow/` folder that holds the facts the workflow skills read, a `docs/conventions/` folder that holds its own git and naming rules, and both instruction files point to them.
+The repository has a `docs/workflow/` folder that holds the facts the workflow skills read, a `docs/conventions/` folder that holds its own git and naming rules, and both instruction files point to them and to the project docs that `describe-project` writes.
 
 ## Guardrails
 
@@ -71,7 +71,7 @@ Done when every line is `✅`, or the user has the report and the commands.
 
 - **`docs/workflow/`:** present means a rerun. Read its files and offer their values as the proposal in the confirm step.
 - **`docs/conventions/`:** name each file. Note each fact that a `docs/workflow/` file would also state, such as a branch name for workflow work or a worktree path.
-- **`AGENTS.md` and `CLAUDE.md`:** which exist, whether `AGENTS.md` holds the workflow markers, and whether `CLAUDE.md` holds `@AGENTS.md`.
+- **`AGENTS.md` and `CLAUDE.md`:** which exist, whether `AGENTS.md` holds the workflow markers, and whether `CLAUDE.md` holds `@AGENTS.md`. Also name each line outside the markers, in either file, that tells an agent when to read a file the workflow block names, because the agent then gets two pointers to one file that can disagree.
 - **Repository:** the user and name from the command below. Use them for the tracker line of `docs/workflow/tracker.md`, not the folder or the manifest name.
 
   ```bash
@@ -122,7 +122,7 @@ Done when every line is `✅`, or the user has the report and the commands.
 
 - `docs/workflow/` — absent; first run
 - `docs/conventions/` — `git.md` found; it names worktrees `.claude/worktrees/`, which `docs/workflow/git.md` would also state
-- `AGENTS.md` — found, no workflow markers; `CLAUDE.md` absent
+- `AGENTS.md` — found, no workflow markers; its Docs section points to `docs/GLOSSARY.md`, which the block names too; `CLAUDE.md` absent
 - Repository — `acme/billing`
 - Issue types — `Feature`, `Task`, `Bug`, from the GraphQL query
 - Protection of `main` — required reviews, from the branch protection call
@@ -149,7 +149,7 @@ Done when each slot of the templates in `templates/workflow/` in this skill's fo
 2. **Questions:** one bullet per gap, with your proposal.
 3. **Writes:** one bullet per path, with its action, which is create from template, update, skip with the reason, or add the block below.
 4. **Labels:** the labels to create, each with its description. Compare `gh label list --limit 200` with the labels in `templates/workflow/tracker.md`, the type labels when the account has no issue types, and one `area:<name>` label per area. Take each description from the text after the label's dash in `templates/workflow/tracker.md`, with the area's path filled in for an area label. Leave existing labels out of this message; the step "Ask about existing labels" covers them.
-5. **Verbatim text:** the workflow block and the `@AGENTS.md` line, shown in full in a code fence, only for an instruction file that already exists. List in the block the convention files that will exist after the seed step.
+5. **Verbatim text:** the workflow block filled from `templates/agents-block.md` and the `@AGENTS.md` line, shown in full in a code fence, only for an instruction file that already exists. List in the block the convention files that will exist after the seed step.
 6. **`Proceed?`**
 
 **Ask in the questions part:**
@@ -161,6 +161,7 @@ Done when each slot of the templates in `templates/workflow/` in this skill's fo
 - **The commit style**, when fewer than 80% of at least 10 subjects match: whether `docs/conventions/git.md` should describe the history's style instead.
 - **The file-name style**, when it differs from `templates/conventions/naming.md`: which style the file should state.
 - **Checks taken from a manifest** because CI runs none for the area: whether they count, and for a type-check that writes files, what it writes.
+- **Each pointer outside the markers** to a file the block names: whether the user deletes it. Quote the line and the block's line beside it. Leave that edit to the user; the line is theirs.
 - **Each config that scans worktrees:** whether to add `.worktrees` to its exclusions. When the config has no exclusion list yet, propose the tool's defaults with `.worktrees` added, because a new list replaces the defaults: for a `tsconfig.json`, `"exclude": ["node_modules", ".worktrees"]`. Name in the same bullet each area whose type-check falls back to that config, because its check then scans every worktree too, and the rest of what that config covers. Leave that edit to the user; it is outside what this skill writes.
 
 ```markdown
@@ -181,6 +182,7 @@ Done when each slot of the templates in `templates/workflow/` in this skill's fo
 - Target branch — `main` requires reviews. May work merge into it, or does it land on `dev`?
 - Models — Claude Code `opus` for shape and both reviews, `sonnet` for implement; Codex `gpt-6.1-sol`, `high` for shape and both reviews, `gpt-6.1-terra`, `medium` for implement? `codex debug models` lists `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-sol`, `gpt-6-luna`.
 - Checks for `api` — CI runs none. Does `pnpm test` from `apps/api/package.json` count?
+- `AGENTS.md`, Docs section — "Read `docs/GLOSSARY.md` before writing any doc" points to the file the block's line "Read it before writing a doc or naming anything" names. Will you delete your line?
 - Root `tsconfig.json` — it would type-check every worktree, and so would `ui`'s `tsc`, which falls back to it and so checks `apps/` too. Will you add `"exclude": ["node_modules", ".worktrees"]`? A new `exclude` replaces the default one, which leaves out `node_modules`.
 
 **Writes**
@@ -200,7 +202,7 @@ Done when each slot of the templates in `templates/workflow/` in this skill's fo
 
 Added to `AGENTS.md`:
 
-<the workflow block from the step "Point the instruction files to them", in a code fence>
+<the workflow block filled from `templates/agents-block.md`, in a code fence>
 
 Proceed?
 ```
@@ -225,32 +227,11 @@ Done when every template in `templates/conventions/` has a file of the same name
 
 ### 6. Point the instruction files to them
 
-**Put this block at the end of `AGENTS.md`, after a blank line, and create the file if it is missing.** If the two marker lines already exist, replace what is between them where they stand.
-
-```markdown
-<!-- workflow:start -->
-
-## Workflow
-
-Read these before the work they cover:
-
-- `docs/workflow/git.md` before creating a branch or a worktree for a work item.
-- `docs/workflow/areas.md` before running checks or opening a pull request.
-- `docs/workflow/tracker.md` before creating, claiming or closing a work item.
-- `docs/workflow/models.md` before spawning a subagent.
-- `docs/conventions/git.md` before any commit or pull request.
-- `docs/conventions/naming.md` before naming a new file or folder.
-
-Merge a pull request only after the user approves that merge.
-
-<!-- workflow:end -->
-```
-
-**List in the block only the convention files that exist.** Add a line for any other file in `docs/conventions/`, with the work it covers.
+**Fill `templates/agents-block.md` and put it at the end of `AGENTS.md`, after a blank line, and create the file if it is missing.** If the two marker lines already exist, replace what is between them where they stand.
 
 **Make `CLAUDE.md` import `AGENTS.md`.** If `CLAUDE.md` is missing, create it with the single line `@AGENTS.md`. If it exists without that line, add the line at the top.
 
-Done when `AGENTS.md` holds exactly one pair of markers, the block names every file in `docs/workflow/` and `docs/conventions/`, and `CLAUDE.md` holds the line `@AGENTS.md`.
+Done when `AGENTS.md` holds exactly one pair of markers, the block names every file in `docs/workflow/` and `docs/conventions/` and every project doc in the template, holds no comment between the markers, and `CLAUDE.md` holds the line `@AGENTS.md`.
 
 ### 7. Create the tracker labels
 
@@ -309,6 +290,7 @@ Done when the user has answered, and `gh label list --limit 200` no longer shows
 
 - Review the diff and commit it. Nothing is committed.
 - Add `"exclude": ["node_modules", ".worktrees"]` to the root `tsconfig.json`, as you agreed. This skill does not edit that file.
+- Delete the glossary line in the Docs section of `AGENTS.md`, as you agreed. The block now points to that file.
 - `docs/conventions/` is yours to edit. A rerun never changes a file in it.
 - Run `describe-project` next, so agents know what this repository is for. `docs/PROJECT.md` is missing.
 ```
@@ -318,7 +300,7 @@ Done when the user has answered, and `gh label list --limit 200` no longer shows
 - [ ] Every file in `docs/workflow/` has no comment and no `{{...}}` marker.
 - [ ] Every check command was read from the repository and every model confirmed by the user.
 - [ ] No file in `docs/conventions/` that existed before was changed.
-- [ ] `AGENTS.md` has one workflow block naming every file in both folders, and `CLAUDE.md` imports `AGENTS.md`.
+- [ ] `AGENTS.md` has one workflow block naming every file in both folders and every project doc, and `CLAUDE.md` imports `AGENTS.md`.
 - [ ] Every label in `docs/workflow/tracker.md` and `docs/workflow/areas.md` exists in the tracker, or the user declined it.
 - [ ] `.gitignore` ignores `.worktrees/`.
 - [ ] Every deleted label was named by the user in the step "Ask about existing labels".
