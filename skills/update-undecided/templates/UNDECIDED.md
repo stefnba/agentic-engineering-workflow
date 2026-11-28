@@ -2,7 +2,7 @@
 
 # Undecided
 
-Nothing in this file is settled. Ask the owner before building on any of it.
+Nothing in this file is settled. Ask the user before building on any of it.
 
 ## Open questions
 
