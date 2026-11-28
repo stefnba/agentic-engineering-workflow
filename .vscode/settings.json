@@ -3,7 +3,16 @@
     "editor.defaultFormatter": "rvben.rumdl",
     "editor.formatOnSave": true,
     "editor.codeActionsOnSave": {
-      "source.fixAll.markdownlint": "never",
-    },
+      "source.fixAll.markdownlint": "never"
+    }
   },
+  "files.exclude": {
+    "**/.git": true,
+    "**/.svn": true,
+    "**/.hg": true,
+    "**/.jj": true,
+    "**/.DS_Store": true,
+    "**/Thumbs.db": true,
+    "**/.rumdl_cache": true
+  }
 }
