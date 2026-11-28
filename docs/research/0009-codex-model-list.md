@@ -13,11 +13,11 @@ versions: "Codex CLI 0.172.0 (tag rust-v0.172.0, commit 3d86e43b, 2026-11-23); l
 - **`codex debug models --bundled` can differ from `/model` in both directions** whenever an online catalog counts as "remote only", which a ChatGPT sign-in with any listed model triggers. It equals the default form only when no fetch and no cache is used. The live check on 0.159.2 shows a two-way difference between `--bundled` and the default form for one account. `/model` was not opened.
 - **Neither list is the full set of usable models.** `--model` or `model = …` in config accepts any slug, with fallback metadata for unknown ones. Users report models that work through `--model` but are missing from the default `debug models` output, while `--bundled` lists them. In #47152 `/model` also lacked the model; #51663 concerns the desktop picker.
 
-| List                           | Catalog source                                                                          | Filters before printing or showing                                              | Relation to `/model`                                          |
-| ------------------------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `codex debug models`           | Fresh `models_cache.json`, else `/models` fetch, merged with bundled unless remote only | None                                                                            | Superset, from one catalog state                              |
-| `codex debug models --bundled` | `models.json` compiled into the binary                                                  | None                                                                            | Can differ in both directions when the catalog is remote only |
-| `/model` picker                | App server `model/list`, same manager and cache                                         | Auth (`supported_in_api`), `visibility == list`, auto models, Reserve-only view | —                                                             |
+| List | Catalog source | Filters before printing or showing | Relation to `/model` |
+| --- | --- | --- | --- |
+| `codex debug models` | Fresh `models_cache.json`, else `/models` fetch, merged with bundled unless remote only | None | Superset, from one catalog state |
+| `codex debug models --bundled` | `models.json` compiled into the binary | None | Can differ in both directions when the catalog is remote only |
+| `/model` picker | App server `model/list`, same manager and cache | Auth (`supported_in_api`), `visibility == list`, auto models, Reserve-only view | — |
 
 The code evidence is direct and read at one tag. The live evidence comes from 0.159.2 and one account, and `/model` itself was not opened. A maintainer says model availability can depend on the version the CLI reports ([#55658](https://github.com/openai/codex/issues/55658)). No maintainer explains why the server catalog drops models that still work in #47152, #51663 or #55028.
 

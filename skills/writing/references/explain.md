@@ -26,13 +26,13 @@ Rules for a document a reader opens once, looking for one thing, whether that re
 
 **Choose the form by the content, not by the wish to look scannable:**
 
-| Content                                      | Form                                     |
-| -------------------------------------------- | ---------------------------------------- |
-| Reasoning, a cause and its effect            | Prose, two to four sentences             |
-| Three or more items with the same attributes | A table, introduced by one sentence      |
-| Parallel items, each one line                | A bulleted list, with a lead-in sentence |
-| Steps in order                               | A numbered list                          |
-| A quantity a reader will look up             | Its own line or a table cell             |
+| Content | Form |
+| --- | --- |
+| Reasoning, a cause and its effect | Prose, two to four sentences |
+| Three or more items with the same attributes | A table, introduced by one sentence |
+| Parallel items, each one line | A bulleted list, with a lead-in sentence |
+| Steps in order | A numbered list |
+| A quantity a reader will look up | Its own line or a table cell |
 
 A bullet holds a complete parallel item; an argument broken into bullets loses the "because" that joined it.
 

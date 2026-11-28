@@ -12,6 +12,6 @@ directory the checks run from, `.` for the root, or `none` without checks. Docs:
 folder, or `none`. Example row:
 | web | `apps/web` | `area:web` | `pnpm --filter web test`, `pnpm --filter web lint` | `.` | none | -->
 
-| Area     | Path       | Label           | Checks     | Run from       | Docs     |
-| -------- | ---------- | --------------- | ---------- | -------------- | -------- |
+| Area | Path | Label | Checks | Run from | Docs |
+| --- | --- | --- | --- | --- | --- |
 | {{AREA}} | `{{PATH}}` | `area:{{AREA}}` | {{CHECKS}} | `{{RUN_FROM}}` | {{DOCS}} |

@@ -12,20 +12,20 @@ versions: "gh 2.98.0 (installed, tested) to gh 2.106.0 (release notes only); Git
 - gh covers labels, milestones on an issue, assignees, close reason, issue type, sub-issues, dependencies and Projects with its own flags. Issue fields, issue statuses, "Relates to", milestone definitions and sub-issue order need `gh api` with REST or GraphQL.
 - The table is built from gh 2.98.0 help output, the REST and GraphQL docs, and live schema introspection, all on 2026-11-27. The gh releases from 2.99.0 to 2.106.0 change none of these commands, by a keyword scan of their notes (tested 2026-11-27: `gh release view <tag> -R cli/cli`).
 
-| Feature                 | Defined at                             | Status                                    | Read                                                           | Set                                                                                                                   |
-| ----------------------- | -------------------------------------- | ----------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Labels                  | Repository                             | GA                                        | `gh label list`; `gh issue view --json labels`                 | `gh label create/edit/delete`; `gh issue edit --add-label/--remove-label`                                             |
-| Milestones              | Repository                             | GA                                        | REST `GET …/milestones`; `--json milestone`                    | Define: REST `…/milestones` only. On an issue: `gh issue edit --milestone`                                            |
-| Assignees               | Repository (users who can be assigned) | GA                                        | `--json assignees`                                             | `gh issue edit --add-assignee/--remove-assignee`                                                                      |
-| State and close reason  | GitHub (fixed reasons)                 | GA                                        | `--json state,stateReason`                                     | `gh issue close --reason [--duplicate-of]`; `gh issue reopen`                                                         |
-| Issue types             | Account, inherited by its repositories | GA for personal accounts since 2026-11-11 | `--json issueType`; REST `GET /repos/…/issue-types`            | `gh issue edit --type`. Define: REST `/user/issue-types` or GraphQL, scope `user`                                     |
-| Issue fields            | Account, inherited by its repositories | GA for personal accounts since 2026-11-11 | REST `issue_field_values`; GraphQL `issueFieldValues`          | REST `issue_field_values` or GraphQL `setIssueFieldValue`. Define: REST `/user/issue-fields` or GraphQL, scope `user` |
-| Issue statuses          | GitHub (fixed seven)                   | Public preview since 2026-11-23           | REST and GraphQL `status`; `gh issue list --search 'status:…'` | REST `status` or GraphQL `setIssueStatus`                                                                             |
-| Repository boards       | Repository saved views                 | Public preview since 2026-11-23           | None                                                           | None; dragging a card sets the status                                                                                 |
-| Sub-issues              | Issue                                  | GA                                        | `--json parent,subIssues,subIssuesSummary`                     | `gh issue edit --parent/--add-sub-issue/--remove-sub-issue`; reorder only by REST or GraphQL                          |
-| Dependencies            | Issue                                  | GA since 2025-08-21                       | `--json blockedBy,blocking`                                    | `gh issue edit --add-blocked-by/--add-blocking` and their `--remove-` forms                                           |
-| "Relates to"            | Issue                                  | GA since 2026-09-25                       | REST `…/relates_to`; GraphQL `relatesTo`                       | REST `POST/DELETE …/relates_to` or GraphQL `addRelatesTo/removeRelatesTo`                                             |
-| Project item and fields | The Project, owned by the account      | GA                                        | `gh project item-list`, scope `read:project`                   | `gh project item-add`, `item-edit`, scope `project`                                                                   |
+| Feature | Defined at | Status | Read | Set |
+| --- | --- | --- | --- | --- |
+| Labels | Repository | GA | `gh label list`; `gh issue view --json labels` | `gh label create/edit/delete`; `gh issue edit --add-label/--remove-label` |
+| Milestones | Repository | GA | REST `GET …/milestones`; `--json milestone` | Define: REST `…/milestones` only. On an issue: `gh issue edit --milestone` |
+| Assignees | Repository (users who can be assigned) | GA | `--json assignees` | `gh issue edit --add-assignee/--remove-assignee` |
+| State and close reason | GitHub (fixed reasons) | GA | `--json state,stateReason` | `gh issue close --reason [--duplicate-of]`; `gh issue reopen` |
+| Issue types | Account, inherited by its repositories | GA for personal accounts since 2026-11-11 | `--json issueType`; REST `GET /repos/…/issue-types` | `gh issue edit --type`. Define: REST `/user/issue-types` or GraphQL, scope `user` |
+| Issue fields | Account, inherited by its repositories | GA for personal accounts since 2026-11-11 | REST `issue_field_values`; GraphQL `issueFieldValues` | REST `issue_field_values` or GraphQL `setIssueFieldValue`. Define: REST `/user/issue-fields` or GraphQL, scope `user` |
+| Issue statuses | GitHub (fixed seven) | Public preview since 2026-11-23 | REST and GraphQL `status`; `gh issue list --search 'status:…'` | REST `status` or GraphQL `setIssueStatus` |
+| Repository boards | Repository saved views | Public preview since 2026-11-23 | None | None; dragging a card sets the status |
+| Sub-issues | Issue | GA | `--json parent,subIssues,subIssuesSummary` | `gh issue edit --parent/--add-sub-issue/--remove-sub-issue`; reorder only by REST or GraphQL |
+| Dependencies | Issue | GA since 2025-08-21 | `--json blockedBy,blocking` | `gh issue edit --add-blocked-by/--add-blocking` and their `--remove-` forms |
+| "Relates to" | Issue | GA since 2026-09-25 | REST `…/relates_to`; GraphQL `relatesTo` | REST `POST/DELETE …/relates_to` or GraphQL `addRelatesTo/removeRelatesTo` |
+| Project item and fields | The Project, owned by the account | GA | `gh project item-list`, scope `read:project` | `gh project item-add`, `item-edit`, scope `project` |
 
 The sections below hold the evidence for each row.
 
@@ -43,15 +43,15 @@ The sections below hold the evidence for each row.
 - Since 2026-11-23 any field can be added to an issue of any type. A field shows by default only when it is pinned to that type ([GitHub Changelog, 2026-11-23][cl-1123]).
 - Issue statuses and repository boards are in public preview ([GitHub Changelog, 2026-11-23][cl-1123]). The seven statuses are fixed by GitHub, and each maps to a state and a close reason (tested 2026-11-27: GraphQL `repository{planningStatuses{nodes{name category{key state stateReason}}}}`):
 
-  | Status      | Category key  | State  | Close reason  |
-  | ----------- | ------------- | ------ | ------------- |
-  | Backlog     | `backlog`     | OPEN   | none          |
-  | Todo        | `planned`     | OPEN   | none          |
-  | In progress | `started`     | OPEN   | none          |
-  | In review   | `started`     | OPEN   | none          |
-  | Done        | `completed`   | CLOSED | `COMPLETED`   |
+  | Status | Category key | State | Close reason |
+  | --- | --- | --- | --- |
+  | Backlog | `backlog` | OPEN | none |
+  | Todo | `planned` | OPEN | none |
+  | In progress | `started` | OPEN | none |
+  | In review | `started` | OPEN | none |
+  | Done | `completed` | CLOSED | `COMPLETED` |
   | Not planned | `not_planned` | CLOSED | `NOT_PLANNED` |
-  | Duplicate   | `duplicate`   | CLOSED | `DUPLICATE`   |
+  | Duplicate | `duplicate` | CLOSED | `DUPLICATE` |
 
 - A reply of 2026-11-19 by a GitHub collaborator says "The issue statuses are fixed to this set." The 2026-11-27 reply by the author of #212151, cited in the Answer, says custom statuses per team are coming. Both are in community discussions ([discussion #212171][d212171]; [discussion #212151][d212151]).
 - Statuses change on their own when a user is assigned (to Todo) or a pull request is linked (to In progress or In review) ([GitHub Changelog, 2026-11-23][cl-1123]).
@@ -215,14 +215,14 @@ Who can set a status ([GitHub Docs, About issue statuses][docs-status]):
 
 What GitHub sets automatically on an open issue ([GitHub Docs, About issue statuses][docs-status]):
 
-| Trigger                                                                                  | From                                    | To          |
-| ---------------------------------------------------------------------------------------- | --------------------------------------- | ----------- |
-| A person is assigned                                                                     | No status or Backlog                    | Todo        |
-| An agent, such as Copilot, is assigned                                                   | No status, Backlog or Todo              | In progress |
-| An open draft pull request is linked, or a linked draft is reopened                      | No status, Backlog or Todo              | In progress |
-| A pull request ready for review is linked or reopened, or a linked draft is marked ready | No status, Backlog, Todo or In progress | In review   |
-| A person or agent is assigned while a linked pull request is ready for review            | No status, Backlog, Todo or In progress | In review   |
-| The last linked ready pull request becomes a draft, closes unmerged, or is unlinked      | In review                               | In progress |
+| Trigger | From | To |
+| --- | --- | --- |
+| A person is assigned | No status or Backlog | Todo |
+| An agent, such as Copilot, is assigned | No status, Backlog or Todo | In progress |
+| An open draft pull request is linked, or a linked draft is reopened | No status, Backlog or Todo | In progress |
+| A pull request ready for review is linked or reopened, or a linked draft is marked ready | No status, Backlog, Todo or In progress | In review |
+| A person or agent is assigned while a linked pull request is ready for review | No status, Backlog, Todo or In progress | In review |
+| The last linked ready pull request becomes a draft, closes unmerged, or is unlinked | In review | In progress |
 
 - These changes only move an issue forward. The last row is the one exception.
 - No trigger fires when a pull request merges. An issue reaches Done only by being closed, for example by a closing keyword.
@@ -246,13 +246,13 @@ Status webhooks ([GitHub Docs, Issue status webhooks and workflows][docs-status-
 
 Commands for status. The two list commands were tested 2026-11-26; the set commands rest on docs and schema:
 
-| Action                   | Command                                                                                                                                                 |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Read one issue's status  | `gh api graphql -F n=12 -f query='query($n:Int!){repository(owner:"OWNER",name:"REPO"){issue(number:$n){status{id name category{key state}}}}}'`        |
-| List the status IDs      | `gh api graphql -f query='{repository(owner:"OWNER",name:"REPO"){planningStatuses(first:50){nodes{id name category{key}}}}}'`                           |
-| List the statuses (REST) | `gh api repos/OWNER/REPO/planning-statuses`                                                                                                             |
-| Set a status (REST)      | `gh api -X PATCH repos/OWNER/REPO/issues/N -f status="In progress"`                                                                                     |
-| Set a status (GraphQL)   | `gh api graphql -f query='mutation($i:ID!,$s:ID!){setIssueStatus(input:{issueId:$i,statusId:$s}){clientMutationId}}' -f i=ISSUE_NODE_ID -f s=STATUS_ID` |
+| Action | Command |
+| --- | --- |
+| Read one issue's status | `gh api graphql -F n=12 -f query='query($n:Int!){repository(owner:"OWNER",name:"REPO"){issue(number:$n){status{id name category{key state}}}}}'` |
+| List the status IDs | `gh api graphql -f query='{repository(owner:"OWNER",name:"REPO"){planningStatuses(first:50){nodes{id name category{key}}}}}'` |
+| List the statuses (REST) | `gh api repos/OWNER/REPO/planning-statuses` |
+| Set a status (REST) | `gh api -X PATCH repos/OWNER/REPO/issues/N -f status="In progress"` |
+| Set a status (GraphQL) | `gh api graphql -f query='mutation($i:ID!,$s:ID!){setIssueStatus(input:{issueId:$i,statusId:$s}){clientMutationId}}' -f i=ISSUE_NODE_ID -f s=STATUS_ID` |
 
 - The `status:` search qualifier with an unknown name returns HTTP 422 (tested 2026-11-26).
 - `status:started` was rejected, although the error message says "Use an exact status name or category key" (tested 2026-11-26). The `category:` qualifier under the sub-question on issue status is the documented way to search by category.
@@ -265,12 +265,12 @@ Issue types and issue fields:
 - Organizations have had issue types since April 2025, and issue fields generally available since 2026-07-02 ([GitHub Changelog, 2026-07-02][cl-0702]). Fields were in preview for selected organizations from 2026-03-12 and for all organizations from 2026-05-21.
 - The default fields, their options and their pinning ([GitHub Docs, Managing issue fields][docs-fields]):
 
-  | Field       | Type          | Options                   | Pinned to                           |
-  | ----------- | ------------- | ------------------------- | ----------------------------------- |
-  | Priority    | Single select | Urgent, High, Medium, Low | Every type, and issues with no type |
-  | Effort      | Single select | High, Medium, Low         | Bug, Task, Feature                  |
-  | Start date  | Date          | none                      | Feature                             |
-  | Target date | Date          | none                      | Feature                             |
+  | Field | Type | Options | Pinned to |
+  | --- | --- | --- | --- |
+  | Priority | Single select | Urgent, High, Medium, Low | Every type, and issues with no type |
+  | Effort | Single select | High, Medium, Low | Bug, Task, Feature |
+  | Start date | Date | none | Feature |
+  | Target date | Date | none | Feature |
 
 - The pinning comes from the docs only. Live calls returned no pinned fields per type, and only Priority as pinned for the repository (tested 2026-11-26).
 - A type pins at most 10 fields ([GitHub Docs, Managing issue fields][docs-fields]).
@@ -291,13 +291,13 @@ Token permissions:
 
 Other recent features:
 
-| Feature                           | State, date                                        | Note                                                                                                                          |
-| --------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| Issue artifacts                   | Preview, 2026-10-28                                | Markdown, link or HTML items attached to an issue, managed with `gh issue artifact` ([GitHub Changelog, 2026-10-28][cl-1028]) |
-| Saved views for repository issues | Preview 2026-06-25, generally available 2026-09-25 | Basis of repository boards                                                                                                    |
-| Improved issue search             | Preview 2026-01-29, generally available 2026-04-02 | none                                                                                                                          |
-| Projects hierarchy view           | Preview 2026-01-15, generally available 2026-03-19 | none                                                                                                                          |
-| Sub-issues                        | Generally available since April 2025               | none                                                                                                                          |
+| Feature | State, date | Note |
+| --- | --- | --- |
+| Issue artifacts | Preview, 2026-10-28 | Markdown, link or HTML items attached to an issue, managed with `gh issue artifact` ([GitHub Changelog, 2026-10-28][cl-1028]) |
+| Saved views for repository issues | Preview 2026-06-25, generally available 2026-09-25 | Basis of repository boards |
+| Improved issue search | Preview 2026-01-29, generally available 2026-04-02 | none |
+| Projects hierarchy view | Preview 2026-01-15, generally available 2026-03-19 | none |
+| Sub-issues | Generally available since April 2025 | none |
 
 - The GitHub MCP server also reads and sets statuses, and status changes can trigger Copilot automations ([GitHub Changelog, 2026-11-23][cl-1123]).
 

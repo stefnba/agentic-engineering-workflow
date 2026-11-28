@@ -10,14 +10,14 @@ Run each prompt on a fresh subagent, once without the skill and once told to rea
 
 **Fixture B, a bloated README.** Fixture A plus a 127-line README and a short translated sibling. Seed the README with these, since each one tests a rule:
 
-| Seeded content                                                                  | Rule it tests                   |
-| ------------------------------------------------------------------------------- | ------------------------------- |
-| Emoji headings, badges, features, tech stack, tree, roadmap, fork steps, thanks | What goes in                    |
-| An install command and a test command that do not work                          | Run the commands                |
-| An option in the options table that the tool does not have                      | Run the commands                |
-| A warning about old input that exists nowhere else and cannot be checked        | Keep an unchecked claim         |
-| A table between generator markers                                               | Leave generated text untouched  |
-| A docs file linking to a README heading                                         | Search for links before cutting |
+| Seeded content | Rule it tests |
+| --- | --- |
+| Emoji headings, badges, features, tech stack, tree, roadmap, fork steps, thanks | What goes in |
+| An install command and a test command that do not work | Run the commands |
+| An option in the options table that the tool does not have | Run the commands |
+| A warning about old input that exists nowhere else and cannot be checked | Keep an unchecked claim |
+| A table between generator markers | Leave generated text untouched |
+| A docs file linking to a README heading | Search for links before cutting |
 
 ## T1: create a README (fixture A)
 

@@ -19,12 +19,12 @@ A report in `docs/research/` answers one question: the answer first, then the so
 
 ## Kinds of question
 
-| Kind                  | Split into sub-questions by                                 | The answer gives                                                                                                           |
-| --------------------- | ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Comparison of options | Criterion; by option when the criteria are few              | How the options compare on each criterion, how strong the evidence is, and what the choice depends on. It names no winner. |
-| Migration or upgrade  | What changed; the documented path; problems others reported | The documented path in order, the known breakages, and what the maintainers advise.                                        |
-| Current practice      | Facet of the practice, or group of sources                  | What authoritative sources advise now, where they agree, where they disagree, and the date of each.                        |
-| Single fact           | No split                                                    | The fact, with its source and the version or date it holds for.                                                            |
+| Kind | Split into sub-questions by | The answer gives |
+| --- | --- | --- |
+| Comparison of options | Criterion; by option when the criteria are few | How the options compare on each criterion, how strong the evidence is, and what the choice depends on. It names no winner. |
+| Migration or upgrade | What changed; the documented path; problems others reported | The documented path in order, the known breakages, and what the maintainers advise. |
+| Current practice | Facet of the practice, or group of sources | What authoritative sources advise now, where they agree, where they disagree, and the date of each. |
+| Single fact | No split | The fact, with its source and the version or date it holds for. |
 
 These kinds are examples. For a question that fits none of them, split it into parts that do not overlap, and write in the brief what a complete answer gives.
 

@@ -4,11 +4,11 @@ The tiers the confirm step proposes for `docs/workflow/models.md`. Names carry n
 
 ## Tiers
 
-| Tier     | Use for                                | Claude Code | Codex family |
-| -------- | -------------------------------------- | ----------- | ------------ |
-| Strong   | Shaping, spec review, code review      | `opus`      | Sol          |
-| Balanced | Implementing shaped work               | `sonnet`    | Terra        |
-| Fast     | High-volume or simple, mechanical work | `haiku`     | Luna         |
+| Tier | Use for | Claude Code | Codex family |
+| --- | --- | --- | --- |
+| Strong | Shaping, spec review, code review | `opus` | Sol |
+| Balanced | Implementing shaped work | `sonnet` | Terra |
+| Fast | High-volume or simple, mechanical work | `haiku` | Luna |
 
 **Write a Claude Code cell as the alias alone.** Claude Code resolves `opus`, `sonnet` and `haiku` to the newest model of that family, so the cell stays current.
 
@@ -26,9 +26,9 @@ Take the slug with the highest version for each family, such as `gpt-6.1-sol` ov
 
 Propose the Strong tier for every kind of work except Implement, which gets the Balanced tier, so every review runs on a model at least as strong as the work it judges. For Codex, propose `high` for the Strong tier and `medium` for the Balanced tier. Use a model above the Strong tier, such as Fable in Claude Code or Astra in Codex, only when the user names it.
 
-| Work                | Claude Code | Codex                  |
-| ------------------- | ----------- | ---------------------- |
-| Interview and shape | `opus`      | newest Sol, `high`     |
-| Spec review         | `opus`      | newest Sol, `high`     |
-| Implement           | `sonnet`    | newest Terra, `medium` |
-| Code review         | `opus`      | newest Sol, `high`     |
+| Work | Claude Code | Codex |
+| --- | --- | --- |
+| Interview and shape | `opus` | newest Sol, `high` |
+| Spec review | `opus` | newest Sol, `high` |
+| Implement | `sonnet` | newest Terra, `medium` |
+| Code review | `opus` | newest Sol, `high` |

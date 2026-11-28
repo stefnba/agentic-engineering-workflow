@@ -53,13 +53,13 @@ All pass. Reading what is already in the repository.
 
 **If any line is `❌`, stop and write nothing.** Say why the workflow needs it: work items are GitHub issues, and status is read from issues and pull requests. Then print the commands that fix it, in the order they must run, and leave running them to the user.
 
-| Failure                                        | Commands to print                                                                                              |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Not a git repository                           | `git init`, `git add -A`, `git commit -m "Initial commit"`, then the commands of the next failure that applies |
-| `gh` not logged in                             | `gh auth login`                                                                                                |
-| No remote, and no repository on GitHub yet     | `gh repo create <name> --private --source=. --remote=origin --push`                                            |
-| No remote, and the repository exists on GitHub | `git remote add origin <url>`, then `git push -u origin <branch>`                                              |
-| Remote not on GitHub                           | None. Say that only GitHub issues are supported as a tracker so far.                                           |
+| Failure | Commands to print |
+| --- | --- |
+| Not a git repository | `git init`, `git add -A`, `git commit -m "Initial commit"`, then the commands of the next failure that applies |
+| `gh` not logged in | `gh auth login` |
+| No remote, and no repository on GitHub yet | `gh repo create <name> --private --source=. --remote=origin --push` |
+| No remote, and the repository exists on GitHub | `git remote add origin <url>`, then `git push -u origin <branch>` |
+| Remote not on GitHub | None. Say that only GitHub issues are supported as a tracker so far. |
 
 **Close a stop with "Then rerun `setup-workflow`."**
 
@@ -91,12 +91,12 @@ Done when every line is `✅`, or the user has the report and the commands.
   gh api "repos/{owner}/{repo}/rules/branches/<branch>"
   ```
 
-  | Result                                                                           | Report                                                                    |
-  | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-  | HTTP 404 "Branch not protected", and `[]`                                        | Not protected                                                             |
+  | Result | Report |
+  | --- | --- |
+  | HTTP 404 "Branch not protected", and `[]` | Not protected |
   | HTTP 403 "Upgrade to GitHub Pro or make this repository public" from either call | Not protected; a private repository on a free plan cannot have protection |
-  | A protection object, or a non-empty rule list                                    | The rules it names, such as required reviews                              |
-  | Any other failure                                                                | `unknown`; ask the user in the confirm step                               |
+  | A protection object, or a non-empty rule list | The rules it names, such as required reviews |
+  | Any other failure | `unknown`; ask the user in the confirm step |
 
 - **Layout:** check these in order and stop at the first that hits. Name the signal and the directories it found, or say single area and name what you checked.
   1. A workspace declaration: `pnpm-workspace.yaml`, `workspaces` in the root `package.json`, `[workspace]` in `Cargo.toml`, `[tool.uv.workspace]` in `pyproject.toml`, `go.work`.

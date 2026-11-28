@@ -59,11 +59,11 @@ Done when you have the number and the record it supersedes, or none.
 
 **Set the status from what the user said:**
 
-| The user            | Status   | Also                                                                 |
-| ------------------- | -------- | -------------------------------------------------------------------- |
-| Accepted it         | Accepted |                                                                      |
-| Left it assumed     | Proposed | An "Assumed:" line in Consequences, with what changing it would cost |
-| Has not seen it yet | Proposed |                                                                      |
+| The user | Status | Also |
+| --- | --- | --- |
+| Accepted it | Accepted | |
+| Left it assumed | Proposed | An "Assumed:" line in Consequences, with what changing it would cost |
+| Has not seen it yet | Proposed | |
 
 **When it supersedes a record, restate in the new record every part of the old decision still in force, and say in Context what changed.** Each topic then has one record that holds, and nobody traces a chain. Set the old record's `status` to Superseded and add `superseded_by: D-NNNN`; the new record names the old one in `supersedes`.
 

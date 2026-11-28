@@ -91,12 +91,12 @@ Refer to other steps by name — "the tag-and-push step", not "step 7". Numbered
 - **Prompt the positive.** Prohibition drags the forbidden behavior into context and makes it more available ("don't think of an elephant"). State the target behavior instead: "write one-line comments" beats "don't write long comments". Reserve prohibitions for hard guardrails you can't phrase positively, and even then pair them with the positive target.
 - **Match the form to the failure** you're fixing:
 
-| Observed failure                              | Right form                                                        |
-| --------------------------------------------- | ----------------------------------------------------------------- |
+| Observed failure | Right form |
+| --- | --- |
 | Agent knows the rule, skips it under pressure | Explicit prohibition + counters for its specific rationalizations |
-| Output has the wrong shape                    | Positive recipe: state what the output _is_ — its parts, in order |
-| Agent omits a required element                | A required slot in the template it fills, not a prose reminder    |
-| Behavior depends on a condition               | A conditional keyed to an observable predicate                    |
+| Output has the wrong shape | Positive recipe: state what the output _is_ — its parts, in order |
+| Agent omits a required element | A required slot in the template it fills, not a prose reminder |
+| Behavior depends on a condition | A conditional keyed to an observable predicate |
 
 - **No nuance clauses.** "Don't X unless it matters" reopens the negotiation. Express a real exception as its own conditional on an observable predicate.
 

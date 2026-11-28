@@ -40,7 +40,6 @@ Ways coding agents go wrong in everyday use, independent of any one tool or work
 ## Agent output can't be trusted at face value
 
 - **False "done":** the agent reports success after skipping or weakening tests, dropping a requirement or swallowing errors.
-
 - **No conviction:** the agent suggests something, you challenge it, and it immediately agrees it wasn't needed. You can't tell whether the suggestion was ever worth making.
 - **No sense of scope:** design reviews return many points that don't fit what you're trying to achieve and that overcomplicate the design.
 - **No calibration:** major problems and trivial findings arrive in the same list with the same weight, so you can't tell which matter.

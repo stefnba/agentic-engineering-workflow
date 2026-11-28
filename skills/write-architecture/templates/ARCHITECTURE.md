@@ -18,7 +18,7 @@ An HTTP API that takes orders and settles them with a payment provider. A modula
 Backed by: the decision record that settles the part, such as D-0003, or "no record". A part with no record is code an agent may not copy as precedent. -->
 
 | Part | Owns | Backed by | Cite |
-| ---- | ---- | --------- | ---- |
+| --- | --- | --- | --- |
 
 ## How a request flows
 

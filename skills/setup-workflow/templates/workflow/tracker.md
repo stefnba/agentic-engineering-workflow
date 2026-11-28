@@ -8,16 +8,16 @@ Work items are GitHub issues in `{{OWNER}}/{{REPO}}`.
 
 ## Commands
 
-| Action                                                           | Command                                                                                                                                       |
-| ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
-| Create a large or small work item                                | `gh issue create --title "<title>" --body "<body>" --type "<type>" --label "<labels>"`                                                        |
-| Create a slice of a large work item                              | `gh issue create --title "<title>" --body "<body>" --type Task --label "<labels>" --parent <work item number>`                                |
-| List open work items                                             | `gh issue list --state open`                                                                                                                  |
-| Read a work item                                                 | `gh issue view <number> --comments`                                                                                                           |
-| Claim a work item                                                | `gh issue edit <number> --add-assignee @me`                                                                                                   |
-| Find the open pull request of a work item                        | `gh pr list --state open --json number,headRefName`, then the one whose branch has the work item's number, as named in `docs/workflow/git.md` |
-| Close a slice after its pull request merges into the work branch | `gh issue close <number>`                                                                                                                     |
-| Close a large or small work item                                 | `Closes #<number>` in the body of the pull request to the target branch                                                                       |
+| Action | Command |
+| --- | --- |
+| Create a large or small work item | `gh issue create --title "<title>" --body "<body>" --type "<type>" --label "<labels>"` |
+| Create a slice of a large work item | `gh issue create --title "<title>" --body "<body>" --type Task --label "<labels>" --parent <work item number>` |
+| List open work items | `gh issue list --state open` |
+| Read a work item | `gh issue view <number> --comments` |
+| Claim a work item | `gh issue edit <number> --add-assignee @me` |
+| Find the open pull request of a work item | `gh pr list --state open --json number,headRefName`, then the one whose branch has the work item's number, as named in `docs/workflow/git.md` |
+| Close a slice after its pull request merges into the work branch | `gh issue close <number>` |
+| Close a large or small work item | `Closes #<number>` in the body of the pull request to the target branch |
 
 ## Classification
 
@@ -54,9 +54,9 @@ type labels:
 
 Status is read from the tracker and never written anywhere else. **Take the first row that matches.**
 
-| State     | How to tell                    |
-| --------- | ------------------------------ |
-| Done      | Closed                         |
+| State | How to tell |
+| --- | --- |
+| Done | Closed |
 | In review | Open, has an open pull request |
-| Claimed   | Open, has an assignee          |
-| Backlog   | Open, no assignee              |
+| Claimed | Open, has an assignee |
+| Backlog | Open, no assignee |

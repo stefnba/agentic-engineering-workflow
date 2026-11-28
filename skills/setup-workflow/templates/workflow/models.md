@@ -14,12 +14,12 @@ the model and the `model_reasoning_effort`, such as `gpt-6.1-terra`, `medium`.
 Example row:
 | Implement | `sonnet` | `gpt-6.1-terra`, `medium` | -->
 
-| Work                | Claude Code            | Codex                 |
-| ------------------- | ---------------------- | --------------------- |
-| Interview and shape | {{CLAUDE_SHAPE}}       | {{CODEX_SHAPE}}       |
-| Spec review         | {{CLAUDE_SPEC_REVIEW}} | {{CODEX_SPEC_REVIEW}} |
-| Implement           | {{CLAUDE_IMPLEMENT}}   | {{CODEX_IMPLEMENT}}   |
-| Code review         | {{CLAUDE_CODE_REVIEW}} | {{CODEX_CODE_REVIEW}} |
+| Work | Claude Code | Codex |
+| --- | --- | --- |
+| Interview and shape | {{CLAUDE_SHAPE}} | {{CODEX_SHAPE}} |
+| Spec review | {{CLAUDE_SPEC_REVIEW}} | {{CODEX_SPEC_REVIEW}} |
+| Implement | {{CLAUDE_IMPLEMENT}} | {{CODEX_IMPLEMENT}} |
+| Code review | {{CLAUDE_CODE_REVIEW}} | {{CODEX_CODE_REVIEW}} |
 
 **Keep each review on a model at least as strong as the work it judges, and never in the session that produced that work.** A weaker or same-session reviewer weakens the approval gate without anyone noticing.
 

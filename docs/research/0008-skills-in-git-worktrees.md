@@ -10,17 +10,17 @@ versions: "Claude Code 2.1.332; Codex 0.172.0 (rust-v0.172.0)"
 
 The two harnesses read different folders and draw the worktree boundary in different ways:
 
-| Behavior                                  | Claude Code 2.1.332                                                                                                                                                                     | Codex 0.172.0                                                                       |
-| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| Project skill folder                      | `.claude/skills/` only; `.agents/skills/` is not read                                                                                                                                   | `.agents/skills/`, plus `.codex/skills/` beside a project `.codex/config.toml`      |
-| Upward scan stops at                      | The worktree root                                                                                                                                                                       | The nearest `.git` entry, file or folder, which is the worktree root                |
-| Main checkout's skills in a CLI session   | Only when the worktree has no `.claude/skills` at its root (v2.1.277 or later)                                                                                                          | Never; the code has no main-checkout lookup                                         |
-| Desktop app or Codex app worktree session | The main checkout's skills, even when the worktree has its own                                                                                                                          | Not established; the app is closed source                                           |
-| Plugin skills in a worktree               | Plugins installed at project scope from the main checkout also load                                                                                                                     | Not researched                                                                      |
-| Move during the session                   | `/cd` applies the new folder's skills; `/add-dir` on a sibling worktree does not activate `paths` skills there; after `EnterWorktree`, skills stay at the launch checkout (open report) | Each turn's working directory decides; a new one rebuilds the skill list            |
-| Symlinked skill folder                    | Followed, loaded once per target                                                                                                                                                        | Followed, also for the `.agents/skills` root itself; deduplicated by canonical path |
-| Symlinked `SKILL.md` file                 | Undocumented                                                                                                                                                                            | Skipped without a warning, by design                                                |
-| Broken skill link                         | Undocumented                                                                                                                                                                            | One warning; only that skill drops                                                  |
+| Behavior | Claude Code 2.1.332 | Codex 0.172.0 |
+| --- | --- | --- |
+| Project skill folder | `.claude/skills/` only; `.agents/skills/` is not read | `.agents/skills/`, plus `.codex/skills/` beside a project `.codex/config.toml` |
+| Upward scan stops at | The worktree root | The nearest `.git` entry, file or folder, which is the worktree root |
+| Main checkout's skills in a CLI session | Only when the worktree has no `.claude/skills` at its root (v2.1.277 or later) | Never; the code has no main-checkout lookup |
+| Desktop app or Codex app worktree session | The main checkout's skills, even when the worktree has its own | Not established; the app is closed source |
+| Plugin skills in a worktree | Plugins installed at project scope from the main checkout also load | Not researched |
+| Move during the session | `/cd` applies the new folder's skills; `/add-dir` on a sibling worktree does not activate `paths` skills there; after `EnterWorktree`, skills stay at the launch checkout (open report) | Each turn's working directory decides; a new one rebuilds the skill list |
+| Symlinked skill folder | Followed, loaded once per target | Followed, also for the `.agents/skills` root itself; deduplicated by canonical path |
+| Symlinked `SKILL.md` file | Undocumented | Skipped without a warning, by design |
+| Broken skill link | Undocumented | One warning; only that skill drops |
 
 - **Evidence strength.** The Claude Code column rests on undated docs fetched 2026-11-28, the changelog and user issue reports; Claude Code is closed source. The Codex column rests on code and tests at tag `rust-v0.172.0`, plus undated docs. Neither harness was run.
 - **Where the sources disagree.** For Claude Code, the docs say `EnterWorktree` takes "project configuration such as `CLAUDE.md` and settings" along; open issue #112412 (2026-11-26, 2.1.332) says skills stay at the launch checkout. For Codex, the docs call the stop point "the topmost root folder"; the code stops at the nearest `.git`. Codex app issue #47736 (closed as completed 2026-09-25) says a task that moved into a worktree kept following the skill loaded from the original checkout; the code reloads skills per turn's working directory.
@@ -141,15 +141,15 @@ Searched 2026-11-28 with `gh search issues --repo <repo> --sort created` and ope
 
 `anthropics/claude-code`, worktrees:
 
-| Issue                                                              | Problem                                                                          | State, version                                             |
-| ------------------------------------------------------------------ | -------------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| [#112412](https://github.com/anthropics/claude-code/issues/112412) | After `EnterWorktree`, skills, commands and settings stay at the launch checkout | Open, opened 2026-11-26, 2.1.332, no reply                 |
-| [#102589](https://github.com/anthropics/claude-code/issues/102589) | After `EnterWorktree`, a skill committed only in the worktree is "Unknown skill" | Open, 2.1.296, re-tested on 2.1.302 "unchanged"            |
-| [#99275](https://github.com/anthropics/claude-code/issues/99275)   | After `EnterWorktree(path)`, the worktree's root `CLAUDE.md` never loads         | Open, 2.1.288; #112412 says it still reproduces on 2.1.332 |
-| [#88931](https://github.com/anthropics/claude-code/issues/88931)   | Skill registry stays rooted at the launch checkout after `EnterWorktree`         | Closed by stale bot 2026-10-15, 2.1.241                    |
-| [#47503](https://github.com/anthropics/claude-code/issues/47503)   | Only the main repository's `.claude/skills/` found; the worktree's is ignored    | Closed by stale bot 2026-06-19, from 2.1.104               |
-| [#27985](https://github.com/anthropics/claude-code/issues/27985)   | Skills always load from the main working tree                                    | Closed by stale bot 2026-04-01, 2.1.50                     |
-| [#27069](https://github.com/anthropics/claude-code/issues/27069)   | Skills and commands duplicated in worktrees                                      | Closed completed; maintainer: fixed in 2.1.69              |
+| Issue | Problem | State, version |
+| --- | --- | --- |
+| [#112412](https://github.com/anthropics/claude-code/issues/112412) | After `EnterWorktree`, skills, commands and settings stay at the launch checkout | Open, opened 2026-11-26, 2.1.332, no reply |
+| [#102589](https://github.com/anthropics/claude-code/issues/102589) | After `EnterWorktree`, a skill committed only in the worktree is "Unknown skill" | Open, 2.1.296, re-tested on 2.1.302 "unchanged" |
+| [#99275](https://github.com/anthropics/claude-code/issues/99275) | After `EnterWorktree(path)`, the worktree's root `CLAUDE.md` never loads | Open, 2.1.288; #112412 says it still reproduces on 2.1.332 |
+| [#88931](https://github.com/anthropics/claude-code/issues/88931) | Skill registry stays rooted at the launch checkout after `EnterWorktree` | Closed by stale bot 2026-10-15, 2.1.241 |
+| [#47503](https://github.com/anthropics/claude-code/issues/47503) | Only the main repository's `.claude/skills/` found; the worktree's is ignored | Closed by stale bot 2026-06-19, from 2.1.104 |
+| [#27985](https://github.com/anthropics/claude-code/issues/27985) | Skills always load from the main working tree | Closed by stale bot 2026-04-01, 2.1.50 |
+| [#27069](https://github.com/anthropics/claude-code/issues/27069) | Skills and commands duplicated in worktrees | Closed completed; maintainer: fixed in 2.1.69 |
 
 `anthropics/claude-code`, symlinks and `.agents/skills/`:
 

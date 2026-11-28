@@ -6,11 +6,11 @@ How to turn an existing repository into cited claims for `docs/ARCHITECTURE.md`,
 
 Record what an agent cannot see by opening one file: how the parts fit, where data lives, what crosses a boundary, and which choices constrain later work. A restatement of what a single file says goes stale and adds nothing an agent could not read itself.
 
-| Output              | Extract                                                                                                                      |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `ARCHITECTURE.md`   | The parts and what each owns, how they call each other, data stores, external systems, entry points, shared code, invariants |
-| Candidate terms     | Domain words that name types, tables or modules, and words used in two senses                                                |
-| Candidate decisions | Choices visible in code that could pass the bar `record-decision` applies, such as a framework, a store or an auth scheme    |
+| Output | Extract |
+| --- | --- |
+| `ARCHITECTURE.md` | The parts and what each owns, how they call each other, data stores, external systems, entry points, shared code, invariants |
+| Candidate terms | Domain words that name types, tables or modules, and words used in two senses |
+| Candidate decisions | Choices visible in code that could pass the bar `record-decision` applies, such as a framework, a store or an auth scheme |
 
 ## Rules
 

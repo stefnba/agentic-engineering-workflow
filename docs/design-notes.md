@@ -39,7 +39,6 @@ An item leaves this file when it is decided and has a home: [`PROJECT.md`](PROJE
 - **Assumed.** A value that can hold only one thing at a time is an issue type or an issue field. Things that can overlap are labels.
 - **Open.** Whether type and priority are issue fields or labels. The GitHub draft used issue types and fields. GitHub ships Priority (Urgent, High, Medium, Low), Effort, Start date and Target date as default fields. The `setup-workflow` templates write `P0` to `P3` as labels, with type labels as a fallback when the account has no issue types. Since 2026-11-11 every account, personal or organization, has issue types and fields.
 - **Assumed.** Issue types and issue fields are defined on the account, personal or organization, under Settings → Planning. Labels are defined per repository. Field visibility matters only in public repositories. [`research/0001-github-native-issue-tracking.md`](research/0001-github-native-issue-tracking.md) holds the facts about each GitHub feature, researched on 2026-11-27.
-
 - **Open.** Whether the classification grows. The GitHub draft proposed:
   - the types Spike (time-boxed research ending in a decision) and Chore (maintenance with no user-facing change);
   - the fields Effort (S, M, L, where L means split it), Agent mode (Autonomous, Assisted, Human only) and an optional Target date;
@@ -117,16 +116,16 @@ feature/123-slug  ◄── spec commit (intent.md + plan.md), removed before th
 
 The loop end to end, as the items below assume it. The issue state is derived, never stored.
 
-| Step                | Trigger                     | Skill                  | Result                                                    | Issue state      |
-| ------------------- | --------------------------- | ---------------------- | --------------------------------------------------------- | ---------------- |
-| Set up              | once per repository         | `setup`                | `docs/workflow/`, `docs/conventions/`, instruction blocks | —                |
-| Write the knowledge | once, after setup           | `docs-init`            | `docs/`, first open questions                             | —                |
-| Capture             | any time                    | the owner, or `triage` | a feature, bug or task issue                              | Backlog          |
-| Choose and shape    | the owner picks an item     | `interview`, `shape`   | spec, ticket sub-issues                                   | Claimed          |
-| Review the spec     | spec written                | `review-spec`          | findings; the owner approves the spec                     | Claimed          |
-| Build a ticket      | per ticket, in parallel     | `implement`            | code, tests, the list of choices the spec did not cover   | Claimed          |
-| Review the code     | per ticket, and per feature | `review-code`          | findings                                                  | In review        |
-| Ship                | review passed               | `ship`                 | lasting knowledge in `docs/`; merge after the owner's yes | Done when merged |
+| Step | Trigger | Skill | Result | Issue state |
+| --- | --- | --- | --- | --- |
+| Set up | once per repository | `setup` | `docs/workflow/`, `docs/conventions/`, instruction blocks | — |
+| Write the knowledge | once, after setup | `docs-init` | `docs/`, first open questions | — |
+| Capture | any time | the owner, or `triage` | a feature, bug or task issue | Backlog |
+| Choose and shape | the owner picks an item | `interview`, `shape` | spec, ticket sub-issues | Claimed |
+| Review the spec | spec written | `review-spec` | findings; the owner approves the spec | Claimed |
+| Build a ticket | per ticket, in parallel | `implement` | code, tests, the list of choices the spec did not cover | Claimed |
+| Review the code | per ticket, and per feature | `review-code` | findings | In review |
+| Ship | review passed | `ship` | lasting knowledge in `docs/`; merge after the owner's yes | Done when merged |
 
 - **Assumed.** The loop has the skills in the table below. The names and the split are not settled.
 - **Assumed.** Most skills wrap existing ones: `docs-init` and `interview` come from Pocock's grilling skills, `shape` from his `to-spec` and `to-tickets`, `implement` from his `tdd`, and `review-spec` from the Elephant Goldfish review. Pocock's skills now use `GLOSSARY.md`, formerly `CONTEXT.md`.
@@ -140,13 +139,13 @@ The loop end to end, as the items below assume it. The issue state is derived, n
 - **Assumed.** Greenfield interviews, then writes. Brownfield reads the existing docs, extracts from code, then interviews to fill the gaps and confirm what it extracted.
 - **Assumed.** A decision found in code stays marked as observed until the owner confirms it, because code is not precedent.
 
-| File              | Greenfield                                    | Brownfield                                                               |
-| ----------------- | --------------------------------------------- | ------------------------------------------------------------------------ |
-| `PROJECT.md`      | Interview                                     | Interview, with existing READMEs and docs as a first draft to confirm    |
-| `ARCHITECTURE.md` | Near-empty; filled after the walking skeleton | Extracted from code, each claim citing `[file:symbol]`                   |
-| `GLOSSARY.md`     | Interview, as terms come up                   | Terms from code names; the interview confirms what they mean             |
-| Decision records  | Interview; only the choices the owner settles | Proposed from code and existing docs, marked as observed until confirmed |
-| `research/`       | Not written by `docs-init`                    | Not written by `docs-init`                                               |
+| File | Greenfield | Brownfield |
+| --- | --- | --- |
+| `PROJECT.md` | Interview | Interview, with existing READMEs and docs as a first draft to confirm |
+| `ARCHITECTURE.md` | Near-empty; filled after the walking skeleton | Extracted from code, each claim citing `[file:symbol]` |
+| `GLOSSARY.md` | Interview, as terms come up | Terms from code names; the interview confirms what they mean |
+| Decision records | Interview; only the choices the owner settles | Proposed from code and existing docs, marked as observed until confirmed |
+| `research/` | Not written by `docs-init` | Not written by `docs-init` |
 
 - **Assumed.** Only work that is starting gets a full spec.
 - **Assumed.** Before writing the spec, `shape` checks the work in progress for overlap. It has the owner confirm or change the assumptions in the area, and turns blocking questions into decisions.
@@ -162,16 +161,16 @@ The loop end to end, as the items below assume it. The issue state is derived, n
 - **Open.** Whether the interview and the shaping are two skills or one.
 - **Assumed.** A first draft of `setup` exists as `skills/setup-workflow/`. It is untested, and it supports GitHub issues only.
 
-| Skill         | Job                                                                                  |
-| ------------- | ------------------------------------------------------------------------------------ |
-| `setup`       | Writes `docs/workflow/`, seeds `docs/conventions/`, and writes the `AGENTS.md` block |
-| `docs-init`   | Creates the knowledge docs by interview, or extracts them from code                  |
-| `interview`   | Questions the owner; used by `docs-init` and `shape`                                 |
-| `shape`       | Turns the answers into a spec and tickets                                            |
-| `review-spec` | Reviews the spec before any code is written                                          |
-| `implement`   | Builds one ticket in its own worktree, tests first                                   |
-| `review-code` | Reviews the diff of one ticket or one feature                                        |
-| `ship`        | Opens the pull request, moves lasting knowledge into `docs/`, merges after approval  |
+| Skill | Job |
+| --- | --- |
+| `setup` | Writes `docs/workflow/`, seeds `docs/conventions/`, and writes the `AGENTS.md` block |
+| `docs-init` | Creates the knowledge docs by interview, or extracts them from code |
+| `interview` | Questions the owner; used by `docs-init` and `shape` |
+| `shape` | Turns the answers into a spec and tickets |
+| `review-spec` | Reviews the spec before any code is written |
+| `implement` | Builds one ticket in its own worktree, tests first |
+| `review-code` | Reviews the diff of one ticket or one feature |
+| `ship` | Opens the pull request, moves lasting knowledge into `docs/`, merges after approval |
 
 One skill text serves both harnesses. Five of the seven reference repositories work this way, and the rules below are proposals of this document, drawn from practices reported in `research/0003-cross-harness-support.md`.
 
@@ -238,13 +237,13 @@ docs/                      knowledge: slow-changing, safe to publish
 - **Assumed.** `PROJECT.md` may end with a high-level roadmap of a few lines: Now, Next and Later. A separate `ROADMAP.md` would repeat the milestones and drift from them.
 - **Open.** The folder name `docs/decisions/` or `adr/`. A fresh-context terminology review recommended `docs/decisions/`, because decisions include product decisions. The same review renamed bootstrap to `docs-init`, to avoid `script/bootstrap` and Claude Code's `/init`. It also flagged "spec" as clashing with test spec files.
 
-| File                     | Holds                                                                                        | How it changes                                                                                                                                                                                                     |
-| ------------------------ | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `PROJECT.md`             | Vision, users, problem, constraints, core use cases (`UC-n`), non-goals, an optional roadmap | Shrinks to about half a page as architecture moves to decision records and use case detail into tests. Users, the one-line use case list and non-goals stay. May become a README section that keeps the `UC-` IDs. |
-| `GLOSSARY.md`            | Domain terms                                                                                 | Edited in place. Git holds the history.                                                                                                                                                                            |
-| `ARCHITECTURE.md`        | The current shape of the system                                                              | Starts near-empty and describes the current state only.                                                                                                                                                            |
-| `decisions/NNNN-slug.md` | Decision records (`D-n`)                                                                     | Never edited. A new record supersedes an old one.                                                                                                                                                                  |
-| `research/`              | Research notes on outside facts, such as other tools or platform features                    | One note per question, with its sources and the date it was checked.                                                                                                                                               |
+| File | Holds | How it changes |
+| --- | --- | --- |
+| `PROJECT.md` | Vision, users, problem, constraints, core use cases (`UC-n`), non-goals, an optional roadmap | Shrinks to about half a page as architecture moves to decision records and use case detail into tests. Users, the one-line use case list and non-goals stay. May become a README section that keeps the `UC-` IDs. |
+| `GLOSSARY.md` | Domain terms | Edited in place. Git holds the history. |
+| `ARCHITECTURE.md` | The current shape of the system | Starts near-empty and describes the current state only. |
+| `decisions/NNNN-slug.md` | Decision records (`D-n`) | Never edited. A new record supersedes an old one. |
+| `research/` | Research notes on outside facts, such as other tools or platform features | One note per question, with its sources and the date it was checked. |
 
 - **Decided.** The facts the workflow skills read live in `docs/workflow/`, as Markdown, one file per topic: `git.md`, `areas.md`, `tracker.md` and `models.md`. `setup` writes them. They mean nothing without the workflow, and `work/` is not used for them.
 - **Assumed.** Procedure lives in the skills, and facts live in the repository. Workflow documentation is never copied into a consuming repository.
@@ -344,12 +343,12 @@ work/                      work state: churns constantly
 
 Each file evolves in its own way:
 
-| Artifact            | How it evolves                                                                                                                           |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Artifact | How it evolves |
+| --- | --- |
 | `OPEN_QUESTIONS.md` | A question or assumption leaves when you decide it. It becomes a decision record if it passes the bar for one, and is removed otherwise. |
-| `BACKLOG.md`        | Later: one line each, uncapped. Next: a paragraph each, at most about 10.                                                                |
-| `INBOX.md`          | Empty after every triage.                                                                                                                |
-| `bundles/`          | Exists only while the work is in progress. At most about 5 at once.                                                                      |
+| `BACKLOG.md` | Later: one line each, uncapped. Next: a paragraph each, at most about 10. |
+| `INBOX.md` | Empty after every triage. |
+| `bundles/` | Exists only while the work is in progress. At most about 5 at once. |
 
 "Now" is not a list. It is whatever folders exist in `work/bundles/`, so there is no shared index to keep in sync. A monorepo has one `work/` at the root.
 
@@ -359,12 +358,12 @@ Each assumption gets an `ASSUMPTION(A-n)` marker at its site in code. A new bund
 
 The option adds these steps around the loop:
 
-| Step    | Trigger                 | What happens                                                                                                                   | Output                   |
-| ------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------ |
-| capture | any time, by agents     | Append one line about a side issue. No fixing outside scope, no ticket.                                                        | line in `INBOX.md`       |
-| triage  | regularly, by you       | Each inbox line is deleted (the default), moved to Later or Next with a UC link, or turned into an open question.              | empty inbox              |
-| kickoff | when a Next item starts | Claim the bundle, then shape it as this file describes.                                                                        | bundle, decision records |
-| close   | in the merging PR       | Distill lasting knowledge into `docs/`. Delete the bundle, or archive it if section 5, "Skills", decides so. Run the ID check. | updated docs, no bundle  |
+| Step | Trigger | What happens | Output |
+| --- | --- | --- | --- |
+| capture | any time, by agents | Append one line about a side issue. No fixing outside scope, no ticket. | line in `INBOX.md` |
+| triage | regularly, by you | Each inbox line is deleted (the default), moved to Later or Next with a UC link, or turned into an open question. | empty inbox |
+| kickoff | when a Next item starts | Claim the bundle, then shape it as this file describes. | bundle, decision records |
+| close | in the merging PR | Distill lasting knowledge into `docs/`. Delete the bundle, or archive it if section 5, "Skills", decides so. Run the ID check. | updated docs, no bundle |
 
 ### Visibility for several developers
 
@@ -389,15 +388,15 @@ Checks in CI:
 
 A fresh-context sub-agent reviewed the terms. Its verdicts on the terms only this option uses:
 
-| Term                                          | Verdict                                      | Recommendation                                                                                      | Status   |
-| --------------------------------------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------- | -------- |
-| `work/`                                       | keep                                         | keep                                                                                                | settled  |
-| `bundles/`                                    | change to `active/`, call the unit an "item" | keep `bundles/`: distinctive, easy to search, and it collides with nothing in GitHub or Claude Code | **open** |
-| `BACKLOG.md`, `INBOX.md`, `OPEN_QUESTIONS.md` | keep                                         | keep                                                                                                | settled  |
-| Now / Next / Later                            | keep                                         | keep, with Now derived from bundles                                                                 | settled  |
-| promote (Next to Now)                         | change to `kickoff`                          | adopt, or `refine` if you prefer the Scrum word                                                     | **open** |
-| capture, triage, close                        | keep                                         | keep                                                                                                | settled  |
-| "temporary docs", "horizon"                   | change to "work state", "backlog section"    | adopt                                                                                               | settled  |
+| Term | Verdict | Recommendation | Status |
+| --- | --- | --- | --- |
+| `work/` | keep | keep | settled |
+| `bundles/` | change to `active/`, call the unit an "item" | keep `bundles/`: distinctive, easy to search, and it collides with nothing in GitHub or Claude Code | **open** |
+| `BACKLOG.md`, `INBOX.md`, `OPEN_QUESTIONS.md` | keep | keep | settled |
+| Now / Next / Later | keep | keep, with Now derived from bundles | settled |
+| promote (Next to Now) | change to `kickoff` | adopt, or `refine` if you prefer the Scrum word | **open** |
+| capture, triage, close | keep | keep | settled |
+| "temporary docs", "horizon" | change to "work state", "backlog section" | adopt | settled |
 
 It also found two collisions: "bundle" versus build bundles, and "Now item" versus "bundle" as two names for one thing.
 

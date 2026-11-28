@@ -29,13 +29,13 @@ description: Use when the user says "note this as an open question", "we are ass
 
 - **Decided:** the user settled it. Remove its line when the file has one, and name the skill that writes its home:
 
-  | The point is about                                                 | Skill                |
-  | ------------------------------------------------------------------ | -------------------- |
-  | What the project is for, its users, use cases or non-goals         | `update-project`     |
-  | What a term means                                                  | `update-glossary`    |
-  | A choice that is hard to reverse and affects more than one feature | `record-decision`    |
-  | How the code is built                                              | `write-architecture` |
-  | None of these                                                      | none; say so         |
+  | The point is about | Skill |
+  | --- | --- |
+  | What the project is for, its users, use cases or non-goals | `update-project` |
+  | What a term means | `update-glossary` |
+  | A choice that is hard to reverse and affects more than one feature | `record-decision` |
+  | How the code is built | `write-architecture` |
+  | None of these | none; say so |
 
 - **Dropped:** the user no longer wants it answered. Remove its line.
 - **Work item:** work could close it. Skip it, and return it as a candidate work item.
