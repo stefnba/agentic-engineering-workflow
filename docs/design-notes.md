@@ -27,10 +27,7 @@ An item leaves this file when it is decided and has a home: [`PROJECT.md`](PROJE
 ## 3. Work tracking
 
 - **Open.** Whether local files are supported later. Section 11 keeps that option's design.
-- **Assumed.** No skill names a tracker. Skills say "the work item", and `docs/workflow/tracker.md` says how to create, list, claim and close one.
-- **Assumed.** Issues carry a small classification: a type (Feature, Bug, Task), a priority (P0 to P3), `area:*` labels, and the flags `needs-decision` and `blocked`.
 - **Assumed.** A value that can hold only one thing at a time is an issue type or an issue field. Things that can overlap are labels.
-- **Open.** Whether type and priority are issue fields or labels. The GitHub draft used issue types and fields. GitHub ships Priority (Urgent, High, Medium, Low), Effort, Start date and Target date as default fields. The `setup-workflow` templates write `P0` to `P3` as labels, with type labels as a fallback when the account has no issue types. Since 2026-11-11 every account, personal or organization, has issue types and fields.
 - **Assumed.** Issue types and issue fields are defined on the account, personal or organization, under Settings → Planning. Labels are defined per repository. Field visibility matters only in public repositories. [`research/0001-github-native-issue-tracking.md`](research/0001-github-native-issue-tracking.md) holds the facts about each GitHub feature, researched on 2026-11-27.
 - **Open.** Whether the classification grows. The GitHub draft proposed:
   - the types Spike (time-boxed research ending in a decision) and Chore (maintenance with no user-facing change);
@@ -40,15 +37,12 @@ An item leaves this file when it is decided and has a home: [`PROJECT.md`](PROJE
   - the flag `needs-info`, and the risk labels `breaking-change`, `security`, `tech-debt` and `performance` for extra review attention.
 - **Assumed.** No blocked status and no won't-do status. Order between tickets uses blocked-by links, an outside blocker gets the `blocked` label, and dropped work closes as _not planned_ or _duplicate_.
 - **Assumed.** Milestones only for releases or real deadlines.
-- **Assumed.** The owner chooses the work. An agent never picks up a work item on its own.
-- **Open.** Whether the tracker reads GitHub's native issue status instead, in public preview since 2026-11-23. Its fixed set has no Shaping or Ready, and `gh` cannot set it yet. [`research/0001-github-native-issue-tracking.md`](research/0001-github-native-issue-tracking.md) has the facts, in its sections on issue status.
 - **Open.** Whether "spec in progress" and "ready for work" need a label, a Project board, or nothing.
   - The GitHub draft proposed a Project Status field: Backlog, Shaping, Ready, In progress, In review, Done. It would store status a second time.
   - Project workflows would then set Backlog when an issue is added, In review when a pull request links, and Done on close.
   - Another proposal: the feature issue body says "Spec in progress on `feature/123-<slug>`" during shaping.
 - **Open.** Which GitHub account agents use. For now it is the owner's. Revisit when a team joins, or when GitHub itself should enforce approvals.
 - **Assumed.** Docs never link to a work item. A work item may link to docs.
-- **Open.** Whether `setup` writes issue forms (Backlog item, Task, Bug, with blank issues disabled), a pull request template, and `.github/labels.yml` synced by an Action. The proposed template holds `Closes #N`, what changed, whether spec sections changed, and how it was verified.
 - **Open.** How an agent records a side finding. Proposed and not yet discussed: a new work item labelled `triage`, at most two per work item. Only the owner's triage moves it into the backlog, linked to a use case. GSD's capture step, which writes todos to local files, is a precedent. The first draft added these limits:
   - A side issue inside the files being touched is fixed or dropped, not recorded.
   - A follow-up for the same use case becomes a ticket of the current feature.
@@ -122,11 +116,8 @@ One skill text serves both harnesses. Five of the seven reference repositories w
 - **Assumed.** Front matter relies only on `name` and `description`, in strict YAML.
 - **Assumed.** Skill text names the action and never a harness tool. It asks the user in plain chat.
 - **Assumed.** A skill asks for a sub-agent in prose, as "a fresh context window", and ships no agent definition file.
-- **Assumed.** A skill refers to another skill by bare name. Every skill stays callable by the model, because a user-only flag blocks calls from other skills. This drops the first draft's plan to keep Codex from running `setup` unasked.
-- **Open.** Whether a skill may depend on invoking another. The first draft ruled it out, because plugin namespaces differ between the harnesses. The rule on shared text in section 7 relies on it.
 - **Assumed.** Everything a skill reads sits inside its own folder, and no path uses a harness variable.
 - **Open.** Whether Codex needs its own plugin manifest, and how it treats unknown front matter keys. The repositories disagree, so only a test run settles it.
-- **Assumed.** The workflow is not a template repository. A template cannot be updated after it is copied.
 - **Open.** The workflow's name, and step names such as "distill" for moving lasting knowledge into `docs/`.
 - **Open.** Whether skill wording draws on the `v2-baseline` tag once the structure is settled. `AGENTS.md` allows reading the tags only when the owner asks.
   - `v1-final` holds the first version. `v2-baseline` holds the skill variants that evolved in three consuming repositories.
@@ -162,19 +153,9 @@ One skill text serves both harnesses. Five of the seven reference repositories w
 - **Assumed.** The folders have generic names, `docs/` and not a name of this workflow. Every reference tool uses a folder named after itself, such as `.specify/` or `openspec/`, which ties the repository to that tool.
 - **Assumed.** `PROJECT.md` shrinks to about half a page as architecture moves to decision records and use case detail into tests. Users, the one-line use case list and non-goals stay. It may become a README section that keeps the `UC-` IDs.
 - **Assumed.** Each skill that needs a file in `docs/workflow/` says what to do when it is missing: tell the user to run `setup`.
-- **Open.** Whether the block also carries the rules that hold when no skill runs. The first draft gave it about 15 lines. Agents ignore long rule files, as reported for Spec Kit's constitution, so the important rules belong in CI.
-- **Assumed.** The skill that writes an artifact owns its format. Other skills name the artifact and do not restate the format.
 - **Assumed.** `ship` hands each term that the diff renames or redefines to `update-glossary`. `docs/GLOSSARY.md` is rarely in the diff that makes it wrong, as v1's decision 0014 recorded, and v1 kept it true with this check in every pull request. To do when `ship` is written.
-- **Assumed.** No shared folder beside the skills and no build step that copies text into them. Text two skills need sits in one skill, and the other invokes that skill. `research/0004-knowledge-across-skills.md` shows shared folders breaking under skills-only installs in four repositories.
 - **Open.** How `setup` migrates a repository after the workflow changes. No prose-driven setup among the references does. Migration needs a recorded workflow version, and no file in `docs/workflow/` holds one yet.
-
-A monorepo needs no logic of its own in any skill. These items cover it:
-
-- **Assumed.** One tracker serves the whole repository. Each app has one `area:*` label, and a feature that spans apps is one feature issue whose tickets carry different labels.
 - **Assumed.** `implement` and `review-code` read the row for the area of their ticket.
-- **Assumed.** Product and decision records live at the root only. The glossary lives at the root, unless two apps use one word differently.
-- **Assumed.** Architecture has a root overview. An app gets its own architecture doc only when it has its own shape.
-- **Assumed.** A monorepo gets the skills copied into the repository. [`experiments/harness-tests.md`](experiments/harness-tests.md) shows a project plugin in Claude Code loading only from the repository root.
 
 ## 8. Earlier drafts
 
@@ -195,12 +176,6 @@ The former `BRIEF.md` is now [`experiments/harness-tests.md`](experiments/harnes
 - **Assumed.** A choice of name or term is a glossary entry, not a decision record, unless the term encodes a contested trade-off. v1's `glossary` skill said so. To do: name `docs/GLOSSARY.md` in `record-decision` where it sends a choice that fails the bar.
 - **Assumed.** A durable decision goes into a short decision record or a code comment, not only into an issue, because closed issues are rarely read.
 - **Assumed.** Code built on an assumption is not extended or copied without asking.
-- **Assumed.** An open question that blocks work is a work item flagged `needs-decision`.
-- **Open.** When a question goes in `docs/UNDECIDED.md` and when it becomes a work item flagged `needs-decision`. Proposed: the work item when it blocks one work item, the file when it concerns the foundation and blocks no single item yet.
-- **Open.** Where a working assumption lives. `update-project` and `record-decision` already write one into their own files, marked "Assumed:", so a second line in `docs/UNDECIDED.md` would repeat it.
-- **Open.** When `docs/UNDECIDED.md` is deleted. Proposed: when it is empty, or when the repository leaves greenfield mode.
-- **Open.** Whether one ID series serves both kinds. A question that becomes an assumption changes its ID from `Q-n` to `A-n`.
-- **Open.** How code marks an assumption. The local-files option in section 11 uses `ASSUMPTION(A-n)` markers in code.
 
 ## 10. Still to brainstorm
 
