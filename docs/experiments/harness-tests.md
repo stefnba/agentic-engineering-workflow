@@ -19,7 +19,7 @@ Sources and method: tests of 2026-09-30 on Claude Code 2.1.247 and Codex CLI 0.1
 **Paths**
 
 - A path relative to the skill's own folder resolves in both.
-- A path to a sibling skill (`../<skill>/…`) resolves in both when the skills are installed side by side. [`knowledge-across-skills.md`](../research/archive/knowledge-across-skills.md) reports it breaking under partial installs.
+- A path to a sibling skill (`../<skill>/…`) resolves in both when the skills are installed side by side. [`0004-knowledge-across-skills.md`](../research/0004-knowledge-across-skills.md) reports it breaking under partial installs.
 - A skill loaded by name reports its directory, including inside a sub-agent.
 - A sub-agent reads a file reliably when the calling skill puts the absolute path in its prompt.
 - A path written from the repository root (`.agents/skills/<skill>/…`) resolves for file reads. For script runs it failed with exit 127 in both.
@@ -39,7 +39,7 @@ Sources and method: tests of 2026-09-30 on Claude Code 2.1.247 and Codex CLI 0.1
 Do not build on these without testing them first.
 
 - Sessions started inside a git worktree. The design assumes one worktree per ticket, so this test comes first.
-- How Codex treats Claude-only front matter such as `disable-model-invocation`, `context: fork` and `hooks`. [`cross-harness-support.md`](../research/archive/cross-harness-support.md) found one data point: `disable-model-invocation` alone does not stop Codex from invoking a skill.
+- How Codex treats Claude-only front matter such as `disable-model-invocation`, `context: fork` and `hooks`. [`0003-cross-harness-support.md`](../research/0003-cross-harness-support.md) found one data point: `disable-model-invocation` alone does not stop Codex from invoking a skill.
 - Whether Codex needs its own plugin manifest. Two reference repositories report opposite results.
 - Whether Codex keeps symlinks when it copies a plugin into its cache. One reference repository reports that it drops them.
 - `npx skills update` from a git source, and what it does to a locally edited copy.

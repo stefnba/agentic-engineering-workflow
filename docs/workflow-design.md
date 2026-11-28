@@ -21,7 +21,7 @@ Each item starts with its state. **Decided** means the owner confirmed it. **Ass
 - **Decided.** No scripts that encode the workflow itself, such as claim, publish or land. Version 1 had 10 such scripts with 944 lines, and 28 of their 30 commits fell within five days.
 - **Decided.** A script is allowed where it clearly helps.
 - **Assumed.** A step starts as prose with a few shell commands. Both main references run their whole workflow this way, with no code at workflow time.
-- **Assumed.** A step earns a script only when all four conditions hold. The test is a proposal of this document, drawn from practices reported in `research/archive/scripts-and-deterministic-logic.md`.
+- **Assumed.** A step earns a script only when all four conditions hold. The test is a proposal of this document, drawn from practices reported in `research/0005-scripts-and-deterministic-logic.md`.
   1. It has one right answer per input, and a unit test can check it.
   2. An agent was seen getting it wrong, or working it out again on every run.
   3. It reads state or guards a gate. The agent still makes the edit.
@@ -172,7 +172,7 @@ The loop end to end, as the items below assume it. The issue state is derived, n
 | `review-code` | Reviews the diff of one ticket or one feature                                        |
 | `ship`        | Opens the pull request, moves lasting knowledge into `docs/`, merges after approval  |
 
-One skill text serves both harnesses. Five of the seven reference repositories work this way, and the rules below are proposals of this document, drawn from practices reported in `research/archive/cross-harness-support.md`.
+One skill text serves both harnesses. Five of the seven reference repositories work this way, and the rules below are proposals of this document, drawn from practices reported in `research/0003-cross-harness-support.md`.
 
 - **Assumed.** Front matter relies only on `name` and `description`, in strict YAML.
 - **Assumed.** Skill text names the action and never a harness tool. It asks the user in plain chat.
@@ -195,7 +195,7 @@ One skill text serves both harnesses. Five of the seven reference repositories w
 
 - **Decided.** The spec gets a review and the code gets a review. They are separate skills.
 - **Decided.** A review is done by a fresh sub-agent that sees only the artifact. If the harness has no sub-agents, the skill stops.
-- **Open.** Which angles each review covers. The candidate below is a proposal of this document, drawn from the practices reported in `research/archive/review-angles.md`. The owner has not reviewed it. The first draft kept each reviewer persona as a file in the review skill's `references/`.
+- **Open.** Which angles each review covers. The candidate below is a proposal of this document, drawn from the practices reported in `research/0006-review-angles.md`. The owner has not reviewed it. The first draft kept each reviewer persona as a file in the review skill's `references/`.
   - Spec review, reviewer with the spec only: can it restate the spec, and where must a builder guess.
   - Spec review, reviewer with the spec and the repository: scope and simplicity, risks and failure modes, fit with the existing code and test coverage of each requirement.
   - Code review: spec compliance, correctness of the diff, tests that prove the behaviour, repository rules, simplicity.
@@ -257,7 +257,7 @@ docs/                      knowledge: slow-changing, safe to publish
 - **Open.** Whether the block also carries the rules that hold when no skill runs. The first draft gave it about 15 lines. Agents ignore long rule files, as reported for Spec Kit's constitution, so the important rules belong in CI.
 - **Assumed.** The skill that writes an artifact owns its format. Other skills name the artifact and do not restate the format.
 - **Assumed.** `ship` hands each term that the diff renames or redefines to `update-glossary`. `docs/GLOSSARY.md` is rarely in the diff that makes it wrong, as v1's decision 0014 recorded, and v1 kept it true with this check in every pull request. To do when `ship` is written.
-- **Assumed.** No shared folder beside the skills and no build step that copies text into them. Text two skills need sits in one skill, and the other invokes that skill. `research/archive/knowledge-across-skills.md` shows shared folders breaking under skills-only installs in four repositories.
+- **Assumed.** No shared folder beside the skills and no build step that copies text into them. Text two skills need sits in one skill, and the other invokes that skill. `research/0004-knowledge-across-skills.md` shows shared folders breaking under skills-only installs in four repositories.
 - **Open.** How `setup` migrates a repository after the workflow changes. No prose-driven setup among the references does. Migration needs a recorded workflow version, and no file in `docs/workflow/` holds one yet.
 
 A monorepo needs no logic of its own in any skill. These items cover it:
