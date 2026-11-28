@@ -19,6 +19,10 @@ Work items are GitHub issues in `{{OWNER}}/{{REPO}}`.
 | Close a slice after its pull request merges into the work branch | `gh issue close <number>` |
 | Close a large or small work item | `Closes #<number>` in the body of the pull request to the target branch |
 
+<!-- When the target branch in docs/workflow/git.md is not the default branch, replace the last
+row's command with `gh issue close <number>`, after its pull request merges into the target branch.
+GitHub acts on `Closes #<number>` only in a pull request that merges into the default branch. -->
+
 ## Classification
 
 Each label below has the meaning after its dash; that meaning is also its description on GitHub.
@@ -47,7 +51,10 @@ type labels:
 - `needs-decision` — Waits on a decision
 - `blocked` — Waits on other work or an outside party
 
-<!-- Remove a label the user declined. -->
+<!-- Remove a label the user declined. When the user wants the labels created later, keep them,
+and put this line under the Classification intro:
+**The labels other than the type are not created on GitHub yet.** Create a work item or a slice with its type
+only, leaving out `--label`, until a rerun of `setup-workflow` creates them. -->
 
 **Give every work item one type, one priority and one area label.** Add a flag label only while the flag holds.
 

@@ -4,7 +4,7 @@ Branches and worktrees the workflow skills create. Written by the `setup-workflo
 
 ## Branches
 
-- Target branch: `v2`
+- Target branch: `v2`, for now. Version 2 lands on `main` or `dev` later; change this line then, or rerun `setup-workflow`.
 - Work branch: `work/<number>-<slug>`, cut from the target branch
 - Slice branch: `slice/<number>-<slug>`, cut from its work branch
 - Small work item branch: `work/<number>-<slug>`, cut from the target branch

@@ -15,11 +15,13 @@ Work items are GitHub issues in `stefnba/agentic-engineering-workflow`.
 | Claim a work item | `gh issue edit <number> --add-assignee @me` |
 | Find the open pull request of a work item | `gh pr list --state open --json number,headRefName`, then the one whose branch has the work item's number, as named in `docs/workflow/git.md` |
 | Close a slice after its pull request merges into the work branch | `gh issue close <number>` |
-| Close a large or small work item | `Closes #<number>` in the body of the pull request to the target branch |
+| Close a large or small work item | `gh issue close <number>`, after its pull request merges into the target branch |
 
 ## Classification
 
 Each label below has the meaning after its dash; that meaning is also its description on GitHub.
+
+**The labels other than the type are not created on GitHub yet.** Create a work item or a slice with its type only, leaving out `--label`, until a rerun of `setup-workflow` creates them.
 
 - Type: `Feature` — A large work item, split into slices. `Task` — One slice, or one small work item. `Bug` — Behavior that is wrong.
 - `P0` — Drop other work and do this first
