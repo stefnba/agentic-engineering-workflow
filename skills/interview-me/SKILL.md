@@ -53,16 +53,16 @@ Done when every decision on the list either has its prerequisites named or has n
 
 **Before sending a round, look up the facts its questions need**, in a fresh context window when one is available and directly otherwise. Move a question whose fact is still missing to the next round.
 
-**Number each question, say why its answer matters, and for a choice between options give your recommended answer, worded so "yes" accepts it.** End the round with how to reply:
+**Number each question, say why its answer matters, and for a choice between options give your recommended answer, worded so "yes" accepts it.** End the round with how to reply. The example shows the format; its content is invented:
 
 ```markdown
-❓ **Q1. Does the first release support teams?**
-Two kinds of user came up: the solo developer and a team of up to five (`docs/PROJECT.md`, Users). Team support adds roles to every setup question.
+❓ **Q1. Does the first release send the invoices itself?**
+Finance staff send each invoice by hand today (`docs/PROJECT.md`, Users). Sending adds an email provider and a retry rule to every invoice run.
 
-- A. Solo developer only, with nothing that blocks a team later
-- B. Solo developer and team from the start
+- A. Build the invoice only, and leave sending to finance staff
+- B. Build and send from the start
 
-➡️ Recommended: A, because every user named so far works alone. Yes?
+➡️ Recommended: A, because no user named so far asked for sending. Yes?
 
 ❓ **Q2. …**
 
@@ -85,27 +85,27 @@ Done when no decision on the map is askable and every decision has a mark.
 
 ### 4. Hand back the summary
 
-**Send the summary in this shape and ask the user to confirm it:**
+**Send the summary in this shape and ask the user to confirm it.** The content of the example is invented:
 
 ```markdown
 **Decided**
 
-- Q1 Teams in the first release — solo developer only; nothing may block a team later
-- Q2 Storage — one SQLite file per project; record candidate
+- Q1 Sending invoices in the first release — build only; finance staff keep sending by hand
+- Q2 Storage — the customer's existing Postgres; record candidate
 
 **Assumed**
 
-- Q4 Tracker — GitHub issues; switching later means moving every open item
+- Q4 Currency — euros only; a second currency means migrating every stored amount
 - Q5 Log format — plain text; switching later means changing one writer
 
 **Open**
 
-- Q6 Where the roadmap lives — blocks the release plan
-- Q7 Release cadence — blocked by Q6
+- Q6 Which payment provider — blocks payment reminders
+- Q7 Reminder schedule — blocked by Q6
 
 **Out of scope**
 
-- A plugin marketplace — came up in Q3
+- A customer portal — came up in Q3
 ```
 
 **List the assumed points hardest to reverse first**, so the user checks those before the rest.
