@@ -11,10 +11,6 @@ An item leaves this file when it is decided and has a home: [`PROJECT.md`](PROJE
 `PROJECT.md` holds what the product is, its users, its use cases and its constraints.
 
 - **Assumed.** The design joins its two main references, which the README names: Pocock's implement and code review loop, a light form of Elephant Goldfish's fresh-context spec review, and a knowledge layer neither has.
-- **Assumed.** The knowledge layer solves this problem. The reference workflows assume the repository already gives the agent something to anchor on. In a greenfield repository that anchor is missing, so:
-  - agents make structural choices nobody decided, and those choices constrain later work;
-  - side observations turn into a long, unstructured backlog;
-  - temporary documents reference each other, go stale, and mislead later agents.
 
 ## 2. Scripts and deterministic logic
 
@@ -85,7 +81,6 @@ feature/123-slug
 - **Assumed.** A ticket branch never nests under its feature branch, as `feature/123/124` would. Git cannot hold both refs.
 - **Assumed.** A ticket squashes into the feature branch. The feature lands with a merge commit, which keeps one commit per ticket.
 - **Open.** Whether dependent tickets use stacked pull requests (`gh stack`), with the bottom of the stack on the feature branch. Its availability is not verified.
-- **Assumed.** Claiming a work item means assigning it. None of the seven reference repositories scripts a claim.
 - **Assumed.** Each ticket edits only its own section of the spec, so spec conflicts between tickets stay rare.
 - **Assumed.** When shaping shows that a work item is several features, each extra feature gets a new issue. The original issue links to them, as "split into #140, #141", and stays open or closes.
 - **Assumed.** The feature branch takes in the target before each new ticket starts. A feature older than about two weeks is split.
@@ -108,23 +103,9 @@ The loop end to end, as the items below assume it. The issue state is derived, n
 | Review the code | per ticket, and per feature | `review-code` | findings | In review |
 | Ship | review passed | `ship` | lasting knowledge in `docs/`; merge after the owner's yes | Done when merged |
 
-- **Assumed.** The loop has the skills in the table below. The names and the split are not settled.
+- **Assumed.** The loop has the skills in the table above. The names and the split are not settled.
 - **Assumed.** Most skills wrap existing ones: `docs-init` and `interview` come from Pocock's grilling skills, `shape` from his `to-spec` and `to-tickets`, `implement` from his `tdd`, and `review-spec` from the Elephant Goldfish review. Pocock's skills now use `GLOSSARY.md`, formerly `CONTEXT.md`.
 - **Open.** Where the map of the workflow lives. The first draft had a small router skill, so each other skill stated only its own inputs, outputs and next step. Its `capture`, `triage` and `status` skills are not in the table either.
-- **Assumed.** `setup` detects greenfield or existing code and hands over to `docs-init`.
-- **Assumed.** `docs-init` ends with a fresh-context check. A new session reads only `docs/` and must say what is being built, what is decided and what is open.
-- **Assumed.** Both modes write the same files. Only the source of each file differs, and brownfield still needs the interview, because code cannot show the vision, the users or the reasons behind a choice.
-- **Assumed.** Greenfield interviews, then writes. Brownfield reads the existing docs, extracts from code, then interviews to fill the gaps and confirm what it extracted.
-- **Assumed.** A decision found in code stays marked as observed until the owner confirms it, because code is not precedent.
-
-| File | Greenfield | Brownfield |
-| --- | --- | --- |
-| `PROJECT.md` | Interview | Interview, with existing READMEs and docs as a first draft to confirm |
-| `ARCHITECTURE.md` | Near-empty; filled after the walking skeleton | Extracted from code, each claim citing `[file:symbol]` |
-| `GLOSSARY.md` | Interview, as terms come up | Terms from code names; the interview confirms what they mean |
-| Decision records | Interview; only the choices the owner settles | Proposed from code and existing docs, marked as observed until confirmed |
-| `research/` | Not written by `docs-init` | Not written by `docs-init` |
-
 - **Assumed.** Only work that is starting gets a full spec.
 - **Assumed.** Before writing the spec, `shape` checks the work in progress for overlap. It has the owner confirm or change the assumptions in the area, and turns blocking questions into decisions.
 - **Open.** Whether `ship` deletes the spec after moving lasting knowledge into `docs/`, or archives it as OpenSpec does. The first draft chose deletion.
@@ -135,18 +116,6 @@ The loop end to end, as the items below assume it. The issue state is derived, n
 - **Open.** Whether one orchestrator session per feature holds the context and hands each ticket to a fresh sub-agent, as the GitHub draft proposed. The orchestrator would hold spec, plan and dependencies, integrate the work and record progress on GitHub. A sub-agent would return a pull request or a review.
 - **Open.** What `implement` reads. The first draft gave it `docs/` and its bundle. The GitHub draft gave it only its ticket, its spec section and its branch.
 - **Open.** Whether the interview and the shaping are two skills or one.
-- **Assumed.** A first draft of `setup` exists as `skills/setup-workflow/`. It is untested, and it supports GitHub issues only.
-
-| Skill | Job |
-| --- | --- |
-| `setup` | Writes `docs/workflow/`, seeds `docs/conventions/`, and writes the `AGENTS.md` block |
-| `docs-init` | Creates the knowledge docs by interview, or extracts them from code |
-| `interview` | Questions the owner; used by `docs-init` and `shape` |
-| `shape` | Turns the answers into a spec and tickets |
-| `review-spec` | Reviews the spec before any code is written |
-| `implement` | Builds one ticket in its own worktree, tests first |
-| `review-code` | Reviews the diff of one ticket or one feature |
-| `ship` | Opens the pull request, moves lasting knowledge into `docs/`, merges after approval |
 
 One skill text serves both harnesses. Five of the seven reference repositories work this way, and the rules below are proposals of this document, drawn from practices reported in `research/0003-cross-harness-support.md`.
 
@@ -188,42 +157,11 @@ One skill text serves both harnesses. Five of the seven reference repositories w
 
 ## 7. Knowledge in the consuming repository
 
-A consuming repository after `setup` and `docs-init`:
-
-```text
-AGENTS.md                  block naming the files in docs/workflow/ and docs/conventions/
-CLAUDE.md                  the same block, for Claude Code
-docs/                      knowledge: slow-changing, safe to publish
-  PROJECT.md               vision, users, problem, constraints, core use cases (UC-n), non-goals
-  GLOSSARY.md              domain terms
-  ARCHITECTURE.md          current shape of the system
-  decisions/NNNN-slug.md   decision records (D-n), append-only
-  research/                research notes on outside facts
-  workflow/                facts the workflow skills read: git.md, areas.md, tracker.md, models.md
-  conventions/             the repository's own rules: git.md, naming.md
-.worktrees/                one worktree per ticket, ignored by git
-```
-
-- **Assumed.** The repository keeps a small knowledge layer in `docs/`, in the files below.
 - **Assumed.** Docs name a use case or a decision by its ID, such as `UC-3` or `D-0007`, not by its path.
+- **Assumed.** Everything in `docs/` is safe to publish: no secrets and no private data. To do when a skill that writes into `docs/` gets its guardrails.
 - **Assumed.** The folders have generic names, `docs/` and not a name of this workflow. Every reference tool uses a folder named after itself, such as `.specify/` or `openspec/`, which ties the repository to that tool.
-- **Assumed.** `PROJECT.md` may end with a high-level roadmap of a few lines: Now, Next and Later. A separate `ROADMAP.md` would repeat the milestones and drift from them.
-- **Open.** The folder name `docs/decisions/` or `adr/`. A fresh-context terminology review recommended `docs/decisions/`, because decisions include product decisions. The same review renamed bootstrap to `docs-init`, to avoid `script/bootstrap` and Claude Code's `/init`. It also flagged "spec" as clashing with test spec files.
-
-| File | Holds | How it changes |
-| --- | --- | --- |
-| `PROJECT.md` | Vision, users, problem, constraints, core use cases (`UC-n`), non-goals, an optional roadmap | Shrinks to about half a page as architecture moves to decision records and use case detail into tests. Users, the one-line use case list and non-goals stay. May become a README section that keeps the `UC-` IDs. |
-| `GLOSSARY.md` | Domain terms | Edited in place. Git holds the history. |
-| `ARCHITECTURE.md` | The current shape of the system | Starts near-empty and describes the current state only. |
-| `decisions/NNNN-slug.md` | Decision records (`D-n`) | Never edited. A new record supersedes an old one. |
-| `research/` | Research notes on outside facts, such as other tools or platform features | One note per question, with its sources and the date it was checked. |
-
-- **Assumed.** Procedure lives in the skills, and facts live in the repository. Workflow documentation is never copied into a consuming repository.
-- **Assumed.** A repository fact, such as a path or a check command, is set once in `docs/workflow/`. Skills name the file that holds it, not the value.
-- **Assumed.** Each fact lives in one of the two folders. Workflow branch names sit in `docs/workflow/git.md`, and `docs/conventions/git.md` defers to it.
-- **Assumed.** `models.md` has one row per kind of work and one column per harness, because Claude Code and Codex name models differently.
+- **Assumed.** `PROJECT.md` shrinks to about half a page as architecture moves to decision records and use case detail into tests. Users, the one-line use case list and non-goals stay. It may become a README section that keeps the `UC-` IDs.
 - **Assumed.** Each skill that needs a file in `docs/workflow/` says what to do when it is missing: tell the user to run `setup`.
-- **Assumed.** A short block in `AGENTS.md` names each file in both folders with the work it covers. `CLAUDE.md` imports `AGENTS.md` with the line `@AGENTS.md`, because Claude Code does not read `AGENTS.md` itself.
 - **Open.** Whether the block also carries the rules that hold when no skill runs. The first draft gave it about 15 lines. Agents ignore long rule files, as reported for Spec Kit's constitution, so the important rules belong in CI.
 - **Assumed.** The skill that writes an artifact owns its format. Other skills name the artifact and do not restate the format.
 - **Assumed.** `ship` hands each term that the diff renames or redefines to `update-glossary`. `docs/GLOSSARY.md` is rarely in the diff that makes it wrong, as v1's decision 0014 recorded, and v1 kept it true with this check in every pull request. To do when `ship` is written.
@@ -233,7 +171,6 @@ docs/                      knowledge: slow-changing, safe to publish
 A monorepo needs no logic of its own in any skill. These items cover it:
 
 - **Assumed.** One tracker serves the whole repository. Each app has one `area:*` label, and a feature that spans apps is one feature issue whose tickets carry different labels.
-- **Assumed.** `docs/workflow/areas.md` has an areas table: one row per app with its path, label, check commands and own docs folder. A single-app repository has one row.
 - **Assumed.** `implement` and `review-code` read the row for the area of their ticket.
 - **Assumed.** Product and decision records live at the root only. The glossary lives at the root, unless two apps use one word differently.
 - **Assumed.** Architecture has a root overview. An app gets its own architecture doc only when it has its own shape.
@@ -255,13 +192,10 @@ The former `BRIEF.md` is now [`experiments/harness-tests.md`](experiments/harnes
 - **Assumed.** A greenfield repository builds a walking skeleton before feature work: one thin end-to-end slice, reviewed by hand, because agents copy its patterns.
 - **Assumed.** An undecided area gets a throwaway spike on a branch. Only the resulting decision record merges.
 - **Assumed.** Every agent hand-back lists the choices it made that the spec did not cover, sorted by how hard they are to reverse. The owner marks each one accepted, assumed or rejected.
-- **Assumed.** Agents only propose decision records. A record needs all four: the choice is hard to reverse, it affects more than one feature, a reader of the code would wonder why, and a real alternative existed. Everything else is just code.
 - **Assumed.** A choice of name or term is a glossary entry, not a decision record, unless the term encodes a contested trade-off. v1's `glossary` skill said so. To do: name `docs/GLOSSARY.md` in `record-decision` where it sends a choice that fails the bar.
 - **Assumed.** A durable decision goes into a short decision record or a code comment, not only into an issue, because closed issues are rarely read.
-- **Assumed.** Each assumption records what was chosen, why, and what it would cost to change. Code built on an assumption is not extended or copied without asking.
+- **Assumed.** Code built on an assumption is not extended or copied without asking.
 - **Assumed.** An open question that blocks work is a work item flagged `needs-decision`.
-- **Assumed.** Open questions and working assumptions live in `docs/UNDECIDED.md`, in two sections, one line each, with the IDs `Q-n` and `A-n`. The experimental skill `update-undecided` writes the file, and `describe-project` hands it the open points.
-- **Open.** Whether this file moves to that format. It is grouped by topic, with a state label on each item, and the format groups by state.
 - **Open.** When a question goes in `docs/UNDECIDED.md` and when it becomes a work item flagged `needs-decision`. Proposed: the work item when it blocks one work item, the file when it concerns the foundation and blocks no single item yet.
 - **Open.** Where a working assumption lives. `update-project` and `record-decision` already write one into their own files, marked "Assumed:", so a second line in `docs/UNDECIDED.md` would repeat it.
 - **Open.** When `docs/UNDECIDED.md` is deleted. Proposed: when it is empty, or when the repository leaves greenfield mode.
