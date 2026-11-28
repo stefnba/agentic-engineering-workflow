@@ -1,6 +1,6 @@
 # Architecture
 
-Built from commit `69de523`.
+Built from commit `ed8d3ae`.
 
 A set of agent skills, each one folder of Markdown under `skills/`, that an agent reads and follows inside another repository. The skills that exist set up a repository's workflow facts and write its knowledge docs. No skill shapes, implements, reviews or ships work yet. Each skill writes only its own files, and a skill hands work to another skill by name.
 
@@ -9,7 +9,7 @@ A set of agent skills, each one folder of Markdown under `skills/`, that an agen
 ```mermaid
 flowchart LR
   setup[setup-workflow] -. names as next step .-> describe[describe-project]
-  describe -. names as next step .-> setup
+  describe -. names as next step when AGENTS.md has no workflow block .-> setup
   describe --> arch[write-architecture]
   describe --> interview[interview-me]
   describe --> project[update-project]
