@@ -1,6 +1,6 @@
 # Architecture
 
-Built from commit `e68e2f8`.
+Built from commit `f8a96f4`.
 
 A set of agent skills, each one folder of Markdown under `skills/`, that an agent reads and follows inside another repository. The skills that exist set up a repository's workflow facts and write its knowledge docs. No skill shapes, implements, reviews or ships work yet. Each skill writes only its own files, and a skill hands work to another skill by name.
 

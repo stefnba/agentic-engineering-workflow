@@ -1,6 +1,6 @@
-# Undecided
+# Design notes
 
-The open questions and working assumptions of the workflow's design. Build on nothing in this file without asking the owner, unless its item says **Decided**.
+The owner's working draft of the workflow's design: open questions, working assumptions and decided points that have no home yet. Build on nothing in this file without asking the owner, unless its item says **Decided**. An open item moves to [`UNDECIDED.md`](UNDECIDED.md) when work comes to need it, such as shaping the skill it concerns.
 
 Each item starts with its state. **Decided** means the owner confirmed it. **Assumed** means it is good enough to build on and may change. **Open** means it still needs a decision, and the item says what would settle it.
 

@@ -5,7 +5,7 @@ description: Use when the user says "describe the project", "write the project d
 
 # Describe the project
 
-`docs/` says what the project is, who it is for, how it is built and what is decided, and a fresh agent that reads it can tell what is settled from what is open.
+`docs/` says what the project is, who it is for, how it is built and what is decided, and an agent new to the repository can tell what is settled from what is open.
 
 ## Guardrails
 
@@ -81,16 +81,16 @@ Done when each point in the summary sits in exactly one file, or only in the rep
 
 ### 5. Check with a subagent
 
-**In a fresh context window, have a reader see only the files written in this run, restate in its own words what they say, then answer three questions:** what is being built and for whom, what is decided, and what is open. A wrong restatement is a gap, even when the answers sound right. When no fresh context window is available, ask the user to run the check in a new session.
+**Have a subagent read only the files written in this run, restate in its own words what they say, then answer three questions:** what is being built and for whom, what is decided, and what is open. Brief it with only the paths of the written files and the three questions; keep out the interview summary, what you expect it to find, and why the files were written. A wrong restatement is a gap, even when the answers sound right. When no subagent is available, ask the user to run the check in a new session.
 
 **Compare the restatement and the answers with the interview summary, and sort each gap:**
 
 - **The docs caused it:** a point missing, unclear or in the wrong file. Hand it to the skill that writes the file it belongs in.
 - **Only the user can settle it:** the summary never answered it. Hand it to `update-undecided`, and list it under open questions in the report.
 
-**Run the reader once more after the fixes, and no more.** List what still differs in the report.
+**Run the subagent check once more after the fixes, and no more.** List what still differs in the report.
 
-Done when the answers match the summary, or each mismatch left after the second reader is listed.
+Done when the answers match the summary, or each mismatch left after the second check is listed.
 
 ### 6. Report
 
@@ -114,7 +114,7 @@ Done when the answers match the summary, or each mismatch left after the second 
 
 **Overlapping docs** — `docs/design-notes.md` repeats `D-0001` and still names the rejected queue
 
-**Fresh reader** — matched the summary; one gap fixed in `PROJECT.md`
+**Subagent check** — matched the summary; one gap fixed in `PROJECT.md`
 ```
 
 **Offer to edit each overlapping doc**, and change it only after the user approves.
