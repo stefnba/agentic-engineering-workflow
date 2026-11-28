@@ -14,7 +14,7 @@ Agent skills, installed into other repositories, for one engineering loop: shape
 - UC-3: A user gets a question about outside facts answered in a report whose findings are checked against their sources.
 - UC-4: A user splits large work into slices, each tested and reviewed alone.
 - UC-5: A user drops an unfinished work item, and the target branch stays untouched.
-- UC-6: A user ships small work without writing a spec.
+- UC-6: A user ships small work without the slices and work branch that large work needs.
 - UC-7: A user gets the spec and the code each reviewed by a subagent that sees only the artifact.
 - UC-8: A user decides what reaches the target branch: nothing merges without their approval of the spec and the code.
 - UC-9: A user keeps the root README short and true: what the repository is, how to run it and where to go next.
@@ -31,6 +31,6 @@ Agent skills, installed into other repositories, for one engineering loop: shape
 
 ## Roadmap
 
-- Now: knowledge docs and setup (UC-1 to UC-3)
+- Now: knowledge docs, setup and the root README (UC-1 to UC-3, UC-9)
 - Next: the shape, implement, review and ship loop (UC-4 to UC-8)
 - Later: distribution and updates for consuming repositories

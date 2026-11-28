@@ -8,23 +8,23 @@ The words this project uses in its own sense, one meaning each. In code, docs an
 
 **Consuming repository**: a repository the skills are installed into.
 
-**Open question**: a choice no work needs yet, so it waits until work comes to need it and the **User** decides it or makes it a **Working assumption**.
+**Open question**: a choice not made yet; work that needs it waits until the **User** decides it or makes it a **Working assumption**.
 
 **Owner**: the maintainer of this workflow repository, who decides its design. Not the **User**.
 
 **Reference repository**: one of the agent-workflow skill repositories this project compares itself with in `docs/research/`, such as Matt Pocock's skills, the Elephant Goldfish Model, Spec Kit, OpenSpec, GSD, BMAD and superpowers.
 
-**Shaping**: turning a chosen **Work item** into what can be built, by questioning the **User** and, for a large work item, writing its spec and slices and having the spec reviewed, until the **User** approves what will be built; not Shape Up's shaping, which comes before work is chosen. Avoid: planning, refinement, grooming, specifying.
+**Shaping**: turning a chosen **Work item** into what can be built, by questioning the **User** and, for a large work item, writing its spec and slices and having the spec reviewed, until the **User** approves what will be built; whether a small work item gets a spec is open (Q-6 in `docs/UNDECIDED.md`). Not Shape Up's shaping, which comes before work is chosen. Avoid: planning, refinement, grooming, specifying.
 
 **Slice**: one vertical part of a large **Work item**, built and reviewed on its own, with its own branch, worktree and pull request into the **Work branch**. Avoid: ticket, task, sub-issue.
 
 **Subagent**: an agent that a skill starts with a fresh context window, so it sees only what its brief gives it. Avoid: sub-agent, fresh reader.
 
-**Target branch**: the branch a **Work item** lands on, usually `main` or a temporary dev branch like `dev`. Not the **Work branch**, which slices merge into.
+**Target branch**: the branch a **Work item** lands on, named in `docs/workflow/git.md`, usually `main`. Not the **Work branch**, which slices merge into.
 
 **Tracker**: the one place that holds every **Work item** and its state, reached only through the commands in `docs/workflow/tracker.md`. Not the **Backlog**, which is one state of the work items in it. Avoid: issue tracker, board, GitHub issues.
 
-**User**: the person who uses the workflow in a **Consuming repository**. Not the **Owner**.
+**User**: the person who uses the workflow in a **Consuming repository**. Not the **Owner**, though in this repository the **Owner** is also its **User**.
 
 **Work branch**: the branch of one large **Work item**, which its slices merge into and which lands on the **Target branch** in one final pull request.
 

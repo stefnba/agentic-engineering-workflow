@@ -1,5 +1,5 @@
 <!-- Fill every slot; delete these comments as you fill. This file belongs to
-the owner once written; setup writes it only when it is missing. -->
+the user once written; setup writes it only when it is missing. -->
 
 # Git conventions
 

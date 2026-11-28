@@ -11,7 +11,7 @@ The repository has one root README that tells its reader what this is, whether i
 
 **Write only the root README.** Content that belongs elsewhere goes into a file that already exists, or into the report. A new file created to hold moved content spreads the bloat instead of removing it.
 
-**State only what you observed in the repository or the owner confirmed.** A planned feature or a guessed command reads exactly as true as a real one. The age of the last commit and the tags shape a question to the owner; they never become a status line.
+**State only what you observed in the repository or the user confirmed.** A planned feature or a guessed command reads exactly as true as a real one. The age of the last commit and the tags shape a question to the user; they never become a status line.
 
 **Name in the outline every piece of an existing README you plan to remove, before removing it.** It may be the only place that fact is written down.
 
@@ -33,16 +33,16 @@ Done when your reply names the file you will edit or create, and whether this is
 
 **For everything else, read to answer a slot, and stop when it is answered.** A file read without a question turns into a section nobody asked for.
 
-| Slot                 | Look first at                                                                                          |
-| -------------------- | ------------------------------------------------------------------------------------------------------ |
-| What it is, for whom | The manifest description, the entry point's help output, the opening lines of the docs index           |
-| Status and limits    | The existing README, deprecation notices, the manifest; otherwise a question to the owner              |
-| Prerequisites        | The manifest and toolchain version files                                                               |
-| Install and run      | The task or build file, the manifest scripts, the container file                                       |
-| Minimal example      | In this order: the existing README if it still runs, the examples folder, a documented example, a test |
-| Development commands | The task or build file, then the CI job that runs the tests                                            |
-| Pointers             | The docs folder and subfolder READMEs: titles and opening lines only, enough to link them              |
-| Owner and license    | Whether a license file exists at the root; the owner or help channel is a question to the owner        |
+| Slot                   | Look first at                                                                                          |
+| ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| What it is, for whom   | The manifest description, the entry point's help output, the opening lines of the docs index           |
+| Status and limits      | The existing README, deprecation notices, the manifest; otherwise a question to the user               |
+| Prerequisites          | The manifest and toolchain version files                                                               |
+| Install and run        | The task or build file, the manifest scripts, the container file                                       |
+| Minimal example        | In this order: the existing README if it still runs, the examples folder, a documented example, a test |
+| Development commands   | The task or build file, then the CI job that runs the tests                                            |
+| Pointers               | The docs folder and subfolder READMEs: titles and opening lines only, enough to link them              |
+| Maintainer and license | Whether a license file exists at the root; the maintainer or help channel is a question to the user    |
 
 **Open a source file only for a slot nothing else answers, and then only the entry point.** Run the tool's help output before reading its definition.
 
@@ -50,7 +50,7 @@ Done when your reply names the file you will edit or create, and whether this is
 
 **In a monorepo, read the workspace manifest and each package's manifest description.** The root README gets one line per package, linking to that package's README.
 
-**With no manifest and no entry point, plan only the name, one sentence and the status**, and ask the owner for the sentence.
+**With no manifest and no entry point, plan only the name, one sentence and the status**, and ask the user for the sentence.
 
 **Name the kind of repository and the reader you assume.** The kind decides what the README leads with:
 
@@ -58,40 +58,40 @@ Done when your reply names the file you will edit or create, and whether this is
 | -------------------------------- | ---------------------------------------------- | -------------------------------------- |
 | Library or package               | A developer deciding whether to use it         | Install and one minimal usage example  |
 | Command-line tool or application | A user who wants to run it                     | Install and the first command          |
-| Service                          | A teammate who has to run, change or deploy it | Owner, status, local run, deploy       |
+| Service                          | A teammate who has to run, change or deploy it | Maintainer, status, local run, deploy  |
 | Collection, template, docs       | Someone deciding what to take from it          | What is in it and how to use one piece |
 
-Done when every slot shows a source path, "ask owner" or "does not apply".
+Done when every slot shows a source path, "ask user" or "does not apply".
 
 ### 3. Outline and get it cut
 
-**Open the outline with the reader you assume, in one sentence**, so the owner can overrule it before anything is written.
+**Open the outline with the reader you assume, in one sentence**, so the user can overrule it before anything is written.
 
 **List the sections you plan, one line each: what the section holds and where each fact comes from.** Choose them from "What goes in".
 
 **Apply the deletion test to every line of the outline: if this were gone, what would the reader get wrong or be unable to do?** Nothing: cut it.
 
-**For an existing README, add one line per existing section: keep, cut, move with the place it moves to, or "cut, no home" with its first line quoted.** Existing content passes the same deletion test as new content; being there already is not a reason to stay. The owner picks keep or drop for each "cut, no home".
+**For an existing README, add one line per existing section: keep, cut, move with the place it moves to, or "cut, no home" with its first line quoted.** Existing content passes the same deletion test as new content; being there already is not a reason to stay. The user picks keep or drop for each "cut, no home".
 
-**Keep an existing claim that passes the deletion test and that you cannot check, such as a warning about old input, and list it in the report as unchecked.** Remove a claim only when the repository contradicts it. The second guardrail limits what you add, not what the owner already wrote.
+**Keep an existing claim that passes the deletion test and that you cannot check, such as a warning about old input, and list it in the report as unchecked.** Remove a claim only when the repository contradicts it. The second guardrail limits what you add, not what the user already wrote.
 
 **Before renaming or cutting a heading, search the repository for links to it, and say in the outline which links break.**
 
-**Close the outline with the questions only the owner can answer:** status, the owner or help channel, and commands you cannot run, such as a deploy.
+**Close the outline with the questions only the user can answer:** status, the maintainer or help channel, and commands you cannot run, such as a deploy.
 
-**Send the outline and wait for the answer.** The owner cuts faster from an outline than from a finished draft.
+**Send the outline and wait for the answer.** The user cuts faster from an outline than from a finished draft.
 
-**If the owner asked for a review only, stop here.** The outline is the review.
+**If the user asked for a review only, stop here.** The outline is the review.
 
-**If the owner said to proceed without questions, go on and put the outline in the final report.** Leave out every line an unanswered question would have filled.
+**If the user said to proceed without questions, go on and put the outline in the final report.** Leave out every line an unanswered question would have filled.
 
-Done when the owner has answered, or a branch above applies.
+Done when the user has answered, or a branch above applies.
 
 ### 4. Run the commands
 
 **Run every command the new README will show, in the order a newcomer would, and keep the output.** Use it for the "expected result" lines. Commands in sections marked cut are not checked.
 
-**Include a command you could not run only when the owner confirmed it.** Leave an unconfirmed command out and name it in the report.
+**Include a command you could not run only when the user confirmed it.** Leave an unconfirmed command out and name it in the report.
 
 Done when every command in the outline is marked ran, confirmed, or dropped.
 
@@ -99,7 +99,7 @@ Done when every command in the outline is marked ran, confirmed, or dropped.
 
 **For a new README, fill `templates/README.md`, deleting each comment as you fill its slot.** Its headings are placeholders: rename them to fit the repository, order them by the "Leads with" column, and delete a slot that does not apply.
 
-**For an existing README, edit in place.** Leave a section marked keep as written, except for a fact that is wrong. Rewrite it only when the owner asked for a rewrite.
+**For an existing README, edit in place.** Leave a section marked keep as written, except for a fact that is wrong. Rewrite it only when the user asked for a rewrite.
 
 **REQUIRED: use the `writing` skill for the prose.** This skill decides what the README contains; `writing` decides how each sentence reads.
 
@@ -172,12 +172,12 @@ A features list that restates the description, a tech-stack list, emoji in headi
 
 ### Commands the agent instruction file also states
 
-**Keep the setup, run and test commands in the README, and name the duplicate in the report.** A human newcomer does not open the agent instruction file. The owner decides whether that file points to the README instead.
+**Keep the setup, run and test commands in the README, and name the duplicate in the report.** A human newcomer does not open the agent instruction file. The user decides whether that file points to the README instead.
 
 ## Checklist
 
 - [ ] The first lines say what it is and for whom.
-- [ ] Every command shown was run or confirmed by the owner.
+- [ ] Every command shown was run or confirmed by the user.
 - [ ] Every link resolves to a file or page that exists.
 - [ ] No heading other than a license section sits over a single line, and no section is empty or a placeholder.
 - [ ] No file other than the root README changed.

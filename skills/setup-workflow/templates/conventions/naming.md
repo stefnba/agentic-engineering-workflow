@@ -1,4 +1,4 @@
-<!-- Delete this comment. This file belongs to the owner once written; setup
+<!-- Delete this comment. This file belongs to the user once written; setup
 writes it only when it is missing. Where the repository already names files
 another way throughout, write that rule instead. -->
 

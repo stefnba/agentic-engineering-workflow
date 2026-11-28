@@ -2,7 +2,7 @@
 
 The skill's main gain is true content: commands that were run, and no option or command the repository lacks. On small fixtures, current models already cut filler without it.
 
-Run each prompt on a fresh sub-agent, once without the skill and once told to read the skill first. Without the skill, forbid the Skill tool and reading the skills directory. With the skill, add "proceed without questions; nobody can answer". Judge the README files and `git status`, not the reports. Results below are from 2026-11-26, one sample per cell, on the `sonnet` and `haiku` aliases of that date.
+Run each prompt on a fresh subagent, once without the skill and once told to read the skill first. Without the skill, forbid the Skill tool and reading the skills directory. With the skill, add "proceed without questions; nobody can answer". Judge the README files and `git status`, not the reports. Results below are from 2026-11-26, one sample per cell, on the `sonnet` and `haiku` aliases of that date.
 
 ## Fixtures
 

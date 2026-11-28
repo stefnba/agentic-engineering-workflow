@@ -7,7 +7,7 @@ The tiers the confirm step proposes for `docs/workflow/models.md`. Names carry n
 | Tier     | Use for                                | Claude Code | Codex family |
 | -------- | -------------------------------------- | ----------- | ------------ |
 | Strong   | Shaping, spec review, code review      | `opus`      | Sol          |
-| Balanced | Implementing a shaped ticket           | `sonnet`    | Terra        |
+| Balanced | Implementing shaped work               | `sonnet`    | Terra        |
 | Fast     | High-volume or simple, mechanical work | `haiku`     | Luna         |
 
 **Write a Claude Code cell as the alias alone.** Claude Code resolves `opus`, `sonnet` and `haiku` to the newest model of that family, so the cell stays current.
@@ -18,13 +18,13 @@ The tiers the confirm step proposes for `docs/workflow/models.md`. Names carry n
 codex debug models | jq -r '.models[] | select(.visibility == "list") | .slug + "  " + ([.supported_reasoning_levels[].effort] | join(","))'
 ```
 
-Take the slug with the highest version for each family, such as `gpt-6.1-sol` over `gpt-6-sol`. When `codex` is not installed, or no listed slug names a family, write the cell as `TODO` and ask the owner.
+Take the slug with the highest version for each family, such as `gpt-6.1-sol` over `gpt-6-sol`. When `codex` is not installed, or no listed slug names a family, write the cell as `TODO` and ask the user.
 
-**When the owner names a newer model of the same family, write theirs.** confirm: `codex debug models` appeared to list the catalog bundled with the installed CLI, which lagged the models the account could pick in `/model` when this file was written.
+**When the user names a newer model of the same family, write theirs.** confirm: `codex debug models` appeared to list the catalog bundled with the installed CLI, which lagged the models the account could pick in `/model` when this file was written.
 
 ## Proposal
 
-Propose the Strong tier for every kind of work except Implement, which gets the Balanced tier, so every review runs on a model at least as strong as the work it judges. For Codex, propose `high` for the Strong tier and `medium` for the Balanced tier. Use a model above the Strong tier, such as Fable in Claude Code or Astra in Codex, only when the owner names it.
+Propose the Strong tier for every kind of work except Implement, which gets the Balanced tier, so every review runs on a model at least as strong as the work it judges. For Codex, propose `high` for the Strong tier and `medium` for the Balanced tier. Use a model above the Strong tier, such as Fable in Claude Code or Astra in Codex, only when the user names it.
 
 | Work                | Claude Code | Codex                  |
 | ------------------- | ----------- | ---------------------- |

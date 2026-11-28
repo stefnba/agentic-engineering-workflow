@@ -4,11 +4,11 @@
 
 Which model each kind of work runs on, per harness. Written by the `setup-workflow` skill; edit by hand or rerun that skill.
 
-**Spawn a sub-agent on the cell for its kind of work and the harness you run in.** A human starting a session picks the same cell. A model the human names at dispatch overrides the cell for that dispatch only.
+**Spawn a subagent on the cell for its kind of work and the harness you run in.** A human starting a session picks the same cell. A model the human names at dispatch overrides the cell for that dispatch only.
 
 **When the cell is a `TODO`, spawn on the session's own model and say so in your reply.**
 
-<!-- Fill each cell with a model the owner confirmed. Claude Code cells are a
+<!-- Fill each cell with a model the user confirmed. Claude Code cells are a
 model alias such as `opus` or `sonnet`, or a full model ID. Codex cells are
 the model and the `model_reasoning_effort`, such as `gpt-6.1-terra`, `medium`.
 Example row:

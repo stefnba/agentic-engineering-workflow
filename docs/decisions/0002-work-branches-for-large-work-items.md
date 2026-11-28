@@ -15,7 +15,7 @@ The owner reported on 2026-11-28 having run a worktree per slice often, with age
 
 A large work item is split into slices. Each slice runs on its own branch in its own worktree, and its pull request merges into the work item's work branch. One final pull request lands the work item on the target branch, usually `main` or `dev`. Dropping a work item deletes its work branch, and the target stays untouched.
 
-A small work item has no slices: one branch and one pull request straight to the target, with no spec and no work branch.
+A small work item has no slices: one branch and one pull request straight to the target, with no work branch. Whether a small work item gets a spec is not part of this decision; it was still open on 2026-11-28.
 
 This rules out slice pull requests into the target and trunk-based work behind feature flags.
 

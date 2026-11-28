@@ -9,17 +9,17 @@ The repository has a `docs/workflow/` folder that holds the facts the workflow s
 
 ## Guardrails
 
-**Write only these:** the files in `docs/workflow/`, the files the next rule allows in `docs/conventions/`, the workflow block in `AGENTS.md`, the import line in `CLAUDE.md`, and the `/.worktrees/` line in `.gitignore`. Every other line of those files belongs to the owner.
+**Write only these:** the files in `docs/workflow/`, the files the next rule allows in `docs/conventions/`, the workflow block in `AGENTS.md`, the import line in `CLAUDE.md`, and the `/.worktrees/` line in `.gitignore`. Every other line of those files belongs to the user.
 
-**In `docs/conventions/`, create a missing file and leave an existing one as it is.** An existing file holds the owner's rules, which outlive the workflow. Report a conflict with `docs/workflow/` instead of editing it.
+**In `docs/conventions/`, create a missing file and leave an existing one as it is.** An existing file holds the user's rules, which outlive the workflow. Report a conflict with `docs/workflow/` instead of editing it.
 
-**Record a value only when you observed it or the owner confirmed it.** Every later skill runs the commands and uses the models in `docs/workflow/` as written, so a guessed value fails far from here. Write a gap as `TODO: <question for the owner>`. In a table cell, write `TODO` alone and put the question in the report.
+**Record a value only when you observed it or the user confirmed it.** Every later skill runs the commands and uses the models in `docs/workflow/` as written, so a guessed value fails far from here. Write a gap as `TODO: <question for the user>`. In a table cell, write `TODO` alone and put the question in the report.
 
-**Write nothing and create no label before the owner answers yes in the confirm step.** Labels are visible to everyone with access to the repository.
+**Write nothing and create no label before the user answers yes in the confirm step.** Labels are visible to everyone with access to the repository.
 
-**Delete an existing label only in the step "Ask about existing labels", and only a label the owner named there.** Deleting a label removes it from every issue and pull request that carries it, and cannot be undone.
+**Delete an existing label only in the step "Ask about existing labels", and only a label the user named there.** Deleting a label removes it from every issue and pull request that carries it, and cannot be undone.
 
-**Leave every change uncommitted.** The owner reviews the diff first.
+**Leave every change uncommitted.** The user reviews the diff first.
 
 ## Process
 
@@ -27,7 +27,7 @@ The repository has a `docs/workflow/` folder that holds the facts the workflow s
 
 ### 1. Check the prerequisites
 
-**Run these from the folder the owner named, or the current folder, and keep the output:**
+**Run these from the folder the user named, or the current folder, and keep the output:**
 
 ```bash
 git rev-parse --show-toplevel
@@ -51,7 +51,7 @@ gh auth status
 All pass. Reading what is already in the repository.
 ```
 
-**If any line is `❌`, stop and write nothing.** Say why the workflow needs it: work items are GitHub issues, and status is read from issues and pull requests. Then print the commands that fix it, in the order they must run, and leave running them to the owner.
+**If any line is `❌`, stop and write nothing.** Say why the workflow needs it: work items are GitHub issues, and status is read from issues and pull requests. Then print the commands that fix it, in the order they must run, and leave running them to the user.
 
 | Failure                                        | Commands to print                                                                                              |
 | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
@@ -63,7 +63,7 @@ All pass. Reading what is already in the repository.
 
 **Close a stop with "Then rerun `setup-workflow`."**
 
-Done when every line is `✅`, or the owner has the report and the commands.
+Done when every line is `✅`, or the user has the report and the commands.
 
 ### 2. Read the repository
 
@@ -72,13 +72,13 @@ Done when every line is `✅`, or the owner has the report and the commands.
 - **`docs/workflow/`:** present means a rerun. Read its files and offer their values as the proposal in the confirm step.
 - **`docs/conventions/`:** name each file. Note each fact that a `docs/workflow/` file would also state, such as a branch name for workflow work or a worktree path.
 - **`AGENTS.md` and `CLAUDE.md`:** which exist, whether `AGENTS.md` holds the workflow markers, and whether `CLAUDE.md` holds `@AGENTS.md`.
-- **Repository:** the owner and name from the command below. Use them for the tracker line of `docs/workflow/tracker.md`, not the folder or the manifest name.
+- **Repository:** the user and name from the command below. Use them for the tracker line of `docs/workflow/tracker.md`, not the folder or the manifest name.
 
   ```bash
   gh repo view --json name,owner --jq '.owner.login + "/" + .name'
   ```
 
-- **Issue types:** the names the query below returns. Personal accounts and organizations both have issue types. Report `none` when the query returns an empty list, and ask the owner in the confirm step when it fails. confirm: this query was run only against a personal account when this skill was written.
+- **Issue types:** the names the query below returns. Personal accounts and organizations both have issue types. Report `none` when the query returns an empty list, and ask the user in the confirm step when it fails. confirm: this query was run only against a personal account when this skill was written.
 
   ```bash
   gh api graphql -F owner='{owner}' -F name='{repo}' -f query='query($owner: String!, $name: String!) { repository(owner: $owner, name: $name) { issueTypes(first: 25) { nodes { name } } } }'
@@ -96,7 +96,7 @@ Done when every line is `✅`, or the owner has the report and the commands.
   | HTTP 404 "Branch not protected", and `[]`                                        | Not protected                                                             |
   | HTTP 403 "Upgrade to GitHub Pro or make this repository public" from either call | Not protected; a private repository on a free plan cannot have protection |
   | A protection object, or a non-empty rule list                                    | The rules it names, such as required reviews                              |
-  | Any other failure                                                                | `unknown`; ask the owner in the confirm step                              |
+  | Any other failure                                                                | `unknown`; ask the user in the confirm step                               |
 
 - **Layout:** check these in order and stop at the first that hits. Name the signal and the directories it found, or say single area and name what you checked.
   1. A workspace declaration: `pnpm-workspace.yaml`, `workspaces` in the root `package.json`, `[workspace]` in `Cargo.toml`, `[tool.uv.workspace]` in `pyproject.toml`, `go.work`.
@@ -106,7 +106,7 @@ Done when every line is `✅`, or the owner has the report and the commands.
   - Take the commands CI runs for the area, as written in the CI configuration.
   - When CI runs none, take the checking scripts of the area's manifest or task runner file, and say that CI runs none. Write each as the command that runs the script from the area's folder, such as `pnpm build` for a `build` script, and give that folder as where it runs.
   - When neither has one, the area has no checks: write `none` for its checks and for where they run.
-  - Leave out a script of the root manifest that CI does not run, because it belongs to no area. Name each one left out in a Root scripts bullet, so the owner sees it was dropped.
+  - Leave out a script of the root manifest that CI does not run, because it belongs to no area. Name each one left out in a Root scripts bullet, so the user sees it was dropped.
 - **Commit style**, only when `docs/conventions/git.md` is missing: how many of the last 30 subjects of `git log --format=%s` match `type(scope): summary` or `type: summary`, and the merge methods `gh repo view --json squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed` reports. The history follows the template's style when at least 80% match. With fewer than 10 commits, report it as too short to judge, such as `6 commits, too short to judge`, and use the template's style.
 - **File names**, only when `docs/conventions/naming.md` is missing: the case style of the directory and file names in `git ls-files`, leaving out names a tool requires, such as `package.json`.
 - **Skills:** whether any `SKILL.md` file exists in the repository. Only then do the `<skill>` and `skills` scope rows of `templates/conventions/git.md` apply.
@@ -115,7 +115,7 @@ Done when every line is `✅`, or the owner has the report and the commands.
   - Each test, lint or type-check config whose file patterns reach `.worktrees/` and do not respect `.gitignore`, because such a tool scans every worktree's copy of the code. A pattern resolves from its config's folder, so only a config at the repository root, or one whose pattern climbs to it with `../`, can reach it. An example is a root `tsconfig.json` whose `include` is `**/*.ts` and whose `exclude` lacks `.worktrees`.
   - Each area whose type-check has no config in the area's own folder, and what the parent config it falls back to covers. For example, `tsc` in a folder without `tsconfig.json` uses the root one and so checks more than its area.
 
-**Treat the layout as a reading the owner confirms.** A vendored dependency or an examples folder trips the manifest glob.
+**Treat the layout as a reading the user confirms.** A vendored dependency or an examples folder trips the manifest glob.
 
 ```markdown
 **Repository**
@@ -139,9 +139,9 @@ Done when every line is `✅`, or the owner has the report and the commands.
 
 Done when each slot of the templates in `templates/workflow/` in this skill's folder has an observed value or a named gap.
 
-### 3. Confirm with the owner
+### 3. Confirm with the user
 
-**Confirm the decisions, not the file bodies.** The owner can read the templates any time; pasted whole, they bury the values.
+**Confirm the decisions, not the file bodies.** The user can read the templates any time; pasted whole, they bury the values.
 
 **Send one message in plain chat with these parts in order, then wait for a yes:**
 
@@ -154,14 +154,14 @@ Done when each slot of the templates in `templates/workflow/` in this skill's fo
 
 **Ask in the questions part:**
 
-- **The target branch**, only when the default branch requires reviews, blocks direct pushes, requires linear history, or its protection is `unknown`: whether feature branches may merge into it or whether work lands on another branch such as `dev`. Otherwise the default branch is a setting.
-- **The models**, in one bullet, because models cannot be observed in the repository. Propose a model for each kind of work in `templates/workflow/models.md` and each harness, from `references/model-tiers.md`. Then name every model `codex debug models` listed, so the owner can pick another.
+- **The target branch**, only when the default branch requires reviews, blocks direct pushes, requires linear history, or its protection is `unknown`: whether work may merge into it, or lands on another branch such as `dev`. Otherwise the default branch is a setting.
+- **The models**, in one bullet, because models cannot be observed in the repository. Propose a model for each kind of work in `templates/workflow/models.md` and each harness, from `references/model-tiers.md`. Then name every model `codex debug models` listed, so the user can pick another.
 - **Each conflict** noted under `docs/conventions/`: which value `docs/workflow/` should hold.
 - **The issue types**, only when the query for them failed: whether the account has `Feature`, `Task` and `Bug`.
 - **The commit style**, when fewer than 80% of at least 10 subjects match: whether `docs/conventions/git.md` should describe the history's style instead.
 - **The file-name style**, when it differs from `templates/conventions/naming.md`: which style the file should state.
 - **Checks taken from a manifest** because CI runs none for the area: whether they count, and for a type-check that writes files, what it writes.
-- **Each config that scans worktrees:** whether to add `.worktrees` to its exclusions. When the config has no exclusion list yet, propose the tool's defaults with `.worktrees` added, because a new list replaces the defaults: for a `tsconfig.json`, `"exclude": ["node_modules", ".worktrees"]`. Name in the same bullet each area whose type-check falls back to that config, because its check then scans every worktree too, and the rest of what that config covers. Leave that edit to the owner; it is outside what this skill writes.
+- **Each config that scans worktrees:** whether to add `.worktrees` to its exclusions. When the config has no exclusion list yet, propose the tool's defaults with `.worktrees` added, because a new list replaces the defaults: for a `tsconfig.json`, `"exclude": ["node_modules", ".worktrees"]`. Name in the same bullet each area whose type-check falls back to that config, because its check then scans every worktree too, and the rest of what that config covers. Leave that edit to the user; it is outside what this skill writes.
 
 ```markdown
 **Settings**
@@ -178,7 +178,7 @@ Done when each slot of the templates in `templates/workflow/` in this skill's fo
 
 **Questions**
 
-- Target branch — `main` requires reviews. May feature branches merge into it, or does work land on `dev`?
+- Target branch — `main` requires reviews. May work merge into it, or does it land on `dev`?
 - Models — Claude Code `opus` for shape and both reviews, `sonnet` for implement; Codex `gpt-6.1-sol`, `high` for shape and both reviews, `gpt-6.1-terra`, `medium` for implement? `codex debug models` lists `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-sol`, `gpt-6-luna`.
 - Checks for `api` — CI runs none. Does `pnpm test` from `apps/api/package.json` count?
 - Root `tsconfig.json` — it would type-check every worktree, and so would `ui`'s `tsc`, which falls back to it and so checks `apps/` too. Will you add `"exclude": ["node_modules", ".worktrees"]`? A new `exclude` replaces the default one, which leaves out `node_modules`.
@@ -196,7 +196,7 @@ Done when each slot of the templates in `templates/workflow/` in this skill's fo
 
 - `P0` — Drops other work
 - `area:web` — Work in apps/web
-- `needs-decision` — Waits on an owner's decision
+- `needs-decision` — Waits on a decision
 
 Added to `AGENTS.md`:
 
@@ -205,17 +205,17 @@ Added to `AGENTS.md`:
 Proceed?
 ```
 
-Done when the owner has answered yes, and has confirmed or corrected every setting and answered every question.
+Done when the user has answered yes, and has confirmed or corrected every setting and answered every question.
 
 ### 4. Write `docs/workflow/`
 
 **Fill each template in `templates/workflow/` into the file of the same name in `docs/workflow/`, and delete its comments as you fill.** A comment that survives marks an unfilled slot.
 
-**On a rerun, change only the values that differ.** Keep every line the owner added.
+**On a rerun, change only the values that differ.** Keep every line the user added.
 
 **Add the line `/.worktrees/` at the end of `.gitignore`, unless `git check-ignore` already reported `.worktrees/` as ignored.** Create `.gitignore` if it is missing.
 
-Done when every file in `docs/workflow/` exists, holds no comment and no `{{...}}` marker, every `TODO` in it is one the owner accepted, and `git check-ignore -q .worktrees/x` succeeds.
+Done when every file in `docs/workflow/` exists, holds no comment and no `{{...}}` marker, every `TODO` in it is one the user accepted, and `git check-ignore -q .worktrees/x` succeeds.
 
 ### 5. Seed `docs/conventions/`
 
@@ -237,11 +237,11 @@ Read these before the work they cover:
 - `docs/workflow/git.md` before creating a branch or a worktree for a work item.
 - `docs/workflow/areas.md` before running checks or opening a pull request.
 - `docs/workflow/tracker.md` before creating, claiming or closing a work item.
-- `docs/workflow/models.md` before spawning a sub-agent.
+- `docs/workflow/models.md` before spawning a subagent.
 - `docs/conventions/git.md` before any commit or pull request.
 - `docs/conventions/naming.md` before naming a new file or folder.
 
-Merge a pull request only after the owner approves that merge.
+Merge a pull request only after the user approves that merge.
 
 <!-- workflow:end -->
 ```
@@ -254,9 +254,9 @@ Done when `AGENTS.md` holds exactly one pair of markers, the block names every f
 
 ### 7. Create the tracker labels
 
-**Create each label the owner approved in the confirm step** with `gh label create "<name>" --description "<description>"`, using the description shown in the confirm step. Leave the colour to `gh`.
+**Create each label the user approved in the confirm step** with `gh label create "<name>" --description "<description>"`, using the description shown in the confirm step. Leave the colour to `gh`.
 
-Done when `gh label list --limit 200` shows every label named in `docs/workflow/tracker.md` and `docs/workflow/areas.md`, or the owner declined it.
+Done when `gh label list --limit 200` shows every label named in `docs/workflow/tracker.md` and `docs/workflow/areas.md`, or the user declined it.
 
 ### 8. Ask about existing labels
 
@@ -281,13 +281,13 @@ These labels were here before the workflow. The workflow does not use them.
 Deleting a label removes it from every issue and pull request that carries it, and cannot be undone. I propose keeping all of them. Which, if any, should I delete?
 ```
 
-**Delete only the labels the owner names in the answer**, each with `gh label delete "<name>" --yes`. Keep every label when the answer names none or is unclear.
+**Delete only the labels the user names in the answer**, each with `gh label delete "<name>" --yes`. Keep every label when the answer names none or is unclear.
 
-Done when the owner has answered, and `gh label list --limit 200` no longer shows each label they named and still shows every other one.
+Done when the user has answered, and `gh label list --limit 200` no longer shows each label they named and still shows every other one.
 
 ### 9. Report
 
-**Report one bullet per path or folder, one for the labels created, and one for the existing labels: written, updated, created, deleted, kept, or skipped with the reason.** Then list every `TODO` that remains with its question, and the owner's next steps: reviewing and committing the diff, and each edit the owner agreed to in the confirm step that this skill does not make. When `docs/PROJECT.md` is missing, the last next step is running `describe-project`.
+**Report one bullet per path or folder, one for the labels created, and one for the existing labels: written, updated, created, deleted, kept, or skipped with the reason.** Then list every `TODO` that remains with its question, and the user's next steps: reviewing and committing the diff, and each edit the user agreed to in the confirm step that this skill does not make. When `docs/PROJECT.md` is missing, the last next step is running `describe-project`.
 
 ```markdown
 **Installed**
@@ -316,12 +316,12 @@ Done when the owner has answered, and `gh label list --limit 200` no longer show
 ## Checklist
 
 - [ ] Every file in `docs/workflow/` has no comment and no `{{...}}` marker.
-- [ ] Every check command was read from the repository and every model confirmed by the owner.
+- [ ] Every check command was read from the repository and every model confirmed by the user.
 - [ ] No file in `docs/conventions/` that existed before was changed.
 - [ ] `AGENTS.md` has one workflow block naming every file in both folders, and `CLAUDE.md` imports `AGENTS.md`.
-- [ ] Every label in `docs/workflow/tracker.md` and `docs/workflow/areas.md` exists in the tracker, or the owner declined it.
+- [ ] Every label in `docs/workflow/tracker.md` and `docs/workflow/areas.md` exists in the tracker, or the user declined it.
 - [ ] `.gitignore` ignores `.worktrees/`.
-- [ ] Every deleted label was named by the owner in the step "Ask about existing labels".
+- [ ] Every deleted label was named by the user in the step "Ask about existing labels".
 - [ ] Nothing is committed.
 
 ## Path conventions
