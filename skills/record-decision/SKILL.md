@@ -15,6 +15,12 @@ A decision that meets the bar is a numbered record in `docs/decisions/`, with a 
 
 **Write only the alternatives, reasons and facts that the user or a source gave, each with its source.** An invented alternative fabricates a debate that never happened, and an invented reason is later read as the team's.
 
+**State every fact the record rests on in the record itself, with who showed it and when:** "The owner reported on 2026-11-28 that agents create and remove worktrees correctly." A committed record never changes, so a link to a file that does change soon points at text that no longer says what the record claims.
+
+**Link only to what stays put under a committed record:** another record by ID (`D-0003`), a use case by ID (`UC-4`), the files and code the Decision binds, as `path` or `[path:symbol]`, and a commit already on the target branch. Check a commit with `git merge-base --is-ancestor <commit> <target>`; a commit only on a work branch disappears when that branch is squash-merged. Cite any other file, research reports and the rest of `docs/` included, as that file at such a commit: `docs/research/0012-decision-records.md` at commit `e68e2f8`.
+
+**Treat a working draft as no source:** `docs/UNDECIDED.md`, an experiment log, a plan, a work item or a chat. Write what it showed and who said it, and leave out the file.
+
 **Leave every change uncommitted.** The user reviews the diff first.
 
 ## Process
@@ -61,7 +67,7 @@ Done when you have the number and the record it supersedes, or none.
 
 **When it supersedes a record, restate in the new record every part of the old decision still in force, and say in Context what changed.** Each topic then has one record that holds, and nobody traces a chain. Set the old record's `status` to Superseded and add `superseded_by: D-NNNN`; the new record names the old one in `supersedes`.
 
-Done when the record exists, its Decision names what it binds, and each section holds content or was removed as empty.
+Done when the record exists, its Decision names what it binds, each section holds content or was removed as empty, and every link is one the guardrails allow.
 
 ### 4. Report
 

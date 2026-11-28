@@ -10,7 +10,7 @@ supersedes: {{D-NNNN}} # delete this line when the record supersedes none
 
 ## Context
 
-<!-- The problem and the forces at play, in two to four sentences. Name the source of each fact: a file, a commit, or the user in this conversation. Link only to code, other records and the docs in `docs/`; state what a plan, a work item or a chat showed instead of linking it. -->
+<!-- The problem and the forces at play, in two to four sentences. State each fact in full, with who showed it and when; the guardrails in SKILL.md list the only links a record may hold. -->
 
 ## Decision
 
