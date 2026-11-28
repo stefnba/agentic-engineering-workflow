@@ -7,7 +7,8 @@ A billing service that turns usage events into monthly invoices, so finance stop
 
 ## Users
 
-<!-- One bullet per kind of user, with what they need from the project. -->
+<!-- One bullet per kind of user, with what they need from the project. Name a kind of user someone could go and find; "everyone" is not a user. Example:
+- Finance staff, who send the monthly invoices and need them right the first time. -->
 
 ## Use cases
 

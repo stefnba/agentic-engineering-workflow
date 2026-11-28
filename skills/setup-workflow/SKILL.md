@@ -287,7 +287,7 @@ Done when the owner has answered, and `gh label list --limit 200` no longer show
 
 ### 9. Report
 
-**Report one bullet per path or folder, one for the labels created, and one for the existing labels: written, updated, created, deleted, kept, or skipped with the reason.** Then list every `TODO` that remains with its question, and the owner's next steps: reviewing and committing the diff, and each edit the owner agreed to in the confirm step that this skill does not make.
+**Report one bullet per path or folder, one for the labels created, and one for the existing labels: written, updated, created, deleted, kept, or skipped with the reason.** Then list every `TODO` that remains with its question, and the owner's next steps: reviewing and committing the diff, and each edit the owner agreed to in the confirm step that this skill does not make. When `docs/PROJECT.md` is missing, the last next step is running `describe-project`.
 
 ```markdown
 **Installed**
@@ -310,6 +310,7 @@ Done when the owner has answered, and `gh label list --limit 200` no longer show
 - Review the diff and commit it. Nothing is committed.
 - Add `"exclude": ["node_modules", ".worktrees"]` to the root `tsconfig.json`, as you agreed. This skill does not edit that file.
 - `docs/conventions/` is yours to edit. A rerun never changes a file in it.
+- Run `describe-project` next, so agents know what this repository is for. `docs/PROJECT.md` is missing.
 ```
 
 ## Checklist
