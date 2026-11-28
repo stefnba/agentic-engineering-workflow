@@ -16,10 +16,10 @@ This is version 2, designed from an empty tree because version 1 grew too comple
 
 ## Docs
 
-The block at the end of this file is what `setup-workflow` writes into a consuming repository, and this repository uses it too. In it, the user is the owner. Change the block only in `skills/setup-workflow/templates/agents-block.md`, then copy its Project docs section here. Its Workflow section arrives when `setup-workflow` runs here. This prints nothing when the copy matches:
+The block at the end of this file is what `setup-workflow` writes into a consuming repository, and this repository uses it too. In it, the user is the owner. Change the block only in `skills/setup-workflow/templates/agents-block.md`, then copy the changed lines here without the template's comments. After any change to either file, run this check; it prints nothing when the block matches the template, comments aside:
 
 ```bash
-diff <(sed -n '/^## Project docs/,/workflow:end/p' skills/setup-workflow/templates/agents-block.md) <(sed -n '/^## Project docs/,/workflow:end/p' AGENTS.md)
+b() { awk '/^<!-- workflow:start -->$/{f=1} f&&/^<!--/&&!/^<!-- workflow:(start|end) -->$/{c=1} f&&!c{print} c&&/-->/{c=0} /^<!-- workflow:end -->$/{f=0}' "$1" | cat -s; }; diff <(b skills/setup-workflow/templates/agents-block.md) <(b AGENTS.md)
 ```
 
 These docs exist only in this repository:
