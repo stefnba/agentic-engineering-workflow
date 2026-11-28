@@ -18,6 +18,8 @@ Agent skills, installed into other repositories, for one engineering loop: shape
 - UC-7: A user gets the spec and the code each reviewed by a subagent that sees only the artifact.
 - UC-8: A user decides what reaches the target branch: nothing merges without their approval of the spec and the code.
 - UC-9: A user keeps the root README short and true: what the repository is, how to run it and where to go next.
+- UC-10: A user chooses which work item an agent works on; an agent never picks one up on its own.
+- UC-11: A user runs the workflow in a monorepo.
 
 ## Constraints
 
@@ -27,6 +29,7 @@ Agent skills, installed into other repositories, for one engineering loop: shape
 
 - No scripts that encode the workflow itself, such as claim, publish or land. Version 1 had such scripts, and 28 of their 30 commits fell within five days. A script is still allowed where it clearly helps.
 - No hooks, for now. Each harness handles hooks differently, and the reference repositories barely use them. Revisit if a guardrail that prose cannot hold needs one.
+- Not a template repository. A template cannot be updated after it is copied.
 - Not enterprise grade. The skills serve one developer or a small team, and practices that only pay off in a large organization stay out.
 
 ## Roadmap
