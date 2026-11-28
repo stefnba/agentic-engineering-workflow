@@ -12,4 +12,4 @@ Conventions for file and folder names in this repository. A skill that creates a
 
 **Name every other file and folder in lowercase kebab-case**, such as `docs/conventions/`.
 
-**Keep the standard files uppercase**: `README.md`, `AGENTS.md`, `CLAUDE.md`, `ARCHITECTURE.md`, `GLOSSARY.md`, `SKILL.md`.
+**Keep the standard files uppercase**: `README.md`, `AGENTS.md`, `CLAUDE.md`, `ARCHITECTURE.md`, `GLOSSARY.md`, `PROJECT.md`, `UNDECIDED.md`, `SKILL.md`.
