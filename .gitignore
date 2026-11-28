@@ -18,7 +18,7 @@ __pycache__/
 .venv/
 venv/
 
-# Node (markdownlint et al. run via npx)
+# Node
 node_modules/
 npm-debug.log*
 

@@ -78,7 +78,3 @@ GitHub is the one outside system. `setup-workflow` reads the repository, its iss
 - Questions to the user: `interview-me` owns the rounds and the summary, and `describe-project` runs it. `[skills/describe-project/SKILL.md:3. Interview the user]`
 - The bar for a decision record: `record-decision` owns it, and `interview-me` only tags candidates. `[skills/interview-me/SKILL.md:4. Hand back the summary]`
 - Templates and references: each skill keeps its own in its folder, and paths to them are relative to that folder. `[skills/setup-workflow/SKILL.md:Path conventions]`
-
-## Invariants
-
-- Prettier never rewrites a file in a skill's `templates/` folder. `[.prettierignore:skills/*/templates/]`

@@ -1,0 +1,28 @@
+# rumdl lints and formats every Markdown file: `uvx rumdl fmt <file>`, or the
+# rumdl VS Code extension on save.
+
+[global]
+# MD013 line length: lines are never wrapped.
+# MD036 emphasis as heading: research reports use bold labels on purpose.
+# MD041 first-line heading: CLAUDE.md and some templates open with an import
+# or a comment.
+disable = ["MD013", "MD036", "MD041"]
+
+[MD024]
+siblings-only = true
+
+[MD025]
+front-matter-title = ""
+
+[MD049]
+style = "underscore"
+
+[MD050]
+style = "asterisk"
+
+[MD060]
+enabled = true
+style = "compact"
+
+[MD076]
+allow-loose-continuation = true
