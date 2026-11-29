@@ -49,3 +49,5 @@ Changing this later: no skill names a tracker, so the skills stay as they are. L
 - Agents must claim, list or close work items in runs that have no network or `gh` login.
 - Specs outgrow issue bodies, and where the spec lives settles on a file on the work branch.
 - Work items must be versioned with the code they describe.
+
+The design to start from when this reopens is `docs/local-files-option.md` at commit `613502f`: `git show 613502f:docs/local-files-option.md`.

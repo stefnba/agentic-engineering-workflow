@@ -163,7 +163,7 @@ feature/123-slug
 
 ## 8. Tracker and setup
 
-- **Open.** Whether local files are supported later. [`local-files-option.md`](local-files-option.md) keeps the first draft's design for that option.
+- **Open.** Whether local files are supported later. D-0001 names the commit that keeps the first draft's design for that option.
 - **Assumed.** A value that can hold only one thing at a time is an issue type or an issue field. Things that can overlap are labels.
 - **Assumed.** Issue types and issue fields are defined on the account, personal or organization, under Settings → Planning. Labels are defined per repository. Field visibility matters only in public repositories. [`research/0001-github-native-issue-tracking.md`](research/0001-github-native-issue-tracking.md) holds the facts about each GitHub feature, researched on 2026-11-27.
 - **Open.** Whether the classification grows. The GitHub draft proposed:
