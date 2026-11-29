@@ -64,7 +64,7 @@ description: Use when tests have race conditions, timing dependencies, or pass/f
 
 **Refinements**: when the verb acts on one artifact, name both (`review-changes`, not `review`) so sibling skills stay distinguishable; a caretaker skill takes the name of the artifact or state it owns (`changelog`) — a verb there would misdescribe a skill that answers as often as it acts.
 
-**Citing a skill in prose**: `/name` only where the text tells the human to invoke it — the form they would type; the bare backticked name everywhere else, including where the agent invokes it. The split carries information: a slash in a skill body marks a hand-back to the human.
+**Citing a skill in prose**: the bare backticked name everywhere, whether the agent invokes the skill or the text tells the human to. The form a human types differs per harness, `/name` in Claude Code and `$name` in Codex, so a skill writes neither. The sentence marks a hand-back to the human: "ask the user to run `setup-workflow`".
 
 ## Structuring multi-domain skills
 
