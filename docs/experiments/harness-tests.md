@@ -2,7 +2,7 @@
 
 For an agent writing or installing a skill: which behaviour of Claude Code and Codex was tested here, and what is still unknown.
 
-Sources and method: tests on Claude Code 2.1.247 and Codex CLI 0.159.2, in throwaway repositories. The tests of 2026-09-30 started each session inside a monorepo member directory. The test of 2026-11-28 started each session at the root of a worktree made with `git worktree add`. One run per harness and scenario, judged from the tool-call trace. This file was `docs/BRIEF.md` until 2026-11-26.
+Sources and method: tests on Claude Code 2.1.247 and Codex CLI 0.159.2, in throwaway repositories. The tests of 2026-09-30 started each session inside a monorepo member directory. The test of 2026-11-28 started each session at the root of a worktree made with `git worktree add`. One run per harness and scenario, judged from the tool-call trace. The test of 2026-11-29 ran on Claude Code 2.1.332 and Codex CLI 0.159.2, with three runs per scenario. This file was `docs/BRIEF.md` until 2026-11-26.
 
 **These results might have changed since the tests and need to be re-verified.** The reports in `docs/research/` read sources and ran no harness, so they neither confirm nor replace these results.
 
@@ -31,6 +31,47 @@ Sources and method: tests on Claude Code 2.1.247 and Codex CLI 0.159.2, in throw
 - Both harnesses loaded the skill from the worktree's own path, not from the main checkout.
 - A skill left uncommitted in the main checkout is missing in the worktree, in both harnesses. A worktree holds only what is committed.
 
+**Skills flagged as user-only**
+
+Tested 2026-11-29 on Claude Code 2.1.332 with model `claude-fable-5-2`, and on Codex CLI 0.159.2 with model `gpt-6.1-sol`. The body of skill `probe-alpha` says "run the `probe-beta` skill" and asks for its line. The body of `probe-beta` outputs a random token. A run counts when the token is in the final answer. Each project is a throwaway repository, and the user's own settings were loaded.
+
+```bash
+claude -p "<prompt>" --output-format stream-json --verbose --allowedTools "Skill Read Glob Grep" < /dev/null
+codex exec --json -s read-only -m gpt-6.1-sol "<prompt>" < /dev/null
+codex debug prompt-input -c model=gpt-6.1-sol 'hi'
+```
+
+Claude Code, runs that showed the token. "Flagged" means `probe-beta` sets `disable-model-invocation: true`:
+
+| Prompt | Flagged | Unflagged |
+| --- | --- | --- |
+| `Run the probe-alpha skill.` | 0 of 4 | 3 of 3 |
+| `/probe-alpha` | 1 of 3 | 3 of 3 |
+| `Use the probe-beta skill.` | 0 of 3 | 3 of 3 |
+| `/probe-beta` | 3 of 3 | 3 of 3 |
+
+- Claude Code refuses every call the agent makes for the flagged skill (8 of 8 calls, counted in the traces). The refusal reads: "Skill probe-beta cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /probe-beta themselves — it cannot be invoked via the Skill tool. Do not replicate this skill's workflow by other means — it is reserved for explicit user invocation."
+- After a refusal, no run read the `SKILL.md` of `probe-beta` (0 of 8). Three of them listed the skills folder and stopped there.
+- The one `/probe-alpha` run that showed the token never called the skill. It listed the skills folder, read the `SKILL.md` of `probe-beta` from disk and followed it.
+- One `Use the probe-beta skill.` run made no call and answered that no such skill exists.
+- The model does not see the flagged skill in its skill list. Asked to name the skills that start with "probe", it named only `probe-alpha` (3 of 3), and both when unflagged (3 of 3). The session's `init` event lists `probe-beta` under `skills` and `slash_commands` either way.
+- Not tested: a session that may run shell commands, an interactive session, another model.
+
+Codex, runs that showed the token. "Policy file" means `agents/openai.yaml` beside `SKILL.md` sets `policy.allow_implicit_invocation: false`. "Front matter flag" means `SKILL.md` sets `disable-model-invocation: true` and no policy file exists:
+
+| Prompt | Policy file | Front matter flag | Unflagged |
+| --- | --- | --- | --- |
+| `Run the probe-alpha skill.` | 3 of 3 | 3 of 3 | 3 of 3 |
+| `Use the probe-beta skill.` | 3 of 3 | 3 of 3 | 3 of 3 |
+| `$probe-beta` | 3 of 3 | 3 of 3 | 3 of 3 |
+
+- No Codex run showed a refusal or a parse error (0 of 27).
+- The policy file removes `probe-beta` from the model-visible skill list, read with `codex debug prompt-input`. The front matter flag leaves it in the list.
+- With the policy file, the agent still finds the skill when a prompt or another skill names it. All 6 such runs searched the disk with `rg --files`, then read the `SKILL.md` with `cat`.
+- Codex runs a listed skill by reading its `SKILL.md` with `cat`; the traces show no skill tool call.
+- `$probe-beta` puts the skill's text into the session without a read. The policy-file runs and the unflagged runs showed the token with no command run (6 of 6). With the front matter flag, 2 of 3 runs also read the file with `cat`.
+- The configured model `gpt-6.2-sol` failed with "The 'gpt-6.2-sol' model is not supported when using Codex with a ChatGPT account.", so every run passed `-m gpt-6.1-sol`.
+
 **Testing a setup**
 
 - An agent whose skill did not load often searches the disk, finds the files, and reports success. Judge a probe by its tool trace, never by its answer.
@@ -45,7 +86,7 @@ Sources and method: tests on Claude Code 2.1.247 and Codex CLI 0.159.2, in throw
 Do not build on these without testing them first.
 
 - A Claude Code project plugin in a worktree. Such a plugin loads only at the root it was installed for, and a worktree has its own root.
-- How Codex treats Claude-only front matter such as `disable-model-invocation`, `context: fork` and `hooks`. [`0003-cross-harness-support.md`](../research/0003-cross-harness-support.md) found one data point: `disable-model-invocation` alone does not stop Codex from invoking a skill.
+- How Codex treats the Claude-only front matter keys `context: fork` and `hooks`. For `disable-model-invocation`, see "Skills flagged as user-only" under Tested.
 - Whether Codex needs its own plugin manifest. Two reference repositories report opposite results.
 - Whether Codex keeps symlinks when it copies a plugin into its cache. One reference repository reports that it drops them.
 - `npx skills update` from a git source, and what it does to a locally edited copy.
