@@ -21,10 +21,10 @@ The loop end to end, as the items below assume it. The issue state is derived, n
 
 | Step | Trigger | Skill | Result | Issue state |
 | --- | --- | --- | --- | --- |
-| Set up | once per repository | `setup` | `docs/workflow/`, `docs/conventions/`, instruction blocks | — |
-| Write the knowledge | once, after setup | `docs-init` | `docs/`, first open questions | — |
+| Set up | once per repository | `setup-workflow` | `docs/workflow/`, `docs/conventions/`, instruction blocks | — |
+| Write the knowledge | once, after setup | `describe-project` | `docs/`, first open questions | — |
 | Capture | any time | the owner, or `triage` | a feature, bug or task issue | Backlog |
-| Choose and shape | the owner picks an item | `interview`, `shape` | spec, slice sub-issues | Claimed |
+| Choose and shape | the owner picks an item | `interview-me`, `shape` | spec, slice sub-issues | Claimed |
 | Review the spec | spec written | `review-spec` | findings; the owner approves the spec | Claimed |
 | Build a slice | per slice, in parallel | `implement` | code, tests, the list of choices the spec did not cover | Claimed |
 | Review the code | per slice, and per work item | `review-code` | findings | In review |
@@ -73,7 +73,7 @@ One skill text serves both harnesses. Five of the seven reference repositories w
 ### Skill conventions
 
 - **Assumed.** The folders have generic names, `docs/` and not a name of this workflow. Every reference tool uses a folder named after itself, such as `.specify/` or `openspec/`, which ties the repository to that tool.
-- **Assumed.** Each skill that needs a file in `docs/workflow/` says what to do when it is missing: tell the user to run `setup`.
+- **Assumed.** Each skill that needs a file in `docs/workflow/` says what to do when it is missing: tell the user to run `setup-workflow`.
 
 ### Knowledge and restraint
 
@@ -186,7 +186,7 @@ feature/123-slug
   - A follow-up for the same use case becomes a slice of the current work item.
   - Only a bug, a risk, or something that needs real effort is recorded.
   - Triage deletes by default, and an untriaged finding expires after a set number of days.
-- **Open.** How `setup` migrates a repository after the workflow changes. No prose-driven setup among the references does. Migration needs a recorded workflow version, and no file in `docs/workflow/` holds one yet.
+- **Open.** How `setup-workflow` migrates a repository after the workflow changes. No prose-driven setup among the references does. Migration needs a recorded workflow version, and no file in `docs/workflow/` holds one yet.
 - **Open.** Updates: how a consuming repository takes in a new version of the workflow.
 - **Open.** Cadence and limits: when triage happens, when an old work item in the backlog expires, and a limit on work items in progress. The first draft capped work in progress at about 5, with an age check in CI.
 
@@ -211,7 +211,7 @@ The skills that exist would keep working, since they say "the work item" and rea
 What support would add:
 
 - `tracker.md` would describe the file operations for create, list, claim and close.
-- `setup` would write `work/` and the `.gitattributes` entries, and the CI check for IDs and bundle limits.
+- `setup-workflow` would write `work/` and the `.gitattributes` entries, and the CI check for IDs and bundle limits.
 - The claim commit and the `status` skill would make bundles visible to other developers.
 
 ### Principles of this option
