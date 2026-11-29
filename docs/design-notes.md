@@ -62,18 +62,14 @@ The loop end to end, as the items below assume it. The issue state is derived, n
 
 ### One skill text for both harnesses
 
-One skill text serves both harnesses. Five of the seven reference repositories work this way, and the rules below are proposals of this document, drawn from practices reported in `research/0003-cross-harness-support.md`.
+D-0006 holds the decided rules: one skill text serves both harnesses.
 
-- **Assumed.** Front matter relies only on `name` and `description`, in strict YAML.
-- **Assumed.** Skill text names the action and never a harness tool. It asks the user in plain chat.
-- **Assumed.** A skill asks for a subagent in prose, as "a fresh context window", and ships no agent definition file.
-- **Assumed.** Everything a skill reads sits inside its own folder, and no path uses a harness variable.
-- **Open.** Whether Codex needs its own plugin manifest, and how it treats unknown front matter keys. The repositories disagree, so only a test run settles it.
+- **Open.** Whether Codex needs its own plugin manifest, and how it treats the front matter keys `context: fork` and `hooks`. The repositories disagree, so only a test run settles it.
 
 ### Skill conventions
 
-- **Assumed.** The folders have generic names, `docs/` and not a name of this workflow. Every reference tool uses a folder named after itself, such as `.specify/` or `openspec/`, which ties the repository to that tool.
-- **Assumed.** Each skill that needs a file in `docs/workflow/` says what to do when it is missing: tell the user to run `setup-workflow`.
+- **Decided.** The folders have generic names, `docs/` and not a name of this workflow. Every reference tool uses a folder named after itself, such as `.specify/` or `openspec/`, which ties the repository to that tool.
+- **Decided.** Each skill that needs a file in `docs/workflow/` says what to do when it is missing: tell the user to run `setup-workflow`.
 
 ### Knowledge and restraint
 
@@ -191,8 +187,8 @@ feature/123-slug
 
 ## 9. Existing knowledge skills
 
-- **Assumed.** Everything in `docs/` is safe to publish: no secrets and no private data. To do when a skill that writes into `docs/` gets its guardrails.
-- **Assumed.** Docs name a use case or a decision by its ID, such as `UC-3` or `D-0007`, not by its path.
+- **Decided.** Everything in `docs/` is safe to publish: no secrets and no private data. To do when a skill that writes into `docs/` gets its guardrails.
+- **Decided.** Docs name a use case or a decision by its ID, such as `UC-3` or `D-0007`, not by its path.
 - **Assumed.** `PROJECT.md` shrinks to about half a page as architecture moves to decision records and use case detail into tests. Users, the one-line use case list and non-goals stay. It may become a README section that keeps the `UC-` IDs.
 
 ## 10. Still to brainstorm

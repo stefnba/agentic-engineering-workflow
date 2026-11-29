@@ -2,7 +2,7 @@
 
 For an agent writing or installing a skill: which behaviour of Claude Code and Codex was tested here, and what is still unknown.
 
-Sources and method: tests on Claude Code 2.1.247 and Codex CLI 0.159.2, in throwaway repositories. The tests of 2026-09-30 started each session inside a monorepo member directory. The test of 2026-11-28 started each session at the root of a worktree made with `git worktree add`. One run per harness and scenario, judged from the tool-call trace. The test of 2026-11-29 ran on Claude Code 2.1.332 and Codex CLI 0.159.2, with three runs per scenario. This file was `docs/BRIEF.md` until 2026-11-26.
+Sources and method: tests on Claude Code 2.1.247 and Codex CLI 0.159.2, in throwaway repositories. The tests of 2026-09-30 started each session inside a monorepo member directory. The test of 2026-11-28 started each session at the root of a worktree made with `git worktree add`. One run per harness and scenario, judged from the tool-call trace. The test of 2026-11-29 ran on Claude Code 2.1.332 and Codex CLI 0.159.2, with three or more runs per scenario. This file was `docs/BRIEF.md` until 2026-11-26.
 
 **These results might have changed since the tests and need to be re-verified.** The reports in `docs/research/` read sources and ran no harness, so they neither confirm nor replace these results.
 
