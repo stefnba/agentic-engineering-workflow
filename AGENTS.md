@@ -19,6 +19,14 @@ This is version 2, designed from an empty tree because version 1 grew too comple
 - **Name the file in `docs/workflow/` that holds a repository fact, never the value (D-0004).** Procedure lives in the skills, and facts live in the repository.
 - **Design without the earlier versions.** Tags `v1-final` and `v2-baseline` hold them; read them only when the owner asks.
 
+## Answers and recommendations
+
+- **Mark each claim a recommendation rests on as checked or assumed.** Checked means you ran it, read it or tested it in this session; name the file or command.
+- **When one command or one file read would settle a claim, check it before you answer.**
+- **When the user challenges a point, check it again before you reply.** Then hold it with the reason, or withdraw it and name what you had not checked.
+- **Order findings by how much they matter, and say which you would act on.** Leave out a point that does not serve what the user is trying to achieve.
+- **Say "fine as it is" when it is.** Propose an addition only for a problem you can name.
+
 ## Docs
 
 The block at the end of this file is what `setup-workflow` writes into a consuming repository, and this repository uses it too. In it, the user is the owner. Change the block only in `skills/setup-workflow/templates/agents-block.md`, then copy the changed lines here without the template's comments. After any change to either file, run this check; it prints nothing when the block matches the template, comments aside:
