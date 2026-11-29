@@ -33,7 +33,7 @@ A decision that meets the bar is a numbered record in `docs/decisions/`, with a 
 
 **Ask the user, in one message, for what neither the user nor a source has given yet:** the alternatives and what sank each, what the decision costs, and what would reopen it. With no alternative, the choice was the default and fails the bar. With no cost, the trade-off has not been found; say in Consequences that none was named.
 
-**When the bar fails, name the test that failed and where the choice belongs instead, and stop:** the doc it shapes, such as `docs/ARCHITECTURE.md`, or a code comment beside the code it explains.
+**When the bar fails, name the test that failed and where the choice belongs instead, and stop:** the doc it shapes, such as `docs/ARCHITECTURE.md`, `docs/GLOSSARY.md` for a choice of name or term, or a code comment beside the code it explains.
 
 **When the user questions a record that passed, answer with the test each part of the bar passes.** Drop it only when the user's answer makes a test fail.
 
