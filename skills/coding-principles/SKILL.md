@@ -15,9 +15,9 @@ Rules for code that does what the work asks and nothing more, reads easily, and 
 
 **When you depart from a rule here, name the rule and the reason in the report.**
 
-**A reviewer names the rule each finding breaks.** A defect, such as wrong behaviour, lost data or a security hole, is a finding with or without a rule. A design or style point that breaks no rule here or in the repository is a suggestion, and says so.
+**A reviewer names the rule each design or style finding breaks.** A defect, such as wrong behaviour, lost data or a security hole, needs no rule; cite one only when it describes how the defect arose. A design or style point that breaks no rule here or in the repository is a suggestion, and says so.
 
-**Hold a finding that asks for more code to these same rules.** A requested guard, abstraction or test for a case that cannot happen breaks them like any other code.
+**Hold a finding that asks for more code to these same rules.** A requested guard, abstraction or test for a case that cannot happen breaks them like any other code. Raise nothing, not even a suggestion, on code a _Not when_ here keeps.
 
 ## Scope
 
@@ -29,11 +29,13 @@ Rules for code that does what the work asks and nothing more, reads easily, and 
 
 **Leave an improvement you noticed in code your change touches as it is, and name it in the report.** A drive-by refactor hides in the diff and gets less review than the change around it. Whether it becomes a work item is the user's call.
 
-**Remove what your own change made unused:** imports, functions, parameters, files.
+**Remove what your own change made unused:** imports, functions, parameters, files. On a request to clean up or remove dead code, remove unused code that was there before, too.
 
-- _Not when:_ you have not proved it unused. Proof is the build or type check passing after removal, with the symbol not exported, not public, and not reached by name through reflection, configuration or a framework. An empty search is not proof. Name it in the report instead.
+- _Not when:_ you have not proved it unused. Proof is the build or type check passing after removal, with the symbol not reachable from outside the repository, such as through a published package's interface, a plugin entry point or a documented command, and not reached by name through reflection, configuration or a framework. An empty search is not proof. Name it in the report instead.
 
 **Treat removing an existing guard, fallback or abstraction as a change of behaviour, even on a request to clean up.** Remove one only when a test covers the behaviour it protects and passes before and after; otherwise name it in the report and leave it. Code that looks needless is sometimes load-bearing.
+
+- _Not when:_ the guard silently continues or returns a default for a state the types or the code's own logic rule out. That is dead code under Errors: remove it, and name in the report what rules the state out.
 
 ## Reuse
 
@@ -47,7 +49,7 @@ Rules for code that does what the work asks and nothing more, reads easily, and 
 
 ## Structure
 
-**Add an abstraction only for a second caller that exists now.** An interface, base class, factory, registry, a config option the work did not ask for, or a parameter every caller passes the same value, is otherwise a guess about the future, and the guess is paid for on every read.
+**Add an abstraction only for a second caller that exists now.** An interface, base class, factory, registry, a config option the work did not ask for, or a parameter every caller passes the same value or leaves at its default, is otherwise a guess about the future, and the guess is paid for on every read.
 
 - _Not when:_ it stands for something outside the process, such as a network service, the file system, the clock or randomness, and a test in this change replaces it in a way the repository's test tools cannot without it.
 
@@ -57,7 +59,7 @@ Rules for code that does what the work asks and nothing more, reads easily, and 
 
 ## Errors
 
-**Let an error the code cannot handle reach a place that can: re-raise it or return it, keeping its cause.** Add context when it helps. An empty catch, a catch that logs and continues, a discarded error value, or a default or empty result returned on failure hides the failure and moves it somewhere harder to find.
+**Let an error the code cannot handle reach a place that can: re-raise it or return it, keeping its cause.** Add context when it helps. An empty catch, a catch that logs and continues, a discarded error value, a default or empty result returned on failure, or input the code cannot represent truncated or rounded to fit hides the failure and moves it somewhere harder to find.
 
 - _Not when:_ the code has a real recovery, such as a retry of an operation that is safe to repeat, an alternative source, or a message the user can act on. Then handle exactly the errors that recovery covers.
 
@@ -79,6 +81,7 @@ Rules for code that does what the work asks and nothing more, reads easily, and 
 
 - _Not when:_ the work changes the behaviour the test asserts. Change the test, and name the change and the reason in the report. When you only believe a test is wrong, ask.
 - _Not when:_ the test failed or was flaky before your change. Leave it, and report it as failing before.
+- _Not when:_ you wrote the test in this change and its expected value is wrong. Derive the value without running the code, such as by hand from the input, and say in the report how you derived it.
 
 **Fix what a linter or type checker flags, rather than silencing it.** An ignore comment, a cast to an untyped value or a raised threshold hides the problem the check found.
 
@@ -88,8 +91,12 @@ Rules for code that does what the work asks and nothing more, reads easily, and 
 
 **Ask when the work leaves open a test's expected result or a user-visible outcome, rather than coding to whatever the tests accept.** Agents game tests far more often when the task leaves correct behaviour open.
 
-- _Not when:_ nobody can answer. Choose the cheapest option to reverse, code to it, and name it in the report as a working assumption.
+- _Not when:_ nobody can answer. Choose the cheapest option to reverse, and code to it.
 
-**Report the work as done only with the checks you ran and their results, failed runs and reruns included.** The checks are those `docs/workflow/areas.md` lists for the area you changed; when none are listed, say so and name what you ran instead.
+**List in the report, as working assumptions, each user-visible outcome the work left open and nobody settled, with what you chose.** Such outcomes include a payload shape, an output layout and the result for empty input.
+
+**Run the listed checks before your first edit**, so the report can tell a failure you caused from one that was already there.
+
+**When you report your own work as done, give the checks you ran and their results, failed runs and reruns included.** The checks are those `docs/workflow/areas.md` lists for the area you changed; when none are listed, say so and name what you ran instead.
 
 **Name as not verified each listed check you did not run and each requirement you did not verify.**
