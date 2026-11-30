@@ -17,7 +17,7 @@ This is version 2, designed from an empty tree because version 1 grew too comple
   - A skill asks for a subagent in prose and ships no agent definition file.
   - The files a skill ships, such as its references and templates, sit inside its own folder, and no path to them uses a harness variable.
 - **Name the file in `docs/workflow/` that holds a repository fact, never the value (D-0004).** Procedure lives in the skills, and facts live in the repository.
-- **Design without the earlier versions.** Tags `v1-final` and `v2-baseline` hold them; read them only when the owner asks.
+- **Design without the earlier versions.** They are every commit up to the tag `v2-baseline`, and `git log` and `git blame` on this branch show them too; read them only when the owner asks.
 
 ## Answers and recommendations
 
