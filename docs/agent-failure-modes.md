@@ -45,3 +45,7 @@ Ways coding agents go wrong in everyday use, independent of any one tool or work
 - **No calibration:** major problems and trivial findings arrive in the same list with the same weight, so you can't tell which matter.
 - **Bias toward adding:** the default is always more features, more safeguards and more complexity, never "this is fine as it is".
 - **No provenance:** an output doesn't say whether a claim was verified (the agent ran it, read it or tested it) or just assumed from context, so you can't tell what you can rely on.
+- **Confident guess:** the agent states a claim from memory or assumption in the same voice as one it checked. Challenged, it admits it never checked.
+- **False "checked":** asked to check again, the agent says it re-read or re-ran something and opened nothing. It answers from the conversation.
+- **Predicted as found:** the agent reports a problem it only predicts as if it had seen it happen.
+- **First idea taken:** the agent recommends the first option that works and weighs no alternative, so you can't tell whether a better one exists.
