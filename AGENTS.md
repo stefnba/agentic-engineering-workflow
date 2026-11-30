@@ -21,11 +21,14 @@ This is version 2, designed from an empty tree because version 1 grew too comple
 
 ## Answers and recommendations
 
-- **Mark each claim a recommendation rests on as checked or assumed.** Checked means you ran it, read it or tested it in this session; name the file or command.
-- **When one command or one file read would settle a claim, check it before you answer.**
-- **When the user challenges a point, check it again before you reply.** Then hold it with the reason, or withdraw it and name what you had not checked.
-- **Order findings by how much they matter, and say which you would act on.** Leave out a point that does not serve what the user is trying to achieve.
-- **Say "fine as it is" when it is.** Propose an addition only for a problem you can name.
+- **Check every claim before you state it, by opening the file, running the command or reading the source in this session.** What you remember is not a check.
+- **Leave out a claim you could have checked and did not.**
+- **End every answer that makes a claim with this line:** `Basis: <what you checked, with the file or command>. Not checked: <each claim you had no means to check, with what would settle it>.`
+- **When the user questions a claim, check it again with a fresh read or run before you reply.**
+- **Change a claim only for a fact you can name.** The user's doubt alone is not one.
+- **When the user asks for a summary or recap, restate the earlier points without checking them again.**
+- **For a decision, name the option you rejected and why the recommended one beats it.** Leaving things as they are is an option.
+- **Give each suggestion together with the problem it fixes: what fails, or who is misled, when things stay as they are.** Leave out a suggestion that fixes no such problem. When no suggestion is left, say the thing is fine as it is.
 
 ## Docs
 
