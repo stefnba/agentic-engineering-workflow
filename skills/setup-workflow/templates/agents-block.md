@@ -32,4 +32,10 @@ Settled means the user confirmed it. Change a settled file only through the skil
 - `docs/ARCHITECTURE.md`: true to the commit it names. Read it to find where something lives, and before changing how the code is structured.
 - `docs/research/`: sourced reports on outside facts, evidence rather than decisions. Read the report on a topic before researching it again.
 
+<!-- Copy the Answers section as it stands. -->
+
+## Answers
+
+- **Follow the first mention of an id in each reply with what it is about, in at most seven words:** `<id> (<what it is about>)`. This holds for every id, such as a decision record, an open question, a work item or a number from your own earlier list. The user does not remember what an id stands for.
+
 <!-- workflow:end -->
