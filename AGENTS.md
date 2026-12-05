@@ -62,14 +62,20 @@ Merge a pull request only after the user approves that merge.
 
 ## Project docs
 
-Settled means the user confirmed it. Change a settled file only through the skill that writes it. When `docs/PROJECT.md` is missing, the project is not described yet: ask the user, and suggest running `describe-project`.
+Settled means the user confirmed it. Change a settled file only through the skill that writes it.
 
-- `docs/PROJECT.md`: settled. Read it before proposing a work item or changing scope.
-- `docs/GLOSSARY.md`: settled. Read it before writing a doc or naming anything, and use its terms in place of the words in their Avoid lists.
-- `docs/decisions/`: an Accepted record is settled, a Proposed one is not. Read the records before changing what one covers.
-- `docs/UNDECIDED.md`: open questions and working assumptions. Read it before building on a choice; build on an open question only after the user decides it.
-- `docs/ARCHITECTURE.md`: true to the commit it names. Read it to find where something lives, and before changing how the code is structured.
-- `docs/research/`: sourced reports on outside facts, evidence rather than decisions. Read the report on a topic before researching it again.
+**Find the docs folder in your area's row of `docs/workflow/areas.md`.** Your area is the innermost row whose path holds the files you work on. Ask the user which area only when the work touches no row's files, or rows with different docs folders. Paths in `areas.md` start at the repository root. The files below sit in that folder.
+
+**Read the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md` and, when it exists, `docs/GLOSSARY.md` beside your row's folder.** When your row's folder is the root `docs/`, that is the same folder.
+
+**When `PROJECT.md` is missing from your row's docs folder, the project is not described yet:** ask the user, and suggest running `describe-project`. Skip this check when that folder is the root `docs/` and another row names a folder of its own.
+
+- `PROJECT.md`: settled. Read it before proposing a work item or changing scope.
+- `GLOSSARY.md`: settled. Read it before writing a doc or naming anything, and use its terms in place of the words in their Avoid lists.
+- `decisions/`: an Accepted record is settled, a Proposed one is not. Read the records before changing what one covers.
+- `UNDECIDED.md`: open questions and working assumptions. Read it before building on a choice; build on an open question only after the user decides it.
+- `ARCHITECTURE.md`: true to the commit it names. Read it to find where something lives, and before changing how the code is structured.
+- `research/`: sourced reports on outside facts, evidence rather than decisions. Read the report on a topic before researching it again.
 
 ## Answers
 
