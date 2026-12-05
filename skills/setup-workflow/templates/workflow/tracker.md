@@ -58,7 +58,7 @@ under the label lines, with the area's label in the rule's place. Example:
 <!-- Remove a label the user declined. When the user wants the labels created later, keep them,
 and put this line under the Classification intro:
 **The labels other than the type are not created on GitHub yet.** Create a work item or a slice with its type
-only, leaving out `--label`, until a rerun of `setup-workflow` creates them. -->
+alone: the issue type and no `--label`, or only the type label when types are labels, until a rerun of `setup-workflow` creates them. -->
 
 **Give every work item one type, one priority and the area label of every area it touches.** Add a flag label only while the flag holds.
 

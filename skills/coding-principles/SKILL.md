@@ -105,4 +105,4 @@ Rules for code that does what the work asks and nothing more, reads easily, and 
 
 **Run the checks of the change's whole Used by chain, not only its own area's.** The chain is the area's own checks plus those of every area in its Used by cell, and of every area in their cells in turn, as `docs/workflow/areas.md` says. An area that imports the changed one can break without any edit of its own.
 
-**When a change adds or removes an import between areas, update the Used by cell in `docs/workflow/areas.md` in the same pull request.** A stale cell leaves out the checks of an area that now depends on the change.
+**When a change adds or removes an import between areas, update the Used by cell in `docs/workflow/areas.md` in the same pull request, and the Setup cell of the importing area when the import needs the other area installed.** A stale Used by cell leaves out the checks of an area that now depends on the change, and a stale Setup cell leaves a fresh worktree unable to build the importing area.

@@ -13,7 +13,7 @@ A decision that meets the bar is a numbered record in the `decisions/` folder of
 - `docs/workflow/` and `docs/conventions/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
 - The docs folder is the one in your area's row of `docs/workflow/areas.md`. Take the area in this order: the area the caller named in its hand-off; else, when every row of that file names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches; else ask the user.
 - Write to that folder's `decisions/` by default. When the folder is not the root `docs/`, write to the root `docs/decisions/` only when the user says the decision binds more than one app, and the record names those apps. A row that names the root writes to the root.
-- Read your area's docs folder and the root set: the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md` when it exists.
+- Read your area's docs folder and the root set: the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md` when it exists. Read them on every run of this skill, also when an earlier turn of the session read them: a compacted session keeps their names, not their content.
 - A record in the root `docs/` keeps a bare ID (`D-0012`). A record in any other docs folder carries the name of the innermost row whose path holds that folder (`D-rca-0003`).
 
 ## Guardrails

@@ -24,7 +24,7 @@ description: Use when the user defines a domain term, says "add this to the glos
 
 ### 1. Compare each term with the glossary
 
-**Read the area's glossary, and the root `docs/GLOSSARY.md` when it exists beside it, and sort each term you were given.** A term in either counts as in the glossary. The area is the one the caller named in its hand-off; else, when every row of `areas.md` names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches; else ask the user.
+**Read the area's glossary, and the root `docs/GLOSSARY.md` when it exists beside it, and sort each term you were given.** A term in either counts as in the glossary. Read both on every run of this skill, also when an earlier turn of the session read them: a compacted session keeps their names, not their entries. The area is the one the caller named in its hand-off; else, when every row of `areas.md` names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches; else ask the user.
 
 **Sort each term as one of these:**
 
