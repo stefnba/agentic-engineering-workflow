@@ -45,7 +45,7 @@ date '+%Y-%m-%d %H:%M | %Y%m%d-%H%M'
 
 The left half of the `date` output goes into the front matter, the right half into the file name. A conversation carries no clock, so a time from memory is a guess.
 
-**Make sure `.handovers/` at that root is ignored.** Run `git check-ignore -q .handovers/x` from the root. When it fails, append the line `/.handovers/` to the file that `git rev-parse --git-path info/exclude` prints; that file is local to the clone, so no tracked file changes.
+**Check whether `.handovers/` at that root is ignored:** run `git check-ignore -q .handovers/x` from the root. Leave every ignore file as it is; the report names a folder that is not ignored.
 
 **Fill `templates/handover.md` from this skill's folder into `.handovers/<YYYYMMDD-HHMM>-<slug>.md` at the root.** The slug is two to four kebab-case words naming the work. When the path exists, add a word to the slug rather than overwrite another session's file.
 
@@ -86,7 +86,7 @@ Done when every section is filled or deleted as empty, and every claim about the
 
 **Search the file for `{{` and `<!--`,** and fill or delete what you find.
 
-Done when the file holds no placeholder or comment, no conclusion outside This session's reading, and `git status --short` lists nothing under `.handovers/`.
+Done when the file holds no placeholder or comment, no conclusion outside This session's reading.
 
 ### 5. Report
 
@@ -95,6 +95,7 @@ Done when the file holds no placeholder or comment, no conclusion outside This s
 - the absolute path of the file
 - two or three lines on what it covers, so the user can tell it caught the right things without opening it
 - each other file in `.handovers/`, so the user can delete the stale ones
+- when `.handovers/` is not ignored: that the file shows as untracked and must stay out of commits, and a request to add `/.handovers/` to `.gitignore`
 - the Decided by the user list, with the question whether it is complete and right; the file is already saved, so a context that runs out here loses nothing
 - the line the user pastes into a new session, for the mode used; a resumed or forked session carries this conversation and loses the fresh view:
 
