@@ -51,7 +51,7 @@ Done when every new or conflicting term has a confirmed entry, or the user dropp
 
 **When the change makes an entry in another app's glossary wrong, propose an edit of that entry too, and write it only after the user confirms it.** This covers a change across several apps, such as a rename in two apps, and a new root entry for a term an app's glossary already defines. For such an app entry, ask whether to delete it, because the root now holds the meaning, or to keep the app's meaning under another word, because a term in either glossary counts. Edit no glossary of an app the change does not touch.
 
-**When the glossary file is missing, start it from `templates/GLOSSARY.md`, and delete its comments.**
+**When a read of the glossary's exact path fails, start it from `templates/GLOSSARY.md`, and delete its comments.**
 
 **Write each entry in this shape, keeping the list in alphabetical order:**
 
@@ -65,7 +65,7 @@ Done when every new or conflicting term has a confirmed entry, or the user dropp
 
 **List the other words for the same thing after "Avoid:", when there are any.** Readers use the term in their place.
 
-**Bold a term that has its own entry in the same glossary.**
+**Before you show an entry, bold every term in it that has its own entry in the same glossary.**
 
 **Edit a conflicting entry in place.** Git keeps its history.
 

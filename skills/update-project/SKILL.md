@@ -13,7 +13,7 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 - `docs/workflow/` and `docs/conventions/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
 - The docs folder is the one in your area's row of `docs/workflow/areas.md`. Take the area in this order: the area the caller named in its hand-off; else, when every row of that file names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches; else ask the user.
 - Write to that folder. A point that binds several apps goes into each app's `PROJECT.md` on the user's word, or is handed back to the caller.
-- Read your area's docs folder and the root set: the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md` when it exists. On every run of this skill, open `PROJECT.md`, `GLOSSARY.md` and `UNDECIDED.md` in both folders when they exist, and read the titles in both `decisions/` folders, also when an earlier turn of the session read them: a list of file names is not a read, and a compacted session keeps only the names.
+- Read your area's docs folder and the root set: the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md` when it exists.
 - A record in the root `docs/` keeps a bare ID (`UC-4`). A record in any other docs folder carries the name of the innermost row whose path holds that folder (`UC-rca-2`).
 
 ## Guardrails
@@ -34,7 +34,9 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 
 ### 1. Sort each point
 
-**Read the area's `PROJECT.md`, and sort each point you were given:**
+**First, open `PROJECT.md`, `GLOSSARY.md` and `UNDECIDED.md` in the area's docs folder and in the root `docs/` when they exist, and the heading of each record in both `decisions/` folders, with a file read in this run.** Read them also when an earlier turn of the session did: a list of file names is not a read, and a compacted session keeps only the names.
+
+**Sort each point you were given:**
 
 - **Work item:** someone could close it. Skip it, and return it as a candidate work item.
 - **Elsewhere:** how the code is built goes to `write-architecture`, a technology the team chose and the reason for a hard-to-reverse choice to `record-decision`, and a term's meaning to `update-glossary`. Skip it, and name where it belongs.
@@ -44,11 +46,11 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 
 **Ask the user to settle each conflict and each new point without a confirmed answer**, one numbered question per point, with the exact line you would write. A caller that ran an interview has already confirmed its points.
 
-Done when every new or conflicting point has a confirmed line, or the user dropped it.
+Done when each of those files was read in this run, and every new or conflicting point has a confirmed line or the user dropped it.
 
 ### 2. Write the lines
 
-**When `PROJECT.md` is missing, fill `templates/PROJECT.md` into it, and delete its comments as you fill.**
+**When a read of the exact path of `PROJECT.md` fails, fill `templates/PROJECT.md` into it, and delete its comments as you fill.**
 
 **Write one use case per thing a user can achieve, with the next free ID after the highest one the file has ever held.** An app's file carries the area name in each ID, such as `UC-rca-2`. A screen, an endpoint or a step is part of a use case, not one of its own. A removed use case leaves the file, so the file alone can hide the highest number, and a reused ID breaks the work items and decision records that cite it. Run this in a POSIX shell, with these placeholders filled:
 

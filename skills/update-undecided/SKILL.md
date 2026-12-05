@@ -15,7 +15,7 @@ description: Use when the user says "note this as an open question", "we are ass
 - `docs/workflow/` and `docs/conventions/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
 - The docs folder is the one in your area's row of `docs/workflow/areas.md`. Take the area in this order: the area the caller named in its hand-off; else, when every row of that file names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches; else ask the user.
 - Write to that folder by default. When it is not the root `docs/`, write to the root `docs/UNDECIDED.md` only when the user says the point binds more than one app, and name those apps in the question or assumption itself, such as "Which logging library do rca and invoicing use?" A row that names the root writes to the root. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
-- Read your area's `UNDECIDED.md` and the root one on every run of this skill, also when an earlier turn of the session read them: a compacted session keeps their names, not their lines. Do not build on a point in either as settled.
+- Do not build on a point in the area's `UNDECIDED.md` or the root one as settled.
 - A line in the root file keeps a bare ID (`Q-3`, `A-1`). A line in any other docs folder carries the name of the innermost row whose path holds that folder (`Q-rca-3`, `A-rca-1`).
 
 ## Guardrails
@@ -34,7 +34,9 @@ description: Use when the user says "note this as an open question", "we are ass
 
 ### 1. Sort each point
 
-**Read the area's `UNDECIDED.md` and the root one, and sort each point you were given:**
+**First, open the area's `UNDECIDED.md` and the root one with a file read in this run, also when an earlier turn of the session read them.** A compacted session keeps their names, not their lines.
+
+**Sort each point you were given:**
 
 - **Decided:** the user settled it. Remove its line when the file has one, and name the skill that writes its home:
 
@@ -56,11 +58,11 @@ description: Use when the user says "note this as an open question", "we are ass
 
 **Ask also when the user worded the point themself, and write nothing before the user confirms the exact line.** The user's wording gives the question, and only the user can say whether its options, what settles it and what it blocks are right or `not given`. A general yes, such as "go ahead as you propose", confirms only the lines you showed, so show each line before you change it.
 
-Done when every new or changed point has a confirmed line, and every decided point has a named home or "none".
+Done when both files were read in this run, every new or changed point has a confirmed line, and every decided point has a named home or "none".
 
 ### 2. Write the lines
 
-**When the file is missing, start it from `templates/UNDECIDED.md`, and delete its comments.**
+**When a read of the file's exact path fails, start it from `templates/UNDECIDED.md`, and delete its comments.**
 
 **Write an open question in this shape, under "Open questions":**
 
