@@ -58,12 +58,14 @@ Done when the decision passes the bar, or the user has the test it fails.
 
 - `<target-branch>`: the target branch that `docs/workflow/git.md` names.
 - `<decisions>`: the `decisions/` folder of the area's docs folder, such as `docs/decisions/` or `apps/rca/docs/decisions/`, a path from the repository root.
+- `<pathspec>`: for the root folder its exact path, `docs/decisions/`; for an app's folder `':(glob)**/decisions/*.md'`, so a record deleted before a moved app folder counts.
+- `<id>`: the series, `D-` for the root folder or `D-rca-` for an app's folder.
 
 ```bash
-( cd "$(git rev-parse --show-toplevel)" && git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log --name-only --format= HEAD <target-branch> -- <decisions>; ls <decisions> 2>/dev/null; } | sed -nE 's#(^|.*/)([0-9]{4})-[^/]*\.md$#\2#p' | sort | tail -1 | awk 'END{printf "%04d\n", $NF+1}' ) || echo STOP
+( cd "$(git rev-parse --show-toplevel)" && git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log --name-only --cc --full-history --format= HEAD <target-branch> -- <decisions>; ls <decisions> 2>/dev/null; git log -p --cc --full-history --format= HEAD <target-branch> -- <pathspec>; } | sed -nE -e 's#^([^ ]*/)?([0-9]{4})-[^/ ]*\.md$#\2#p' -e 's/^[-+ ]*# <id>([0-9]{4}):.*/\1/p' | sort | tail -1 | awk 'END{printf "%04d\n", $NF+1}' ) || echo STOP
 ```
 
-It reads the file names in the history of the branch and of the target branch, plus the folder as it stands, so a record not yet committed counts too.
+It reads the file names in the history of the branch and of the target branch, plus the folder as it stands, so a record not yet committed counts too. It also reads the ID in each record's heading, which carries the area name, so a record deleted before its app folder moved counts. `--cc --full-history` make it read a record that only a merge added or removed. The root folder never moves, so its exact path is enough.
 
 **Take the number only from this command's output, run as written.** A listing of the folder misses deleted records, and a shortened command misses the target branch or the uncommitted records. When the shell refuses the command, ask the user to allow it, and number nothing until it runs.
 
