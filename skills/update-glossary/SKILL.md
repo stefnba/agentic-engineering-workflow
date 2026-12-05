@@ -45,7 +45,7 @@ Done when every new or conflicting term has a confirmed entry, or the user dropp
 
 ### 2. Write the entries
 
-**Write to the area's docs folder by default.** A row that names the root `docs/` writes to the root. When the area's folder is not the root, write to the root glossary only when the user says two or more apps share the term, and name those apps in the entry's definition, such as "Used by rca and invoicing." A term only one app uses stays in that app's glossary.
+**Write to the area's docs folder by default.** A row that names the root `docs/` writes to the root. When the area's folder is not the root, write to the root glossary only when the user says two or more apps share the term, and name those apps in the entry's definition, such as "Used by rca and invoicing." A term only one app uses stays in that app's glossary. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
 
 **Start the root `docs/GLOSSARY.md` only once two apps share a term**, in the independent and mixed layouts. Until then the root has none, and a single-area or one-product repository keeps its one glossary in the root `docs/` as before.
 

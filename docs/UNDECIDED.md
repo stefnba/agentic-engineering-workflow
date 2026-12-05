@@ -33,7 +33,6 @@ Nothing in this file is settled. Ask the owner before building on any of it.
 
 ### Repository layout
 
-- **Q-18: Does the Codex sandbox let a session started in an app folder write to the root `docs/`?** Options: not given. Settles it: the Codex sandbox case in the `opus` tests of `docs/monorepo-plan.md`; the probe did not test it. Blocks: not given.
 - **Q-19: Does starting a session in any folder of the repository rule out a Claude Code project plugin?** Options: not given. Settles it: not given; an earlier test loaded such a plugin only from the repository root. Blocks: the plugin option of Q-2.
 
 ## Working assumptions

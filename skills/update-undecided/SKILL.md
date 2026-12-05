@@ -14,7 +14,7 @@ description: Use when the user says "note this as an open question", "we are ass
 - `templates/` paths are relative to this skill's folder, the folder holding this file.
 - `docs/workflow/` and `docs/conventions/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
 - The docs folder is the one in your area's row of `docs/workflow/areas.md`. Take the area in this order: the area the caller named in its hand-off; else, when every row of that file names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches; else ask the user.
-- Write to that folder by default. When it is not the root `docs/`, write to the root `docs/UNDECIDED.md` only when the user says the point binds more than one app, and name those apps in the question or assumption itself, such as "Which logging library do rca and invoicing use?" A row that names the root writes to the root.
+- Write to that folder by default. When it is not the root `docs/`, write to the root `docs/UNDECIDED.md` only when the user says the point binds more than one app, and name those apps in the question or assumption itself, such as "Which logging library do rca and invoicing use?" A row that names the root writes to the root. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
 - Read your area's `UNDECIDED.md` and the root one on every run of this skill, also when an earlier turn of the session read them: a compacted session keeps their names, not their lines. Do not build on a point in either as settled.
 - A line in the root file keeps a bare ID (`Q-3`, `A-1`). A line in any other docs folder carries the name of the innermost row whose path holds that folder (`Q-rca-3`, `A-rca-1`).
 
@@ -84,7 +84,7 @@ The content of both examples is invented.
 - `<id>`: the series, `Q-` for the root file or `Q-rca-` for an app's file, with `A` in place of `Q` for assumptions. For an app, the area part is required: a pattern that makes it optional also matches the root's bare IDs.
 
 ```bash
-( cd "$(git rev-parse --show-toplevel)" && git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log -p --format= HEAD <target-branch> -- <pathspec>; cat <docs>/UNDECIDED.md 2>/dev/null; } | grep -oE '\*\*<id>[0-9]+:' | grep -oE '[0-9]+:' | tr -d : | sort -n | tail -1 | awk 'END{print $1+1}' ) || echo STOP
+( cd "$(git rev-parse --show-toplevel)" && git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log -p --format= HEAD <target-branch> -- <pathspec>; cat <docs>/UNDECIDED.md 2>/dev/null; } | grep -oE '\*\*<id>[0-9]+:' | grep -oE '[0-9]+:' | tr -d : | sort -n | tail -1 | awk 'END{print $NF+1}' ) || echo STOP
 ```
 
 It reads the history of the branch and of the target branch, plus the file as it stands, so a number added but not committed counts too. Do not use the glob for the root file: it also reads the example IDs in shipped templates.
