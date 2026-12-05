@@ -17,7 +17,7 @@ A billing service that turns usage events into monthly invoices, so finance stop
 
 ## Constraints
 
-<!-- What the project must run on, work with or stay within, each with its reason. Only limits from outside the code, such as a customer, a law, a budget or a platform; a technology the team chose is a decision record. Mark a point the user did not settle "Assumed:", with what changing it would cost. Example:
+<!-- What the project must run on, work with or stay within, each with its reason. Only limits from outside the code, such as a customer, a law, a budget or a platform; a technology the team chose is a decision record. Example:
 - Runs on the customer's existing Postgres 14, because they will not run a second database. -->
 
 ## Non-goals

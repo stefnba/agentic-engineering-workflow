@@ -89,7 +89,7 @@ Done when each confirmed point has exactly one line, and no decided or dropped p
 
 ### 3. Report
 
-**List each point as added, changed, removed or skipped**, with the reason for a skip and, for a decided point, the skill that writes its home.
+**List each point as added, changed, removed or skipped, with its ID**, so a caller can cite it, with the reason for a skip and, for a decided point, the skill that writes its home.
 
 **List separately:** each slot written as `not given`, each candidate work item, and each point or rule that did not fit this skill.
 

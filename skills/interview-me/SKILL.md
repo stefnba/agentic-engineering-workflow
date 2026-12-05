@@ -19,7 +19,7 @@ The user and you share one understanding of the topic, and every point in it is 
 
 **Put every call you make yourself into the round as assumed**, so the user can reject it. A default the user never heard is one they could not reject.
 
-**Ask the user every decision that is hard to reverse, even one that looks minor**: changing it later means migrating data, breaking users or reworking more than one feature. When the user answers such a decision with "you choose" or "not sure", restate its trade-offs once before you mark it assumed.
+**Ask the user every decision that is hard to reverse, even one that looks minor**: changing it later means migrating data, breaking users or reworking more than one feature. When the user answers such a decision with "you choose" or "not sure", restate its trade-offs once; if the user still does not decide, mark it open.
 
 **Include the smaller option in every choice**: leave it out, or keep it as it is. Recommend it when nothing you found argues for more.
 

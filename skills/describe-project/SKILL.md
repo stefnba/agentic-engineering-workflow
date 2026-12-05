@@ -11,7 +11,7 @@ description: Use when the user says "describe the project", "write the project d
 
 **Write no doc yourself.** `update-project`, `write-architecture`, `update-glossary`, `record-decision`, `update-undecided` and `write-repo-readme` write `docs/PROJECT.md`, the architecture, the glossary, the decision records, `docs/UNDECIDED.md` and the root README, and own their formats.
 
-**Hand the writers only points the user decided, the user left assumed, or the code shows.** An open point goes to `update-undecided` and in the report, never in another doc.
+**Hand the writers only points the user decided or the code shows.** An assumed or open point goes to `update-undecided` and in the report, never in another doc.
 
 **Treat a file these skills write that already exists as a draft to confirm.** Edit it only after the user approves the change.
 
@@ -71,9 +71,9 @@ Done when the user confirmed the interview summary.
 
 **Run `update-glossary` with the confirmed terms.**
 
-**Run `record-decision` once per decision from the summary, saying whether the user accepted it, left it assumed or rejected it.**
+**Run `record-decision` once per decision from the summary that the user accepted or rejected, saying which.**
 
-**Run `update-undecided` with each open point from the summary**, with what would settle it and what it blocks.
+**Run `update-undecided` with each assumed or open point from the summary**: an assumed point with its reason and what changing it would cost, an open point with what would settle it and what it blocks.
 
 **Run `write-repo-readme` last, with the files written in this run.** The README names what the repository is and where to go next, so it goes stale when those files change.
 

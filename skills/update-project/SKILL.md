@@ -11,7 +11,7 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 
 **Write only `docs/PROJECT.md`.**
 
-**Write a point only when the user decided it, the user left it assumed, or the code shows a user can already do it.** Mark an assumed point "Assumed:", with what changing it would cost. An open point goes in the report, never in the file.
+**Write a point only when the user decided it or the code shows a user can already do it.** Run `update-undecided` with each point the user left assumed or open, and list it in the report, never in the file. `docs/PROJECT.md` is settled, so a reader takes every line in it as decided.
 
 **Keep out of `docs/PROJECT.md` anything someone could close:** a task, a bug, acceptance criteria, an estimate, an owner, a date, a status, a checkbox or an issue number. Return it as a candidate work item instead. Work lives in the tracker; a file that tracks it goes stale every week and turns into a second backlog.
 
