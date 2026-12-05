@@ -1,6 +1,6 @@
 ---
 name: weigh-options
-description: Use before a reply recommends one of two or more options, when the user asks "what do you recommend", "which is better", "should we do X or Y" or "what are the options", or when a reply leaves the user a choice to make. Also use when the user says a recommendation was overwhelming or hard to compare. Not for the questions of an `interview-me` round, which use that skill's format.
+description: Use before a reply recommends one of two or more options, when the user asks "what do you recommend", "which is better", "should we do X or Y" or "what are the options", or when a reply leaves the user a choice to make. Also use when the user says a recommendation was overwhelming or hard to compare. Not for a small choice where one option is plainly better and nothing breaks either way, or for the questions of an `interview-me` round, which use that skill's format.
 ---
 
 # Weigh options
