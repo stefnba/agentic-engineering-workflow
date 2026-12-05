@@ -1,6 +1,6 @@
 # Architecture
 
-Built from commit `ed8d3ae`.
+Built from commit `88dd0d4`.
 
 A set of agent skills, each one folder of Markdown under `skills/`, that an agent reads and follows inside another repository. The skills that exist set up a repository's workflow facts and write its knowledge docs. No skill shapes, implements, reviews or ships work yet. Each skill writes only its own files, and a skill hands work to another skill by name.
 
@@ -8,8 +8,8 @@ A set of agent skills, each one folder of Markdown under `skills/`, that an agen
 
 ```mermaid
 flowchart LR
-  setup[setup-workflow] -. names as next step .-> describe[describe-project]
-  describe -. names as next step when AGENTS.md has no workflow block .-> setup
+  setup[setup-workflow] -.->|"names as next step"| describe[describe-project]
+  describe -.->|"names as next step when AGENTS.md has no workflow block"| setup
   describe --> arch[write-architecture]
   describe --> interview[interview-me]
   describe --> project[update-project]
@@ -19,7 +19,7 @@ flowchart LR
   describe --> readme
   setup --> facts[(docs/workflow/ and docs/conventions/)]
   setup --> github[(GitHub labels)]
-  arch --> knowledge[(knowledge docs in docs/)]
+  arch --> knowledge[(knowledge docs in each area's docs folder)]
   project --> knowledge
   glossary --> knowledge
   decision --> knowledge
@@ -30,15 +30,15 @@ flowchart LR
 
 | Part | Owns | Backed by | Cite |
 | --- | --- | --- | --- |
-| `setup-workflow` | `docs/workflow/`, missing files in `docs/conventions/`, the workflow block in `AGENTS.md`, the import line in `CLAUDE.md`, and the tracker labels | D-0001 | `[skills/setup-workflow/SKILL.md:Guardrails]` |
+| `setup-workflow` | `docs/workflow/`, missing files in `docs/conventions/`, the workflow block in `AGENTS.md`, the import line in `CLAUDE.md`, the tracker labels, and the layout and area rows, on a rerun too | D-0001 | `[skills/setup-workflow/SKILL.md:Guardrails]`, `[skills/setup-workflow/SKILL.md:3. Confirm with the user]` |
 | `describe-project` | The order in which the knowledge docs get written; it writes no doc itself | no record | `[skills/describe-project/SKILL.md:Guardrails]` |
 | `interview-me` | A summary that marks each point decided, assumed or open; it writes no file | no record | `[skills/interview-me/SKILL.md:Guardrails]` |
-| `update-project` | `docs/PROJECT.md` | no record | `[skills/update-project/SKILL.md:Guardrails]` |
-| `write-architecture` | `docs/ARCHITECTURE.md`, and the candidate decisions and terms it finds in code | no record | `[skills/write-architecture/SKILL.md:Guardrails]` |
-| `update-glossary` | `docs/GLOSSARY.md` | no record | `[skills/update-glossary/SKILL.md:Guardrails]` |
-| `record-decision` | The decision records in `docs/decisions/`, and the bar a decision must pass to get one | no record | `[skills/record-decision/SKILL.md:Guardrails]` |
-| `update-undecided` | `docs/UNDECIDED.md`; the skill is marked experimental | no record | `[skills/update-undecided/SKILL.md:Guardrails]` |
-| `research` | The reports in `docs/research/` | no record | `[skills/research/SKILL.md:Guardrails]` |
+| `update-project` | `PROJECT.md` in the area's docs folder | no record | `[skills/update-project/SKILL.md:Guardrails]` |
+| `write-architecture` | `ARCHITECTURE.md` in the area's docs folder, and the candidate decisions and terms it finds in code | no record | `[skills/write-architecture/SKILL.md:Guardrails]` |
+| `update-glossary` | `GLOSSARY.md` in the area's docs folder, and the root one once two apps share a term | no record | `[skills/update-glossary/SKILL.md:Guardrails]`, `[skills/update-glossary/SKILL.md:2. Write the entries]` |
+| `record-decision` | The decision records in the area's `decisions/` folder, and the bar a decision must pass to get one | no record | `[skills/record-decision/SKILL.md:Guardrails]` |
+| `update-undecided` | `UNDECIDED.md` in the area's docs folder; the skill is marked experimental | no record | `[skills/update-undecided/SKILL.md:Guardrails]` |
+| `research` | The reports in the area's `research/` folder, or the root one on the user's word | no record | `[skills/research/SKILL.md:Guardrails]` |
 | `write-repo-readme` | The root README | no record | `[skills/write-repo-readme/SKILL.md:Guardrails]` |
 | `writing` | The rules for Markdown that steers or explains; it writes no file itself | no record | `[skills/writing/SKILL.md:Writing]` |
 
@@ -52,7 +52,7 @@ The example is the first description of a repository that already has code.
 
 1. `setup-workflow` ends its report by naming `describe-project` as the next step when `docs/PROJECT.md` is missing. `[skills/setup-workflow/SKILL.md:9. Report]`
 2. `describe-project` reads the docs that exist and checks whether the repository has code. `[skills/describe-project/SKILL.md:1. Read what exists]`
-3. Because there is code, it runs `write-architecture`, which writes `docs/ARCHITECTURE.md` and returns candidate decisions and terms. `[skills/describe-project/SKILL.md:2. Gather candidates]`
+3. Because there is code, it runs `write-architecture`, which writes `ARCHITECTURE.md` in the area's docs folder and returns candidate decisions and terms. `[skills/describe-project/SKILL.md:2. Gather candidates]`
 4. It runs `interview-me`, which asks the user in rounds and ends in a summary the user confirms. `[skills/describe-project/SKILL.md:3. Interview the user]`
 5. It hands the confirmed points to `update-project`, `update-glossary` and `record-decision`, the open points to `update-undecided`, and the written files to `write-repo-readme`. `[skills/describe-project/SKILL.md:4. Write the docs]`
 6. A subagent reads only the written files and restates them, and each gap goes back to the skill that writes the file. `[skills/describe-project/SKILL.md:5. Check with a subagent]`
@@ -63,15 +63,15 @@ The only store is the set of files the skills write into the repository they run
 
 | Artifact | Holds | Written by | Read by | Cite |
 | --- | --- | --- | --- | --- |
-| `docs/workflow/git.md`, `areas.md`, `tracker.md`, `models.md` | The facts workflow skills read: branches, areas and checks, tracker, models | `setup-workflow` | `describe-project`, for `tracker.md`; any agent, before the work each covers, through the workflow block | `[skills/setup-workflow/SKILL.md:4. Write docs/workflow/]`, `[skills/setup-workflow/templates/agents-block.md:Workflow]` |
+| `docs/workflow/git.md`, `areas.md`, `tracker.md`, `models.md` | The facts workflow skills read: branches, tracker, models, and in `areas.md` the Layout line, each area's checks, Setup, Used by and docs folder, and the duplicate check | `setup-workflow` | every knowledge-doc skill, for the area's docs folder; `describe-project`, for `tracker.md`; any agent, before the work each covers, through the workflow block | `[skills/setup-workflow/SKILL.md:4. Write docs/workflow/]`, `[skills/setup-workflow/templates/workflow/areas.md:Duplicate check]`, `[skills/setup-workflow/templates/agents-block.md:Workflow]` |
 | `docs/conventions/git.md`, `naming.md` | The repository's own git and naming rules | `setup-workflow`, only when missing | no skill; the workflow block in `AGENTS.md` names them | `[skills/setup-workflow/SKILL.md:5. Seed docs/conventions/]` |
 | The workflow block in `AGENTS.md`, the import line in `CLAUDE.md` | Which file to read before which kind of work, and how settled each project doc is | `setup-workflow` | the harness | `[skills/setup-workflow/SKILL.md:6. Point the instruction files to them]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
-| `docs/PROJECT.md` | What the project is, its users, use cases, constraints and non-goals | `update-project` | `describe-project`, `interview-me`, any agent, through the workflow block in `AGENTS.md` | `[skills/update-project/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
-| `docs/ARCHITECTURE.md` | The current shape of the system, each claim with a cite | `write-architecture` | `interview-me`, any agent, through the workflow block in `AGENTS.md` | `[skills/write-architecture/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
-| `docs/GLOSSARY.md` | One meaning per domain term | `update-glossary` | `interview-me`, `write-architecture`, any agent, through the workflow block in `AGENTS.md` | `[skills/update-glossary/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
-| `docs/decisions/NNNN-slug.md` | One decision that passed the bar, with its status | `record-decision` | `interview-me`, `write-architecture`, any agent, through the workflow block in `AGENTS.md` | `[skills/record-decision/SKILL.md:3. Write the record]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
-| `docs/UNDECIDED.md` | Each open question and each working assumption, and nothing settled | `update-undecided` | `describe-project`, any agent, through the workflow block in `AGENTS.md` | `[skills/update-undecided/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
-| `docs/research/NNNN-slug.md` | The sourced answer to one question about outside facts | `research` | `research`, before a new report; any agent, through the workflow block in `AGENTS.md` | `[skills/research/SKILL.md:1. Look for an existing report]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
+| `PROJECT.md` in the area's docs folder | What the project is, its users, use cases, constraints and non-goals | `update-project` | `describe-project`, `interview-me`, any agent, through the workflow block in `AGENTS.md` | `[skills/update-project/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
+| `ARCHITECTURE.md` in the area's docs folder | The current shape of the system, each claim with a cite | `write-architecture` | `interview-me`, any agent, through the workflow block in `AGENTS.md` | `[skills/write-architecture/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
+| `GLOSSARY.md` in the area's docs folder | One meaning per domain term | `update-glossary` | `interview-me`, `write-architecture`, any agent, through the workflow block in `AGENTS.md` | `[skills/update-glossary/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
+| `decisions/NNNN-slug.md` in the area's docs folder | One decision that passed the bar, with its status | `record-decision` | `interview-me`, `write-architecture`, any agent, through the workflow block in `AGENTS.md` | `[skills/record-decision/SKILL.md:3. Write the record]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
+| `UNDECIDED.md` in the area's docs folder | Each open question and each working assumption, and nothing settled | `update-undecided` | `describe-project`, any agent, through the workflow block in `AGENTS.md` | `[skills/update-undecided/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
+| `research/NNNN-slug.md` in the area's docs folder, or the root `docs/research/` | The sourced answer to one question about outside facts | `research` | `research`, before a new report; any agent, through the workflow block in `AGENTS.md` | `[skills/research/SKILL.md:1. Look for an existing report]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
 | The root README | What the repository is, how to run it and where to go next | `write-repo-readme` | `describe-project` | `[skills/write-repo-readme/SKILL.md:Guardrails]` |
 
 GitHub is the one outside system. `setup-workflow` reads the repository, its issue types and its branch protection through `gh`, and creates the tracker labels. `[skills/setup-workflow/SKILL.md:2. Read the repository]`, `[skills/setup-workflow/SKILL.md:7. Create the tracker labels]`
@@ -80,4 +80,6 @@ GitHub is the one outside system. `setup-workflow` reads the repository, its iss
 
 - Questions to the user: `interview-me` owns the rounds and the summary, and `describe-project` runs it. `[skills/describe-project/SKILL.md:3. Interview the user]`
 - The bar for a decision record: `record-decision` owns it, and `interview-me` only tags candidates. `[skills/interview-me/SKILL.md:4. Hand back the summary]`
+- The area: every skill that reads or writes a knowledge doc takes the area the caller named, else the one docs folder every row names, else the innermost row holding the files, else asks, and reads the root set beside it. It writes to that area's folder, and to the root `docs/` only when the user says the point binds more than one app. `[skills/record-decision/SKILL.md:Path conventions]`, `[skills/research/SKILL.md:1. Look for an existing report]`, `[skills/update-glossary/SKILL.md:1. Compare each term with the glossary]`
+- Record numbers: `record-decision`, `update-undecided` and `update-project` each take the next number after the highest one the folder or file has held, with one command that reads the git history of the branch and the target branch plus the file as it stands, and stops on a shallow clone or a missing target branch. `[skills/record-decision/SKILL.md:2. Number the record]`, `[skills/update-undecided/SKILL.md:2. Write the lines]`, `[skills/update-project/SKILL.md:2. Write the lines]`
 - Templates and references: each skill keeps its own in its folder, and paths to them are relative to that folder. `[skills/setup-workflow/SKILL.md:Path conventions]`

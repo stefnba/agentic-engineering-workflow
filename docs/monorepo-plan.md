@@ -286,7 +286,7 @@ Last:
 
 - [ ] Rerun the probe cases against the real skills in both harnesses
 - [ ] Test on `opus` how the changed skills behave and how much they ask of the agent, with the cases no run covers yet: nested areas, a mixed repository, a work item across two areas, the checks of the Used by chain, two apps wanting one name, an app added later, a layout change on a rerun, a session after compaction, a folder change mid-session, the Codex sandbox, the layout setup proposes from manifests other than `package.json`, `pnpm` Setup in a workspace, the number lookup under GNU tools on Linux and in a Codex session, an ID added only in a merge's conflict resolution, a decision number deleted before its app folder moved, which the lookup on the folder's current path no longer sees, and a root `UNDECIDED.md` that held bare IDs before a monorepo conversion
-- [ ] `docs/ARCHITECTURE.md`: rewrite the rows the changes touch
+- [x] `docs/ARCHITECTURE.md`: rewrite the rows the changes touch
 - [x] `docs/workflow/` and `docs/conventions/git.md` of this repository: bring them in line with the new templates
 - [ ] `docs/how-it-works.md`: write it from how the built skills work, with the layouts, the tables and the walkthrough of this file, and link it from `README.md`
 - [x] Move the tests recorded only here into a file in `docs/experiments/`: the `uv sync` tests, the lookup timing on 2,001 commits, the glob pathspec tests and the merge of two questions in one `UNDECIDED.md`
