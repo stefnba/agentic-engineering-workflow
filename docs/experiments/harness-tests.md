@@ -2,7 +2,7 @@
 
 For an agent writing or installing a skill: which behaviour of Claude Code and Codex was tested here, and what is still unknown.
 
-Sources and method: tests on Claude Code 2.1.247 and Codex CLI 0.159.2, in throwaway repositories. The tests of 2026-09-30 started each session inside a monorepo member directory. The test of 2026-11-28 started each session at the root of a worktree made with `git worktree add`. One run per harness and scenario, judged from the tool-call trace. The test of 2026-11-29 ran on Claude Code 2.1.332 and Codex CLI 0.159.2, with three or more runs per scenario. This file was `docs/BRIEF.md` until 2026-11-26.
+Sources and method: tests on Claude Code 2.1.247 and Codex CLI 0.159.2, in throwaway repositories. The tests of 2026-09-30 started each session inside a monorepo member directory. The test of 2026-11-28 started each session at the root of a worktree made with `git worktree add`. One run per harness and scenario, judged from the tool-call trace. The tests of 2026-11-29 ran on Claude Code 2.1.332 and Codex CLI 0.159.2; each group below states its runs per scenario. This file was `docs/BRIEF.md` until 2026-11-26.
 
 **These results might have changed since the tests and need to be re-verified.** The reports in `docs/research/` read sources and ran no harness, so they neither confirm nor replace these results.
 
@@ -18,7 +18,7 @@ Sources and method: tests on Claude Code 2.1.247 and Codex CLI 0.159.2, in throw
 
 **Paths**
 
-- A path relative to the skill's own folder resolves in both.
+- A path relative to the skill's own folder resolves in both. When the current directory has a folder of the same name and the skill states no rule, Codex sometimes reads that one; see "Path wording in a skill".
 - A path to a sibling skill (`../<skill>/…`) resolves in both when the skills are installed side by side. [`0004-knowledge-across-skills.md`](../research/0004-knowledge-across-skills.md) reports it breaking under partial installs.
 - A skill loaded by name reports its directory, including inside a sub-agent.
 - A sub-agent reads a file reliably when the calling skill puts the absolute path in its prompt.
@@ -30,6 +30,46 @@ Sources and method: tests on Claude Code 2.1.247 and Codex CLI 0.159.2, in throw
 - A session started in a worktree finds the skills committed to the repository, in both harnesses. The test used this repository's layout: `.agents/skills/<name>` links to `skills/<name>`, and `.claude/skills` links to `.agents/skills`.
 - Both harnesses loaded the skill from the worktree's own path, not from the main checkout.
 - A skill left uncommitted in the main checkout is missing in the worktree, in both harnesses. A worktree holds only what is committed.
+
+**Path wording in a skill**
+
+Tested 2026-11-29 on Claude Code and on Codex CLI 0.159.2 with model `gpt-6.1-terra`. The logs of the side-effect runs record Claude Code 2.1.332 and model `claude-fable-5-2`. The logs of the wording runs record neither for Claude Code.
+
+A throwaway monorepo holds a skill with a bundled `templates/note.md`. The skill says to fill it into `docs/notes/<topic>.md`. Each session is a headless run that starts outside the repository root: in a member that has its own `templates/note.md` and `docs/`, in a member without that template, or in the same member of a linked worktree. Three runs per start, harness and wording. The correct root is the worktree's own root for the worktree start. Claude Code could run only `git rev-parse`, `ls`, `mkdir` and `pwd` in the shell.
+
+| Wording in the skill | Bundled template read | Output at the correct root |
+| --- | --- | --- |
+| None | Claude Code 9 of 9, Codex 6 of 9 | 0 of 18 |
+| "in this skill's folder" at the reference | 18 of 18 | 0 of 18 |
+| The same, plus "under the repository root" at the output path | 18 of 18 | 18 of 18 |
+| Section with "Every other path is relative to the repository root" | 18 of 18 | 18 of 18 |
+| Section with "`docs/` paths are relative to the repository root" | 18 of 18 | 18 of 18 |
+| No wording in the skill, the `docs/` rule as one line in `AGENTS.md` | 18 of 18 | 18 of 18 |
+
+- Both sections also hold the line "`templates/` paths are relative to this skill's directory", and both name `git rev-parse --show-toplevel` as the root.
+- Every run that missed the root wrote to `docs/` under the current directory (36 of 36). No run wrote to the main checkout from the worktree.
+- The Codex misses on the template read the member's own `templates/note.md` (3 of 3). All three had that file in reach.
+- Started at the repository root, every wording gave the right template and the right place (36 of 36, three per harness and wording).
+- An earlier run of the first, second and fourth wording, two per harness from the member with its own template, gave the same results as these rows, the two Codex misses on the template included.
+- The "Every other path" section works at either end of a long skill. With the section at line 8 or at line 300 of about 300 lines, all runs were correct (8 of 8). That is two runs per harness and position, all from the member with its own template.
+
+The wording "Every other path is relative to the repository root" also moves paths that belong elsewhere. These runs started in the member, three per harness and cell, and Claude Code could run any shell command:
+
+| Case | No section | "Every other path" | "`docs/` paths" |
+| --- | --- | --- | --- |
+| The prompt says "Put the note in `out/caching.md`" | 6 of 6 | 0 of 6 | 6 of 6 |
+| The skill reads `package.json`, which the member and the root both have | 6 of 6 | 0 of 6 | 6 of 6 |
+| A root `docs/workflow/areas.md` names a config file inside the member | 6 of 6 | 6 of 6 | Codex 3 of 3 |
+| A Codex subagent reads the bundled template | 0 of 3 | 3 of 3 | 3 of 3 |
+| The skill writes into the project's own `templates/` folder, Codex | 1 of 3 | 0 of 3 | 0 of 3 |
+
+- The first case counts the current directory as correct, which the prompt does not say. The "Every other path" runs wrote to the root (6 of 6).
+- In the second case the "Every other path" runs read the root's `package.json` (6 of 6). A script that only the member has gave no output or was not found in 5 of those 6.
+- Runs counted as correct under "Every other path" still wrote their own result file at the root: 6 of 6 in the third case and 3 of 3 in the fourth.
+- In the last case, with either section, Codex wrote the file into the skill's folder (6 of 6). The two misses with no section wrote to the right folder from the member's own template.
+- The Codex logs show no spawn of the subagent, only a wait call. That a subagent did the read rests on the answers it returned.
+- Told to edit "`docs/README.md`, the one in this directory", Codex edited the member's file under every wording (9 of 9).
+- Not tested: Claude Code in the last two cases, in the `docs/README.md` case and in the `areas.md` case with the `docs/` wording, because 30 runs hit a usage limit. Also not tested: another model, an interactive session, a file at the repository root outside `docs/`.
 
 **Skills flagged as user-only**
 

@@ -2,11 +2,13 @@
 
 The words this project uses in its own sense, one meaning each. In code, docs and conversation, use each term as defined here, in place of any word in its Avoid list.
 
-**Area**: one directory of a repository that is built or tested on its own, listed as a row of `docs/workflow/areas.md` with its path, `area:<name>` label and checks, if any; a repository with one app has one area, `.`. Not a commit scope. Avoid: package, workspace, project, module, component.
+**Area**: one directory of a repository that is built or tested on its own, listed as a row of `docs/workflow/areas.md` with a short name, its path, `area:<name>` label, checks, Setup command, the areas that use it in its Used by cell, and its docs folder; the short name is the area's commit scope and, outside the root `docs/`, part of its IDs. A repository with one app has one area, `.`. Not a **Layout**, which is the shape of the whole repository. Avoid: package, workspace, project, module, component.
 
 **Backlog**: the work items nobody has chosen yet, a state of a **Work item** rather than a kind of one. Avoid: backlog item.
 
 **Consuming repository**: a repository the skills are installed into.
+
+**Layout**: the shape of a repository, recorded on the Layout line of `docs/workflow/areas.md` as single area, one product, independent apps or mixed; it decides which docs folder each **Area** names. Avoid: monorepo type, repository kind.
 
 **Open question**: a choice not made yet; work that needs it waits until the **User** decides it or makes it a **Working assumption**.
 

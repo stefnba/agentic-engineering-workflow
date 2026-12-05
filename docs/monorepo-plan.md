@@ -70,7 +70,7 @@ These rules hold for the file:
 - The Setup cell holds the area's install command, or `none` when the area has nothing to install. A fresh worktree has no dependencies, so the command runs after a worktree is made, from the worktree root, once per worktree. `setup-workflow` writes each command so it works from there, such as `uv sync --all-packages` for a uv workspace. Rows with the same command, other than `none`, run it once.
 - The workflow block in the root `AGENTS.md` points to the row. No other `AGENTS.md` gets a block; an `AGENTS.md` inside an area is the user's own.
 
-The Setup rule comes from a test in a uv workspace of two apps. `uv sync` run inside `apps/rca` removed the other app's packages from the shared environment, so a command run from each area's folder breaks the other area's checks. A second test on uv 0.10.0 found the same removal for `--directory apps/rca`, `--project apps/rca` and `--package rca` run from the root; only `uv sync --all-packages` kept both apps' packages. `pnpm` was not tested.
+The Setup rule comes from tests in a uv workspace of two apps, recorded in `docs/experiments/git-and-package-manager-tests.md`. `uv sync` run for one app removed the other app's packages from the shared environment, so a command run from each area's folder breaks the other area's checks.
 
 ## Area names
 
@@ -90,14 +90,11 @@ A name is unique in the repository. Two apps that both hold a `web` folder get n
 
 Every kind of ID follows the same rules: decisions, use cases, questions and assumptions. Each docs folder numbers its own records. The root series keeps bare IDs such as `D-0012`. A record in an app's own folder carries the area name: `apps/rca/docs/decisions/0003-slug.md` is `D-rca-0003`.
 
-A skill takes the next number after the highest the folder or file has ever held, read from git history on the branch and on the local copy of the target branch, plus the file as it stands. A number stays taken after a delete or a move. `skills/update-undecided/SKILL.md` holds the lookup for the root `UNDECIDED.md`: one command that prints one number, and `STOP` when the target branch is missing locally or the clone is shallow. On 2,001 commits, a lookup on the exact path ran in 0.06 seconds, and one with the glob below and the file as it stands in 0.11 seconds.
+A skill takes the next number after the highest the folder or file has ever held, read from git history on the branch and on the local copy of the target branch, plus the file as it stands. A number stays taken after a delete or a move. `skills/update-undecided/SKILL.md` holds the lookup for the root `UNDECIDED.md`: one command that prints one number, and `STOP` when the target branch is missing locally or the clone is shallow. The timing on 2,001 commits and the tests of the form for an app's file are in `docs/experiments/git-and-package-manager-tests.md`. The design rests on these results:
 
-A subagent tested the form for an app's file in throwaway repositories on 2026-12-05:
-
-- **The area part of the pattern is required**, as in `\*\*Q-rca-[0-9]+:`. An optional `(rca-)?` also matches the root's bare `Q-4`.
-- **An app's file is read through the pathspec `':(glob)**/UNDECIDED.md'`**, so history from before a moved app folder counts. `--follow` gave wrong numbers when the move sat only on the target branch, and git refuses it with more than one path or with the glob.
-- **The root file keeps its exact path.** The glob would also read the example IDs in shipped templates, such as `skills/update-undecided/templates/UNDECIDED.md`.
-- **Area names with digits or hyphens work**: `app2`, `rca-web`, and `rca` beside `rca-web` each kept their own series.
+- **The area part of the pattern is required**, as in `\*\*Q-rca-[0-9]+:`.
+- **An app's file is read through the pathspec `':(glob)**/UNDECIDED.md'`**, so history from before a moved app folder counts. `--follow` is not used.
+- **The root file keeps its exact path**, because the glob would also read the example IDs in shipped templates.
 - **Decision records are numbered from file names** with `git log --name-only` on the decisions folder. The result keeps its leading zeros, so the skill pads the next number.
 
 Questions and assumptions keep two series. A question that becomes an assumption takes the next free assumption number and ends in "Was Q-6", because Q-6 and A-6 can both exist.
@@ -114,7 +111,7 @@ Two branches in one folder can still clash, and the later branch renumbers befor
 
 The check is one command in `areas.md`, above the table. It runs before the pull request and again when the user approves the merge, because the clash appears at merge time. It fetches `origin/<target>`, with the target taken from `docs/workflow/git.md`, and compares every ID kind in each docs folder, skipping `research/`. A slice's pull request is compared against both the work branch and the target branch. The check can move into CI once `setup-workflow` writes files under `.github/`, which Q-9 decides for issue forms, a pull request template and `labels.yml`.
 
-A counter file does not help: in a test, two branches raised the counter from 11 to 12, merged cleanly, and left two records numbered 0012. Two more options lost. A date and topic in place of a number drops the short ID that records and skills cite. The work item's number breaks when one work item settles two decisions.
+A counter file does not help: two branches raised it to the same number and merged cleanly (`docs/experiments/git-and-package-manager-tests.md`). Two more options lost. A date and topic in place of a number drops the short ID that records and skills cite. The work item's number breaks when one work item settles two decisions.
 
 ## Walkthrough
 
@@ -126,7 +123,7 @@ This section becomes the monorepo part of `docs/how-it-works.md` at the end. It 
 4. **Describe each app.** `describe-project` writes `PROJECT.md`, `GLOSSARY.md` and `ARCHITECTURE.md` into `apps/rca/docs/`, and asks which app when none is named.
 5. **Record a decision.** "The rca app caches trace queries on disk" lands in `apps/rca/docs/decisions/` as `D-rca-0003`. "All apps use strict typing" binds more than one app, so it lands in the root `docs/decisions/` as `D-0002` and names the apps.
 6. **Track work.** A work item for rca carries `area:rca`, and `gh issue list --label area:rca` shows only that app's work. A work item that touches both apps carries both labels.
-7. **Add an app or change the layout later.** Run `setup-workflow` again. It finds the earlier install and works out the rows again from the folders, manifests and lockfiles. It shows each value that drifted, such as a new app, a stale Used by cell or a removed area, and the user confirms each. The values in the file are the proposal: a value read from a manifest that differs shows beside it, and a column the file lacks is added. Of files, it writes only `docs/workflow/`, and it creates the label of a new area. For a `docs/conventions/git.md` that still holds a hand-written Scope table, it proposes the scope lines and writes them once the user confirms. It lists each knowledge doc now in the wrong folder, and the skill that writes each doc moves it.
+7. **Add an app or change the layout later.** Run `setup-workflow` again. It finds the earlier install and works out the rows again from the folders, manifests and lockfiles. It shows each value that drifted, such as a new app, a stale Used by cell or a removed area, and the user confirms each. The values in the file are the proposal: a value read from a manifest that differs shows beside it, and a column the file lacks is added. Of files, it writes only `docs/workflow/` and the workflow block in the root `AGENTS.md`, and it creates the label of a new area. For a `docs/conventions/git.md` that still holds a hand-written Scope table, it proposes the scope lines and writes them once the user confirms. It lists each knowledge doc now in the wrong folder, and the skill that writes each doc moves it.
 
 The one-product layout differs in steps 4 and 5 only. `describe-project` runs once and writes to the root `docs/`. Every decision lands in the root `docs/decisions/` with a bare ID, whichever area it concerns.
 
@@ -171,7 +168,7 @@ One tracker serves the repository. A work item carries the label of every area i
 - Paths in `areas.md` written from the repository root
 - The Used by cell lists direct users, and a change runs the checks of the chain; `setup-workflow` proposes it from the manifests and asks where no manifest declares the link; a change that adds or removes an import between areas updates the cell in the same pull request
 - Each row gets a Setup cell with the area's install command, proposed from the lockfile and confirmed by the user; it runs from the worktree root, once per worktree
-- A `setup-workflow` rerun updates the layout and the rows, shows each drift for the user to confirm, writes only `docs/workflow/` and the labels, proposes scope lines only for a `docs/conventions/git.md` with a hand-written Scope table and writes them once the user confirms, and lists docs in the wrong folder for the skills that write them. The file's values are the proposal, a differing manifest value shows beside them, and missing columns are added
+- A `setup-workflow` rerun updates the layout and the rows, shows each drift for the user to confirm, writes only `docs/workflow/`, the workflow block and the labels, proposes scope lines only for a `docs/conventions/git.md` with a hand-written Scope table and writes them once the user confirms, and lists docs in the wrong folder for the skills that write them. The file's values are the proposal, a differing manifest value shows beside them, and missing columns are added
 - Scopes read from the rows, a list command per area
 - D-0003 edited by hand once, outside `record-decision`, with the owner's permission of 2026-12-05 noted in the commit; the owner or an agent with that permission makes the edit
 - `docs/how-it-works.md`, a general guide, gets the monorepo section at the end, written from how the built skills work
@@ -219,7 +216,7 @@ One tracker serves the repository. A work item carries the label of every area i
 
 **The review.** A subagent listed every fact in the root-level workflow files and looked for one that differs per app. Its holes became the Used by cell, the Setup cell, the innermost-row rule, unique names, scopes read from the rows and the list command per area. It judged a per-app `docs/workflow/` folder as not needed.
 
-**The hole review.** Three subagents walked the setup and repository lifecycle, the skills, and the IDs and git mechanics through this design. Their holes became the root set every skill reads, the `.` row, the Setup rule, the chain of Used by checks, numbering from git history, the duplicate check at merge approval, and the rerun's update mode. Two tests backed it. Two branches adding a question under different subheadings of one `UNDECIDED.md` merged cleanly, so the duplicate check covers questions too. `uv sync` run in one app of a uv workspace removed the other app's packages.
+**The hole review.** Three subagents walked the setup and repository lifecycle, the skills, and the IDs and git mechanics through this design. Their holes became the root set every skill reads, the `.` row, the Setup rule, the chain of Used by checks, numbering from git history, the duplicate check at merge approval, and the rerun's update mode. Two tests backed it, recorded in `docs/experiments/git-and-package-manager-tests.md`. Two branches adding a question to one `UNDECIDED.md` merged cleanly, so the duplicate check covers questions too. `uv sync` run in one app of a uv workspace removed the other app's packages.
 
 ## Decision records to write
 
@@ -249,48 +246,48 @@ Not a record: the Used by cell, the Setup cell, unique area names, scopes read f
 
 Records and docs of this repository, each through the skill that writes it unless it says otherwise:
 
-- [ ] `docs/UNDECIDED.md`: remove Q-16, and add the Codex sandbox and the project plugin points under "Open" as open questions
+- [x] `docs/UNDECIDED.md`: remove Q-16, and add the Codex sandbox and the project plugin points under "Open" as open questions
 - [ ] `docs/decisions/`: the records under "Decision records to write", once the skills are built
-- [ ] `docs/decisions/0003-knowledge-docs-of-a-consuming-repository.md`: replace the fixed root paths, by hand
-- [ ] `docs/GLOSSARY.md`: the Area entry gains the short name, the docs folder and the Used by cell, and drops "Not a commit scope"; add "layout" if the skills use the word
+- [x] `docs/decisions/0003-knowledge-docs-of-a-consuming-repository.md`: replace the fixed root paths, by hand
+- [x] `docs/GLOSSARY.md`: the Area entry gains the short name, the docs folder and the Used by cell, and drops "Not a commit scope"; add "layout" if the skills use the word
 - [x] `docs/experiments/harness-tests.md`: the probe and the Codex run
 
 The `setup-workflow` skill and its templates:
 
-- [ ] `skills/setup-workflow/SKILL.md`: propose the layout from whether the areas import each other and let the user pick, give an app with areas inside it and each product folder a row of its own, add a `.` row when the repository has more than one row, confirm each area name and say it is hard to change, propose the docs folder, Used by and Setup cells, write Setup commands that run from the worktree root
-- [ ] `skills/setup-workflow/SKILL.md`, rerun: find the earlier install, work out the rows again, show each drift for the user to confirm, put each manifest folder the user declines as an area on the "Not areas" line, write only `docs/workflow/` and the label of a new area, propose scope lines for a `docs/conventions/git.md` with a hand-written Scope table, list docs in the wrong folder for the skills that write them
-- [ ] `skills/setup-workflow/SKILL.md`, description: trigger on a layout change and on drift
-- [ ] The duplicate check command, above the table in `templates/workflow/areas.md`: fetch the target, compare every ID kind, skip `research/`, compare a slice against the work branch and the target branch; run it before the pull request and at merge approval
-- [ ] `templates/workflow/areas.md`: the Layout line with its values, the Used by and Setup columns beside the existing ones, the rules under "How a skill finds the folder", no `none` in the Docs cell, the `.` row, the `root` name of the `.` row, the "Not areas" line
-- [ ] `templates/workflow/git.md`, Worktrees: run the Setup cell from the worktree root after a worktree is made
-- [ ] `templates/workflow/tracker.md`: several area labels, a list command per area, labels marked for one area
-- [ ] `templates/conventions/git.md`: scopes read from the rows of `areas.md`
-- [ ] `templates/agents-block.md`: the path rule and the pointer to the row, in place of fixed paths, keeping the pointer to the root's `decisions/`, `research/`, `UNDECIDED.md` and `GLOSSARY.md`, which every agent reads beside its row's folder; the rule for a missing `PROJECT.md` checks the row's docs folder, and skips it when that folder is the root `docs/` and another row names a folder of its own
-- [ ] `AGENTS.md`: the block copied from the changed template
+- [x] `skills/setup-workflow/SKILL.md`: propose the layout from whether the areas import each other and let the user pick, give an app with areas inside it and each product folder a row of its own, add a `.` row when the repository has more than one row, confirm each area name and say it is hard to change, propose the docs folder, Used by and Setup cells, write Setup commands that run from the worktree root
+- [x] `skills/setup-workflow/SKILL.md`, rerun: find the earlier install, work out the rows again, show each drift for the user to confirm, put each manifest folder the user declines as an area on the "Not areas" line, write only `docs/workflow/` and the label of a new area, propose scope lines for a `docs/conventions/git.md` with a hand-written Scope table, list docs in the wrong folder for the skills that write them
+- [x] `skills/setup-workflow/SKILL.md`, description: trigger on a layout change and on drift
+- [x] The duplicate check command, above the table in `templates/workflow/areas.md`: fetch the target, compare every ID kind, skip `research/`, compare a slice against the work branch and the target branch; run it before the pull request and at merge approval
+- [x] `templates/workflow/areas.md`: the Layout line with its values, the Used by and Setup columns beside the existing ones, the rules under "How a skill finds the folder", no `none` in the Docs cell, the `.` row, the `root` name of the `.` row, the "Not areas" line
+- [x] `templates/workflow/git.md`, Worktrees: run the Setup cell from the worktree root after a worktree is made
+- [x] `templates/workflow/tracker.md`: several area labels, a list command per area, labels marked for one area
+- [x] `templates/conventions/git.md`: scopes read from the rows of `areas.md`
+- [x] `templates/agents-block.md`: the path rule and the pointer to the row, in place of fixed paths, keeping the pointer to the root's `decisions/`, `research/`, `UNDECIDED.md` and `GLOSSARY.md`, which every agent reads beside its row's folder; the rule for a missing `PROJECT.md` checks the row's docs folder, and skips it when that folder is the root `docs/` and another row names a folder of its own
+- [x] `AGENTS.md`: the block copied from the changed template
 
 The stash "path conventions in skills, paused on Q-16", which is earlier work that waited for this design:
 
-- [ ] Apply the stash and rewrite its path rule. It says `docs/` paths start at the repository root, which is wrong for an app's own docs folder; the rule in "How a skill finds the folder" replaces it.
-- [ ] Keep its "Path wording in a skill" group in `docs/experiments/harness-tests.md`; the group "A docs folder named per area" sits further down so both apply.
+- [x] Apply the stash and rewrite its path rule. It says `docs/` paths start at the repository root, which is wrong for an app's own docs folder; the rule in "How a skill finds the folder" replaces it.
+- [x] Keep its "Path wording in a skill" group in `docs/experiments/harness-tests.md`; the group "A docs folder named per area" sits further down so both apply.
 
 The skills that read or write a knowledge doc, with their templates and references. Each reads its row's docs folder plus the root set:
 
-- [ ] `record-decision`: the folder from the row, the root-or-app default, the ID with the area name, the number from git history with the lookup on file names under "IDs", a record as a draft until it is on the target branch, the superseding fields for a moved record, the `supersedes` placeholder
-- [ ] `research`: the folder from the row and the root-or-app default; a report is cited by its path, which never changes
-- [ ] `update-undecided`: check and update it for monorepos. The folder from the row and the root-or-app default; in the lookup, the row's docs folder, the area part of the pattern as required, and the glob pathspec for an app's file, as tested under "IDs". The root lookup from git history is done
-- [ ] `update-project`: the area's docs folder, and use case IDs with the area name, numbered from git history
-- [ ] `update-glossary`: the area's docs folder, and the root `GLOSSARY.md` once two apps share a term
-- [ ] `write-architecture`: the area's docs folder, reading the code under every row whose Docs cell names that folder
-- [ ] `describe-project`: read the area's docs, ask which app when none is named, change the root README through `write-repo-readme` when it adds an app, tag its hand-offs with the area
-- [ ] `interview-me`: read the area's docs, tag its hand-offs with the area
-- [ ] `coding-principles`: the rules that a change runs the checks of its Used by chain, and that a change adding or removing an import between areas updates the Used by cell in the same pull request. The skill states the rules; running the checks waits for the implement, review and ship skills, under "Left out"
+- [x] `record-decision`: the folder from the row, the root-or-app default, the ID with the area name, the number from git history with the lookup on file names under "IDs", a record as a draft until it is on the target branch, the superseding fields for a moved record, the `supersedes` placeholder
+- [x] `research`: the folder from the row and the root-or-app default; a report is cited by its path, which never changes
+- [x] `update-undecided`: check and update it for monorepos. The folder from the row and the root-or-app default; in the lookup, the row's docs folder, the area part of the pattern as required, and the glob pathspec for an app's file, as tested under "IDs". The root lookup from git history is done
+- [x] `update-project`: the area's docs folder, and use case IDs with the area name, numbered from git history
+- [x] `update-glossary`: the area's docs folder, and the root `GLOSSARY.md` once two apps share a term
+- [x] `write-architecture`: the area's docs folder, reading the code under every row whose Docs cell names that folder
+- [x] `describe-project`: read the area's docs, ask which app when none is named, change the root README through `write-repo-readme` when it adds an app, tag its hand-offs with the area
+- [x] `interview-me`: read the area's docs, tag its hand-offs with the area
+- [x] `coding-principles`: the rules that a change runs the checks of its Used by chain, and that a change adding or removing an import between areas updates the Used by cell in the same pull request. The skill states the rules; running the checks waits for the implement, review and ship skills, under "Left out"
 
 Last:
 
 - [ ] Rerun the probe cases against the real skills in both harnesses
-- [ ] Test on `opus` how the changed skills behave and how much they ask of the agent, with the cases no run covers yet: nested areas, a mixed repository, a work item across two areas, the checks of the Used by chain, two apps wanting one name, an app added later, a layout change on a rerun, a session after compaction, a folder change mid-session, the Codex sandbox, the layout setup proposes from manifests other than `package.json`, `pnpm` Setup in a workspace, the number lookup under GNU tools on Linux and in a Codex session, an ID added only in a merge's conflict resolution, and a root `UNDECIDED.md` that held bare IDs before a monorepo conversion
+- [ ] Test on `opus` how the changed skills behave and how much they ask of the agent, with the cases no run covers yet: nested areas, a mixed repository, a work item across two areas, the checks of the Used by chain, two apps wanting one name, an app added later, a layout change on a rerun, a session after compaction, a folder change mid-session, the Codex sandbox, the layout setup proposes from manifests other than `package.json`, `pnpm` Setup in a workspace, the number lookup under GNU tools on Linux and in a Codex session, an ID added only in a merge's conflict resolution, a decision number deleted before its app folder moved, which the lookup on the folder's current path no longer sees, and a root `UNDECIDED.md` that held bare IDs before a monorepo conversion
 - [ ] `docs/ARCHITECTURE.md`: rewrite the rows the changes touch
-- [ ] `docs/workflow/` and `docs/conventions/git.md` of this repository: bring them in line with the new templates
+- [x] `docs/workflow/` and `docs/conventions/git.md` of this repository: bring them in line with the new templates
 - [ ] `docs/how-it-works.md`: write it from how the built skills work, with the layouts, the tables and the walkthrough of this file, and link it from `README.md`
-- [ ] Move the tests recorded only here into a file in `docs/experiments/`: the `uv sync` tests, the lookup timing on 2,001 commits, the glob pathspec tests and the merge of two questions in one `UNDECIDED.md`
+- [x] Move the tests recorded only here into a file in `docs/experiments/`: the `uv sync` tests, the lookup timing on 2,001 commits, the glob pathspec tests and the merge of two questions in one `UNDECIDED.md`
 - [ ] Delete this file

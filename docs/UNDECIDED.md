@@ -33,7 +33,8 @@ Nothing in this file is settled. Ask the owner before building on any of it.
 
 ### Repository layout
 
-- **Q-16: How does the workflow lay out its files in a monorepo?** Options: the design in `docs/monorepo-plan.md`, which marks each of its points as decided, assumed, open, rejected or left out, and replaces the earlier root-only design; no other option given. Settles it: finishing the work list in `docs/monorepo-plan.md`, which removes this question. Blocks: UC-11.
+- **Q-18: Does the Codex sandbox let a session started in an app folder write to the root `docs/`?** Options: not given. Settles it: the Codex sandbox case in the `opus` tests of `docs/monorepo-plan.md`; the probe did not test it. Blocks: not given.
+- **Q-19: Does starting a session in any folder of the repository rule out a Claude Code project plugin?** Options: not given. Settles it: not given; an earlier test loaded such a plugin only from the repository root. Blocks: the plugin option of Q-2.
 
 ## Working assumptions
 
