@@ -26,19 +26,21 @@ Lay out each decision so the user can compare its options at a glance and pick o
 
 **Close with how to answer, one letter per decision**, such as "Reply with a letter per decision, like 1A, 2B." Ask for each decision on its own, never for one yes that settles all of them.
 
-**Put advice that spans the decisions in one short paragraph after the last one**, such as the order in which to apply them.
+**Write nothing between one decision and the next beyond its parts.** Put advice that spans the decisions, such as the order in which to apply them, in one short paragraph after the last one, and leave out links and setup steps.
 
 ## The options
 
 **List two or three options**, and never invent one to fill the table. When there are more, keep the strongest and name the dropped ones in one line under the table.
 
-**List leaving things as they are as an option**, with the failure from `Why it matters:` as its verdict.
+**List leaving things as they are as an option in every table, even when the user named only two options.** It counts toward the three, and its verdict is the failure from `Why it matters:`.
 
-**Describe each losing option the way its best advocate would.** A verdict that praises an option ("Good for…") or hedges ("Depends on…") gives no reason to pick against it.
+**Describe each losing option the way its best advocate would.** Then start each losing verdict with the fact that makes it lose, not with what the option does well: "Avoids X, but…", "Good for…" and "Depends on…" give no reason to pick against it.
 
 **Mark a verdict that rests on a claim you did not check with "(unchecked)".** A table cell has no room to hedge, so a guess there reads as a finding.
 
 **Recommend exactly one option when the choice turns on a fact.** When that fact is one only the user knows, recommend for the likelier case and end with one question asking for the fact.
+
+**Before calling a choice a preference, look in the code for a fact that settles it.** A convention the code already follows is such a fact.
 
 **When the choice turns on the user's preference rather than a fact, give no recommendation.** Say so, leave the pick out of the heading, and ask the question that decides it.
 
