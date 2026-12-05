@@ -54,7 +54,7 @@ description: Use when the user says "note this as an open question", "we are ass
 
 **Ask the user to settle each new or changed point without a confirmed line**, one numbered question per point, with the exact line you would write. A caller that ran an interview has already confirmed its points.
 
-**Ask also when the user worded the point themself, and write nothing before the user confirms the exact line.** The user's wording gives the question, and only the user can say whether its options, what settles it and what it blocks are right or `not given`.
+**Ask also when the user worded the point themself, and write nothing before the user confirms the exact line.** The user's wording gives the question, and only the user can say whether its options, what settles it and what it blocks are right or `not given`. A general yes, such as "go ahead as you propose", confirms only the lines you showed, so show each line before you change it.
 
 Done when every new or changed point has a confirmed line, and every decided point has a named home or "none".
 

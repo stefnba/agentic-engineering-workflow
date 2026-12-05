@@ -20,7 +20,7 @@ A decision that meets the bar is a numbered record in the `decisions/` folder of
 
 **Write only the new record in the `decisions/` folder you chose, and the front matter of the record it supersedes, wherever that sits.** A record counts as a draft until it is on the target branch, so revise it in place on the user's feedback, and renumber it and fix its citations on that branch when the duplicate check finds the number taken. In a record on the target branch, change only its front matter: `status` to Accepted when the user accepts it, or the superseding fields below.
 
-**Mark a record Accepted only when the user accepted, in this conversation, the choice as its Decision section states it.** Agents propose decisions; the user accepts them. A decision found in code, suggested by an agent, or stated more broadly than the user saw is Proposed.
+**Mark a record Accepted only when the user accepted, in this conversation, the choice as its Decision section states it.** Agents propose decisions; the user accepts them. A decision found in code, suggested by an agent, or stated more broadly than the user saw is Proposed. A general yes, such as "go ahead as you propose", accepts only the text you showed.
 
 **Write only the alternatives, reasons and facts that the user or a source gave, each with its source.** An invented alternative fabricates a debate that never happened, and an invented reason is later read as the team's.
 

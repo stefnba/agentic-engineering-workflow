@@ -65,7 +65,7 @@ Done when every new or conflicting term has a confirmed entry, or the user dropp
 
 **List the other words for the same thing after "Avoid:", when there are any.** Readers use the term in their place.
 
-**Bold a term that has its own entry.**
+**Bold a term that has its own entry in the same glossary.**
 
 **Edit a conflicting entry in place.** Git keeps its history.
 
