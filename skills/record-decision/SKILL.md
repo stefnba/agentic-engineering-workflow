@@ -60,15 +60,14 @@ Done when the decision passes the bar, or the user has the test it fails.
 - `<decisions>`: the `decisions/` folder of the area's docs folder, such as `docs/decisions/` or `apps/rca/docs/decisions/`, a path from the repository root.
 
 ```bash
-( cd "$(git rev-parse --show-toplevel)" && git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log --name-only --format= HEAD <target-branch> -- <decisions>; ls <decisions> 2>/dev/null; } | sed -nE 's#(^|.*/)([0-9]{4})-[^/]*\.md$#\2#p' | sort | tail -1 ) || echo STOP
+( cd "$(git rev-parse --show-toplevel)" && git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log --name-only --format= HEAD <target-branch> -- <decisions>; ls <decisions> 2>/dev/null; } | sed -nE 's#(^|.*/)([0-9]{4})-[^/]*\.md$#\2#p' | sort | tail -1 | awk 'END{printf "%04d\n", $1+1}' ) || echo STOP
 ```
 
 It reads the file names in the history of the branch and of the target branch, plus the folder as it stands, so a record not yet committed counts too.
 
 **Take the number only from this command's output, run as written.** A listing of the folder misses deleted records, and a shortened command misses the target branch or the uncommitted records. When the shell refuses the command, ask the user to allow it, and number nothing until it runs.
 
-- **A number, such as `0007`:** add 1 and pad to four digits, keeping the leading zeros: `0008`.
-- **No output:** the folder has held no record; start at `0001`.
+- **A number, such as `0008`:** the new record's number, already one above the highest the folder has held; `0001` when it has held none.
 - **`STOP`:** the target branch is missing locally or the clone is shallow, so the history is incomplete. Number nothing, and tell the user, suggesting `git fetch origin <target-branch>:<target-branch>` or `git fetch --unshallow`.
 
 Two branches can take the same number in one folder. The check for that sits in `docs/workflow/areas.md`; when it finds a clash, the later branch renumbers its draft.

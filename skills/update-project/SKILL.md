@@ -58,15 +58,14 @@ Done when every new or conflicting point has a confirmed line, or the user dropp
 - `<docs>`: the docs folder of the row, such as `docs` or `apps/rca/docs`.
 
 ```bash
-( cd "$(git rev-parse --show-toplevel)" && git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log -p --format= HEAD <target-branch> -- <pathspec>; cat <docs>/PROJECT.md 2>/dev/null; } | grep -oE '<id>[0-9]+:' | grep -oE '[0-9]+:' | tr -d : | sort -n | tail -1 ) || echo STOP
+( cd "$(git rev-parse --show-toplevel)" && git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log -p --format= HEAD <target-branch> -- <pathspec>; cat <docs>/PROJECT.md 2>/dev/null; } | grep -oE '<id>[0-9]+:' | grep -oE '[0-9]+:' | tr -d : | sort -n | tail -1 | awk 'END{print $1+1}' ) || echo STOP
 ```
 
 It reads the history of the branch and of the target branch, plus the file as it stands, so a number added but not committed counts too. Do not use the glob for the root file: it also reads the example IDs in shipped templates.
 
 **Take the number only from this command's output, run as written.** The file alone misses removed lines, and a shortened command misses the target branch or the lines not yet committed. When the shell refuses the command, ask the user to allow it, and number nothing until it runs.
 
-- **A number:** give the new use case that number plus 1.
-- **No output:** the file has held no use case; start at 1.
+- **A number:** the new use case's number, already one above the highest the file has held; 1 when it has held none.
 - **`STOP`:** the target branch is missing locally or the clone is shallow, so the history is incomplete. Number nothing, and tell the user, suggesting `git fetch origin <target-branch>:<target-branch>` or `git fetch --unshallow`.
 
 **Write the roadmap as themes, at most about three each under Now, Next and Later, with no items under a theme.** A theme may name its milestone, so its detail stays in the tracker.
