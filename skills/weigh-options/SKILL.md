@@ -26,11 +26,11 @@ Lay out each decision so the user can compare its options at a glance and pick o
 
 **Name a document or file in plain text instead of linking it.** A link anywhere in the layout pulls the reader away from the comparison.
 
-**Cite no web source as a link or in a sentence of its own.** When a verdict rests on one, name it in plain words in that cell, such as "per the Express docs".
+**Write no URL or Markdown link anywhere in the reply, table cells included.** When a verdict rests on a web source, name the source in words in that cell, such as "per the Express docs".
 
 **Write nothing between one decision and the next beyond its parts.**
 
-**Put advice that spans the decisions, such as the order in which to apply them, in one paragraph of at most two sentences after the last one.** Leave out how to build any option there too.
+**Put advice that spans the decisions in one paragraph of at most two sentences after the last one.** It says only the order of the decisions or how one depends on another, never what to configure, log or redact.
 
 **End with how to answer, one letter per decision**, such as "Reply with a letter per decision, like 1A, 2B." Put any question for a fact or a preference just before this line. Ask for each decision on its own, never for one yes that settles all of them.
 
@@ -48,7 +48,7 @@ Lay out each decision so the user can compare its options at a glance and pick o
 
 **Recommend exactly one option when the choice turns on a fact.** When the fact is about the world only the user can see, such as who calls a service, recommend for the likelier case and ask for the fact.
 
-**When the choice is a matter of taste and every option meets every stated requirement, give no recommendation.** Say so in the `Why it matters:` line, leave the pick out of the heading, keep the options in the order they came, let each verdict name what that option gives up, and ask the question that decides it. Keep the bullets, and let them say what changing the choice later costs.
+**When the choice is a matter of taste and every option meets every stated requirement, give no recommendation.** Say so in the `Why it matters:` line, leave the pick out of the heading, keep the options in the order they came, let each verdict name a concrete cost that option brings in this code, such as a mapping layer, and ask who uses the result, not which option the team prefers. Keep the bullets, and let them say what changing the choice later costs.
 
 ## Example
 
@@ -73,7 +73,7 @@ Both decisions decide whether the server can protect itself from clients that re
 
 | Option | Verdict |
 | --- | --- |
-| A. Status 429 with a Retry-After header | **Recommended:** clients that follow HTTP wait the stated time on their own |
+| A. Status 429 with a Retry-After header | **Recommended:** clients that follow HTTP wait the stated time on their own, per RFC 6585 |
 | B. Status 503 | Tells monitoring the whole server is down, so one noisy client pages on-call |
 | C. Leave the 500 as it is | Clients retry at once and add load |
 
