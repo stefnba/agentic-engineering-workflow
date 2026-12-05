@@ -1,7 +1,7 @@
 ---
-status: {{Accepted | Proposed}}
-date: {{YYYY-MM-DD}} # the day the record was written
-supersedes: {{D-NNNN}} # delete this line when the record supersedes none
+status: "{{Accepted | Proposed}}"
+date: "{{YYYY-MM-DD}}" # the day the record was written
+supersedes: "{{D-NNNN}}" # delete this line when the record supersedes none
 ---
 
 <!-- Fill every section; delete these comments as you fill. Remove a section only when it has nothing to say. -->
