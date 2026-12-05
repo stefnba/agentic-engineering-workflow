@@ -26,9 +26,11 @@ Lay out each decision so the user can compare its options at a glance and pick o
 
 **Name a document or file in plain text instead of linking it.** A link anywhere in the layout pulls the reader away from the comparison.
 
+**Cite no web source as a link or in a sentence of its own.** When a verdict rests on one, name it in plain words in that cell, such as "per the Express docs".
+
 **Write nothing between one decision and the next beyond its parts.**
 
-**Put advice that spans the decisions, such as the order in which to apply them, in one short paragraph after the last one.**
+**Put advice that spans the decisions, such as the order in which to apply them, in one paragraph of at most two sentences after the last one.** Leave out how to build any option there too.
 
 **End with how to answer, one letter per decision**, such as "Reply with a letter per decision, like 1A, 2B." Put any question for a fact or a preference just before this line. Ask for each decision on its own, never for one yes that settles all of them.
 
@@ -46,7 +48,7 @@ Lay out each decision so the user can compare its options at a glance and pick o
 
 **Recommend exactly one option when the choice turns on a fact.** When the fact is about the world only the user can see, such as who calls a service, recommend for the likelier case and ask for the fact.
 
-**When the choice is a matter of taste and every option meets every stated requirement, give no recommendation.** Say so, leave the pick out of the heading, keep the options in the order they came, let each verdict name what that option gives up, and ask the question that decides it.
+**When the choice is a matter of taste and every option meets every stated requirement, give no recommendation.** Say so in the `Why it matters:` line, leave the pick out of the heading, keep the options in the order they came, let each verdict name what that option gives up, and ask the question that decides it. Keep the bullets, and let them say what changing the choice later costs.
 
 ## Example
 
