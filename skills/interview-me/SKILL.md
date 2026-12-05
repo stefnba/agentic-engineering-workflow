@@ -7,11 +7,15 @@ description: Use when the user wants a plan, design, idea or project questioned 
 
 The user and you share one understanding of the topic, and every point in it is marked decided, assumed or open.
 
+## Path conventions
+
+- `docs/workflow/` and `docs/conventions/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+
 ## Guardrails
 
 **Ask the user for decisions and look up facts yourself.** A fact sits in the repository, its history or a tool's output; a decision is a choice between options. Asking the user for a fact you could read wastes their attention.
 
-**Name the source of every fact you state**, such as `docs/PROJECT.md`, Users, or say you could not verify it. A decision that rests on an unverified fact stays open.
+**Name the source of every fact you state**, such as the area's `PROJECT.md`, Users, or say you could not verify it. A decision that rests on an unverified fact stays open.
 
 **Record a point only as the user settled it.** When the user says "you choose" or "not sure", record it as assumed, with what you chose and what changing it later would cost, or as open. A question the user did not answer stays open. Never turn either into decided.
 
@@ -31,9 +35,11 @@ The user and you share one understanding of the topic, and every point in it is 
 
 ### 1. Read the project docs
 
-**Read `docs/PROJECT.md`, `docs/GLOSSARY.md`, `docs/ARCHITECTURE.md` and `docs/decisions/` when they exist.** Use the glossary's terms in your questions. When the user uses a term in a different sense than the glossary, ask about it as a decision.
+**Find the area the topic concerns.** Read `docs/workflow/areas.md`. The area is the one the caller named in its hand-off; else, when every row names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the topic touches; else ask the user which area.
 
-Done when you have read each of these that exists, or found that none does.
+**Read `PROJECT.md`, `GLOSSARY.md`, `ARCHITECTURE.md`, `UNDECIDED.md`, `decisions/` and `research/` in the docs folder in your area's row, and the root set, when they exist.** The root set is the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md`. Check an open question in either `UNDECIDED.md` before asking it again. Use the glossary's terms in your questions. When the user uses a term in a different sense than the glossary, ask about it as a decision.
+
+Done when you have named the area and read each of these that exists, or found that none does.
 
 ### 2. Map the decisions
 
@@ -111,6 +117,8 @@ Done when no decision on the map is askable and every decision has a mark.
 **List the assumed points hardest to reverse first**, so the user checks those before the rest.
 
 **Tag a decided point "record candidate" when it is hard to reverse, affects more than one feature and had a real alternative.** `record-decision` makes the final call; an untagged point needs no record.
+
+**Tag every point in the summary with its area**, such as `rca`, so the skill that records it writes to the right docs folder. A point the user says binds more than one app carries the names of those apps.
 
 **When the user corrects the summary, change it and ask again.** When the correction brings new facts or changes the goal, go back to mapping the decisions.
 

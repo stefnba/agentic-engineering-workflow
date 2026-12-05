@@ -1,12 +1,12 @@
 ---
 status: "{{Accepted | Proposed}}"
 date: "{{YYYY-MM-DD}}" # the day the record was written
-supersedes: "{{D-NNNN}}" # delete this line when the record supersedes none
+supersedes: "{{D-NNNN or D-area-NNNN}}" # delete this line when the record supersedes none
 ---
 
 <!-- Fill every section; delete these comments as you fill. Remove a section only when it has nothing to say. -->
 
-# D-{{NNNN}}: {{TITLE}}
+# D-{{NNNN, or area-NNNN outside the root docs/}}: {{TITLE}}
 
 ## Context
 

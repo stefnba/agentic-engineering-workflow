@@ -1,15 +1,20 @@
 ---
 name: update-glossary
-description: Use when the user defines a domain term, says "add this to the glossary" or "what do we call this", when one word is used in two senses or two words for one thing, or when another skill hands over terms to record. Also use when a term in `docs/GLOSSARY.md` no longer matches how the code or the user uses it.
+description: Use when the user defines a domain term, says "add this to the glossary" or "what do we call this", when one word is used in two senses or two words for one thing, or when another skill hands over terms to record. Also use when a term in a `GLOSSARY.md` no longer matches how the code or the user uses it.
 ---
 
 # Update the glossary
 
-`docs/GLOSSARY.md` gives each domain term one meaning, as the user confirmed it.
+`GLOSSARY.md` in the docs folder in your area's row of `docs/workflow/areas.md` gives each domain term one meaning, as the user confirmed it. Below, "the glossary" is that file and "the area's docs folder" is that folder.
+
+## Path conventions
+
+- `templates/` paths are relative to this skill's folder, the folder holding this file.
+- Paths in `docs/workflow/areas.md` start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
 
 ## Guardrails
 
-**Write only `docs/GLOSSARY.md`.**
+**Write only one `GLOSSARY.md`: the area's, or the root `docs/GLOSSARY.md` where step 2 allows it.**
 
 **Write an entry only as the user confirmed it, Avoid list included.** A name in the code shows that a term exists, not what it means, and readers follow an Avoid list as a rule.
 
@@ -19,7 +24,9 @@ description: Use when the user defines a domain term, says "add this to the glos
 
 ### 1. Compare each term with the glossary
 
-**Read `docs/GLOSSARY.md`, and sort each term you were given:**
+**Read the area's glossary, and the root `docs/GLOSSARY.md` when it exists beside it, and sort each term you were given.** A term in either counts as in the glossary. The area is the one the caller named in its hand-off; else, when every row of `areas.md` names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches; else ask the user.
+
+**Sort each term as one of these:**
 
 - **General:** a general programming concept, such as a timeout or a retry. Skip it, even when the code uses it often.
 - **New:** not in the glossary.
@@ -38,7 +45,11 @@ Done when every new or conflicting term has a confirmed entry, or the user dropp
 
 ### 2. Write the entries
 
-**When `docs/GLOSSARY.md` is missing, start it from `templates/GLOSSARY.md` in this skill's folder, and delete its comments.**
+**Write to the area's docs folder by default.** A row that names the root `docs/` writes to the root. When the area's folder is not the root, write to the root glossary only when the user says two or more apps share the term, and name those apps in the entry's definition, such as "Used by rca and invoicing." A term only one app uses stays in that app's glossary.
+
+**Start the root `docs/GLOSSARY.md` only once two apps share a term**, in the independent and mixed layouts. Until then the root has none, and a single-area or one-product repository keeps its one glossary in the root `docs/` as before.
+
+**When the glossary file is missing, start it from `templates/GLOSSARY.md`, and delete its comments.**
 
 **Write each entry in this shape, keeping the list in alphabetical order:**
 

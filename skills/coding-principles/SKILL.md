@@ -97,6 +97,12 @@ Rules for code that does what the work asks and nothing more, reads easily, and 
 
 **Run the listed checks before your first edit**, so the report can tell a failure you caused from one that was already there.
 
-**When you report your own work as done, give the checks you ran and their results, failed runs and reruns included.** The checks are those `docs/workflow/areas.md` lists for the area you changed; when none are listed, say so and name what you ran instead.
+**When you report your own work as done, give the checks you ran and their results, failed runs and reruns included.** The checks are those `docs/workflow/areas.md` lists for the area you changed and its Used by chain; when none are listed, say so and name what you ran instead.
 
 **Name as not verified each listed check you did not run and each requirement you did not verify.**
+
+## Areas
+
+**Run the checks of the change's whole Used by chain, not only its own area's.** The chain is the area's own checks plus those of every area in its Used by cell, and of every area in their cells in turn, as `docs/workflow/areas.md` says. An area that imports the changed one can break without any edit of its own.
+
+**When a change adds or removes an import between areas, update the Used by cell in `docs/workflow/areas.md` in the same pull request.** A stale cell leaves out the checks of an area that now depends on the change.

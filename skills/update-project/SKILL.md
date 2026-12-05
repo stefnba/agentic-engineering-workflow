@@ -1,21 +1,30 @@
 ---
 name: update-project
-description: Use when the user says "add a use case", "add a non-goal", "that is out of scope", "update the roadmap" or "change who this is for", when another skill hands over a settled problem, user, use case, constraint, non-goal or roadmap change, or when `docs/PROJECT.md` no longer matches what the user says the project is for.
+description: Use when the user says "add a use case", "add a non-goal", "that is out of scope", "update the roadmap" or "change who this is for", when another skill hands over a settled problem, user, use case, constraint, non-goal or roadmap change, or when a `PROJECT.md` no longer matches what the user says the project is for.
 ---
 
 # Update the project description
 
-`docs/PROJECT.md` says what the project is, who it is for, what it must stay within and where it is heading, as the user settled it.
+`PROJECT.md` in the area's docs folder says what the project is, who it is for, what it must stay within and where it is heading, as the user settled it.
+
+## Path conventions
+
+- `templates/` paths are relative to this skill's folder, the folder holding this file.
+- `docs/workflow/` and `docs/conventions/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+- The docs folder is the one in your area's row of `docs/workflow/areas.md`. Take the area in this order: the area the caller named in its hand-off; else, when every row of that file names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches; else ask the user.
+- Write to that folder. A point that binds several apps goes into each app's `PROJECT.md` on the user's word, or is handed back to the caller.
+- Read your area's docs folder and the root set: the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md` when it exists.
+- A record in the root `docs/` keeps a bare ID (`UC-4`). A record in any other docs folder carries the name of the innermost row whose path holds that folder (`UC-rca-2`).
 
 ## Guardrails
 
-**Write only `docs/PROJECT.md`.**
+**Write only `PROJECT.md` in the area's docs folder.**
 
-**Write a point only when the user decided it or the code shows a user can already do it.** Run `update-undecided` with each point the user left assumed or open, and list it in the report, never in the file. `docs/PROJECT.md` is settled, so a reader takes every line in it as decided.
+**Write a point only when the user decided it or the code shows a user can already do it.** Run `update-undecided` with each point the user left assumed or open, and list it in the report, never in the file. `PROJECT.md` is settled, so a reader takes every line in it as decided.
 
-**Keep out of `docs/PROJECT.md` anything someone could close:** a task, a bug, acceptance criteria, an estimate, an owner, a date, a status, a checkbox or an issue number. Return it as a candidate work item instead. Work lives in the tracker; a file that tracks it goes stale every week and turns into a second backlog.
+**Keep out of `PROJECT.md` anything someone could close:** a task, a bug, acceptance criteria, an estimate, an owner, a date, a status, a checkbox or an issue number. Return it as a candidate work item instead. Work lives in the tracker; a file that tracks it goes stale every week and turns into a second backlog.
 
-**Keep out of `docs/PROJECT.md` how the system is built:** its parts, stack, libraries, stores, endpoints and data flow. A line that a code change could make false belongs in `docs/ARCHITECTURE.md`, which `write-architecture` keeps true to the code.
+**Keep out of `PROJECT.md` how the system is built:** its parts, stack, libraries, stores, endpoints and data flow. A line that a code change could make false belongs in `docs/ARCHITECTURE.md`, which `write-architecture` keeps true to the code.
 
 **Write a constraint only when it comes from outside the code**, such as a customer, a law, a budget or a platform the project must run on. A technology the team chose is a candidate decision for `record-decision`, not a constraint.
 
@@ -25,7 +34,7 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 
 ### 1. Sort each point
 
-**Read `docs/PROJECT.md`, and sort each point you were given:**
+**Read the area's `PROJECT.md`, and sort each point you were given:**
 
 - **Work item:** someone could close it. Skip it, and return it as a candidate work item.
 - **Elsewhere:** how the code is built goes to `write-architecture`, a technology the team chose and the reason for a hard-to-reverse choice to `record-decision`, and a term's meaning to `update-glossary`. Skip it, and name where it belongs.
@@ -39,9 +48,24 @@ Done when every new or conflicting point has a confirmed line, or the user dropp
 
 ### 2. Write the lines
 
-**When `docs/PROJECT.md` is missing, fill `templates/PROJECT.md` from this skill's folder into it, and delete its comments as you fill.**
+**When `PROJECT.md` is missing, fill `templates/PROJECT.md` into it, and delete its comments as you fill.**
 
-**Write one use case per thing a user can achieve, with the next free ID after the highest one, such as `UC-4`.** A screen, an endpoint or a step is part of a use case, not one of its own. Never reuse a removed ID, because work items and decision records cite it.
+**Write one use case per thing a user can achieve, with the next free ID after the highest one the file has ever held.** An app's file carries the area name in each ID, such as `UC-rca-2`. A screen, an endpoint or a step is part of a use case, not one of its own. A removed use case leaves the file, so the file alone can hide the highest number, and a reused ID breaks the work items and decision records that cite it. Run this in a POSIX shell, with these placeholders filled:
+
+- `<target-branch>`: the target branch that `docs/workflow/git.md` names.
+- `<pathspec>`: for the root file its exact path, `docs/PROJECT.md`; for an app's file `':(glob)**/PROJECT.md'`, so history from before a moved app folder counts.
+- `<id>`: the series, `UC-` for the root file or `UC-rca-` for an app's file. For an app, the area part is required: a pattern that makes it optional also matches the root's bare IDs.
+- `<docs>`: the docs folder of the row, such as `docs` or `apps/rca/docs`.
+
+```bash
+( cd "$(git rev-parse --show-toplevel)" && git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log -p --format= HEAD <target-branch> -- <pathspec>; cat <docs>/PROJECT.md 2>/dev/null; } | grep -oE '<id>[0-9]+:' | grep -oE '[0-9]+:' | tr -d : | sort -n | tail -1 ) || echo STOP
+```
+
+It reads the history of the branch and of the target branch, plus the file as it stands, so a number added but not committed counts too. Do not use the glob for the root file: it also reads the example IDs in shipped templates.
+
+- **A number:** give the new use case that number plus 1.
+- **No output:** the file has held no use case; start at 1.
+- **`STOP`:** the target branch is missing locally or the clone is shallow, so the history is incomplete. Number nothing, and tell the user, suggesting `git fetch origin <target-branch>:<target-branch>` or `git fetch --unshallow`.
 
 **Write the roadmap as themes, at most about three each under Now, Next and Later, with no items under a theme.** A theme may name its milestone, so its detail stays in the tracker.
 

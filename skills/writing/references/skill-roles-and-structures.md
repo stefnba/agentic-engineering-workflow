@@ -21,6 +21,12 @@ Use this body shape:
 
 <One-sentence statement of the outcome.>
 
+## Path conventions
+
+<!-- Use only when applicable; `skill-mechanics.md`, Path conventions, has the bullets -->
+
+- <One bullet per kind of path the skill uses.>
+
 ## Guardrails
 
 <!-- Use only when applicable -->

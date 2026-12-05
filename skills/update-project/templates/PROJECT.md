@@ -12,7 +12,7 @@ A billing service that turns usage events into monthly invoices, so finance stop
 
 ## Use cases
 
-<!-- One line per thing a user can achieve, with its ID. IDs never change or get reused. Example:
+<!-- One line per thing a user can achieve, with its ID. IDs never change or get reused. In an app's folder the ID carries the area name, such as UC-rca-1. Example:
 - UC-1: A customer sees this month's charges before the invoice is sent. -->
 
 ## Constraints

@@ -1,17 +1,26 @@
 ---
 name: update-undecided
-description: Use when the user says "note this as an open question", "we are assuming this for now", "that is not decided yet" or "park this", when another skill hands over points the user left assumed or open, or when a question or assumption in `docs/UNDECIDED.md` has been decided or dropped. Also use when work is about to build on a choice nobody made.
+description: Use when the user says "note this as an open question", "we are assuming this for now", "that is not decided yet" or "park this", when another skill hands over points the user left assumed or open, or when a question or assumption in an `UNDECIDED.md` has been decided or dropped. Also use when work is about to build on a choice nobody made.
 ---
 
 # Update the undecided list
 
-`docs/UNDECIDED.md` holds each open question and each working assumption once, and nothing that is settled.
+`UNDECIDED.md` in the area's docs folder holds each open question and each working assumption once, and nothing that is settled.
 
 **Experimental: the format and the rules of this skill are new.** Add to your report each point that fitted no slot and each rule you could not follow as written, so the owner can change the skill.
 
+## Path conventions
+
+- `templates/` paths are relative to this skill's folder, the folder holding this file.
+- `docs/workflow/` and `docs/conventions/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+- The docs folder is the one in your area's row of `docs/workflow/areas.md`. Take the area in this order: the area the caller named in its hand-off; else, when every row of that file names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches; else ask the user.
+- Write to that folder by default. When it is not the root `docs/`, write to the root `docs/UNDECIDED.md` only when the user says the point binds more than one app, and name those apps in the line. A row that names the root writes to the root.
+- Read your area's `UNDECIDED.md` and the root one. Do not build on a point in either as settled.
+- A line in the root file keeps a bare ID (`Q-3`, `A-1`). A line in any other docs folder carries the name of the innermost row whose path holds that folder (`Q-rca-3`, `A-rca-1`).
+
 ## Guardrails
 
-**Write only `docs/UNDECIDED.md`.**
+**Write only `UNDECIDED.md` in the area's docs folder, or in the root `docs/`.**
 
 **Write a point only as open or as assumed.** A point the user decided belongs in the file another skill writes, and a reader takes everything in this file as unsettled.
 
@@ -25,7 +34,7 @@ description: Use when the user says "note this as an open question", "we are ass
 
 ### 1. Sort each point
 
-**Read `docs/UNDECIDED.md`, and sort each point you were given:**
+**Read the area's `UNDECIDED.md` and the root one, and sort each point you were given:**
 
 - **Decided:** the user settled it. Remove its line when the file has one, and name the skill that writes its home:
 
@@ -49,7 +58,7 @@ Done when every new or changed point has a confirmed line, and every decided poi
 
 ### 2. Write the lines
 
-**When `docs/UNDECIDED.md` is missing, start it from `templates/UNDECIDED.md` in this skill's folder, and delete its comments.**
+**When the file is missing, start it from `templates/UNDECIDED.md`, and delete its comments.**
 
 **Write an open question in this shape, under "Open questions":**
 
@@ -65,19 +74,24 @@ Done when every new or changed point has a confirmed line, and every decided poi
 
 The content of both examples is invented.
 
-**Give each line the next number of its kind, after the highest one the file has ever held.** Questions (`Q-n`) and assumptions (`A-n`) are two series. A decided or dropped point leaves the file, so the file alone can hide the highest number, and a reused number breaks the code and work items that cite it. Run this in a POSIX shell, with the target branch that `docs/workflow/git.md` names in place of `<target-branch>`, and with `A` in place of `Q` for assumptions:
+**Give each line the next number of its kind, after the highest one the file has ever held.** Questions (`Q-n`) and assumptions (`A-n`) are two series. An app's file carries the area name in each ID, such as `Q-rca-3`. A decided or dropped point leaves the file, so the file alone can hide the highest number, and a reused number breaks the code and work items that cite it. Run this in a POSIX shell, with these placeholders filled:
+
+- `<target-branch>`: the target branch that `docs/workflow/git.md` names.
+- `<docs>`: the docs folder of the row, such as `docs` or `apps/rca/docs`.
+- `<pathspec>`: for the root file its exact path, `docs/UNDECIDED.md`; for an app's file `':(glob)**/UNDECIDED.md'`, so history from before a moved app folder counts.
+- `<id>`: the series, `Q-` for the root file or `Q-rca-` for an app's file, with `A` in place of `Q` for assumptions. For an app, the area part is required: a pattern that makes it optional also matches the root's bare IDs.
 
 ```bash
-git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log -p --format= HEAD <target-branch> -- docs/UNDECIDED.md; cat docs/UNDECIDED.md 2>/dev/null; } | grep -oE '\*\*Q-[0-9]+:' | grep -oE '[0-9]+:' | tr -d : | sort -n | tail -1 || echo STOP
+( cd "$(git rev-parse --show-toplevel)" && git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log -p --format= HEAD <target-branch> -- <pathspec>; cat <docs>/UNDECIDED.md 2>/dev/null; } | grep -oE '\*\*<id>[0-9]+:' | grep -oE '[0-9]+:' | tr -d : | sort -n | tail -1 ) || echo STOP
 ```
 
-It reads the history of the branch and of the target branch, plus the file as it stands, so a number added but not committed counts too.
+It reads the history of the branch and of the target branch, plus the file as it stands, so a number added but not committed counts too. Do not use the glob for the root file: it also reads the example IDs in shipped templates.
 
 - **A number:** give the new line that number plus 1.
 - **No output:** the file has held no ID of that kind; start at 1.
 - **`STOP`:** the target branch is missing locally or the clone is shallow, so the history is incomplete. Number nothing, and tell the user, suggesting `git fetch origin <target-branch>:<target-branch>` or `git fetch --unshallow`.
 
-**When a question becomes an assumption, remove the question and write the assumption with a new number, ending in "Was Q-3."** A reader who follows an old cite then finds it.
+**When a question becomes an assumption, remove the question and write the assumption with the next free assumption number, ending in "Was Q-3."** An app's line ends in "Was Q-rca-3." Q-3 and A-3 can both exist, so the assumption never reuses the question's number. A reader who follows an old cite then finds it.
 
 **Keep each point on one line.** A search for any word in it then returns the whole point.
 

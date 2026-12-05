@@ -36,6 +36,32 @@ Internal structure follows the same split:
 - **Reference files open with one or two lines** stating what the file covers — enough for the agent to confirm it opened the right one. The _when to read it_ condition lives in the SKILL.md pointer; don't repeat it here. Body is plain markdown; fence only blocks meant to be reproduced character-for-character.
 - **Template files carry no preamble.** Anything in the file can land verbatim in the deliverable, so an explanatory intro leaks into the output. Ship a bare scaffold with placeholder markers (`{{CLIENT_NAME}}`); usage instructions live next to the SKILL.md pointer, and slot-level guidance rides in comment syntax per `steer.md`, Templates and examples.
 
+## Path conventions
+
+**Give the skill a `## Path conventions` section after its opening paragraph, with one bullet for each kind of path the skill uses and no other.** An agent started in a subfolder or a worktree resolves a bare path from its current directory. A skill that uses none of these kinds gets no section.
+
+```markdown
+## Path conventions
+
+- `templates/` and `references/` paths are relative to this skill's folder, the folder holding this file.
+- `docs/workflow/` and `docs/conventions/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+- A path written into a subagent's brief is absolute, because the subagent has no skill folder to resolve it from.
+```
+
+| The skill | Bullet to include |
+| --- | --- |
+| Reads a bundled file | The first, naming only the bundled folders the skill has |
+| Reads or writes files of the repository it runs in | The second, naming only the folders it reads or writes |
+| Hands a path to a subagent | The third |
+
+**With the section in place, write each path bare in the body:** `templates/report.md`, not "`templates/report.md` in this skill's folder". The rule then sits in one place.
+
+**Name each repository folder in the second bullet.** "Every other path is relative to the repository root" also moves a path the user gives, and a path inside a monorepo member, to the root.
+
+**Write a knowledge doc's path as "the docs folder in your area's row of `docs/workflow/areas.md`", never as a fixed `docs/` path.** In a monorepo of independent apps that folder is the app's own, such as `apps/rca/docs/`, and a fixed root path sends the record to the wrong folder.
+
+**Call a folder of the repository by a name no bundled folder has.** Told to write into the repository's `templates/`, an agent whose skill bundles a `templates/` writes into the skill's folder.
+
 ## The description
 
 The description is the skill's top-level pointer and its only triggering mechanism — `steer.md`, Pointers decide reachability, applies in full, plus:

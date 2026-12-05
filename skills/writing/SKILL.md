@@ -17,12 +17,12 @@ description: Use before writing, editing, or reviewing any Markdown document —
 
 **Name the lines of the other kind in your reply**; whether to move them is the human's call.
 
+## Path conventions
+
+- `references/` paths are relative to this skill's folder, the folder holding this file.
+
 ## Rules for both kinds
 
 **Name the members of a set, or point at where they live, and leave the count out.** This holds for any set that can gain or lose a member, such as files, functions, steps, options, rules or sections. Write "the files in `guides/`", not "the four files in `guides/`". A list or table shows its own length, and a count is wrong after the next addition.
 
 **Keep a count that is the evidence for a claim, with how it was counted beside it**: "every skill sets `name` (15 of 15, counted with grep)".
-
-## Path conventions
-
-- `references/` paths are relative to this skill's directory, the folder holding this file.

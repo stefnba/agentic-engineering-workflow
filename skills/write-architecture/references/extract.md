@@ -1,6 +1,6 @@
 # Extracting from code
 
-How to turn an existing repository into cited claims for `docs/ARCHITECTURE.md`, candidate decisions and candidate terms.
+How to turn an existing repository into cited claims for `ARCHITECTURE.md` in the area's docs folder, candidate decisions and candidate terms.
 
 ## What to extract
 
@@ -14,7 +14,7 @@ Record what an agent cannot see by opening one file: how the parts fit, where da
 
 ## Rules
 
-**Read `docs/decisions/` and `docs/GLOSSARY.md` first, when they exist.** Leave out candidate decisions a record already holds, and name parts and data with the glossary's terms.
+**Read the decisions and glossary first, when they exist: those in the area's docs folder and at the root.** Leave out candidate decisions a record already holds, and name parts and data with the glossary's terms.
 
 **Name the decision record that settles each part, or "no record".** A record settles a part when its decision names the part's store, framework, boundary or owner.
 
@@ -30,7 +30,7 @@ Record what an agent cannot see by opening one file: how the parts fit, where da
 
 **Check imports and manifests before naming a dependency.** A client class in the code may wrap a package rather than a service the system calls.
 
-**Note that a secrets file exists, and never copy a value from it**, such as from `.env` or a credentials file. `docs/ARCHITECTURE.md` is committed and read by every agent.
+**Note that a secrets file exists, and never copy a value from it**, such as from `.env` or a credentials file. `ARCHITECTURE.md` is committed and read by every agent.
 
 **Check claims from existing docs against the code.** Cite both when the code agrees. When no code shows the claim, report it as unconfirmed instead of writing it.
 
