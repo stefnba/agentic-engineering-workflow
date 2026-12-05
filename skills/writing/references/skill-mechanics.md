@@ -16,6 +16,8 @@ skill-name/
 
 Loading tiers: the description is always in context; the body loads when the skill triggers (keep it under ~500 lines); everything else loads only when pointed to.
 
+**Write no `$` followed by a digit in a `SKILL.md`, such as the `$1` of `awk '{print $1}'`.** Claude Code replaces it with a word of the skill's arguments when the skill is invoked with arguments, so the command arrives broken. In awk, `$NF` reads the last field and arrives unchanged; any other command goes into `scripts/`.
+
 ## Choose a skill role and structure its body accordingly
 
 Before drafting a skill, classify it as either a **reference skill** or a **task skill**. Read [skill roles and structures](skill-roles-and-structures.md) for the required body shape. Do not make a hybrid by default: split unrelated standing guidance and procedures into separate skills. A task skill may point to narrowly scoped reference material that its procedure needs.
