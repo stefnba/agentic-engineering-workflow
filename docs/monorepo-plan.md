@@ -18,7 +18,7 @@ This file is a working paper, and it describes a design the skills do not follow
 
 The two monorepo layouts differ in one point: whether the areas share a product. A client and its server share users, terms and one architecture, so they share one set of docs. Independent apps share none of these, so each app keeps its own.
 
-A repository can mix both: two products, each with a client and a server. Each row names its own docs folder, so the rows can describe it. No test covers this case, and one of the open points below concerns it.
+A repository can mix both: two products, each with a client and a server. Each row names its own docs folder, so the rows can describe it. No test covers this case yet; the tests on `opus` at the end of the work list include it.
 
 ## What sits where
 
@@ -43,11 +43,13 @@ An agent writes to the app's folder by default. It writes to the root only when 
 ```markdown
 Layout: independent apps. The root `docs/` folder holds only what binds every app.
 
-| Area      | Path             | Label            | Setup          | Used by | Docs                   |
-| --------- | ---------------- | ---------------- | -------------- | ------- | ---------------------- |
-| rca       | `apps/rca`       | `area:rca`       | `uv sync`      | none    | `apps/rca/docs/`       |
-| invoicing | `apps/invoicing` | `area:invoicing` | `pnpm install` | none    | `apps/invoicing/docs/` |
+| Area      | Path             | Label            | Checks          | Run from         | Setup          | Used by | Docs                   |
+| --------- | ---------------- | ---------------- | --------------- | ---------------- | -------------- | ------- | ---------------------- |
+| rca       | `apps/rca`       | `area:rca`       | `uv run pytest` | `apps/rca`       | `uv sync`      | none    | `apps/rca/docs/`       |
+| invoicing | `apps/invoicing` | `area:invoicing` | `pnpm test`     | `apps/invoicing` | `pnpm install` | none    | `apps/invoicing/docs/` |
 ```
+
+The Checks and Run from columns are the template's today and stay. The commands in the example are invented, not taken from a real repository.
 
 A skill says "the docs folder of your area's row" in place of a fixed path. In the one-product layout every row names `docs/`, so the same sentence sends every area to the root. A single-area repository has one row, and nothing else changes.
 
@@ -55,8 +57,8 @@ These rules hold for the file:
 
 - Every path in it starts at the repository root.
 - A file belongs to its innermost row, so an area can sit inside another.
-- The Used by cell names the areas that import this one. A change runs their checks too. In the one-product example, `apps/shared` is used by `client` and `server`, so a change to it runs all three sets of checks.
-- The Setup cell holds the area's install command. A fresh worktree has no dependencies, so the checks fail without it.
+- The Used by cell names the areas that import this one. A change runs their checks too. In the one-product layout under "Layouts", `apps/shared` is used by `client` and `server`, so a change to it runs all three sets of checks.
+- The Setup cell holds the area's install command. A fresh worktree has no dependencies, so the command runs after a worktree is made; without it the checks fail.
 - The workflow block in the root `AGENTS.md` points to the row. No other `AGENTS.md` gets a block; an `AGENTS.md` inside an area is the user's own.
 
 ## Area names
@@ -76,7 +78,7 @@ A name is unique in the repository. Two apps that both hold a `web` folder get n
 
 Each docs folder numbers its own records. The root series keeps bare IDs such as `D-0012`. A record in an app's own folder carries the area name: `apps/rca/docs/decisions/0003-slug.md` is `D-rca-0003`. Questions and assumptions follow the same rule. A record that moves between an app and the root gets a new ID.
 
-A skill takes the next number after the highest in the folder, on the branch or on the local copy of the target branch, with no fetch. When several rows share one docs folder, the ID carries the name of the row whose path holds that folder, so an app with areas inside it gets a row of its own. A research report has no ID; a reader cites it by its path.
+A skill takes the next number after the highest in the folder, on the branch or on the local copy of the target branch, with no fetch. When areas inside an app share the app's docs folder, such as `rca-client` and `rca-server` sharing `apps/rca/docs/`, the ID carries the name of the row whose path holds that folder, here `rca`. An app with areas inside it therefore gets a row of its own. This rule does not cover the root `docs/`, which every row of a one-product repository shares; bare IDs there are assumed below. A research report has no ID; a reader cites it by its path.
 
 The owner chose this over one series for the whole repository. Independent apps are worked in parallel, and one series makes two such branches take the same number.
 
@@ -122,11 +124,11 @@ One tracker serves the repository. A work item carries the label of every area i
 - The Used by cell, the innermost-row rule, scopes read from the rows, a list command per area
 - D-0003 edited in place, with the owner's permission of 2026-12-05
 - `setup-workflow` proposes the layout and the user picks
-- When several rows share one docs folder, the ID carries the name of the row whose path holds that folder
+- When areas inside an app share the app's docs folder, the ID carries the name of the row whose path holds that folder
 - A research report has no ID and is cited by its path
 - A skill takes the next number from the branch and the local copy of the target branch
 - `docs/how-it-works.md`, a general guide, gets the monorepo section at the end, written from how the built skills work
-- The duplicate check is one command in `areas.md`, above the table, run before every pull request. It compares each docs folder on the branch with the target branch. It can move into CI when Q-9 is settled.
+- The duplicate check is one command in `areas.md`, above the table, run before every pull request. It compares each docs folder on the branch with the target branch. It can move into CI once `setup-workflow` writes files under `.github/`, which Q-9 decides for issue forms, a pull request template and `labels.yml`.
 - `setup-workflow` proposes the Used by cell from the manifests, and the user confirms it. Where no manifest declares the link, it asks.
 - Each row gets a Setup cell with the area's install command, such as `pnpm install`. `setup-workflow` proposes it from the lockfile, the user confirms it, and it runs after a worktree is made.
 - Any start folder inside the repository works, not only the root. The owner chose it after both harnesses followed the rule in the probe.
@@ -138,6 +140,8 @@ One tracker serves the repository. A work item carries the label of every area i
 - An area name is lowercase and made of letters, digits and hyphens. Which characters and what length a GitHub label allows was not checked.
 - `setup-workflow` says at its confirm step that a rename later changes labels on old work items and every ID of that app.
 - `describe-project` asks which app it describes when none is named.
+- `setup-workflow` can read from the manifests whether the areas import each other, for the layout it proposes and for the Used by cell. Workspace dependencies in `package.json` are the one known case; other manifest formats were not checked.
+- The duplicate check covers decision records only. Two branches that add the same question ID to one `UNDECIDED.md` edit the same lines of it, so git reports a conflict. This is reasoning, not a test.
 
 **Open**
 
@@ -162,7 +166,7 @@ One tracker serves the repository. A work item carries the label of every area i
 
 **The probe.** Both harnesses put a decision record in the folder its area's row names, with the right number and ID, in every run: from the root, from an app's folder and from a folder below it. `docs/experiments/harness-tests.md` holds the cases, the rule text and the limits, under "A docs folder named per area".
 
-**The review.** A subagent listed every fact in the root-level workflow files and looked for one that differs per app. Its holes became the Used by cell, the innermost-row rule, unique names, scopes read from the rows and the list command per area. It judged a per-app `docs/workflow/` folder as not needed.
+**The review.** A subagent listed every fact in the root-level workflow files and looked for one that differs per app. Its holes became the Used by cell, the Setup cell, the innermost-row rule, unique names, scopes read from the rows and the list command per area. It judged a per-app `docs/workflow/` folder as not needed.
 
 ## Decision records to write
 
@@ -202,7 +206,8 @@ The `setup-workflow` skill and its templates:
 
 - [ ] `skills/setup-workflow/SKILL.md`: propose the layout from whether the areas import each other and let the user pick, give an app with areas inside it a row of its own, confirm each area name and say it is hard to change, propose the docs folder, Used by and Setup cells, add a row on a rerun
 - [ ] The duplicate check command, above the table in `templates/workflow/areas.md`
-- [ ] `templates/workflow/areas.md`: the Layout line, the Used by and Setup columns, the rules under "How a skill finds the folder", the checks of the Used by areas
+- [ ] `templates/workflow/areas.md`: the Layout line, the Used by and Setup columns beside the existing ones, the rules under "How a skill finds the folder", the checks of the Used by areas
+- [ ] `templates/workflow/git.md`, Worktrees: run the Setup cell after a worktree is made
 - [ ] `templates/workflow/tracker.md`: several area labels, a list command per area, labels marked for one area
 - [ ] `templates/conventions/git.md`: scopes read from the rows of `areas.md`
 - [ ] `templates/agents-block.md`: the path rule and the pointer to the row, in place of fixed paths
@@ -224,7 +229,7 @@ The skills that read or write a knowledge doc, with their templates and referenc
 Last:
 
 - [ ] Rerun the probe cases against the real skills in both harnesses
-- [ ] Test on `opus` how the changed skills behave and how much they ask of the agent, with the cases no run covers yet: nested areas, a mixed repository, the checks of the Used by areas, two apps wanting one name, an app added later, a session after compaction, a folder change mid-session, and the Codex sandbox
+- [ ] Test on `opus` how the changed skills behave and how much they ask of the agent, with the cases no run covers yet: nested areas, a mixed repository, the checks of the Used by areas, two apps wanting one name, an app added later, a session after compaction, a folder change mid-session, the Codex sandbox, the layout setup proposes from manifests other than `package.json`, and two branches adding a question to one `UNDECIDED.md`
 - [ ] `docs/ARCHITECTURE.md`: rewrite the rows the changes touch
 - [ ] `docs/workflow/` and `docs/conventions/git.md` of this repository: bring them in line with the new templates
 - [ ] `docs/how-it-works.md`: write it from how the built skills work, with the layouts, the tables and the walkthrough of this file, and link it from `README.md`
