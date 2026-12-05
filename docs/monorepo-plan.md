@@ -192,7 +192,6 @@ One tracker serves the repository. A work item carries the label of every area i
 - Copy or plugin install, which stays Q-2 in `docs/UNDECIDED.md`.
 - Whether the Codex sandbox lets a session started in an app folder write to the root `docs/`. The probe did not test it.
 - Whether "any start folder" rules out a Claude Code project plugin in Q-2. An earlier test loaded such a plugin only from the root.
-- Where a working assumption lives, which stays Q-12 in `docs/UNDECIDED.md`. The ID rules above hold under either answer.
 
 **Rejected**
 

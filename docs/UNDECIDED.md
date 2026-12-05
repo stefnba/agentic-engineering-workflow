@@ -28,7 +28,6 @@ Nothing in this file is settled. Ask the owner before building on any of it.
 ### This file and assumptions
 
 - **Q-11: When does an open question go in this file, and when does it become a work item flagged `needs-decision`?** Options: as proposed, the work item when it blocks one work item, and this file when it concerns the foundation and blocks no single item yet; no other option given. Settles it: not given. Blocks: `update-undecided`.
-- **Q-12: Where does a working assumption live?** Options: in this file; or only in the file of the skill that records it, since `update-project` and `record-decision` already write an "Assumed:" line, which a line here would repeat. Settles it: not given. Blocks: `update-undecided`.
 - **Q-13: When is this file deleted?** Options: as proposed, when it is empty, or when the repository leaves greenfield mode. Settles it: not given. Blocks: `update-undecided`.
 - **Q-15: How does code mark where it rests on an assumption?** Options: an `ASSUMPTION(A-n)` marker at its site, as the first draft's local-files design used; no other option given. Settles it: not given. Blocks: not given.
 
