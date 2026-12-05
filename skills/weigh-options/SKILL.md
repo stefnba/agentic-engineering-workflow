@@ -1,11 +1,17 @@
 ---
 name: weigh-options
-description: Use before a reply recommends one of two or more options, when the user asks "what do you recommend", "which is better", "should we do X or Y" or "what are the options", or when a reply leaves the user a choice to make. Also use when the user says a recommendation was overwhelming or hard to compare.
+description: Use before a reply recommends one of two or more options, when the user asks "what do you recommend", "which is better", "should we do X or Y" or "what are the options", or when a reply leaves the user a choice to make. Also use when the user says a recommendation was overwhelming or hard to compare. Not for the questions of an `interview-me` round, which use that skill's format.
 ---
 
 # Weigh options
 
 Lay out each decision so the user can compare its options at a glance and pick one.
+
+## When to skip the layout
+
+**Answer in one or two sentences when one option is plainly better and nothing breaks either way**, such as the name of a file. Name the choice you made in that sentence.
+
+**Cite a choice that is already settled instead of weighing it again.** Before laying out a decision, look in `docs/decisions/` for an Accepted record that covers it and name that record. When an open question in `docs/UNDECIDED.md` covers it, name the question's id in the `Why it matters:` line.
 
 ## The layout
 
@@ -13,32 +19,43 @@ Lay out each decision so the user can compare its options at a glance and pick o
 
 **Give each decision these parts, in order:**
 
-1. A bold numbered heading that names the decision, so the user can refer to it by number.
-2. A bold `Why it matters:` line: what fails, or who is misled, while the decision stays open.
-3. A table with the columns Option and Verdict. Letter the options A, B and C. The recommended option's verdict is `Recommended`; every other verdict is the reason it loses.
-4. Bullets: first why the recommended option beats the runner-up, then any limit of it or condition it needs.
+1. A bold numbered heading that names the decision, then the pick: `**1. Where sessions live: A, Postgres**`. The number lets the user refer to it.
+2. A bold `Why it matters:` line naming a concrete failure, or who is misled, while the decision stays open. When no failure comes to mind, skip the layout for this decision.
+3. A table with the columns Option and Verdict. Letter the options from A, with the recommended option first. Its verdict is `**Recommended:**` and the reason it wins. Every other verdict is the fact that makes that option lose here.
+4. Bullets, one sentence each and at most three: the recommended option's largest cost and whether it can be undone, then any condition that would flip the pick, written as `If <fact>, pick B instead.`
+
+**Close with how to answer, one letter per decision**, such as "Reply with a letter per decision, like 1A, 2B." Ask for each decision on its own, never for one yes that settles all of them.
+
+**Put advice that spans the decisions in one short paragraph after the last one**, such as the order in which to apply them.
 
 ## The options
 
-**List at most three options.** Drop the weakest when there are more.
+**List two or three options**, and never invent one to fill the table. When there are more, keep the strongest and name the dropped ones in one line under the table.
 
-**Count leaving things as they are as an option**, and list it when it is a real contender.
+**List leaving things as they are as an option**, with the failure from `Why it matters:` as its verdict.
 
-**Recommend exactly one option.** When the choice rests on a fact only the user knows, say which fact, and recommend for the likelier case.
+**Describe each losing option the way its best advocate would.** A verdict that praises an option ("Good for…") or hedges ("Depends on…") gives no reason to pick against it.
+
+**Mark a verdict that rests on a claim you did not check with "(unchecked)".** A table cell has no room to hedge, so a guess there reads as a finding.
+
+**Recommend exactly one option when the choice turns on a fact.** When that fact is one only the user knows, recommend for the likelier case and end with one question asking for the fact.
+
+**When the choice turns on the user's preference rather than a fact, give no recommendation.** Say so, leave the pick out of the heading, and ask the question that decides it.
 
 ## Example
 
 ```markdown
-**1. Where the retry limit lives**
+**1. Where the retry limit lives: A, shared config file**
 
-**Why it matters:** two services read the limit, and a copy in each drifts after the next change.
+**Why it matters:** only the client knows the limit, so the server cannot reject a client that retries too often.
 
 | Option | Verdict |
 | --- | --- |
-| A. One entry in the shared config file | Recommended |
-| B. A constant in each service | Drifts on the first change to one of them |
-| C. Leave it hard-coded in the client | The server cannot enforce a limit it never sees |
+| A. One entry in the shared config file | **Recommended:** both services read one value, so one edit changes both |
+| B. Leave it hard-coded in the client | The server cannot reject a client that retries too often |
 
-- A beats B because one edit changes both services.
-- A needs the config file loaded before the first request; the client does that today.
+- A costs one config read at server start, and reverting it is a one-line change.
+- If no client outside this repository calls the server, pick B instead.
+
+Reply A or B.
 ```
