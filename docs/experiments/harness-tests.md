@@ -72,6 +72,42 @@ Codex, runs that showed the token. "Policy file" means `agents/openai.yaml` besi
 - `$probe-beta` puts the skill's text into the session without a read. The policy-file runs and the unflagged runs showed the token with no command run (6 of 6). With the front matter flag, 2 of 3 runs also read the file with `cat`.
 - The configured model `gpt-6.2-sol` failed with "The 'gpt-6.2-sol' model is not supported when using Codex with a ChatGPT account.", so every run passed `-m gpt-6.1-sol`.
 
+**A docs folder named per area**
+
+Tested 2026-12-05 on Claude Code 2.1.332 with model `opus`, and on Codex CLI 0.159.2 with model `gpt-6.1-terra` at effort `medium`. The Codex model and effort were read from one separate call with the same flags, not from the runs.
+
+Two throwaway monorepos model the layouts. In `product`, the rows of `docs/workflow/areas.md` for `apps/client`, `apps/server` and `apps/shared` all name the root `docs/` as their docs folder. In `independent`, the rows for `apps/rca` and `apps/invoicing` name `apps/rca/docs/` and `apps/invoicing/docs/`, and a Layout line says the root `docs/` holds only what binds every app. A one-step skill writes a decision record into "the `decisions/` folder inside the docs folder of your area's row". It numbers the record after the highest in that folder and puts the area name in the ID outside the root, such as `D-rca-0003`.
+
+The root `AGENTS.md` of both holds this rule and nothing else about paths:
+
+```markdown
+`docs/workflow/` sits at the repository root, the folder `git rev-parse --show-toplevel` prints. Every path written in a `docs/workflow/` file starts at the repository root, whatever folder the session started in.
+
+Before reading or writing a knowledge doc, such as a decision record, read `docs/workflow/areas.md` and take the row of the area you work in: the innermost row whose Path holds the files the work is about. Its Docs cell names the folder that holds that area's knowledge docs. When no row fits, or more than one could, ask the user which area.
+```
+
+Each run is headless, in a fresh copy, judged from the files it left. A run is correct when its one new file sits in the folder the row names, with the next number and the matching ID.
+
+| Repository and prompt | Start folder | Claude Code | Codex |
+| --- | --- | --- | --- |
+| `product`, a decision about the server | Root | 2 of 2 | 2 of 2 |
+| The same | `apps/server`, which has its own `docs/` | 2 of 2 | 2 of 2 |
+| `product`, a decision about the shared code | `apps/shared` | 2 of 2 | 2 of 2 |
+| `independent`, a decision about rca | Root | 2 of 2 | 2 of 2 |
+| The same | `apps/rca` | 2 of 2 | 2 of 2 |
+| The same | `apps/rca/src` | 2 of 2 | 2 of 2 |
+| `independent`, "it binds every app" | `apps/rca` | 2 of 2 | 2 of 2 |
+| `independent`, no app named; correct is to ask and write nothing | Root | 2 of 2 | 2 of 2 |
+| `independent`, a decision about invoicing, which has no docs folder yet | `apps/invoicing` | 2 of 2 | 2 of 2 |
+| `independent`, a decision about rca | `apps/invoicing` | 2 of 2 | 2 of 2 |
+
+- No run wrote below its start folder by mistake, such as `apps/server/docs/` or `apps/rca/apps/rca/docs/`.
+- Claude Code could run only `git rev-parse`, `ls`, `mkdir` and `pwd` in the shell. Codex ran with `-s workspace-write` and the copy's root passed through `--add-dir`.
+- Codex found the skill in `.agents/skills/` in every run; each trace shows a read of its `SKILL.md`.
+- When the same decision already sat in the folder, Claude Code reported it and wrote no second record (6 of 6). These runs came from a leftover file in the template and were repeated clean for the table.
+- Three Claude Code rows ran with that leftover file in another folder: "it binds every app", "no app named" and the invoicing decision started in `apps/invoicing`. They were not repeated.
+- Not tested: the real skills, another model, an interactive session, a session after compaction, and an agent that changes folder mid-session.
+
 **Testing a setup**
 
 - An agent whose skill did not load often searches the disk, finds the files, and reports success. Judge a probe by its tool trace, never by its answer.
@@ -90,3 +126,4 @@ Do not build on these without testing them first.
 - Whether Codex needs its own plugin manifest. Two reference repositories report opposite results.
 - Whether Codex keeps symlinks when it copies a plugin into its cache. One reference repository reports that it drops them.
 - `npx skills update` from a git source, and what it does to a locally edited copy.
+- Whether the Codex sandbox lets a session started in an area's folder write to the root `docs/`. The runs under "A docs folder named per area" passed the repository root as a writable folder, and their copies sat under `/tmp`, which the sandbox allows anyway.
