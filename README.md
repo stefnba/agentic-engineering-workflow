@@ -20,6 +20,7 @@ Each skill is one folder under `skills/`.
 | [`update-undecided`](skills/update-undecided/SKILL.md) | Experimental. Keeps open questions and working assumptions in `docs/UNDECIDED.md`, and removes each one when it is decided |
 | [`research`](skills/research/SKILL.md) | Answers one question about outside facts in a report in `docs/research/`, each finding checked against its source |
 | [`write-repo-readme`](skills/write-repo-readme/SKILL.md) | Decides what a root README contains, and runs every command before showing it |
+| [`write-handover`](skills/write-handover/SKILL.md) | Side tool, runs only when you start it. Writes a git-ignored file that lets a new session continue the work, with what was seen kept apart from this session's conclusions |
 | [`writing`](skills/writing/SKILL.md) | Side tool. Rules for Markdown that steers an agent or explains something to a reader |
 
 ## Work on this repository
