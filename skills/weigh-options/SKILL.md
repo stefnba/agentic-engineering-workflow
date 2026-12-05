@@ -22,7 +22,7 @@ Lay out each decision so the user can compare its options at a glance and pick o
 1. A bold numbered heading that names the decision, then the pick: `**1. Where sessions live: A, Postgres**`. The number lets the user refer to it.
 2. A bold `Why it matters:` line naming a concrete failure, or who is misled, while the decision stays open. When an open question in `docs/UNDECIDED.md` covers the decision, name its id here. When you can name no failure, answer this decision as "When to skip the layout" says.
 3. A table with the columns Option and Verdict. Letter the options from A, with the recommended option first. Its verdict is `**Recommended:**` and the reason it wins. Start every other verdict with the fact that makes that option lose here, such as "Each instance counts on its own", never with what the option does well.
-4. Bullets, one sentence each and at most three: the recommended option's largest cost and whether it can be undone, then any condition that would flip the pick, written as `If <fact>, pick B instead.` Leave out how to build, configure, log or redact the option.
+4. Bullets, one sentence each and at most three: the recommended option's largest cost, whether it can be undone and what undoing it costs, then any condition that would flip the pick, written as `If <fact>, pick B instead.` Leave out how to build, configure, log or redact the option.
 
 **Name a document or file in plain text instead of linking it.** A link anywhere in the layout pulls the reader away from the comparison.
 
@@ -42,7 +42,9 @@ Lay out each decision so the user can compare its options at a glance and pick o
 
 **Word each option the way its best advocate would.**
 
-**Mark a verdict that rests on a claim you did not check with "(unchecked)".** A table cell has no room to hedge, so a guess there reads as a finding.
+**Check each claim in the layout in this session, by opening the file, running the command or reading the source.** What you remember is not a check. Mark any claim you could not check with "(unchecked)", whether it stands in a cell, the `Why it matters:` line or a bullet. A table cell has no room to hedge, so a guess there reads as a finding.
+
+**Write a failure you did not see happen as a prediction**, such as "clients would retry at once".
 
 **Before you weigh a choice, look in the code for a fact that settles it.** A convention the code already follows is such a fact. The language or framework alone is not: when no code uses either option yet, the choice is a matter of taste.
 
@@ -69,13 +71,13 @@ Both decisions decide whether the server can protect itself from clients that re
 
 **2. How the server answers a client over the limit: A, status 429**
 
-**Why it matters:** the server answers with a 500 today, so clients retry at once and add load.
+**Why it matters:** the server answers with a 500 today, so clients would retry at once and add load.
 
 | Option | Verdict |
 | --- | --- |
 | A. Status 429 with a Retry-After header | **Recommended:** clients that follow HTTP wait the stated time on their own, per RFC 6585 |
-| B. Status 503 | Tells monitoring the whole server is down, so one noisy client pages on-call |
-| C. Leave the 500 as it is | Clients retry at once and add load |
+| B. Status 503 | Tells monitoring the whole server is down, so one noisy client would page on-call |
+| C. Leave the 500 as it is | Clients would retry at once and add load |
 
 - A changes the status that clients see, and reverting it is a one-line change.
 - If a client treats every 4xx as final and never retries, pick B instead.
