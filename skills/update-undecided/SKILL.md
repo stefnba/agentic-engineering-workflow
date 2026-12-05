@@ -65,7 +65,17 @@ Done when every new or changed point has a confirmed line, and every decided poi
 
 The content of both examples is invented.
 
-**Give each line the next free number of its kind, after the highest one the file has held.** Never reuse a number, because code and work items cite it.
+**Give each line the next number of its kind, after the highest one the file has ever held.** Questions (`Q-n`) and assumptions (`A-n`) are two series. A decided or dropped point leaves the file, so the file alone can hide the highest number, and a reused number breaks the code and work items that cite it. Run this in a POSIX shell, with the target branch that `docs/workflow/git.md` names in place of `<target-branch>`, and with `A` in place of `Q` for assumptions:
+
+```bash
+git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log -p --format= HEAD <target-branch> -- docs/UNDECIDED.md; cat docs/UNDECIDED.md 2>/dev/null; } | grep -oE '\*\*Q-[0-9]+:' | grep -oE '[0-9]+:' | tr -d : | sort -n | tail -1 || echo STOP
+```
+
+It reads the history of the branch and of the target branch, plus the file as it stands, so a number added but not committed counts too.
+
+- **A number:** give the new line that number plus 1.
+- **No output:** the file has held no ID of that kind; start at 1.
+- **`STOP`:** the target branch is missing locally or the clone is shallow, so the history is incomplete. Number nothing, and tell the user, suggesting `git fetch origin <target-branch>:<target-branch>` or `git fetch --unshallow`.
 
 **When a question becomes an assumption, remove the question and write the assumption with a new number, ending in "Was Q-3."** A reader who follows an old cite then finds it.
 
