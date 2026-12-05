@@ -171,6 +171,7 @@ Harness behaviour these runs showed:
 - **`claude -p "/compact" --resume <id>` compacts a headless session.** The trace shows a `compact_boundary` event.
 - **`--resume` started from another folder of the repository finds the session with its full history.**
 - **Codex logs "missing YAML frontmatter" for an empty `SKILL.md`** and loads the other skills.
+- **Claude Code replaces `$1` in a `SKILL.md` with the first word of the skill's arguments.** Loaded with arguments, `awk 'END{print $1+1}'` arrived as `awk 'END{print workflow+1}'`. `$NF` and `$(…)` arrived unchanged. Seen once, in this session, not in a test run.
 
 The `opus` cases, all on Claude Code except the sandbox case. Each skill fix came from the first run and was checked by a rerun:
 
