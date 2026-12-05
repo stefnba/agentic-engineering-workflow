@@ -30,12 +30,11 @@ Nothing in this file is settled. Ask the owner before building on any of it.
 - **Q-11: When does an open question go in this file, and when does it become a work item flagged `needs-decision`?** Options: as proposed, the work item when it blocks one work item, and this file when it concerns the foundation and blocks no single item yet; no other option given. Settles it: not given. Blocks: `update-undecided`.
 - **Q-12: Where does a working assumption live?** Options: in this file; or only in the file of the skill that records it, since `update-project` and `record-decision` already write an "Assumed:" line, which a line here would repeat. Settles it: not given. Blocks: `update-undecided`.
 - **Q-13: When is this file deleted?** Options: as proposed, when it is empty, or when the repository leaves greenfield mode. Settles it: not given. Blocks: `update-undecided`.
-- **Q-14: Does one ID series serve both questions and assumptions?** Options: one series; or two, `Q-n` and `A-n` as now, where a question that becomes an assumption gets a new ID. Settles it: not given. Blocks: `update-undecided`.
 - **Q-15: How does code mark where it rests on an assumption?** Options: an `ASSUMPTION(A-n)` marker at its site, as the first draft's local-files design used; no other option given. Settles it: not given. Blocks: not given.
 
 ### Repository layout
 
-- **Q-16: How does the workflow lay out its files in a monorepo?** Options: as the owner's earlier design assumed, with no monorepo logic in any skill: one tracker for the whole repository, one `area:*` label per app, and a work item that spans apps as one issue whose slices carry different labels; the project docs and decision records at the root only, and the glossary at the root unless two apps use one word differently; a root architecture overview, with an app's own architecture doc only when it has its own shape; and the skills copied into the repository, because Claude Code loads a project plugin only from the repository root, per `docs/experiments/harness-tests.md`. No other option given. Settles it: not given; report `docs/research/0015-monorepo-handling.md` holds the evidence. Blocks: UC-11.
+- **Q-16: How does the workflow lay out its files in a monorepo?** Options: the design in `docs/monorepo-plan.md`, which marks each of its points as decided, assumed, open, rejected or left out, and replaces the earlier root-only design; no other option given. Settles it: finishing the work list in `docs/monorepo-plan.md`, which removes this question. Blocks: UC-11.
 
 ## Working assumptions
 
