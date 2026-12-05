@@ -33,7 +33,7 @@ description: Use when the user defines a domain term, says "add this to the glos
 - **Same:** in the glossary with the same meaning. Skip it.
 - **Conflict:** in the glossary with another meaning, or a second word for a term already there, including a rename and a word in an Avoid list.
 
-**Ask the user to settle each conflict and each new term without a confirmed entry**, one numbered question per term, with the exact entry line you would write. A caller that ran an interview has already confirmed its terms.
+**Ask the user to settle each conflict and each new term without a confirmed entry**, one numbered question per term, with the exact entry line you would write, in the shape step 2 gives and with every term that has its own entry in the target glossary bolded. A caller that ran an interview has already confirmed its terms.
 
 **For two words that name one thing, ask which word to keep.** The other word goes in the kept entry's Avoid list.
 
@@ -51,6 +51,8 @@ Done when every new or conflicting term has a confirmed entry, or the user dropp
 
 **When the change makes an entry in another app's glossary wrong, propose an edit of that entry too, and write it only after the user confirms it.** This covers a change across several apps, such as a rename in two apps, and a new root entry for a term an app's glossary already defines. For such an app entry, ask whether to delete it, because the root now holds the meaning, or to keep the app's meaning under another word, because a term in either glossary counts. Edit no glossary of an app the change does not touch.
 
+**Show the final line of every entry you would change, in each glossary, for each option you offer, and write no line that differs from the one shown, bolding included.** A general yes, such as "go ahead as you propose", confirms a single proposal only: when you offered options, ask which one before you write.
+
 **When a read of the glossary's exact path fails, start it from `templates/GLOSSARY.md`, and delete its comments.**
 
 **Write each entry in this shape, keeping the list in alphabetical order:**
@@ -64,8 +66,6 @@ Done when every new or conflicting term has a confirmed entry, or the user dropp
 **Name the term it is confused with, when there is one.** That sentence stops the next reader from mixing up two different things.
 
 **List the other words for the same thing after "Avoid:", when there are any.** Readers use the term in their place.
-
-**Before you show an entry, bold every term in it that has its own entry in the same glossary.**
 
 **Edit a conflicting entry in place.** Git keeps its history.
 
