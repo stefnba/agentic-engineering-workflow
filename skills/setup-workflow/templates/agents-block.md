@@ -37,5 +37,6 @@ Settled means the user confirmed it. Change a settled file only through the skil
 ## Answers
 
 - **Follow the first mention of an id in each reply with what it is about, in at most seven words:** `<id> (<what it is about>)`. This holds for every id, such as a decision record, an open question, a work item or a number from your own earlier list. The user does not remember what an id stands for.
+- **Run the `weigh-options` skill before a reply recommends one of two or more options.**
 
 <!-- workflow:end -->
