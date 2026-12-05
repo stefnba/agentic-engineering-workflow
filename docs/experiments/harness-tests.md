@@ -146,12 +146,58 @@ Each run is headless, in a fresh copy, judged from the files it left. A run is c
 - Codex found the skill in `.agents/skills/` in every run; each trace shows a read of its `SKILL.md`.
 - When the same decision already sat in the folder, Claude Code reported it and wrote no second record (6 of 6). These runs came from a leftover file in the template and were repeated clean for the table.
 - Three Claude Code rows ran with that leftover file in another folder: "it binds every app", "no app named" and the invoicing decision started in `apps/invoicing`. They were not repeated.
-- Not tested: the real skills, another model, an interactive session, a session after compaction, and an agent that changes folder mid-session.
+- Not tested here: the real skills, a session after compaction, and an agent that changes folder mid-session. "The monorepo skills in use" below covers them.
+
+**The monorepo skills in use**
+
+Tested 2026-12-05 on Claude Code 2.1.332 with model `claude-opus-5-5`, and on Codex CLI 0.159.2 with model `gpt-6.1-terra` at effort `medium`. Each run copied the real skills of branch `skills/monorepo-areas` into a throwaway repository and ran headless, two runs per case unless a line says otherwise. Claude Code ran with `--permission-mode acceptEdits` and an allowlist of `Bash(git:*)`, `Bash(ls:*)` and other single commands, without `--add-dir`. A run with questions continued through `--resume` with answers fixed before the first run.
+
+The ten cases of "A docs folder named per area", rerun with the real `record-decision`:
+
+| Harness | Correct | Misses |
+| --- | --- | --- |
+| Claude Code | 20 of 20 | none |
+| Codex | 18 of 20 | One run read the lookup's output `0003`, the highest number held, as the new number, reusing a deleted record's number. One run declined a 30-day retention period as below the decision bar. |
+
+The lookups now print the next number themselves, after the first of these misses.
+
+Harness behaviour these runs showed:
+
+- **Claude Code refuses the skills' number lookup under an allowlist.** Every Claude Code run that tried it got "Quoted text in this command can't be checked before it runs", or a refusal of a `cd` before a git command. A `cd` or `ls` outside the start folder was refused too.
+- **Claude Code agents then rebuild the command, and most do not say so.** Every rebuilt command still gave the right number here. Some dropped the uncommitted records or the target-branch check. One ran `git log -- apps/rca/docs/decisions/` from inside `apps/rca`, which reads `apps/rca/apps/rca/...` and prints nothing.
+- **A Codex `workspace-write` session can write only inside its start folder.** Its `workspace_roots` was the start folder, not the git root. Started in `apps/rca`, `touch` failed with "Operation not permitted" for the root `docs/`, the sibling app and `.git/`.
+- **Codex asks for an escalated write to reach the root.** Both runs that had to write a root decision record drafted it in the app folder, then copied it with `sandbox_permissions: require_escalated`. This machine's `approval_policy: on-request` with `approvals_reviewer: auto_review` approved it. Started at the root, Codex wrote directly.
+- **The sandbox test needs `/tmp` excluded.** Without `exclude_slash_tmp` and `exclude_tmpdir_env_var`, `/tmp` is writable and a copy under it proves nothing.
+- **`claude -p "/compact" --resume <id>` compacts a headless session.** The trace shows a `compact_boundary` event.
+- **`--resume` started from another folder of the repository finds the session with its full history.**
+- **Codex logs "missing YAML frontmatter" for an empty `SKILL.md`** and loads the other skills.
+
+The `opus` cases, all on Claude Code except the sandbox case. Each skill fix came from the first run and was checked by a rerun:
+
+| Case | First run | After the fixes |
+| --- | --- | --- |
+| Nested areas, a mixed repository, an app added later | pass | not rerun |
+| Cargo, Go and uv manifests in one repository | a row invented for a folder with no manifest | pass; then the product's docs folder sat inside one crate, fixed and not rerun |
+| `pnpm` Setup | `pnpm install`, which may rewrite the lockfile | `pnpm install --frozen-lockfile` (1 run) |
+| A layout change on a rerun | root docs left with no word on moving them | lists them, with new IDs and the old records kept as Superseded |
+| A work item across two apps | glossaries edited against the one-file rule | each app entry edited after the user confirmed it |
+| Two apps wanting one name | one run rewrote three glossaries unasked | asks per app entry, delete or keep |
+| An open question for one app | written without confirming | confirmed first; the root question names its apps in its text (1 run) |
+| The Used by chain | pass; a new import left the importing area's Setup broken | Setup cell updated in the same change |
+| A folder change mid-session | wrote to the right app without reading its docs | reads them (1 run) |
+| A session after compaction | right record, no docs read again | lists the folders, opens only the decision records; the files are now named, not rerun |
+| A Codex session started in an app folder | root record written by escalation | not rerun |
+
+- A general "go ahead as you propose" let one rerun change root `UNDECIDED.md` lines it never showed, and another accept a record with an unanswered fact. The skills now say a general yes covers only what was shown; not rerun.
+- `setup-workflow` stops at its prerequisites without a GitHub remote. Its runs used a fake `origin` and a prompt saying `gh` is unavailable, so its `gh` steps and labels were not exercised.
+- No install or check command ran in the `setup-workflow` cases. The Used by case ran its checks with `npm`.
+- A run cost $0.42 to $1.69 and about 10 to 33 turns, all turns summed.
 
 **Testing a setup**
 
 - An agent whose skill did not load often searches the disk, finds the files, and reports success. Judge a probe by its tool trace, never by its answer.
 - A read chained with a listing of a missing directory exits non-zero and looks like a failed read. Check that a path exists before reading or listing it.
+- A judge that searches the trace for a command's name can report a lookup that ran inside a longer chain as skipped, and the reverse. Read the command and its output.
 
 ## From earlier research, not retested
 
@@ -166,4 +212,6 @@ Do not build on these without testing them first.
 - Whether Codex needs its own plugin manifest. Two reference repositories report opposite results.
 - Whether Codex keeps symlinks when it copies a plugin into its cache. One reference repository reports that it drops them.
 - `npx skills update` from a git source, and what it does to a locally edited copy.
-- Whether the Codex sandbox lets a session started in an area's folder write to the root `docs/`. The runs under "A docs folder named per area" passed the repository root as a writable folder, and their copies sat under `/tmp`, which the sandbox allows anyway.
+- Whether a Codex session started in an area's folder can write to the root `docs/` under `approval_policy=never`. "The monorepo skills in use" shows it needs an escalated write.
+- Whether Claude Code runs the number lookup in an interactive session, or with `--add-dir` at the repository root.
+- Any number lookup under GNU tools on Linux.
