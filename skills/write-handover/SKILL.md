@@ -1,5 +1,6 @@
 ---
 name: write-handover
+disable-model-invocation: true
 description: Use when the user says "hand over", "write a handover", "handoff", "save where we are for a new session", "start fresh" or "the context is nearly full", after the conversation was compacted, or when answers degrade in a long session, such as rules forgotten, work repeated or corrections not sticking. Also use when the user wants a new session to look at a problem without this session's view of it, even if they do not say "handover".
 ---
 
