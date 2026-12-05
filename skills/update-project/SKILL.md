@@ -13,7 +13,7 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 - `docs/workflow/` and `docs/conventions/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
 - The docs folder is the one in your area's row of `docs/workflow/areas.md`. Take the area in this order: the area the caller named in its hand-off; else, when every row of that file names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches; else ask the user.
 - Write to that folder. A point that binds several apps goes into each app's `PROJECT.md` on the user's word, or is handed back to the caller.
-- Read your area's docs folder and the root set: the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md` when it exists. Read them on every run of this skill, also when an earlier turn of the session read them: a compacted session keeps their names, not their content.
+- Read your area's docs folder and the root set: the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md` when it exists. On every run of this skill, open `PROJECT.md`, `GLOSSARY.md` and `UNDECIDED.md` in both folders when they exist, and read the titles in both `decisions/` folders, also when an earlier turn of the session read them: a list of file names is not a read, and a compacted session keeps only the names.
 - A record in the root `docs/` keeps a bare ID (`UC-4`). A record in any other docs folder carries the name of the innermost row whose path holds that folder (`UC-rca-2`).
 
 ## Guardrails
