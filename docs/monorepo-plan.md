@@ -63,10 +63,10 @@ A skill says "the docs folder of your area's row" in place of a fixed path. In t
 These rules hold for the file:
 
 - Every path in it starts at the repository root.
-- A file belongs to its innermost row, so an area can sit inside another. Every repository with more than one row has a `.` row, which owns every file outside the other rows, such as `.github/` or a root lockfile. Without it, a change to such a file touches no row, and the skill asks which area.
+- A file belongs to its innermost row, so an area can sit inside another. Every repository with more than one row has a `.` row, named `root` with the label `area:root`, which owns every file outside the other rows, such as `.github/` or a root lockfile. Without it, a change to such a file touches no row, and the skill asks which area.
 - Every row names a docs folder; `none` is not a value. An area that is not an app, such as `packages/ui` or `infra/`, names the folder that every area in its Used by cell shares, and otherwise the root `docs/`; the user confirms it. A package used only by `rca` names `apps/rca/docs/`, and one used by both apps names the root.
 - The Used by cell names the areas that import this one directly. A change runs the checks of the chain: when `shared` is used by `client` and `server`, a change to it runs all three sets of checks, and an area that uses `client` runs too. A change that adds or removes an import between areas updates the Used by cell in the same pull request; without that, a stale cell skips the checks of an area that now depends on the change.
-- When a work item changes a file whose nearest manifest sits in a folder that is no row's path, the skill stops and suggests rerunning `setup-workflow`. A package added without a rerun would otherwise fall to the `.` row and run none of its users' checks.
+- When a work item changes a file whose nearest manifest sits in a folder that is no row's path and not on the "Not areas" line below the table, the skill stops and suggests rerunning `setup-workflow`. The "Not areas" line lists the folders with a manifest that the user declined as areas, such as `tests/fixtures/`, so the stop does not repeat for them. A package added without a rerun would otherwise fall to the `.` row and run none of its users' checks.
 - The Setup cell holds the area's install command, or `none` when the area has nothing to install. A fresh worktree has no dependencies, so the command runs after a worktree is made, from the worktree root, once per worktree. `setup-workflow` writes each command so it works from there, such as `uv sync --all-packages` for a uv workspace. Rows with the same command, other than `none`, run it once.
 - The workflow block in the root `AGENTS.md` points to the row. No other `AGENTS.md` gets a block; an `AGENTS.md` inside an area is the user's own.
 
@@ -152,9 +152,9 @@ One tracker serves the repository. A work item carries the label of every area i
 - Every row names a docs folder; an area that is not an app names the folder its Used by areas share, otherwise the root `docs/`, and a `.` row owns the files outside the other rows
 - In the independent layout, the root gets an `ARCHITECTURE.md` only for the areas that are not apps
 - A Setup cell holds `none` when the area has nothing to install
-- Every repository with more than one row has a `.` row
+- Every repository with more than one row has a `.` row, named `root` with the label `area:root`
 - Every docs folder outside the root sits inside some row's path, so a product folder gets a row of its own
-- A change to a file under a manifest whose folder is no row's path stops the skill, which suggests rerunning `setup-workflow`
+- A change to a file under a manifest whose folder is no row's path stops the skill, which suggests rerunning `setup-workflow`; folders the user declined as areas go on a "Not areas" line and never stop it
 - A row that names the root `docs/` writes there by default
 - One ID series per docs folder, with the area name in every ID kind of an app
 - The next number after the highest the folder or file has held in git history; a shallow clone means asking first; numbers stay taken
@@ -258,14 +258,14 @@ Records and docs of this repository, each through the skill that writes it unles
 The `setup-workflow` skill and its templates:
 
 - [ ] `skills/setup-workflow/SKILL.md`: propose the layout from whether the areas import each other and let the user pick, give an app with areas inside it and each product folder a row of its own, add a `.` row when the repository has more than one row, confirm each area name and say it is hard to change, propose the docs folder, Used by and Setup cells, write Setup commands that run from the worktree root
-- [ ] `skills/setup-workflow/SKILL.md`, rerun: find the earlier install, work out the rows again, show each drift for the user to confirm, write only `docs/workflow/` and the label of a new area, propose scope lines for a `docs/conventions/git.md` with a hand-written Scope table, list docs in the wrong folder for the skills that write them
+- [ ] `skills/setup-workflow/SKILL.md`, rerun: find the earlier install, work out the rows again, show each drift for the user to confirm, put each manifest folder the user declines as an area on the "Not areas" line, write only `docs/workflow/` and the label of a new area, propose scope lines for a `docs/conventions/git.md` with a hand-written Scope table, list docs in the wrong folder for the skills that write them
 - [ ] `skills/setup-workflow/SKILL.md`, description: trigger on a layout change and on drift
 - [ ] The duplicate check command, above the table in `templates/workflow/areas.md`: fetch the target, compare every ID kind, skip `research/`, compare a slice against the work branch and the target branch; run it before the pull request and at merge approval
-- [ ] `templates/workflow/areas.md`: the Layout line with its values, the Used by and Setup columns beside the existing ones, the rules under "How a skill finds the folder", no `none` in the Docs cell, the `.` row
+- [ ] `templates/workflow/areas.md`: the Layout line with its values, the Used by and Setup columns beside the existing ones, the rules under "How a skill finds the folder", no `none` in the Docs cell, the `.` row, the `root` name of the `.` row, the "Not areas" line
 - [ ] `templates/workflow/git.md`, Worktrees: run the Setup cell from the worktree root after a worktree is made
 - [ ] `templates/workflow/tracker.md`: several area labels, a list command per area, labels marked for one area
 - [ ] `templates/conventions/git.md`: scopes read from the rows of `areas.md`
-- [ ] `templates/agents-block.md`: the path rule and the pointer to the row, in place of fixed paths; the rule for a missing `PROJECT.md` checks the row's docs folder, and skips it when that folder is the root `docs/` and another row names a folder of its own
+- [ ] `templates/agents-block.md`: the path rule and the pointer to the row, in place of fixed paths, keeping the pointer to the root's `decisions/`, `research/`, `UNDECIDED.md` and `GLOSSARY.md`, which every agent reads beside its row's folder; the rule for a missing `PROJECT.md` checks the row's docs folder, and skips it when that folder is the root `docs/` and another row names a folder of its own
 - [ ] `AGENTS.md`: the block copied from the changed template
 
 The stash "path conventions in skills, paused on Q-16", which is earlier work that waited for this design:
