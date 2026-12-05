@@ -22,11 +22,11 @@ Lay out each decision so the user can compare its options at a glance and pick o
 1. A bold numbered heading that names the decision, then the pick: `**1. Where sessions live: A, Postgres**`. The number lets the user refer to it.
 2. A bold `Why it matters:` line naming a concrete failure, or who is misled, while the decision stays open. When an open question in `docs/UNDECIDED.md` covers the decision, name its id here. When you can name no failure, answer this decision as "When to skip the layout" says.
 3. A table with the columns Option and Verdict. Letter the options from A, with the recommended option first. Its verdict is `**Recommended:**` and the reason it wins. Start every other verdict with the fact that makes that option lose here, such as "Each instance counts on its own", never with what the option does well.
-4. Bullets, one sentence each and at most three: the recommended option's largest cost and whether it can be undone, then any condition that would flip the pick, written as `If <fact>, pick B instead.` Leave out how to build the option.
+4. Bullets, one sentence each and at most three: the recommended option's largest cost and whether it can be undone, then any condition that would flip the pick, written as `If <fact>, pick B instead.` Leave out how to build, configure, log or redact the option.
 
 **Name a document or file in plain text instead of linking it.** A link anywhere in the layout pulls the reader away from the comparison.
 
-**Write no URL or Markdown link anywhere in the reply, table cells included.** When a verdict rests on a web source, name the source in words in that cell, such as "per the Express docs".
+**Cite a web source only inside the cell whose verdict rests on it**, by its name, linked or not, such as "per the Express docs". Put no link anywhere else in the reply.
 
 **Write nothing between one decision and the next beyond its parts.**
 
@@ -48,7 +48,7 @@ Lay out each decision so the user can compare its options at a glance and pick o
 
 **Recommend exactly one option when the choice turns on a fact.** When the fact is about the world only the user can see, such as who calls a service, recommend for the likelier case and ask for the fact.
 
-**When the choice is a matter of taste and every option meets every stated requirement, give no recommendation.** Say so in the `Why it matters:` line, leave the pick out of the heading, keep the options in the order they came, let each verdict name a concrete cost that option brings in this code, such as a mapping layer, and ask who uses the result, not which option the team prefers. Keep the bullets, and let them say what changing the choice later costs.
+**When the choice is a matter of taste and every option meets every stated requirement, give no recommendation.** Say so in the `Why it matters:` line, leave the pick out of the heading, keep the options in the order they came, let each verdict name a concrete cost that option brings to this code or to whoever uses the result, such as a mapping layer, and ask who uses the result, not which option the team prefers. Keep the bullets, and let them say what changing the choice later costs.
 
 ## Example
 
