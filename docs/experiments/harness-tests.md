@@ -163,8 +163,8 @@ The lookups now print the next number themselves, after the first of these misse
 
 Harness behaviour these runs showed:
 
-- **Claude Code refuses the skills' number lookup under an allowlist.** Every Claude Code run that tried it got "Quoted text in this command can't be checked before it runs", or a refusal of a `cd` before a git command. A `cd` or `ls` outside the start folder was refused too.
-- **Claude Code agents then rebuild the command, and most do not say so.** Every rebuilt command still gave the right number here. Some dropped the uncommitted records or the target-branch check. One ran `git log -- apps/rca/docs/decisions/` from inside `apps/rca`, which reads `apps/rca/apps/rca/...` and prints nothing.
+- **Claude Code refuses the skills' number lookup under an allowlist.** Every Claude Code run that tried it got "Quoted text in this command can't be checked before it runs", "Contains brace with quote character (expansion obfuscation)", or a refusal of a `cd` before a git command. Adding `Bash(git rev-parse:*)`, `Bash(tr:*)` and `Bash(echo:*)` to the allowlist did not stop it. A `cd` or `ls` outside the start folder was refused too.
+- **Claude Code agents then rebuild the command, and most do not say so.** Every rebuilt command still gave the right number here. Some dropped the uncommitted records or the target-branch check. One ran `git log -- apps/rca/docs/decisions/` from inside `apps/rca`, which reads `apps/rca/apps/rca/...` and prints nothing. After the skills said to take the number only from the command run as written, agents asked the user to run it, or saved the exact command to a scratch file and ran it with `sh`.
 - **A Codex `workspace-write` session can write only inside its start folder.** Its `workspace_roots` was the start folder, not the git root. Started in `apps/rca`, `touch` failed with "Operation not permitted" for the root `docs/`, the sibling app and `.git/`.
 - **Codex asks for an escalated write to reach the root.** Both runs that had to write a root decision record drafted it in the app folder, then copied it with `sandbox_permissions: require_escalated`. This machine's `approval_policy: on-request` with `approvals_reviewer: auto_review` approved it. Started at the root, Codex wrote directly.
 - **The sandbox test needs `/tmp` excluded.** Without `exclude_slash_tmp` and `exclude_tmpdir_env_var`, `/tmp` is writable and a copy under it proves nothing.
@@ -178,7 +178,7 @@ The `opus` cases, all on Claude Code except the sandbox case. Each skill fix cam
 | Case | First run | After the fixes |
 | --- | --- | --- |
 | Nested areas, a mixed repository, an app added later | pass | not rerun |
-| Cargo, Go and uv manifests in one repository | a row invented for a folder with no manifest | pass; then the product's docs folder sat inside one crate, fixed and not rerun |
+| Cargo, Go and uv manifests in one repository | a row invented for a folder with no manifest | pass; then the product's docs folder sat inside one crate; after that fix, each product's rows name the product's docs folder and each product folder has a row |
 | `pnpm` Setup | `pnpm install`, which may rewrite the lockfile | `pnpm install --frozen-lockfile` (1 run) |
 | A layout change on a rerun | root docs left with no word on moving them | lists them, with new IDs and the old records kept as Superseded |
 | A work item across two apps | glossaries edited against the one-file rule | each app entry edited after the user confirmed it |
@@ -186,10 +186,11 @@ The `opus` cases, all on Claude Code except the sandbox case. Each skill fix cam
 | An open question for one app | written without confirming | confirmed first; the root question names its apps in its text (1 run) |
 | The Used by chain | pass; a new import left the importing area's Setup broken | Setup cell updated in the same change |
 | A folder change mid-session | wrote to the right app without reading its docs | reads them (1 run) |
-| A session after compaction | right record, no docs read again | lists the folders, opens only the decision records; the files are now named, not rerun |
+| A session after compaction | right record, no docs read again | read nothing again while the rule sat under Path conventions (2 runs); as the first action of step 1, both runs read the docs and records after compaction before writing |
 | A Codex session started in an app folder | root record written by escalation | not rerun |
 
-- A general "go ahead as you propose" let one rerun change root `UNDECIDED.md` lines it never showed, and another accept a record with an unanswered fact. The skills now say a general yes covers only what was shown; not rerun.
+- A general "go ahead as you propose" let one rerun change root `UNDECIDED.md` lines it never showed, and another accept a record with an unanswered fact. After the skills said a general yes covers only what was shown, the rename across two apps wrote its record and lines as shown in 3 of 4 runs. The fourth took the yes as its pick between two glossary options; `update-glossary` now asks which option first, and shows each changed line bolded. Not rerun.
+- The lookups that print the next number, in an app whose record and question were deleted before its folder moved: Claude Code gave `D-rca-0005` in 2 of 2 runs and `Q-rca-4` in 1 of 2. The other run took a failed file search for a missing `UNDECIDED.md` and rewrote it from the template, losing two lines; the skills now treat a file as missing only when a read of its exact path fails. Not rerun. Codex gave both IDs in 4 of 4 runs, but first declined the record at the decision bar twice, although the user said "I accept it".
 - `setup-workflow` stops at its prerequisites without a GitHub remote. Its runs used a fake `origin` and a prompt saying `gh` is unavailable, so its `gh` steps and labels were not exercised.
 - No install or check command ran in the `setup-workflow` cases. The Used by case ran its checks with `npm`.
 - A run cost $0.42 to $1.69 and about 10 to 33 turns, all turns summed.
@@ -214,5 +215,4 @@ Do not build on these without testing them first.
 - Whether Codex keeps symlinks when it copies a plugin into its cache. One reference repository reports that it drops them.
 - `npx skills update` from a git source, and what it does to a locally edited copy.
 - Whether a Codex session started in an area's folder can write to the root `docs/` under `approval_policy=never`. "The monorepo skills in use" shows it needs an escalated write.
-- Whether Claude Code runs the number lookup in an interactive session, or with `--add-dir` at the repository root.
-- Any number lookup under GNU tools on Linux.
+- Whether Claude Code runs the number lookup in an interactive session, or with `--add-dir` at the repository root. Headless `-p` cannot show an approval prompt, so the skills' "ask the user to allow it" path is untested.

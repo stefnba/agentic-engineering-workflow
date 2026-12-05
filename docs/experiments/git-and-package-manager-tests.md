@@ -2,7 +2,7 @@
 
 For an agent changing the ID lookups, the duplicate check or the Setup cell of the monorepo design: which git and package-manager behaviour was tested here, and what is still unknown.
 
-Sources and method: tests in throwaway repositories, recorded first in `docs/monorepo-plan.md`. The `uv` tests ran in a uv workspace of two apps. The tests of 2026-12-05 ran on macOS with git 2.52.0. The plan records no git version, date or machine for the other tests. None of them ran under GNU tools. This file holds what the tests showed, not the commands.
+Sources and method: tests in throwaway repositories, recorded first in the monorepo working plan, since deleted. The `uv` tests ran in a uv workspace of two apps. The tests of 2026-12-05 ran on macOS with git 2.52.0. The plan records no git version, date or machine for the other tests. Only the last section's tests also ran under GNU tools. This file holds what the tests showed, not the commands.
 
 **These results might have changed since the tests and need to be re-verified.** Only the number lookups of the last section also ran on Linux.
 
