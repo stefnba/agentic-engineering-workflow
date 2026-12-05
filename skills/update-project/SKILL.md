@@ -63,6 +63,8 @@ Done when every new or conflicting point has a confirmed line, or the user dropp
 
 It reads the history of the branch and of the target branch, plus the file as it stands, so a number added but not committed counts too. Do not use the glob for the root file: it also reads the example IDs in shipped templates.
 
+**Take the number only from this command's output, run as written.** The file alone misses removed lines, and a shortened command misses the target branch or the lines not yet committed. When the shell refuses the command, ask the user to allow it, and number nothing until it runs.
+
 - **A number:** give the new use case that number plus 1.
 - **No output:** the file has held no use case; start at 1.
 - **`STOP`:** the target branch is missing locally or the clone is shallow, so the history is incomplete. Number nothing, and tell the user, suggesting `git fetch origin <target-branch>:<target-branch>` or `git fetch --unshallow`.

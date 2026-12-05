@@ -65,6 +65,8 @@ Done when the decision passes the bar, or the user has the test it fails.
 
 It reads the file names in the history of the branch and of the target branch, plus the folder as it stands, so a record not yet committed counts too.
 
+**Take the number only from this command's output, run as written.** A listing of the folder misses deleted records, and a shortened command misses the target branch or the uncommitted records. When the shell refuses the command, ask the user to allow it, and number nothing until it runs.
+
 - **A number, such as `0007`:** add 1 and pad to four digits, keeping the leading zeros: `0008`.
 - **No output:** the folder has held no record; start at `0001`.
 - **`STOP`:** the target branch is missing locally or the clone is shallow, so the history is incomplete. Number nothing, and tell the user, suggesting `git fetch origin <target-branch>:<target-branch>` or `git fetch --unshallow`.
