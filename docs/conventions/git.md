@@ -8,7 +8,7 @@ Conventions for branches, commits and pull requests in this repository.
 
 **Let the workflow skills name the branches they create.** `docs/workflow/git.md` holds those names; the rule below covers every other branch.
 
-**Name any other branch `<scope>/<kebab-case-topic>`**, where scope is a row of the Scope table below, such as `docs/git-conventions`.
+**Name any other branch `<scope>/<kebab-case-topic>`**, where scope is a scope of the Scope section below, such as `docs/git-conventions`.
 
 ## Commit strategy
 
@@ -49,7 +49,7 @@ Pick the row whose condition matches the diff. A diff with source changes takes 
 
 ### Scope
 
-Pick the row whose condition matches the diff. Every file inside an area, including its docs, tests and manifest, takes that area's scope. Ripple in other areas, such as call sites updated because the area changed, adds no scope.
+Pick the row whose condition matches the diff. **Take an area's scope from the Area cell of its row in `docs/workflow/areas.md`.** Every file inside an area, including its docs, tests and manifest, takes that area's scope; a file belongs to the innermost row whose path holds it. A row of the table below whose path is more specific than the area's, such as `docs/` under the `root` row at `.`, wins. Ripple in other areas, such as call sites updated because the area changed, adds no scope.
 
 | Scope | Use when the change touches |
 | --- | --- |

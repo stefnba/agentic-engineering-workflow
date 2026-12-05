@@ -16,3 +16,5 @@ Branches and worktrees the workflow skills create. Written by the `setup-workflo
 - Worktree path: `.worktrees/<number>-<slug>`, relative to the repository root
 
 **Create and remove worktrees with plain `git worktree` commands.** `.gitignore` holds `/.worktrees/`, so the worktrees stay untracked; its leading slash anchors the pattern to the repository root, not the filesystem root.
+
+**After a worktree is made, run the Setup cell of every area whose checks will run, from the worktree root, once per worktree.** That is each area the work touches and every area in their Used by chain. `docs/workflow/areas.md` holds the cells and the chain. This repository has one area whose Setup cell is `none`, so there is nothing to run. When rows hold the same command, other than `none`, run it once. Do not run a Setup command from an area's folder.
