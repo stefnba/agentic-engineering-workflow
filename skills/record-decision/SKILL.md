@@ -18,7 +18,7 @@ A decision that meets the bar is a numbered record in the `decisions/` folder of
 
 ## Guardrails
 
-**Write only the new record in the `decisions/` folder you chose, and the front matter of the record it supersedes, wherever that sits.** A record counts as a draft until it is on the target branch, so revise it in place on the user's feedback, and renumber it and fix its citations on that branch when the duplicate check finds the number taken. In a record on the target branch, change only its front matter: `status` to Accepted when the user accepts it, or the superseding fields below.
+**Write only the new record in the `decisions/` folder you chose, and the front matter of the record it supersedes, wherever that sits.** A record counts as a draft until it is on the target branch, so revise it in place on the user's feedback, and renumber it and fix its citations on that branch when `check-record-ids` finds the number taken. In a record on the target branch, change only its front matter: `status` to Accepted when the user accepts it, or the superseding fields below.
 
 **Mark a record Accepted only when the user accepted, in this conversation, the choice as its Decision section states it.** Agents propose decisions; the user accepts them. A decision found in code, suggested by an agent, or stated more broadly than the user saw is Proposed. A general yes, such as "go ahead as you propose", accepts only the text you showed.
 
@@ -74,7 +74,7 @@ It reads the file names in the history of the branch and of the target branch, p
 - **A number, such as `0008`:** the new record's number, already one above the highest the folder has held; `0001` when it has held none.
 - **`STOP`:** the target branch is missing locally or the clone is shallow, so the history is incomplete. Number nothing, and tell the user, suggesting `git fetch origin <target-branch>:<target-branch>` or `git fetch --unshallow`.
 
-Two branches can take the same number in one folder. The check for that sits in `docs/workflow/areas.md`; when it finds a clash, the later branch renumbers its draft.
+Two branches can take the same number in one folder. The `check-record-ids` skill finds that before the merge, and the later branch renumbers its draft.
 
 **Read each record in the `decisions/` folder you chose and in the root one whose title touches the same topic.** When the new decision replaces or narrows one, even in part, the new record supersedes all of it.
 
