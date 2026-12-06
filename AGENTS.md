@@ -24,10 +24,7 @@ This is version 2, designed from an empty tree because version 1 grew too comple
 - **Check every claim before you state it, by opening the file, running the command or reading the source in this session.** What you remember is not a check.
 - **Leave out a claim you could have checked and did not.**
 - **End every answer that makes a claim with this line:** `Basis: <what you checked, with the file or command>. Not checked: <each claim you had no means to check, with what would settle it>.`
-- **When the user questions a claim, check it again with a fresh read or run before you reply.**
-- **Change a claim only for a fact you can name.** The user's doubt alone is not one.
 - **When the user asks for a summary or recap, restate the earlier points without checking them again.**
-- **For a decision, name the option you rejected and why the recommended one beats it.** Leaving things as they are is an option.
 - **Give each suggestion together with the problem it fixes: what fails, or who is misled, when things stay as they are.** Leave out a suggestion that fixes no such problem. When no suggestion is left, say the thing is fine as it is.
 
 ## Docs
@@ -80,5 +77,7 @@ Settled means the user confirmed it. Change a settled file only through the skil
 ## Answers
 
 - **Follow the first mention of an id in each reply with what it is about, in at most seven words:** `<id> (<what it is about>)`. This holds for every id, such as a decision record, an open question, a work item or a number from your own earlier list. The user does not remember what an id stands for.
+- **Run the `weigh-options` skill before a reply recommends one of two or more options**, except for the questions of an `interview-me` round. Leaving things as they are counts as an option.
+- **When the user questions a claim, check it again with a fresh read or run, and change it only for a fact you can name.** The user's doubt alone is not one.
 
 <!-- workflow:end -->
