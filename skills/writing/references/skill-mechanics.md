@@ -40,14 +40,14 @@ Internal structure follows the same split:
 
 ## Path conventions
 
-**Give the skill a `## Path conventions` section after its opening paragraph, with one bullet for each kind of path the skill uses and no other.** An agent started in a subfolder or a worktree resolves a bare path from its current directory. A skill that uses none of these kinds gets no section.
+**Give the skill a `## Path conventions` section after its opening paragraph, with one bullet for each kind of path the skill uses and no other.** An agent started in a subfolder resolves a bare repository path from its current directory. A skill that uses none of these kinds gets no section.
 
 ```markdown
 ## Path conventions
 
 - `templates/` and `references/` paths are relative to this skill's folder, the folder holding this file.
 - `docs/workflow/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
-- A path written into a subagent's brief is absolute, because the subagent has no skill folder to resolve it from.
+- A path written into a subagent's brief is absolute, because a subagent may resolve a relative one from its own current directory.
 ```
 
 | The skill | Bullet to include |
@@ -58,11 +58,11 @@ Internal structure follows the same split:
 
 **With the section in place, write each path bare in the body:** `templates/report.md`, not "`templates/report.md` in this skill's folder". The rule then sits in one place.
 
-**Name each repository folder in the repository-root bullet.** "Every other path is relative to the repository root" also moves a path the user gives, and a path inside a monorepo member, to the root.
+**Name each repository folder in the repository-root bullet.** "Every other path is relative to the repository root" also moves to the root a path the user gives, and the read of a file that an app's folder and the root both have, such as a manifest.
 
 **Write a knowledge doc's path as "the docs folder in your area's row of `docs/workflow/areas.md`", never as a fixed `docs/` path.** In a monorepo of independent apps that folder is the app's own, such as `apps/rca/docs/`, and a fixed root path sends the record to the wrong folder.
 
-**Call a folder of the repository by a name no bundled folder has.** Told to write into the repository's `templates/`, an agent whose skill bundles a `templates/` writes into the skill's folder.
+**Call a folder of the repository by a name no bundled folder has.** In a test, Codex was told to write into the repository's `templates/` and wrote into the skill's folder, because the skill bundled a `templates/`.
 
 **Put a rule about which area or folder to use in a step, not in Path conventions.** Finding the area is an action; "Procedures several skills share" says where it goes.
 

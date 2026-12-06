@@ -12,7 +12,7 @@ A report in a `research/` folder answers one question: the answer first, then th
 - `templates/` paths are relative to this skill's folder, the folder holding this file.
 - `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
 - `research/` below means the one in the docs folder in your area's row of `docs/workflow/areas.md`, called the area's research folder, or the root `docs/research/` when the user sends the question there ("Look for an existing report").
-- A path written into a subagent's brief is absolute, because the subagent has no skill folder to resolve it from.
+- A path written into a subagent's brief is absolute, because a subagent may resolve a relative one from its own current directory.
 
 ## Guardrails
 
@@ -126,7 +126,7 @@ Done when every sub-question, including the added ones, has a notes file in the 
 
 ### 4. Write the report
 
-**Fill `templates/writer-brief.md` and spawn the writer.** It reads the brief and the researchers' notes, and writes the report at the path the brief names, from `templates/report.md`.
+**Fill `templates/writer-brief.md` and spawn the writer.** It reads the brief and the researchers' notes, and writes the report at the path the brief names, from `templates/report.md`. Fill each path slot with the absolute path, the report's included; `brief.md` holds that one from the repository root.
 
 Done when the report exists at its path.
 

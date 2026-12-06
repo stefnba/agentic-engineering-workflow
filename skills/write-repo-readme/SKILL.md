@@ -10,6 +10,7 @@ The repository has one root README that tells its reader what this is, whether i
 ## Path conventions
 
 - `templates/` paths are relative to this skill's folder, the folder holding this file.
+- The root README sits in the repository root, the folder `git rev-parse --show-toplevel` prints, not the current directory.
 
 ## Guardrails
 

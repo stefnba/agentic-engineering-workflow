@@ -41,6 +41,8 @@ git symbolic-ref --short refs/remotes/origin/HEAD
 gh auth status
 ```
 
+**Run every later command of this skill from the repository root that the first command printed.** `git check-ignore` and `git ls-files` answer for the current folder, so from an app's folder they miss the root `.gitignore` line and every file outside that folder.
+
 **If `git symbolic-ref` fails, read the default branch from `git remote show origin`.** It fails in a fresh clone or a repository created by `gh repo create --push`; say in the default branch line which command gave the value.
 
 **Send the Prerequisites block as your first message, before reading the repository, with every line of the example below on every run, whatever the outcome**, each with the value found. The git repository line is `❌` when `git rev-parse` fails. The remote line is `❌` when there is no remote or it is not on GitHub. A check that could not run because an earlier one failed is still `❌`, with the reason it could not run. A line whose fallback gave the value is `✅`.

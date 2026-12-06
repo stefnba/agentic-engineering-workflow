@@ -12,6 +12,7 @@ description: Use when a repository with code has no `ARCHITECTURE.md` in its doc
 - `templates/` and `references/` paths are relative to this skill's folder, the folder holding this file.
 - `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
 - Below, "the file" is `ARCHITECTURE.md` in the area's docs folder.
+- A path written into a subagent's brief is absolute, because a subagent may resolve a relative one from its own current directory.
 
 ## Guardrails
 
@@ -33,7 +34,7 @@ description: Use when a repository with code has no `ARCHITECTURE.md` in its doc
 
 **When another row names a docs folder of its own, write the root `ARCHITECTURE.md` only for rows that name the root `docs/`**, the areas that are not apps, such as shared libraries or `infra/`. An app's file never describes them, and the root file never describes an app. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
 
-**Run `git ls-files` on the paths of those rows and look for source files**: files in a programming language, outside docs folders, configuration and build manifests. Keep only the files whose innermost row is one of those rows, and leave out the paths of other rows nested inside them, such as the apps under a `root` row with path `.`.
+**Run `git ls-files` from the repository root on the paths of those rows and look for source files**: files in a programming language, outside docs folders, configuration and build manifests. Keep only the files whose innermost row is one of those rows, and leave out the paths of other rows nested inside them, such as the apps under a `root` row with path `.`.
 
 **When there are none, write nothing and stop.** Say that the architecture is written after the first end-to-end slice exists, because an empty file invites guesses.
 

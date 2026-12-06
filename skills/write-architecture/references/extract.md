@@ -42,7 +42,7 @@ Record what an agent cannot see by opening one file: how the parts fit, where da
 
 **Write each window's brief so it stands alone:**
 
-- the part's paths, and that it reads them and writes nothing
+- the part's paths, each absolute, and that it reads them and writes nothing
 - the rules and the reading order above
 - the return shape below
 

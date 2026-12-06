@@ -10,7 +10,7 @@ The docs folder in each area's row of `docs/workflow/areas.md` says what the pro
 ## Path conventions
 
 - `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
-- A path written into a subagent's brief is absolute, because the subagent has no skill folder to resolve it from.
+- A path written into a subagent's brief is absolute, because a subagent may resolve a relative one from its own current directory.
 
 ## Guardrails
 
@@ -34,7 +34,7 @@ The docs folder in each area's row of `docs/workflow/areas.md` says what the pro
 
 **Read the files these skills write in the docs folder in your area's row, the root set, the root `README.md`, and every other doc**, such as design notes or decision records in another folder. The root set is the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md` when it exists.
 
-**Check for code:** run `git ls-files` and look for source files whose innermost row is one of the rows naming that docs folder, so a file inside another row's path is not counted for this one; the source files are files in a programming language outside the docs folders, configuration and build manifests. When the folder is not a git repository, treat it as having no code and say so.
+**Check for code:** run `git ls-files` from the repository root and look for source files whose innermost row is one of the rows naming that docs folder, so a file inside another row's path is not counted for this one; the source files are files in a programming language outside the docs folders, configuration and build manifests. When the folder is not a git repository, treat it as having no code and say so.
 
 **Report in this shape:**
 
