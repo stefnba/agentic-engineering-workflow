@@ -45,7 +45,7 @@ gh auth status
 
 **If `git symbolic-ref` fails, read the default branch from `git remote show origin`.** It fails in a fresh clone or a repository created by `gh repo create --push`; say in the default branch line which command gave the value.
 
-**Open the first message the user sees with the Prerequisites block, with every line of the example below on every run, whatever the outcome**, each with the value found. The git repository line is `❌` when `git rev-parse` fails. The remote line is `❌` when there is no remote or it is not on GitHub. A check that could not run because an earlier one failed is still `❌`, with the reason it could not run. A line whose fallback gave the value is `✅`.
+**Open the first message the user sees with the Prerequisites block, with no sentence before it and every line of the example below on every run, whatever the outcome**, each with the value found. The git repository line is `❌` when `git rev-parse` fails. The remote line is `❌` when there is no remote or it is not on GitHub. A check that could not run because an earlier one failed is still `❌`, with the reason it could not run. A line whose fallback gave the value is `✅`.
 
 ```markdown
 **Prerequisites**
@@ -74,7 +74,7 @@ Done when every line is `✅`, or the user has the report and the commands.
 
 ### 2. Read the repository
 
-**Report each item below under a Repository heading, in this order, naming what you found.** Send it as a message of its own and go on to the confirm step without waiting. `absent` is the normal value on a first run, not a failure.
+**Report each item below under a Repository heading, in this order, naming what you found.** Send it right after the Prerequisites block and go on to the confirm step without waiting. `absent` is the normal value on a first run, not a failure.
 
 - **`docs/workflow/`:** present means a rerun. Read its files and offer their values as the proposal in the confirm step. On a rerun, read `references/rerun.md` now, before the next item: it adds items to this report and bullets to the confirm message.
 - **`docs/conventions/`:** name each file. Note each fact that a `docs/workflow/` file would also state, such as a branch name for workflow work or a worktree path.
@@ -130,7 +130,12 @@ Done when every line is `✅`, or the user has the report and the commands.
 
 **Propose as not an area each manifest folder that is a fixture, an example, a vendored dependency or a dev task runner, such as an `xtask` crate, also when the workspace declares it as a member.** It builds or tests nothing the product ships.
 
+The comment in the example below is a fill rule; leave it out of the message.
+
 ```markdown
+<!-- When this is the first message the user sees, the Prerequisites block opens it, every line. -->
+<the Prerequisites block>
+
 **Repository**
 
 - `docs/workflow/` — absent; first run
@@ -178,7 +183,7 @@ Done when each slot of the templates in `templates/workflow/` has an observed va
 | More than one area | **Layout:** `one product` when the areas import each other, `independent apps` when none does, and name which areas the proposal rests on. Say that a product of its own, such as two products with a client and a server each, is `mixed`. The user picks; a wrong proposal needs only the pick, such as for a client and a server that talk over HTTP alone. In the one product layout, propose the root `docs/` for every row. In the independent apps and mixed layouts, propose for an app its own docs folder, such as `apps/rca/docs/`, and for an area that is not an app the folder that every area in its Used by cell shares, otherwise the root `docs/`. An area that is not an app and that no area uses, such as a migration tool, takes the root `docs/`. In the mixed layout, give each product folder a row of its own, named after the product, and propose for it and every row inside it the docs folder at the product's folder, such as `crates/docs/`, even before that folder exists. |
 | More than one area | **Rows:** an app with areas inside it gets a row of its own, so that the IDs of its docs name it. A product folder gets a row when the layout proposal or the repository gives it a docs folder that no other row's path holds; any other folder without a manifest gets none. Add a row for `.` named `root` with the label `area:root`; it owns every file outside the other rows. When an area's manifest sits at the repository root, such as a `pyproject.toml` at `.`, give the `root` row that area's checks, Run from and Setup too, so a change to its tests or lockfile runs them; keep the area's own row when its source has a folder of its own. |
 | More than one row | **Area names**, in one bullet: the folder's name for each area, which the user confirms or changes. A name is unique in the repository (two apps with a `web` folder become `rca-web` and `invoicing-web`) and holds lowercase letters, digits and hyphens. Say that a later rename changes the label on old work items and every ID of that app, the commit scope included, so this is the moment to shorten it. |
-| More than one area | **Used by:** each cell lists the areas that import the row's area directly, proposed from the manifests. Ask whether one imports the other, one line per pair, in the form `Used by — <a> and <b>: does one import the other?`, also when you propose an answer: for each pair with no declared link, and for every pair when the links came from a manifest other than `package.json`. In the mixed layout, pairs across products count too. Say that a change runs the checks of the chain of users. |
+| More than one area | **Used by:** each cell lists the areas that import the row's area directly, proposed from the manifests. Ask whether one imports the other, one line per pair, in the form `Used by — <a> and <b>: does one import the other?`, also when you propose an answer: for each pair with no declared link, and for every pair when the links came from a manifest other than `package.json`. In the mixed layout, ask every pair across products too, one line each, as for a pair inside a product. Say that a change runs the checks of the chain of users. |
 | More than one row | **Setup:** the command from the install item of the Repository report, written to run from the worktree root. Ask for the command where no lockfile names one. With one row, propose the command in the checks bullet, not as a question of its own. |
 | A manifest folder you propose as not an area | **Each such folder:** whether it is an area, or goes on the "Not areas" line, so a change under it never stops the work to rerun this skill. |
 | Always | **Models**, in one bullet, because models cannot be observed in the repository. Propose a model for each kind of work in `templates/workflow/models.md` and each harness, from `references/model-tiers.md`. Then name every model `codex debug models` listed, so the user can pick another. |
@@ -214,7 +219,7 @@ The comments in the example are fill rules; leave them out of the message.
 
 - Layout — `web` imports `ui`, so I propose one product with the root `docs/` for every row. Is that right, or are they independent apps?
 - Area names — `web`, `api`, `ui`, `root`. Each is unique, lowercase, digits and hyphens. A later rename changes the labels on old work items and every ID of that app. Keep them?
-<!-- Used by: one line per pair, naming both areas. -->
+<!-- Used by: one line per pair, naming both areas; in the mixed layout, every pair across products too. -->
 - Used by — `web` and `api` declare no link either way. Does one import the other?
 - Used by — `api` and `ui` declare no link either way. Does one import the other?
 - `tests/fixtures/` — holds a `package.json`. Is it an area, or does it go on the "Not areas" line?
