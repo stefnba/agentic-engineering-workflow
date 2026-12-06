@@ -38,7 +38,7 @@ Done when your reply names the file you will edit or create, and whether this is
 **For everything else, read to answer a slot, and stop when it is answered.** A file read without a question turns into a section nobody asked for.
 
 | Slot | Look first at |
-| ---------------------- | ------------------------------------------------------------------------------------------------------ |
+| --- | --- |
 | What it is, for whom | The manifest description, the entry point's help output, the opening lines of the docs index |
 | Status and limits | The existing README, deprecation notices, the manifest; otherwise a question to the user |
 | Prerequisites | The manifest and toolchain version files |
@@ -59,7 +59,7 @@ Done when your reply names the file you will edit or create, and whether this is
 **Name the kind of repository and the reader you assume.** The kind decides what the README leads with:
 
 | Kind | Reader | Leads with |
-| -------------------------------- | ---------------------------------------------- | -------------------------------------- |
+| --- | --- | --- |
 | Library or package | A developer deciding whether to use it | Install and one minimal usage example |
 | Command-line tool or application | A user who wants to run it | Install and the first command |
 | Service | A teammate who has to run, change or deploy it | Maintainer, status, local run, deploy |
@@ -145,7 +145,7 @@ The template carries these as slots:
 ### Only when true for this repository
 
 | Content | Include when |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| --- | --- |
 | One screenshot or short recording | The result is visual |
 | "Why this and not X", or when not to use it | A well-known alternative exists and the reader will ask |
 | Configuration values | Needed to get through the quick start; the rest belongs in reference |
@@ -161,7 +161,7 @@ The template carries these as slots:
 **Link the place when it exists; when it does not, leave the content out and name it in the report.**
 
 | Content | Place |
-| ---------------------------------------------------- | ------------------------------------------------------- |
+| --- | --- |
 | Full API, option or configuration reference | The docs folder, generated docs, or the help output |
 | Full directory tree, description of the code layout | The repository shows it |
 | Changelog, release history, roadmap | A changelog file, the releases page, the issue tracker |
