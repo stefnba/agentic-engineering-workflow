@@ -15,16 +15,24 @@ for r in $t $work; do
   git rev-parse -q --verify "origin/$r^{commit}" >/dev/null || cannot "origin/$r" "ref missing"
 done
 dirs=$({ echo docs; awk -F'|' '/^\|/ && /`/ { d = $(NF-1); gsub(/[` ]/, "", d); sub(/\/$/, "", d); print d }' docs/workflow/areas.md; } | sort -u)
+# ids <commit>, or ids . for the working tree
 ids() {
+  ref=$1
   echo "$dirs" | while read -r d; do
-    { git ls-tree -r --name-only "$1" -- "$d/decisions" 2>/dev/null | sed -n 's#.*/\([0-9][0-9][0-9][0-9]\)-[^/]*$#decision-\1#p'
-      git show "$1:$d/PROJECT.md" 2>/dev/null | grep -oE '^- UC-[a-z0-9-]*[0-9]+:'
-      git show "$1:$d/UNDECIDED.md" 2>/dev/null | grep -oE '[*][*][QA]-[a-z0-9-]*[0-9]+:'
+    if [ "$ref" = . ]; then
+      files() { find "$d/decisions" -type f 2>/dev/null; }; doc() { cat "$d/$1" 2>/dev/null; }
+    else
+      files() { git ls-tree -r --name-only "$ref" -- "$d/decisions" 2>/dev/null; }; doc() { git show "$ref:$d/$1" 2>/dev/null; }
+    fi
+    { files | sed -n 's#.*/\([0-9][0-9][0-9][0-9]\)-[^/]*$#decision-\1#p'
+      doc PROJECT.md | grep -oE '^- UC-[a-z0-9-]*[0-9]+:'
+      doc UNDECIDED.md | grep -oE '[*][*][QA]-[a-z0-9-]*[0-9]+:'
     } | sed "s#^#$d #"
   done
 }
 w=$(mktemp -d); bad=0
-ids HEAD | sort > "$w/here"
+# This branch: the working tree, so an uncommitted renumber counts.
+ids . | sort > "$w/here"
 twice=$(uniq -d "$w/here")
 [ -z "$twice" ] || { echo "Used twice on this branch:"; echo "$twice"; bad=1; }
 sort -u "$w/here" > "$w/mine"
