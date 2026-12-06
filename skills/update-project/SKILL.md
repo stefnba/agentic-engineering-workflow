@@ -44,6 +44,8 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 
 **Ask the user to settle each conflict and each new point without a confirmed answer**, one numbered question per point, with the exact line you would write. A caller that ran an interview has already confirmed its points.
 
+**Show each non-goal and constraint with its reason in the line, and ask for the reason when the user gave none.** A reason you suggested becomes the user's only when they pick it by name. An answer to another question, such as which apps, picks none.
+
 **Ask also when the user worded the point themself and no caller confirmed it, and write nothing before the user confirms the exact line.** A general yes, such as "go ahead as you propose", covers only the text you showed, and only when you showed one version of it: when you offered options, ask which one before you write.
 
 Done when each of those files was read in this run, and every new or conflicting point has a confirmed line or the user dropped it.
@@ -58,7 +60,7 @@ Done when each of those files was read in this run, and every new or conflicting
 
 **Write the roadmap as themes, at most about three each under Now, Next and Later, with no items under a theme.** A theme may name its milestone, so its detail stays in the tracker.
 
-**Give each non-goal and each constraint its reason.** A non-goal without a reason gets reopened by the next reader.
+**Give each non-goal and each constraint the reason the user gave or picked.** A non-goal without a reason gets reopened by the next reader.
 
 **Edit a conflicting line in place.** Git keeps its history.
 
