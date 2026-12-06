@@ -78,23 +78,9 @@ Done when both files were read in this run, every new or changed point has a con
 
 The content of both examples is invented.
 
-**Give each line the next number of its kind, after the highest one the file has ever held.** Questions (`Q-n`) and assumptions (`A-n`) are two series. An app's file carries the area name in each ID, such as `Q-rca-3`. A decided or dropped point leaves the file, so the file alone can hide the highest number, and a reused number breaks the code and work items that cite it. Run this in a POSIX shell, with these placeholders filled:
+**Give each line the next number of its kind, after the highest one the file has ever held.** Questions (`Q-n`) and assumptions (`A-n`) are two series. An app's file carries the area name in each ID, such as `Q-rca-3`. A decided or dropped point leaves the file, so the file alone can hide the highest number, and a reused number breaks the code and work items that cite it.
 
-- `<target-branch>`: the target branch that `docs/workflow/git.md` names.
-- `<docs>`: the docs folder of the row, such as `docs` or `apps/rca/docs`.
-- `<pathspec>`: for the root file its exact path, `docs/UNDECIDED.md`; for an app's file `':(glob)**/UNDECIDED.md'`, so history from before a moved app folder counts.
-- `<id>`: the series, `Q-` for the root file or `Q-rca-` for an app's file, with `A` in place of `Q` for assumptions. For an app, the area part is required: a pattern that makes it optional also matches the root's bare IDs.
-
-```bash
-( cd "$(git rev-parse --show-toplevel)" && git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log -p --cc --full-history --format= HEAD <target-branch> -- <pathspec>; cat <docs>/UNDECIDED.md 2>/dev/null; } | grep -oE '\*\*<id>[0-9]+:' | grep -oE '[0-9]+:' | tr -d : | sort -n | tail -1 | awk 'END{print $NF+1}' ) || echo STOP
-```
-
-It reads the history of the branch and of the target branch, plus the file as it stands, so a number added but not committed counts too. `--cc --full-history` make it read a line that only a merge added or removed. Do not use the glob for the root file: it also reads the example IDs in shipped templates.
-
-**Take the number only from this command's output, run as written.** The file alone misses removed lines, and a shortened command misses the target branch or the lines not yet committed. When the shell refuses the command, ask the user to allow it, and number nothing until it runs.
-
-- **A number:** the new line's number, already one above the highest the file has held; 1 when it has held none.
-- **`STOP`:** the target branch is missing locally or the clone is shallow, so the history is incomplete. Number nothing, and tell the user, suggesting `git fetch origin <target-branch>:<target-branch>` or `git fetch --unshallow`.
+**Take the number only from the `check-record-ids` skill: ask it for the next `question` or `assumption` ID in the area's docs folder, and write the ID it gives as it is.** It reads the history of this branch and of the target branch, plus the folder as it stands, so deleted, moved and uncommitted lines count. When it returns a `STOP:` line, number nothing and tell the user its reason.
 
 **When a question becomes an assumption, remove the question and write the assumption with the next free assumption number, ending in "Was Q-3."** An app's line ends in "Was Q-rca-3." Q-3 and A-3 can both exist, so the assumption never reuses the question's number. A reader who follows an old cite then finds it.
 

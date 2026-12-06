@@ -56,23 +56,9 @@ Done when each of those files was read in this run, and the decision passes the 
 
 **When the user accepts an existing Proposed record, set its `status` to Accepted and go to the report.**
 
-**Take the next number after the highest the `decisions/` folder has ever held.** The first record is `0001`. A missing folder means no records yet; create it. A delete or a move does not free a number, so the folder alone can hide the highest one, and a reused number breaks every record and work item that cites it. Run this in a POSIX shell, with these placeholders filled:
+**Take the next number after the highest the `decisions/` folder has ever held.** The first record is `0001`. A missing folder means no records yet; create it. A delete or a move does not free a number, so the folder alone can hide the highest one, and a reused number breaks every record and work item that cites it.
 
-- `<target-branch>`: the target branch that `docs/workflow/git.md` names.
-- `<decisions>`: the `decisions/` folder of the area's docs folder, such as `docs/decisions/` or `apps/rca/docs/decisions/`, a path from the repository root.
-- `<pathspec>`: for the root folder its exact path, `docs/decisions/`; for an app's folder `':(glob)**/decisions/*.md'`, so a record deleted before a moved app folder counts.
-- `<id>`: the series, `D-` for the root folder or `D-rca-` for an app's folder.
-
-```bash
-( cd "$(git rev-parse --show-toplevel)" && git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log --name-only --cc --full-history --format= HEAD <target-branch> -- <decisions>; ls <decisions> 2>/dev/null; cat <decisions>*.md 2>/dev/null; git log -p --cc --full-history --format= HEAD <target-branch> -- <pathspec>; } | sed -nE -e 's#^([^ ]*/)?([0-9]{4})-[^0-9/ ][^/ ]*\.md$#\2#p' -e 's/^[-+ ]*# <id>([0-9]{4}):.*/\1/p' | sort | tail -1 | awk 'END{printf "%04d\n", $NF+1}' ) || echo STOP
-```
-
-It reads the file names in the history of the branch and of the target branch, plus the folder as it stands, so a record not yet committed counts too. It also reads the ID in each record's heading, which carries the area name, so a record deleted before its app folder moved counts. A file name whose slug starts with a digit, such as a dated `2026-08-20-slug.md` from an earlier convention, is skipped, and the heading still counts a record such as `0004-2fa-login.md`. `--cc --full-history` make it read a record that only a merge added or removed. The root folder never moves, so its exact path is enough.
-
-**Take the number only from this command's output, run as written.** A listing of the folder misses deleted records, and a shortened command misses the target branch or the uncommitted records. When the shell refuses the command, ask the user to allow it, and number nothing until it runs.
-
-- **A number, such as `0008`:** the new record's number, already one above the highest the folder has held; `0001` when it has held none.
-- **`STOP`:** the target branch is missing locally or the clone is shallow, so the history is incomplete. Number nothing, and tell the user, suggesting `git fetch origin <target-branch>:<target-branch>` or `git fetch --unshallow`.
+**Take the number only from the `check-record-ids` skill: ask it for the next `decision` ID in the area's docs folder, and write the ID it gives as it is.** It reads the history of this branch and of the target branch, plus the folder as it stands, so deleted, moved and uncommitted records count. When it returns a `STOP:` line, number nothing and tell the user its reason.
 
 Two branches can take the same number in one folder. The `check-record-ids` skill finds that before the merge, and the later branch renumbers its draft.
 

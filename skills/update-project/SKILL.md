@@ -54,23 +54,9 @@ Done when each of those files was read in this run, and every new or conflicting
 
 **When a read of the exact path of `PROJECT.md` fails, fill `templates/PROJECT.md` into it, and delete its comments as you fill.**
 
-**Write one use case per thing a user can achieve, with the next free ID after the highest one the file has ever held.** An app's file carries the area name in each ID, such as `UC-rca-2`. A screen, an endpoint or a step is part of a use case, not one of its own. A removed use case leaves the file, so the file alone can hide the highest number, and a reused ID breaks the work items and decision records that cite it. Run this in a POSIX shell, with these placeholders filled:
+**Write one use case per thing a user can achieve, with the next free ID after the highest one the file has ever held.** An app's file carries the area name in each ID, such as `UC-rca-2`. A screen, an endpoint or a step is part of a use case, not one of its own. A removed use case leaves the file, so the file alone can hide the highest number, and a reused ID breaks the work items and decision records that cite it.
 
-- `<target-branch>`: the target branch that `docs/workflow/git.md` names.
-- `<pathspec>`: for the root file its exact path, `docs/PROJECT.md`; for an app's file `':(glob)**/PROJECT.md'`, so history from before a moved app folder counts.
-- `<id>`: the series, `UC-` for the root file or `UC-rca-` for an app's file. For an app, the area part is required: a pattern that makes it optional also matches the root's bare IDs.
-- `<docs>`: the docs folder of the row, such as `docs` or `apps/rca/docs`.
-
-```bash
-( cd "$(git rev-parse --show-toplevel)" && git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log -p --cc --full-history --format= HEAD <target-branch> -- <pathspec>; cat <docs>/PROJECT.md 2>/dev/null; } | grep -oE '<id>[0-9]+:' | grep -oE '[0-9]+:' | tr -d : | sort -n | tail -1 | awk 'END{print $NF+1}' ) || echo STOP
-```
-
-It reads the history of the branch and of the target branch, plus the file as it stands, so a number added but not committed counts too. `--cc --full-history` make it read a line that only a merge added or removed. Do not use the glob for the root file: it also reads the example IDs in shipped templates.
-
-**Take the number only from this command's output, run as written.** The file alone misses removed lines, and a shortened command misses the target branch or the lines not yet committed. When the shell refuses the command, ask the user to allow it, and number nothing until it runs.
-
-- **A number:** the new use case's number, already one above the highest the file has held; 1 when it has held none.
-- **`STOP`:** the target branch is missing locally or the clone is shallow, so the history is incomplete. Number nothing, and tell the user, suggesting `git fetch origin <target-branch>:<target-branch>` or `git fetch --unshallow`.
+**Take the number only from the `check-record-ids` skill: ask it for the next `use-case` ID in the area's docs folder, and write the ID it gives as it is.** It reads the history of this branch and of the target branch, plus the folder as it stands, so deleted, moved and uncommitted use cases count. When it returns a `STOP:` line, number nothing and tell the user its reason.
 
 **Write the roadmap as themes, at most about three each under Now, Next and Later, with no items under a theme.** A theme may name its milestone, so its detail stays in the tracker.
 
