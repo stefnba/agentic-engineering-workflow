@@ -84,7 +84,7 @@ An area that is not an app, such as `packages/ui`, names the docs folder its use
 
 Each docs folder numbers its own records. The root keeps bare IDs such as `D-0002`; an app's IDs carry its area name, such as `D-rca-0003`, `UC-rca-2` or `Q-rca-3`. The area name therefore goes into labels, commit scopes and IDs, and is hard to change later.
 
-The next number is one above the highest the folder or file has ever held, read from git history on your branch and the target branch. A deleted or moved record keeps its number taken, so no citation ever points at a different record. A shallow clone or a missing local target branch stops the numbering until you fetch.
+The writing skills ask `check-record-ids` for the next number. It fetches the target branch from `origin` and returns one above the highest the folder has ever held, read from git history on your branch and the target branch and from the files as they stand. A deleted or moved record keeps its number taken, so no citation ever points at a different record. A shallow clone or a failed fetch stops the numbering, and the skill tells you why.
 
 Two branches can still take the same number. The `check-record-ids` skill runs before the pull request and again when you approve the merge, and the later branch renumbers its draft.
 
