@@ -41,4 +41,4 @@ Easier:
 Harder:
 
 - The area name feeds labels, commit scopes and IDs, so renaming an area later changes the labels on its old work items and every ID of its records.
-- Every skill depends on `areas.md` being current; a package added without a rerun falls to the `root` row, so skills stop and suggest a rerun when a changed file's nearest manifest sits in no row's folder.
+- Every skill depends on `areas.md` being current; a manifest folder added without a rerun falls to the `root` row, so skills stop and suggest a rerun when a changed file's nearest manifest sits in no row's folder.
