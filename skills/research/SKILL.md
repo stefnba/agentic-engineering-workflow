@@ -39,7 +39,9 @@ These kinds are examples. For a question that fits none of them, split it into p
 
 ### 1. Look for an existing report
 
-**Pick the research folder.** It is the area's research folder by default. A question about outside facts that binds more than one app, or no app, goes to the root `docs/research/` when the user says so, and the report names those apps. A row that names the root `docs/` already writes there. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root. The area is the one the caller named in its hand-off; else, when every row of `areas.md` names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches, when the innermost rows of all those files name the same docs folder; else ask the user.
+**Run the `find-area` skill, and pass it the area the caller named in its hand-off when it named one.** It gives the area and its docs folder, or stops the work.
+
+**Pick the research folder.** It is the area's research folder by default. A question about outside facts that binds more than one app, or no app, goes to the root `docs/research/` when the user says so, and the report names those apps. A row that names the root `docs/` already writes there. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
 
 **List the area's research folder and the root `docs/research/`, and read the front matter of each report in either whose title touches the question.** A report at the root may already answer it. When one holds the same question, this run rewrites it at its existing path, even when that is not the folder you picked, and the writer gets the old report as background.
 

@@ -27,7 +27,9 @@ description: Use when a repository with code has no `ARCHITECTURE.md` in its doc
 
 ### 1. Check there is code to describe
 
-**Take the area's docs folder from its row, and list every row whose Docs cell names the same folder.** The area is the one the caller named in its hand-off; else, when every row of `areas.md` names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches, when the innermost rows of all those files name the same docs folder; else ask the user. In one-product and single-area repositories every row names `docs/`, so the one file covers every area.
+**Run the `find-area` skill, and pass it the area the caller named in its hand-off when it named one.** It gives the area and its docs folder, or stops the work.
+
+**List every row whose Docs cell names the area's docs folder.** In one-product and single-area repositories every row names `docs/`, so the one file covers every area.
 
 **When another row names a docs folder of its own, write the root `ARCHITECTURE.md` only for rows that name the root `docs/`**, the areas that are not apps, such as shared libraries or `infra/`. An app's file never describes them, and the root file never describes an app. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
 

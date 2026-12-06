@@ -28,7 +28,9 @@ The docs folder in each area's row of `docs/workflow/areas.md` says what the pro
 
 ### 1. Read what exists
 
-**Find the area to describe.** Read `docs/workflow/areas.md`. The area is the one the caller named in its hand-off; else, when every row names the same docs folder, that folder, with no question: describe once and write to that folder; else the innermost row whose path holds the files the user named, when the innermost rows of all those files name the same docs folder; else ask which app to describe. Describe one app per run. When another row names a docs folder of its own, do not describe the `root` row as a project: the root then has no `PROJECT.md`.
+**Run the `find-area` skill, and pass it the area the caller named in its hand-off when it named one.** It gives the area and its docs folder, or stops the work.
+
+**Describe one area per run.** When every row names the same docs folder, describe once for that folder. When another row names a docs folder of its own, do not describe the `root` row as a project: the root then has no `PROJECT.md`.
 
 **Read the files these skills write in the docs folder in your area's row, the root set, the root `README.md`, and every other doc**, such as design notes or decision records in another folder. The root set is the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md` when it exists.
 

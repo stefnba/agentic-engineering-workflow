@@ -24,7 +24,9 @@ description: Use when the user defines a domain term, says "add this to the glos
 
 ### 1. Compare each term with the glossary
 
-**Read the area's glossary, and the root `docs/GLOSSARY.md` when it exists beside it, and sort each term you were given.** A term in either counts as in the glossary. Read both on every run of this skill, also when an earlier turn of the session read them: a compacted session keeps their names, not their entries. When the change spans several apps, also read the glossary of each. The area is the one the caller named in its hand-off; else, when every row of `areas.md` names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches, when the innermost rows of all those files name the same docs folder; else ask the user.
+**Run the `find-area` skill, and pass it the area the caller named in its hand-off when it named one.** It gives the area and its docs folder, or stops the work.
+
+**Read the area's glossary, and the root `docs/GLOSSARY.md` when it exists beside it, and sort each term you were given.** A term in either counts as in the glossary. Read both on every run of this skill, also when an earlier turn of the session read them: a compacted session keeps their names, not their entries. When the change spans several apps, also read the glossary of each.
 
 **Also read the heading of each record in the area's and the root `decisions/`, the title of each report in both `research/` folders, and the area's and the root `UNDECIDED.md` when they exist.** A record may already settle a name, an open question may hold a term's meaning as not yet decided, and a report may already define a term from outside the project.
 

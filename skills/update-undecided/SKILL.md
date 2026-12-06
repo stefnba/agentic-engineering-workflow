@@ -13,14 +13,12 @@ description: Use when the user says "note this as an open question", "we are ass
 
 - `templates/` paths are relative to this skill's folder, the folder holding this file.
 - `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
-- The docs folder is the one in your area's row of `docs/workflow/areas.md`. Take the area in this order: the area the caller named in its hand-off; else, when every row of that file names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches, when the innermost rows of all those files name the same docs folder; else ask the user.
-- Write to that folder by default. When it is not the root `docs/`, write to the root `docs/UNDECIDED.md` only when the user says the point binds more than one app, and name those apps in the question or assumption itself, such as "Which logging library do rca and invoicing use?" A row that names the root writes to the root. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
-- Do not build on a point in the area's `UNDECIDED.md` or the root one as settled.
-- A line in the root file keeps a bare ID (`Q-3`, `A-1`). A line in any other docs folder carries the name of the innermost row whose path holds that folder (`Q-rca-3`, `A-rca-1`).
 
 ## Guardrails
 
 **Write only `UNDECIDED.md` in the area's docs folder, or in the root `docs/`.**
+
+**Do not build on a point in the area's `UNDECIDED.md` or the root one as settled.**
 
 **Write a point only as open or as assumed.** A point the user decided belongs in the file another skill writes, and a reader takes everything in this file as unsettled.
 
@@ -33,6 +31,8 @@ description: Use when the user says "note this as an open question", "we are ass
 ## Process
 
 ### 1. Sort each point
+
+**Run the `find-area` skill, and pass it the area the caller named in its hand-off when it named one.** It gives the area and its docs folder, or stops the work.
 
 **First, open the area's `UNDECIDED.md` and the root one with a file read in this run, also when an earlier turn of the session read them.** A compacted session keeps their names, not their lines.
 
@@ -64,6 +64,8 @@ Done when both files were read in this run, every new or changed point has a con
 
 ### 2. Write the lines
 
+**Write to the area's `UNDECIDED.md` by default.** When the area's docs folder is not the root `docs/`, write to the root `docs/UNDECIDED.md` only when the user says the point binds more than one app, and name those apps in the question or assumption itself, such as "Which logging library do rca and invoicing use?" A row that names the root writes to the root. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
+
 **When a read of the file's exact path fails, start it from `templates/UNDECIDED.md`, and delete its comments.**
 
 **Write an open question in this shape, under "Open questions":**
@@ -80,7 +82,7 @@ Done when both files were read in this run, every new or changed point has a con
 
 The content of both examples is invented.
 
-**Give each line the next number of its kind, after the highest one the file has ever held.** Questions (`Q-n`) and assumptions (`A-n`) are two series. An app's file carries the area name in each ID, such as `Q-rca-3`. A decided or dropped point leaves the file, so the file alone can hide the highest number, and a reused number breaks the code and work items that cite it.
+**Give each line the next number of its kind, after the highest one the file has ever held.** Questions (`Q-n`) and assumptions (`A-n`) are two series. A file in any docs folder but the root `docs/` carries, in each ID, the name of the innermost row whose path holds that folder, such as `Q-rca-3`. A decided or dropped point leaves the file, so the file alone can hide the highest number, and a reused number breaks the code and work items that cite it.
 
 **Take the number only from the `check-record-ids` skill: ask it for the next `question` or `assumption` ID in the area's docs folder, and write the ID it gives as it is.** It reads the history of this branch and of the target branch, plus the folder as it stands, so deleted, moved and uncommitted lines count. When it returns a `STOP:` line, number nothing and tell the user its reason.
 

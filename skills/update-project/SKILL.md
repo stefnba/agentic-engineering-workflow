@@ -11,14 +11,10 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 
 - `templates/` paths are relative to this skill's folder, the folder holding this file.
 - `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
-- The docs folder is the one in your area's row of `docs/workflow/areas.md`. Take the area in this order: the area the caller named in its hand-off; else, when every row of that file names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches, when the innermost rows of all those files name the same docs folder; else ask the user.
-- Write to that folder. A point that binds several apps goes into each app's `PROJECT.md` on the user's word, or is handed back to the caller.
-- Read your area's docs folder and the root set: the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md` when it exists.
-- A record in the root `docs/` keeps a bare ID (`UC-4`). A record in any other docs folder carries the name of the innermost row whose path holds that folder (`UC-rca-2`).
 
 ## Guardrails
 
-**Write only `PROJECT.md` in the area's docs folder, and in another app's docs folder for a point the user says binds that app too.**
+**Write only `PROJECT.md` in the area's docs folder, and in another app's docs folder for a point the user says binds that app too.** Hand any other point that binds several apps back to the caller.
 
 **Write a point only when the user decided it or the code shows a user can already do it.** Run `update-undecided` with the area and each point the user left assumed or open, and list it in the report, never in the file. `PROJECT.md` is settled, so a reader takes every line in it as decided.
 
@@ -33,6 +29,8 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 ## Process
 
 ### 1. Sort each point
+
+**Run the `find-area` skill, and pass it the area the caller named in its hand-off when it named one.** It gives the area and its docs folder, or stops the work.
 
 **First, open `PROJECT.md`, `GLOSSARY.md` and `UNDECIDED.md` in the area's docs folder and in the root `docs/` when they exist, the heading of each record in both `decisions/` folders, and the title of each report in both `research/` folders, with a file read in this run.** Read them also when an earlier turn of the session did: a list of file names is not a read, and a compacted session keeps only the names.
 
@@ -54,7 +52,7 @@ Done when each of those files was read in this run, and every new or conflicting
 
 **When a read of the exact path of `PROJECT.md` fails, fill `templates/PROJECT.md` into it, and delete its comments as you fill.**
 
-**Write one use case per thing a user can achieve, with the next free ID after the highest one the file has ever held.** An app's file carries the area name in each ID, such as `UC-rca-2`. A screen, an endpoint or a step is part of a use case, not one of its own. A removed use case leaves the file, so the file alone can hide the highest number, and a reused ID breaks the work items and decision records that cite it.
+**Write one use case per thing a user can achieve, with the next free ID after the highest one the file has ever held.** A file in any docs folder but the root `docs/` carries, in each ID, the name of the innermost row whose path holds that folder, such as `UC-rca-2`. A screen, an endpoint or a step is part of a use case, not one of its own. A removed use case leaves the file, so the file alone can hide the highest number, and a reused ID breaks the work items and decision records that cite it.
 
 **Take the number only from the `check-record-ids` skill: ask it for the next `use-case` ID in the area's docs folder, and write the ID it gives as it is.** It reads the history of this branch and of the target branch, plus the folder as it stands, so deleted, moved and uncommitted use cases count. When it returns a `STOP:` line, number nothing and tell the user its reason.
 

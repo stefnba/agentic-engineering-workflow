@@ -64,6 +64,12 @@ Internal structure follows the same split:
 
 **Call a folder of the repository by a name no bundled folder has.** Told to write into the repository's `templates/`, an agent whose skill bundles a `templates/` writes into the skill's folder.
 
+**Put a rule about which area or folder to use in a step, not in Path conventions.** Finding the area is an action; "Procedures several skills share" says where it goes.
+
+## Procedures several skills share
+
+**When several skills need the same procedure, such as finding the area, put it in one skill and have each of the others run that skill, as the first action of the step that first needs it.** A copy in each skill drifts from the others, and a rule in a top section such as Path conventions went unread after compaction in a test.
+
 ## The description
 
 The description is the skill's top-level pointer and its only triggering mechanism — `steer.md`, Pointers decide reachability, applies in full, plus:

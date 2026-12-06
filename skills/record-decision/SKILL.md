@@ -11,10 +11,6 @@ A decision that meets the bar is a numbered record in the `decisions/` folder of
 
 - `templates/` paths are relative to this skill's folder, the folder holding this file.
 - `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
-- The docs folder is the one in your area's row of `docs/workflow/areas.md`. Take the area in this order: the area the caller named in its hand-off; else, when every row of that file names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches, when the innermost rows of all those files name the same docs folder; else ask the user.
-- Write to that folder's `decisions/` by default. When the folder is not the root `docs/`, write to the root `docs/decisions/` only when the user says the decision binds more than one app, and the record names those apps. A row that names the root writes to the root. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
-- Read your area's docs folder and the root set: the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md` when it exists.
-- A record in the root `docs/` keeps a bare ID (`D-0012`). A record in any other docs folder carries the name of the innermost row whose path holds that folder (`D-rca-0003`).
 
 ## Guardrails
 
@@ -35,6 +31,10 @@ A decision that meets the bar is a numbered record in the `decisions/` folder of
 ## Process
 
 ### 1. Test the decision against the bar
+
+**Run the `find-area` skill, and pass it the area the caller named in its hand-off when it named one.** It gives the area and its docs folder, or stops the work.
+
+**Choose the `decisions/` folder: the one in the area's docs folder by default.** When that folder is not the root `docs/`, choose the root `docs/decisions/` only when the user says the decision binds more than one app, and name those apps in the record. A row that names the root writes to the root. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
 
 **First, open `PROJECT.md`, `GLOSSARY.md` and `UNDECIDED.md` in the area's docs folder and in the root `docs/` when they exist, the heading of each record in both `decisions/` folders, and the title of each report in both `research/` folders, with a file read in this run.** Read them also when an earlier turn of the session did: a list of file names is not a read, and a compacted session keeps only the names.
 
