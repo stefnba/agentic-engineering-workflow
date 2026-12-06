@@ -11,6 +11,8 @@ Rules for code that does what the work asks and nothing more, reads easily, and 
 
 - `docs/workflow/` paths start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
 
+## How these rules apply
+
 **Follow the repository's written rules over any rule here:** `AGENTS.md`, linter and formatter configuration, and Accepted decision records. Where a configured linter or check covers a rule here, leave that rule to it.
 
 **Let existing code settle naming, style and layout, following the code nearest the change.** It never overrides the Errors or the Tests and done rules: a habit repeated in old code is not a decision.
