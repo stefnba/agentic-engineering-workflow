@@ -16,7 +16,7 @@ The repository has a `docs/workflow/` folder that holds the facts the workflow s
 
 **Write only these:** the files in `docs/workflow/`, the files the next rule allows in `docs/conventions/`, the workflow block in `AGENTS.md`, the import line in `CLAUDE.md`, the `/.worktrees/` line in `.gitignore`, and the label of each new area. Every other line of those files belongs to the user. Write nothing inside an app, and no knowledge doc: a doc in the wrong folder is reported, and the skill that writes it moves it.
 
-**In `docs/conventions/`, create a missing file and leave an existing one as it is.** An existing file holds the user's rules, which outlive the workflow. Report a conflict with `docs/workflow/` instead of editing it. The one exception is a `docs/conventions/git.md` that still holds a hand-written Scope table: on a rerun, propose replacing its per-area rows with the template's generic row and write it only after the user confirms.
+**In `docs/conventions/`, create a missing file and leave an existing one as it is.** An existing file holds the user's rules, which outlive the workflow. Report a conflict with `docs/workflow/` instead of editing it. The one exception is the hand-written Scope table of `docs/conventions/git.md` on a rerun, which the seed step covers.
 
 **Record a value only when you observed it or the user confirmed it.** Every later skill runs the commands and uses the models in `docs/workflow/` as written, so a guessed value fails far from here. Write a gap as `TODO: <question for the user>`. In a table cell, write `TODO` alone and put the question in the report.
 
@@ -43,7 +43,7 @@ gh auth status
 
 **If `git symbolic-ref` fails, read the default branch from `git remote show origin`.** It fails in a fresh clone or a repository created by `gh repo create --push`; say in the default branch line which command gave the value.
 
-**Report every line of the example below on every run, whatever the outcome**, each with the value found. The git repository line is `❌` when `git rev-parse` fails. The remote line is `❌` when there is no remote or it is not on GitHub. A check that could not run because an earlier one failed is still `❌`, with the reason it could not run. A line whose fallback gave the value is `✅`.
+**Send the Prerequisites block as your first message, before reading the repository, with every line of the example below on every run, whatever the outcome**, each with the value found. The git repository line is `❌` when `git rev-parse` fails. The remote line is `❌` when there is no remote or it is not on GitHub. A check that could not run because an earlier one failed is still `❌`, with the reason it could not run. A line whose fallback gave the value is `✅`.
 
 ```markdown
 **Prerequisites**
@@ -218,7 +218,7 @@ Done when each slot of the templates in `templates/workflow/` has an observed va
 **Writes**
 
 - `docs/workflow/` — create `git.md`, `areas.md`, `tracker.md`, `models.md` from template
-- `docs/conventions/git.md` — skip; it exists and is yours. On a rerun with a hand-written Scope table, replace only its per-area Scope rows with the generic row, once you say yes
+- `docs/conventions/git.md` — skip; it exists and is yours
 - `docs/conventions/naming.md` — create from template
 - `AGENTS.md` — add the block below at the end
 - `CLAUDE.md` — create with the single line `@AGENTS.md`
@@ -256,9 +256,9 @@ Done when every file in `docs/workflow/` exists, holds no comment and no `{{...}
 
 **For each template in `templates/conventions/` with no file of the same name in `docs/conventions/`, fill it and write it there.** Delete its comments as you fill. Keep the template's generic area row, which points at `docs/workflow/areas.md`, and write no row per area. Take the skills reading for the `<skill>` and `skills` rows, and the commit style, merge methods and file-name style from the confirm step.
 
-Done when every template in `templates/conventions/` has a file of the same name in `docs/conventions/`, each file written in this step holds no comment and no `{{...}}` marker, and no file that existed before changed, except the Scope table of a `docs/conventions/git.md` the user confirmed on a rerun.
-
 **On a rerun, for a `docs/conventions/git.md` that holds a hand-written Scope table, replace only the per-area rows of its Scope table with the template's generic row, after the user confirmed them in the confirm step.** Leave every other line of the file as it is.
+
+Done when every template in `templates/conventions/` has a file of the same name in `docs/conventions/`, each file written in this step holds no comment and no `{{...}}` marker, and no file that existed before changed, except the Scope table of a `docs/conventions/git.md` the user confirmed on a rerun.
 
 ### 6. Point the instruction files to them
 
@@ -326,7 +326,7 @@ Done when the user has answered, and `gh label list --limit 200` no longer shows
 - Review the diff and commit it. Nothing is committed.
 - Add `"exclude": ["node_modules", ".worktrees"]` to the root `tsconfig.json`, as you agreed. This skill does not edit that file.
 - Delete the glossary line in the Docs section of `AGENTS.md`, as you agreed. The block now points to that file.
-- `docs/conventions/` is yours to edit. A rerun changes only the per-area rows of a hand-written Scope table, after you confirm them.
+- `docs/conventions/` is yours to edit.
 - On a rerun: `apps/rca/docs/GLOSSARY.md` sits in the wrong folder for its row. Run `update-glossary`; it moves the file.
 - Run `describe-project` next, so agents know what this repository is for. `docs/PROJECT.md` is missing.
 ```
