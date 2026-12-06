@@ -49,7 +49,9 @@ These kinds are examples. For a question that fits none of them, split it into p
 
 **Name a new report `NNNN-slug.md`, with the next number after the highest one among the files directly in the chosen research folder.** Subfolders do not count. The first report in a folder is `0001`, and the slug is the subject in kebab-case. The number keeps the reports of one folder in the order they were created; a report keeps its number when it is rewritten.
 
-**Give the report no ID.** A reader cites it by its path, and its path never changes: not when it is rewritten, and not when other reports are added. Two branches can add the same number in one folder; both paths stay.
+**Give the report no ID.** A reader cites it by its path, which stays when the report is rewritten and when other reports are added. Two branches can add the same number in one folder; both paths stay.
+
+**When a report moves, such as to an app's research folder after a layout change, find every citation of its old path with `git grep -n --untracked '<old path>'`, and change each one.** A path is the report's only ID, so a citation left behind points at nothing.
 
 Done when you know the report's path, new or existing.
 
