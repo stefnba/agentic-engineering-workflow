@@ -48,7 +48,7 @@ Throwaway repositories. None of these ran under GNU tools.
 - It gave the same numbers run from the root and from `apps/rca`.
 - It did not see a number deleted before the app folder moved, because it read the folder's current path. The lookups section below covers the fix.
 
-**The duplicate check in `skills/setup-workflow/templates/workflow/areas.md`**
+**The duplicate check, then inline in `skills/setup-workflow/templates/workflow/areas.md`, now `skills/check-record-ids/scripts/check-record-ids.sh`**
 
 - It found clashing decision numbers and clashing Q-, A- and UC- IDs.
 - It worked from a subfolder.

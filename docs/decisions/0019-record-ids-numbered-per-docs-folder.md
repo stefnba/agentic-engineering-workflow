@@ -1,5 +1,5 @@
 ---
-status: Proposed
+status: Accepted
 date: 2026-12-05
 ---
 
@@ -15,9 +15,9 @@ Each docs folder numbers its own records, one series per ID kind. The root keeps
 
 The next number is one above the highest the folder or file has ever held, so a number stays taken after a delete or a move. One command in each of `record-decision`, `update-undecided` and `update-project` prints it, reading the git history of the branch and of the local target branch, merges included, plus the files as they stand. It prints `STOP` on a shallow clone or a missing target branch, and the skill numbers nothing until the history is complete.
 
-Two branches can still take one number. The duplicate check in `docs/workflow/areas.md` runs before the pull request and again when the user approves the merge, and the later branch renumbers its draft, because a record counts as a draft until it is on the target branch.
+Two branches can still take one number. The `check-record-ids` skill runs before the pull request and again when the user approves the merge, and the later branch renumbers its draft, because a record counts as a draft until it is on the target branch.
 
-This binds step 2 of `skills/record-decision/SKILL.md`, step 2 of `skills/update-undecided/SKILL.md` and `skills/update-project/SKILL.md`, and the duplicate check in `skills/setup-workflow/templates/workflow/areas.md`.
+This binds step 2 of `skills/record-decision/SKILL.md`, step 2 of `skills/update-undecided/SKILL.md` and `skills/update-project/SKILL.md`, and `skills/check-record-ids/scripts/check-record-ids.sh`.
 
 ## Alternatives
 

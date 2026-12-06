@@ -11,7 +11,7 @@ Sources: the skills under `skills/` at the commit that added this file, and the 
 | File | Holds |
 | --- | --- |
 | `docs/workflow/git.md` | The target branch, branch names and worktree steps |
-| `docs/workflow/areas.md` | The layout, one row per area, and the duplicate check |
+| `docs/workflow/areas.md` | The layout, one row per area, and when to run `check-record-ids` |
 | `docs/workflow/tracker.md` | The commands and labels of the tracker |
 | `docs/workflow/models.md` | The model for each kind of work |
 | `docs/conventions/` | The repository's own git and naming rules, written only when missing |
@@ -86,7 +86,7 @@ Each docs folder numbers its own records. The root keeps bare IDs such as `D-000
 
 The next number is one above the highest the folder or file has ever held, read from git history on your branch and the target branch. A deleted or moved record keeps its number taken, so no citation ever points at a different record. A shallow clone or a missing local target branch stops the numbering until you fetch.
 
-Two branches can still take the same number. The duplicate check in `areas.md` runs before the pull request and again when you approve the merge, and the later branch renumbers its draft.
+Two branches can still take the same number. The `check-record-ids` skill runs before the pull request and again when you approve the merge, and the later branch renumbers its draft.
 
 ### Walkthrough
 
