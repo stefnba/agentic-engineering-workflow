@@ -1,6 +1,6 @@
 ---
 name: find-area
-description: Use when another skill asks for the area or for the area's docs folder, and before reading or writing a knowledge doc, running an area's checks or labelling a work item when no area is named yet, in a repository with `docs/workflow/areas.md`. Also use when the user asks "which area is this", "which app does this belong to" or "where do the docs for this go", or when work touches the files of more than one app.
+description: Use when another skill asks for the area, for the area's docs folder or for the rows whose checks to run, in a repository with `docs/workflow/areas.md`. Also use before reading or writing a project doc or running an area's checks when no skill is running, and when the user asks "which area is this", "which app does this belong to" or "where do the docs for this go".
 ---
 
 # Find area
@@ -10,6 +10,12 @@ Name the area the work belongs to and that area's docs folder, from the rows of 
 ## Path conventions
 
 - `docs/workflow/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+
+## Guardrails
+
+**Write no file, `docs/workflow/areas.md` included.** A missing or stale row is for `setup-workflow` to fix.
+
+**Name only an area that is a row of `docs/workflow/areas.md`, and only a docs folder that is a row's Docs cell.** A folder that looks like an app or holds a `docs/` folder is not an area until it has a row.
 
 ## Process
 
@@ -39,3 +45,10 @@ Done when you have the rows and the "Not areas" line, or the user has the `setup
 **Give the caller, or the user when no skill called, the area's name and its docs folder as a path from the repository root**, such as `rca` and `apps/rca/docs/`. A caller that asked for the rows whose checks to run gets the name of each row.
 
 Done when the caller has a docs folder that is one row's Docs cell or the rows whose checks to run, or the user has the `setup-workflow` suggestion.
+
+## Checklist
+
+- [ ] `docs/workflow/areas.md` was read in this run.
+- [ ] No file the work touches has its nearest manifest in a folder without a row, or the work stopped there.
+- [ ] The area and docs folder given are one row's Area and Docs cells, or the rows given are the innermost rows of every changed file.
+- [ ] No file was written.
