@@ -4,7 +4,7 @@ The words this project uses in its own sense, one meaning each. In code, docs an
 
 **App**: the program or product that one docs folder in `docs/workflow/areas.md` describes, such as `apps/rca/` with `apps/rca/docs/`; a repository whose rows all name the root `docs/` is one app. Not an **Area**, which an app may span several of, and not a shared library or `infra/`, which serves apps. Avoid: application.
 
-**Area**: one directory of a repository that is built or tested on its own, listed as a row of `docs/workflow/areas.md` with a short name, its path, `area:<name>` label, checks, Setup command, the areas that use it in its Used by cell, and its docs folder; the short name is the area's commit scope and, outside the root `docs/`, part of its IDs. A repository with one app has one area, `.`. Not a **Layout**, which is the shape of the whole repository. Avoid: workspace, project, module, component.
+**Area**: one directory of a repository that is built or tested on its own, listed as a row of `docs/workflow/areas.md` with a short name, its path, `area:<name>` label, checks, the directory they run from, Setup command, the areas that use it in its Used by cell, and its docs folder; the short name is the area's commit scope, and every ID in a docs folder other than the root `docs/` carries the name of the innermost row whose path holds that folder. A repository with one app has one area, `.`. Not a **Layout**, which is the shape of the whole repository. Avoid: workspace, project, module, component.
 
 **Backlog**: the work items nobody has chosen yet, a state of a **Work item** rather than a kind of one. Avoid: backlog item.
 
