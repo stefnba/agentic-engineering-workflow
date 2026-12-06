@@ -5,11 +5,11 @@ description: Use when the user says "describe the project", "write the project d
 
 # Describe the project
 
-`docs/` says what the project is, who it is for, how it is built and what is decided, and an agent new to the repository can tell what is settled from what is open.
+The docs folder in each area's row of `docs/workflow/areas.md` says what the project or app is, who it is for, how it is built and what is decided, and an agent new to the repository can tell what is settled from what is open.
 
 ## Path conventions
 
-- `docs/workflow/` and `docs/conventions/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+- `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
 - A path written into a subagent's brief is absolute, because the subagent has no skill folder to resolve it from.
 
 ## Guardrails
@@ -22,13 +22,13 @@ description: Use when the user says "describe the project", "write the project d
 
 **Leave every change uncommitted.** The user reviews the diff first.
 
-**Tag every hand-off to another skill with the area**, so the receiving skill writes to the docs folder in that area's row of `docs/workflow/areas.md`. The tag goes on `record-decision`, `update-glossary`, `update-project`, `update-undecided` and `write-architecture`.
+**Tag every hand-off to another skill with the area**, so the receiving skill writes to the docs folder in that area's row of `docs/workflow/areas.md`. The tag goes on `interview-me`, `record-decision`, `update-glossary`, `update-project`, `update-undecided` and `write-architecture`.
 
 ## Process
 
 ### 1. Read what exists
 
-**Find the area to describe.** Read `docs/workflow/areas.md`. The area is the one the caller named in its hand-off; else, when every row names the same docs folder, that folder, with no question, as in a single-area or one-product repository: describe once and write to that folder; else the innermost row whose path holds the files the user named; else ask which app to describe. In the independent and mixed layouts, do not describe the `root` row as a project: the root has no `PROJECT.md` when another row names a docs folder of its own, so describe each app on its own.
+**Find the area to describe.** Read `docs/workflow/areas.md`. The area is the one the caller named in its hand-off; else, when every row names the same docs folder, that folder, with no question: describe once and write to that folder; else the innermost row whose path holds the files the user named, when the innermost rows of all those files name the same docs folder; else ask which app to describe. Describe one app per run. When another row names a docs folder of its own, do not describe the `root` row as a project: the root then has no `PROJECT.md`.
 
 **Read the files these skills write in the docs folder in your area's row, the root set, the root `README.md`, and every other doc**, such as design notes or decision records in another folder. The root set is the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md` when it exists.
 
@@ -45,7 +45,7 @@ description: Use when the user says "describe the project", "write the project d
 - Other docs — `README.md` describes the problem; `docs/design-notes.md` holds three choices
 ```
 
-Done when the report names the code, each file these skills write, and each other doc.
+Done when the report names the area, the code, each file these skills write, and each other doc.
 
 ### 2. Gather candidates
 
@@ -115,7 +115,7 @@ Done when the answers match the summary, or each mismatch left after the second 
 - `docs/UNDECIDED.md` — 1 open question
 - `README.md` — links to the docs above
 
-For an app with its own docs folder, the paths start with that folder and the IDs carry the area, such as `apps/rca/docs/decisions/0001-postgres-for-orders.md` and `D-rca-0001`.
+<!-- For an app with its own docs folder, the paths start with that folder and the IDs carry the area, such as `apps/rca/docs/decisions/0001-postgres-for-orders.md` and `D-rca-0001`. -->
 
 **Open questions**
 

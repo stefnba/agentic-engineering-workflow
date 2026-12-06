@@ -9,7 +9,7 @@ The user and you share one understanding of the topic, and every point in it is 
 
 ## Path conventions
 
-- `docs/workflow/` and `docs/conventions/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+- `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
 
 ## Guardrails
 
@@ -35,7 +35,7 @@ The user and you share one understanding of the topic, and every point in it is 
 
 ### 1. Read the project docs
 
-**Find the area the topic concerns.** Read `docs/workflow/areas.md`. The area is the one the caller named in its hand-off; else, when every row names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the topic touches; else ask the user which area.
+**Find the area the topic concerns.** Read `docs/workflow/areas.md`. The area is the one the caller named in its hand-off; else, when every row names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the topic touches, when the innermost rows of all those files name the same docs folder; else ask the user which area.
 
 **Read `PROJECT.md`, `GLOSSARY.md`, `ARCHITECTURE.md`, `UNDECIDED.md`, `decisions/` and `research/` in the docs folder in your area's row, and the root set, when they exist.** The root set is the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md`. Check an open question in either `UNDECIDED.md` before asking it again. Use the glossary's terms in your questions. When the user uses a term in a different sense than the glossary, ask about it as a decision.
 
@@ -63,7 +63,7 @@ Done when every decision on the list either has its prerequisites named or has n
 
 ```markdown
 ❓ **Q1. Does the first release send the invoices itself?**
-Finance staff send each invoice by hand today (`docs/PROJECT.md`, Users). Sending adds an email provider and a retry rule to every invoice run.
+Finance staff send each invoice by hand today (`PROJECT.md`, Users). Sending adds an email provider and a retry rule to every invoice run.
 
 - A. Build the invoice only, and leave sending to finance staff
 - B. Build and send from the start
@@ -96,22 +96,22 @@ Done when no decision on the map is askable and every decision has a mark.
 ```markdown
 **Decided**
 
-- Q1 Sending invoices in the first release — build only; finance staff keep sending by hand
-- Q2 Storage — the customer's existing Postgres; record candidate
+- Q1 `billing` Sending invoices in the first release — build only; finance staff keep sending by hand
+- Q2 `billing` Storage — the customer's existing Postgres; record candidate
 
 **Assumed**
 
-- Q4 Currency — euros only; a second currency means migrating every stored amount
-- Q5 Log format — plain text; switching later means changing one writer
+- Q4 `billing` Currency — euros only; a second currency means migrating every stored amount
+- Q5 `billing` Log format — plain text; switching later means changing one writer
 
 **Open**
 
-- Q6 Which payment provider — blocks payment reminders
-- Q7 Reminder schedule — blocked by Q6
+- Q6 `billing` Which payment provider — blocks payment reminders
+- Q7 `billing` Reminder schedule — blocked by Q6
 
 **Out of scope**
 
-- A customer portal — came up in Q3
+- `billing` A customer portal — came up in Q3
 ```
 
 **List the assumed points hardest to reverse first**, so the user checks those before the rest.

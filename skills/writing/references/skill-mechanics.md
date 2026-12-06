@@ -46,19 +46,19 @@ Internal structure follows the same split:
 ## Path conventions
 
 - `templates/` and `references/` paths are relative to this skill's folder, the folder holding this file.
-- `docs/workflow/` and `docs/conventions/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+- `docs/workflow/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
 - A path written into a subagent's brief is absolute, because the subagent has no skill folder to resolve it from.
 ```
 
 | The skill | Bullet to include |
 | --- | --- |
-| Reads a bundled file | The first, naming only the bundled folders the skill has |
-| Reads or writes files of the repository it runs in | The second, naming only the folders it reads or writes |
-| Hands a path to a subagent | The third |
+| Reads a bundled file | The bundled-folder bullet, naming only the bundled folders the skill has |
+| Reads or writes files of the repository it runs in | The repository-root bullet, naming only the folders it reads or writes |
+| Hands a path to a subagent | The subagent bullet |
 
 **With the section in place, write each path bare in the body:** `templates/report.md`, not "`templates/report.md` in this skill's folder". The rule then sits in one place.
 
-**Name each repository folder in the second bullet.** "Every other path is relative to the repository root" also moves a path the user gives, and a path inside a monorepo member, to the root.
+**Name each repository folder in the repository-root bullet.** "Every other path is relative to the repository root" also moves a path the user gives, and a path inside a monorepo member, to the root.
 
 **Write a knowledge doc's path as "the docs folder in your area's row of `docs/workflow/areas.md`", never as a fixed `docs/` path.** In a monorepo of independent apps that folder is the app's own, such as `apps/rca/docs/`, and a fixed root path sends the record to the wrong folder.
 

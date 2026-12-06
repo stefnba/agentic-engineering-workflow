@@ -10,8 +10,8 @@ A report in a `research/` folder answers one question: the answer first, then th
 ## Path conventions
 
 - `templates/` paths are relative to this skill's folder, the folder holding this file.
-- Paths in `docs/workflow/areas.md` and in `docs/workflow/` start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
-- `research/` below means the one in the docs folder in your area's row of `docs/workflow/areas.md`, called the area's research folder, or the root `docs/research/` when the user sends the question there (step 1).
+- `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+- `research/` below means the one in the docs folder in your area's row of `docs/workflow/areas.md`, called the area's research folder, or the root `docs/research/` when the user sends the question there ("Look for an existing report").
 - A path written into a subagent's brief is absolute, because the subagent has no skill folder to resolve it from.
 
 ## Guardrails
@@ -39,7 +39,7 @@ These kinds are examples. For a question that fits none of them, split it into p
 
 ### 1. Look for an existing report
 
-**Pick the research folder.** It is the area's research folder by default. A question about outside facts that serves more than one app, or no app, goes to the root `docs/research/` when the user says so. A row that names the root `docs/` already writes there. The area is the one the caller named in its hand-off; else, when every row of `areas.md` names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches; else ask the user.
+**Pick the research folder.** It is the area's research folder by default. A question about outside facts that binds more than one app, or no app, goes to the root `docs/research/` when the user says so, and the report names those apps. A row that names the root `docs/` already writes there. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root. The area is the one the caller named in its hand-off; else, when every row of `areas.md` names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches, when the innermost rows of all those files name the same docs folder; else ask the user.
 
 **List the area's research folder and the root `docs/research/`, and read the front matter of each report in either whose title touches the question.** A report at the root may already answer it. When one holds the same question, this run rewrites it at its existing path, even when that is not the folder you picked, and the writer gets the old report as background.
 

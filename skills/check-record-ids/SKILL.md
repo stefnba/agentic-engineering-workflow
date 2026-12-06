@@ -9,7 +9,7 @@ Two branches can take the same decision, use case, question or assumption number
 
 ## Path conventions
 
-- `scripts/` paths are relative to this skill's folder, the folder holding this file. Run the script by its absolute path.
+- `scripts/` paths are relative to this skill's folder, the folder holding this file.
 - `docs/workflow/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
 
 ## Guardrails
@@ -26,9 +26,9 @@ Two branches can take the same decision, use case, question or assumption number
 
 ### 1. Run the script
 
-**Run `sh scripts/check-record-ids.sh` from any folder of the repository.** It fetches `origin/<target branch>`, the target that `docs/workflow/git.md` names, and compares the IDs in every docs folder that `docs/workflow/areas.md` names. It skips `research/`.
+**Run `scripts/check-record-ids.sh` with `sh`, by its absolute path, from any folder of the repository.** It fetches `origin/<target branch>`, the target that `docs/workflow/git.md` names, and compares the IDs in every docs folder that `docs/workflow/areas.md` names. It skips `research/`.
 
-**For a slice of a work branch, pass the work branch as the argument:** `sh scripts/check-record-ids.sh <work-branch>`. The script then compares only the slice's own additions.
+**For a slice of a work branch, pass the work branch as the argument:** `sh <absolute path of scripts/check-record-ids.sh> <work-branch>`. The script then compares only the slice's own additions.
 
 Done when the script has exited and you have its output.
 

@@ -7,6 +7,10 @@ description: Use when writing, changing or reviewing code — implementing a wor
 
 Rules for code that does what the work asks and nothing more, reads easily, and states plainly what was verified. _The work_ is the work item, or the user's request when there is none. _The report_ is your final message to whoever gave you the work, and the pull request body. A rule that is easy to over-apply ends with _Not when_: the case where applying it would cause the opposite failure.
 
+## Path conventions
+
+- `docs/workflow/` paths start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+
 **Follow the repository's written rules over any rule here:** `AGENTS.md`, linter and formatter configuration, and Accepted decision records. Where a configured linter or check covers a rule here, leave that rule to it.
 
 **Let existing code settle naming, style and layout, following the code nearest the change.** It never overrides the Errors or the Tests and done rules: a habit repeated in old code is not a decision.

@@ -11,7 +11,7 @@ Lay out each decision so the user can compare its options at a glance and pick o
 
 **Answer in one or two sentences that name your pick when you can name no failure that follows from either option**, such as the name of a file.
 
-**Name the Accepted record in `docs/decisions/` that covers a decision instead of weighing it again.**
+**Name the Accepted record in the area's or the root `decisions/` folder that covers a decision instead of weighing it again.**
 
 ## The layout
 
@@ -20,7 +20,7 @@ Lay out each decision so the user can compare its options at a glance and pick o
 **Give each decision these parts, in order:**
 
 1. A bold numbered heading that names the decision, then the pick: `**1. Where sessions live: A, Postgres**`. The number lets the user refer to it.
-2. A bold `Why it matters:` line naming a concrete failure, or who is misled, while the decision stays open. When an open question in `docs/UNDECIDED.md` covers the decision, name its id here. When you can name no failure, answer this decision as "When to skip the layout" says.
+2. A bold `Why it matters:` line naming a concrete failure, or who is misled, while the decision stays open. When an open question in the area's or the root `UNDECIDED.md` covers the decision, name its id here. When you can name no failure, answer this decision as "When to skip the layout" says.
 3. A table with the columns Option and Verdict. Letter the options from A, with the recommended option first. Its verdict is `**Recommended:**` and the reason it wins. Start every other verdict with the fact that makes that option lose here, such as "Each instance counts on its own", never with what the option does well.
 4. Bullets, one sentence each and at most three: the recommended option's largest cost, whether it can be undone and what undoing it costs, then any condition that would flip the pick, written as `If <fact>, pick B instead.` Leave out how to build, configure, log or redact the option.
 

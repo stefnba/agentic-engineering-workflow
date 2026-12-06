@@ -10,21 +10,21 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 ## Path conventions
 
 - `templates/` paths are relative to this skill's folder, the folder holding this file.
-- `docs/workflow/` and `docs/conventions/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
-- The docs folder is the one in your area's row of `docs/workflow/areas.md`. Take the area in this order: the area the caller named in its hand-off; else, when every row of that file names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches; else ask the user.
+- `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+- The docs folder is the one in your area's row of `docs/workflow/areas.md`. Take the area in this order: the area the caller named in its hand-off; else, when every row of that file names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches, when the innermost rows of all those files name the same docs folder; else ask the user.
 - Write to that folder. A point that binds several apps goes into each app's `PROJECT.md` on the user's word, or is handed back to the caller.
 - Read your area's docs folder and the root set: the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md` when it exists.
 - A record in the root `docs/` keeps a bare ID (`UC-4`). A record in any other docs folder carries the name of the innermost row whose path holds that folder (`UC-rca-2`).
 
 ## Guardrails
 
-**Write only `PROJECT.md` in the area's docs folder.**
+**Write only `PROJECT.md` in the area's docs folder, and in another app's docs folder for a point the user says binds that app too.**
 
-**Write a point only when the user decided it or the code shows a user can already do it.** Run `update-undecided` with each point the user left assumed or open, and list it in the report, never in the file. `PROJECT.md` is settled, so a reader takes every line in it as decided.
+**Write a point only when the user decided it or the code shows a user can already do it.** Run `update-undecided` with the area and each point the user left assumed or open, and list it in the report, never in the file. `PROJECT.md` is settled, so a reader takes every line in it as decided.
 
 **Keep out of `PROJECT.md` anything someone could close:** a task, a bug, acceptance criteria, an estimate, an owner, a date, a status, a checkbox or an issue number. Return it as a candidate work item instead. Work lives in the tracker; a file that tracks it goes stale every week and turns into a second backlog.
 
-**Keep out of `PROJECT.md` how the system is built:** its parts, stack, libraries, stores, endpoints and data flow. A line that a code change could make false belongs in `docs/ARCHITECTURE.md`, which `write-architecture` keeps true to the code.
+**Keep out of `PROJECT.md` how the system is built:** its parts, stack, libraries, stores, endpoints and data flow. A line that a code change could make false belongs in the area's `ARCHITECTURE.md`, which `write-architecture` keeps true to the code.
 
 **Write a constraint only when it comes from outside the code**, such as a customer, a law, a budget or a platform the project must run on. A technology the team chose is a candidate decision for `record-decision`, not a constraint.
 
@@ -34,7 +34,7 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 
 ### 1. Sort each point
 
-**First, open `PROJECT.md`, `GLOSSARY.md` and `UNDECIDED.md` in the area's docs folder and in the root `docs/` when they exist, and the heading of each record in both `decisions/` folders, with a file read in this run.** Read them also when an earlier turn of the session did: a list of file names is not a read, and a compacted session keeps only the names.
+**First, open `PROJECT.md`, `GLOSSARY.md` and `UNDECIDED.md` in the area's docs folder and in the root `docs/` when they exist, the heading of each record in both `decisions/` folders, and the title of each report in both `research/` folders, with a file read in this run.** Read them also when an earlier turn of the session did: a list of file names is not a read, and a compacted session keeps only the names.
 
 **Sort each point you were given:**
 
@@ -46,7 +46,7 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 
 **Ask the user to settle each conflict and each new point without a confirmed answer**, one numbered question per point, with the exact line you would write. A caller that ran an interview has already confirmed its points.
 
-**Ask also when the user worded the point themself, and write nothing before the user confirms the exact line.** A general yes, such as "go ahead as you propose", confirms only the lines you showed.
+**Ask also when the user worded the point themself and no caller confirmed it, and write nothing before the user confirms the exact line.** A general yes, such as "go ahead as you propose", confirms only the lines you showed.
 
 Done when each of those files was read in this run, and every new or conflicting point has a confirmed line or the user dropped it.
 

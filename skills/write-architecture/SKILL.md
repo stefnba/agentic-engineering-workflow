@@ -10,14 +10,14 @@ description: Use when a repository with code has no `ARCHITECTURE.md` in its doc
 ## Path conventions
 
 - `templates/` and `references/` paths are relative to this skill's folder, the folder holding this file.
-- Paths in `docs/workflow/areas.md` start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
-- Below, "the file" is `ARCHITECTURE.md` in the area's docs folder, and "the area's parts" are the files whose innermost row names that folder in its Docs cell.
+- `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+- Below, "the file" is `ARCHITECTURE.md` in the area's docs folder.
 
 ## Guardrails
 
 **Write only the file.** Candidate decisions and terms go back to the caller or the user, for `record-decision` and `update-glossary`.
 
-**Describe the code as it is.** Plans, intentions and choices the code does not show belong in decision records or in `docs/PROJECT.md`.
+**Describe the code as it is.** Plans, intentions and choices the code does not show belong in decision records or in the area's `PROJECT.md`.
 
 **Change an existing file only after the user approves the change.** Show the lines you would change, each with the cite that makes it true.
 
@@ -27,9 +27,9 @@ description: Use when a repository with code has no `ARCHITECTURE.md` in its doc
 
 ### 1. Check there is code to describe
 
-**Take the area's docs folder from its row, and list every row whose Docs cell names the same folder.** The area is the one the caller named in its hand-off; else, when every row of `areas.md` names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches; else ask the user. In one-product and single-area repositories every row names `docs/`, so the one file covers every area.
+**Take the area's docs folder from its row, and list every row whose Docs cell names the same folder.** The area is the one the caller named in its hand-off; else, when every row of `areas.md` names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches, when the innermost rows of all those files name the same docs folder; else ask the user. In one-product and single-area repositories every row names `docs/`, so the one file covers every area.
 
-**In the independent layout, write the root `ARCHITECTURE.md` only for rows that name the root `docs/`**, the areas that are not apps, such as shared packages or `infra/`. An app's file never describes them, and the root file never describes an app.
+**When another row names a docs folder of its own, write the root `ARCHITECTURE.md` only for rows that name the root `docs/`**, the areas that are not apps, such as shared libraries or `infra/`. An app's file never describes them, and the root file never describes an app. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
 
 **Run `git ls-files` on the paths of those rows and look for source files**: files in a programming language, outside docs folders, configuration and build manifests. Keep only the files whose innermost row is one of those rows, and leave out the paths of other rows nested inside them, such as the apps under a `root` row with path `.`.
 
@@ -55,7 +55,7 @@ Done when every cite and link resolves.
 
 ### 4. Write the file
 
-**When the file is missing, fill `templates/ARCHITECTURE.md` into it, and delete its comments as you fill.** When it exists, show the changes and wait for approval.
+**When a read of the file's exact path fails, fill `templates/ARCHITECTURE.md` into it, and delete its comments as you fill.** When it exists, show the changes and wait for approval.
 
 **Set the "Built from" line to the output of `git rev-parse --short HEAD`.** An uncommitted change in a cited file makes the line false; say so in the report.
 

@@ -7,6 +7,10 @@ description: Use before writing, editing, or reviewing any Markdown document —
 
 **Ask of the document: does it tell the reader what to do, or how something is?** A document that steers — a skill, an instructions file, a runbook, a prompt, a how-to someone follows step by step — steers whoever reads it; a person follows a runbook as well as an agent does. A document that explains — an architecture doc, a stage or component explainer, a decision record, a README, a report — explains to an agent as much as to a person.
 
+## Path conventions
+
+- `references/` paths are relative to this skill's folder, the folder holding this file.
+
 **Read `references/steer.md` before writing, editing or reviewing a document that steers.**
 
 **Read `references/explain.md` before writing, editing or reviewing a document that explains.**
@@ -16,10 +20,6 @@ description: Use before writing, editing, or reviewing any Markdown document —
 **When a document does both, apply the rules of the kind most of its lines belong to.**
 
 **Name the lines of the other kind in your reply**; whether to move them is the human's call.
-
-## Path conventions
-
-- `references/` paths are relative to this skill's folder, the folder holding this file.
 
 ## Rules for both kinds
 

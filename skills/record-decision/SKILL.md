@@ -10,8 +10,8 @@ A decision that meets the bar is a numbered record in the `decisions/` folder of
 ## Path conventions
 
 - `templates/` paths are relative to this skill's folder, the folder holding this file.
-- `docs/workflow/` and `docs/conventions/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
-- The docs folder is the one in your area's row of `docs/workflow/areas.md`. Take the area in this order: the area the caller named in its hand-off; else, when every row of that file names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches; else ask the user.
+- `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+- The docs folder is the one in your area's row of `docs/workflow/areas.md`. Take the area in this order: the area the caller named in its hand-off; else, when every row of that file names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches, when the innermost rows of all those files name the same docs folder; else ask the user.
 - Write to that folder's `decisions/` by default. When the folder is not the root `docs/`, write to the root `docs/decisions/` only when the user says the decision binds more than one app, and the record names those apps. A row that names the root writes to the root. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
 - Read your area's docs folder and the root set: the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md` when it exists.
 - A record in the root `docs/` keeps a bare ID (`D-0012`). A record in any other docs folder carries the name of the innermost row whose path holds that folder (`D-rca-0003`).
@@ -28,7 +28,7 @@ A decision that meets the bar is a numbered record in the `decisions/` folder of
 
 **Link only to what stays put under a committed record:** another record by ID (`D-0003`, `D-rca-0003`), a use case by ID (`UC-4`, `UC-rca-2`), the files and code the Decision binds, as `path` or `[path:symbol]`, and a commit already on the target branch. Check a commit with `git merge-base --is-ancestor <commit> <target>`; a commit only on a work branch disappears when that branch is squash-merged. Cite any other file, research reports and the rest of `docs/` included, as that file at such a commit: `docs/research/0012-decision-records.md` at commit `e68e2f8`.
 
-**Treat a working draft as no source:** `docs/UNDECIDED.md`, an experiment log, a plan, a work item or a chat. Write what it showed and who said it, and leave out the file.
+**Treat a working draft as no source:** an `UNDECIDED.md`, an experiment log, a plan, a work item or a chat. Write what it showed and who said it, and leave out the file.
 
 **Leave every change uncommitted.** The user reviews the diff first.
 
@@ -36,7 +36,7 @@ A decision that meets the bar is a numbered record in the `decisions/` folder of
 
 ### 1. Test the decision against the bar
 
-**First, open `PROJECT.md`, `GLOSSARY.md` and `UNDECIDED.md` in the area's docs folder and in the root `docs/` when they exist, and the heading of each record in both `decisions/` folders, with a file read in this run.** Read them also when an earlier turn of the session did: a list of file names is not a read, and a compacted session keeps only the names.
+**First, open `PROJECT.md`, `GLOSSARY.md` and `UNDECIDED.md` in the area's docs folder and in the root `docs/` when they exist, the heading of each record in both `decisions/` folders, and the title of each report in both `research/` folders, with a file read in this run.** Read them also when an earlier turn of the session did: a list of file names is not a read, and a compacted session keeps only the names.
 
 **Record it only when all four hold:** it is hard to reverse, it affects more than one feature, a reader of the code would wonder why, and a real alternative existed. Most choices fail, and declining is the usual outcome: a record nobody needs buries the ones that matter.
 
@@ -44,7 +44,7 @@ A decision that meets the bar is a numbered record in the `decisions/` folder of
 
 **Ask the user, in one message, for what neither the user nor a source has given yet:** the alternatives and what sank each, what the decision costs, and what would reopen it. Send it before drafting, also when the request names an alternative: what sank it is the user's to say. With no alternative, the choice was the default and fails the bar. With no cost, the trade-off has not been found; say in Consequences that none was named.
 
-**When the bar fails, name the test that failed and where the choice belongs instead, and stop:** the doc it shapes, such as `docs/ARCHITECTURE.md`, `docs/GLOSSARY.md` for a choice of name or term, or a code comment beside the code it explains.
+**When the bar fails, name the test that failed and where the choice belongs instead, and stop:** the doc it shapes, such as the area's `ARCHITECTURE.md`, its `GLOSSARY.md` for a choice of name or term, or a code comment beside the code it explains.
 
 **When the user questions a record that passed, answer with the test each part of the bar passes.** Drop it only when the user's answer makes a test fail.
 
@@ -84,7 +84,7 @@ Done when you have the number and the record it supersedes, or none.
 
 ### 3. Write the record
 
-**Fill `templates/decision.md` into `NNNN-slug.md` in the folder you chose, and delete its comments and placeholder hints as you fill.** The slug is the title in kebab-case, and the ID is `D-` plus the same four digits, such as `D-0007`. For a record outside the root `docs/`, the ID is `D-` plus the area name plus the digits, such as `D-rca-0007`, and the same ID heads the record.
+**Fill `templates/decision.md` into `NNNN-slug.md` in the folder you chose, and delete its comments and placeholder hints as you fill.** The slug is the title in kebab-case, and the ID is `D-` plus the same four digits, such as `D-0007`. For a record outside the root `docs/`, the ID is `D-` plus the name of the innermost row whose path holds that folder plus the digits, such as `D-rca-0007`, and the same ID heads the record.
 
 **Set the status from what the user said:**
 
@@ -93,7 +93,7 @@ Done when you have the number and the record it supersedes, or none.
 | Accepted it | Accepted | |
 | Has not seen it yet | Proposed | |
 
-**When the user left the choice assumed or open, write no record, and run `update-undecided` with it.** A record holds only what the user decided or has yet to see, so a reader can take each line at face value.
+**When the user left the choice assumed or open, write no record, and run `update-undecided` with the area and the point.** A record holds only what the user decided or has yet to see, so a reader can take each line at face value.
 
 **When it supersedes a record, restate in the new record every part of the old decision still in force, and say in Context what changed.** Each topic then has one record that holds, and nobody traces a chain. Set the old record's `status` to Superseded and add `superseded_by: <the new ID>`; the new record names the old one in `supersedes`. A record in one folder may supersede one in another.
 

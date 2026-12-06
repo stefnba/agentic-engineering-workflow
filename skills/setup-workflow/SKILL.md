@@ -10,6 +10,7 @@ The repository has a `docs/workflow/` folder that holds the facts the workflow s
 ## Path conventions
 
 - `templates/` and `references/` paths are relative to this skill's folder, the folder holding this file.
+- `docs/` paths, `AGENTS.md`, `CLAUDE.md` and `.gitignore` start at the repository root that `git rev-parse --show-toplevel` prints in "Check the prerequisites", not the current directory.
 
 ## Guardrails
 
@@ -143,7 +144,7 @@ Done when every line is `✅`, or the user has the report and the commands.
 - `ui` — `packages/ui`; none; its `build` script runs `vite build`, which does not check; docs folder `docs/`
 - Manifest folders — `tests/fixtures/` holds a `package.json` and is no area
 - Root scripts — `pnpm -r lint` left out; CI does not run it
-- Install — `pnpm-lock.yaml` at the root; `pnpm install` from the root for every area
+- Install — `pnpm-lock.yaml` at the root; `pnpm install --frozen-lockfile` from the root for every area
 - Commit style — 27 of the last 30 subjects match; squash merges only
 - File names — kebab-case throughout
 - Skills — none found; the `<skill>` and `skills` scope rows do not apply
@@ -191,10 +192,10 @@ Done when each slot of the templates in `templates/workflow/` has an observed va
 
 - Target branch — `main`, the default branch, pending the question below
 - Layout — one product, proposed because `web` and `api` import `ui`
-- `web` — `apps/web`; `pnpm --filter web test`, `pnpm --filter web lint`, run from the root, from `.github/workflows/ci.yml`; used by none; setup `pnpm install`; docs `docs/`
-- `api` — `apps/api`; `pnpm test`, run from `apps/api`, from `apps/api/package.json`; used by none; setup `pnpm install`; docs `docs/`
-- `ui` — `packages/ui`; none; used by `web`, `api`; setup `pnpm install`; docs `docs/`
-- `root` — `.`; none; used by none; setup `pnpm install`; docs `docs/`; added because the repository has more than one row
+- `web` — `apps/web`; `pnpm --filter web test`, `pnpm --filter web lint`, run from the root, from `.github/workflows/ci.yml`; used by none; setup `pnpm install --frozen-lockfile`; docs `docs/`
+- `api` — `apps/api`; `pnpm test`, run from `apps/api`, from `apps/api/package.json`; used by none; setup `pnpm install --frozen-lockfile`; docs `docs/`
+- `ui` — `packages/ui`; none; used by `web`, `api`; setup `pnpm install --frozen-lockfile`; docs `docs/`
+- `root` — `.`; none; used by none; setup `pnpm install --frozen-lockfile`; docs `docs/`; added because the repository has more than one row
 - Not areas — `tests/fixtures/`
 - Tracker — GitHub issues in `acme/billing`
 - Issue types — `Feature`, `Task`, `Bug`, from the GraphQL query; when it returns none, `type:feature`, `type:task`, `type:bug` instead
