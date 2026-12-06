@@ -7,17 +7,17 @@ date: 2026-12-05
 
 ## Context
 
-Decisions, use cases, open questions and working assumptions carry IDs that code, work items and other records cite, so a reused number points a citation at the wrong record. With a docs folder per app (D-0018), apps worked in parallel would take the same numbers from one series. The owner settled the design in an interview from 2026-11-30 to 2026-12-05, and tests on 2026-12-05 shaped the lookup.
+Decisions, use cases, open questions and working assumptions carry IDs that code, work items and other records cite, so a reused number points a citation at the wrong record. With a docs folder per app (D-0017), apps worked in parallel would take the same numbers from one series. The owner settled the design in an interview from 2026-11-30 to 2026-12-05, and tests on 2026-12-05 shaped the lookup.
 
 ## Decision
 
 Each docs folder numbers its own records, one series per ID kind. The root keeps bare IDs such as `D-0012`; a record in any other docs folder carries the name of the innermost row whose path holds that folder, such as `D-rca-0003` or `Q-rca-3`. Questions and assumptions keep two series, and a question that becomes an assumption takes the next assumption number and names the old question.
 
-The next number is one above the highest the folder or file has ever held, so a number stays taken after a delete or a move. `skills/check-record-ids/scripts/next-id.sh` prints it, and `record-decision`, `update-undecided` and `update-project` take every number from it through the `check-record-ids` skill. The script fetches the target branch from `origin`, then reads the git history of the branch and of the target branch, merges included, plus the files as they stand. It prints a `STOP:` line on a shallow clone or a failed fetch, and the skill numbers nothing until the history is complete.
+The next number is one above the highest the folder or file has ever held, so a number stays taken after a delete or a move. It is read from the git history of the branch and of the target branch, merges included, plus the files as they stand, and no number is taken until that history is complete.
 
 Two branches can still take one number. The `check-record-ids` skill runs before the pull request and again when the user approves the merge, and the later branch renumbers its draft, because a record counts as a draft until it is on the target branch.
 
-This binds step 2 of `skills/record-decision/SKILL.md`, `skills/update-undecided/SKILL.md` and `skills/update-project/SKILL.md`, and the scripts `check-record-ids.sh` and `next-id.sh` in `skills/check-record-ids/scripts/`.
+This binds step 2 of `skills/record-decision/SKILL.md`, `skills/update-undecided/SKILL.md` and `skills/update-project/SKILL.md`, which take every number from `skills/check-record-ids/SKILL.md`, and the scripts `check-record-ids.sh` and `next-id.sh` in `skills/check-record-ids/scripts/`.
 
 ## Alternatives
 
@@ -44,4 +44,4 @@ Harder:
 
 - The lookup needs the full history and a reachable `origin`; a shallow clone or a failed fetch stops numbering until the user fixes it.
 - The lookup is a script. Tests on 2026-12-05 found that Claude Code in `-p` mode with a tool allowlist refused the earlier one-line command, and agents rebuilt it in shortened forms. The skill still asks the user to allow the script when a shell refuses it.
-- A repository whose history holds earlier records in the same folder continues after their highest number: this repository's history holds version 1's records up to `0016`, so this record is `D-0019`.
+- A repository whose history holds earlier records in the same folder continues after their highest number: this repository's history holds version 1's records up to `0016`, so its records start at `D-0017`, and `0018` stays unused because its draft was merged into D-0017.
