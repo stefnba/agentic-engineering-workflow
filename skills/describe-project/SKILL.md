@@ -1,6 +1,6 @@
 ---
 name: describe-project
-description: Use when the user says "describe the project", "write the project docs", "document what we are building" or "onboard this codebase", when `setup-workflow` has just finished, or when another skill asks for the project to be described. Also use when the user complains that agents keep guessing what the repository is for, which choices in it are settled, or what its terms mean.
+description: Use when the user says "describe the project", "write the project docs", "document what we are building" or "onboard this codebase", or asks to describe one app, product or area, such as "describe the ingest app", when `setup-workflow` has just finished, or when another skill asks for the project to be described. Also use when the user complains that agents keep guessing what the repository is for, which choices in it are settled, or what its terms mean.
 ---
 
 # Describe the project
@@ -128,7 +128,7 @@ For an app with its own docs folder, the paths start with that folder and the ID
 **Subagent check** — matched the summary; one gap fixed in `PROJECT.md`
 ```
 
-**When `AGENTS.md` has no `<!-- workflow:start -->` line, end the report with running `setup-workflow` as the next step.** Its block in `AGENTS.md` names these docs; without it, an agent working outside a skill never reads them.
+**Run `grep -c '^<!-- workflow:start -->$' AGENTS.md` as a command of its own, and when it prints `0` or the file is missing, end the report with running `setup-workflow` as the next step.** Any other number means the block exists. Its block in `AGENTS.md` names these docs; without it, an agent working outside a skill never reads them.
 
 **Offer to edit each overlapping doc**, and change it only after the user approves.
 

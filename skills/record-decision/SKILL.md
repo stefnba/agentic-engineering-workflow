@@ -42,7 +42,7 @@ A decision that meets the bar is a numbered record in the `decisions/` folder of
 
 **Choices that tend to pass:** lock-in technology, such as a database or an auth provider; boundaries between parts and who owns which data; a deliberate deviation from the obvious path; a constraint the code cannot show, such as a compliance rule or a partner contract.
 
-**Ask the user, in one message, for what neither the user nor a source has given yet:** the alternatives and what sank each, what the decision costs, and what would reopen it. With no alternative, the choice was the default and fails the bar. With no cost, the trade-off has not been found; say in Consequences that none was named.
+**Ask the user, in one message, for what neither the user nor a source has given yet:** the alternatives and what sank each, what the decision costs, and what would reopen it. Send it before drafting, also when the request names an alternative: what sank it is the user's to say. With no alternative, the choice was the default and fails the bar. With no cost, the trade-off has not been found; say in Consequences that none was named.
 
 **When the bar fails, name the test that failed and where the choice belongs instead, and stop:** the doc it shapes, such as `docs/ARCHITECTURE.md`, `docs/GLOSSARY.md` for a choice of name or term, or a code comment beside the code it explains.
 

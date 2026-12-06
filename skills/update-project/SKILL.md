@@ -46,6 +46,8 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 
 **Ask the user to settle each conflict and each new point without a confirmed answer**, one numbered question per point, with the exact line you would write. A caller that ran an interview has already confirmed its points.
 
+**Ask also when the user worded the point themself, and write nothing before the user confirms the exact line.** A general yes, such as "go ahead as you propose", confirms only the lines you showed.
+
 Done when each of those files was read in this run, and every new or conflicting point has a confirmed line or the user dropped it.
 
 ### 2. Write the lines
