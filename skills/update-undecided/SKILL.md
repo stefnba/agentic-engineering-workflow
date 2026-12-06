@@ -36,6 +36,8 @@ description: Use when the user says "note this as an open question", "we are ass
 
 **First, open the area's `UNDECIDED.md` and the root one with a file read in this run, also when an earlier turn of the session read them.** A compacted session keeps their names, not their lines.
 
+**Also read the heading of each record in the area's and the root `decisions/`, the title of each report in both `research/` folders, and the area's and the root `GLOSSARY.md` when they exist.** A record may already settle a point you were given, which then sorts as Decided, a report may already answer a question, and the lines you write use the glossary's terms.
+
 **Sort each point you were given:**
 
 - **Decided:** the user settled it. Remove its line when the file has one, and name the skill that writes its home:
@@ -56,7 +58,7 @@ description: Use when the user says "note this as an open question", "we are ass
 
 **Ask the user to settle each new or changed point without a confirmed line**, one numbered question per point, with the exact line you would write. A caller that ran an interview has already confirmed its points.
 
-**Ask also when the user worded the point themself and no caller confirmed it, and write nothing before the user confirms the exact line.** The user's wording gives the question, and only the user can say whether its options, what settles it and what it blocks are right or `not given`. A general yes, such as "go ahead as you propose", confirms only the lines you showed, so show each line before you change it.
+**Ask also when the user worded the point themself and no caller confirmed it, and write nothing before the user confirms the exact line.** The user's wording gives the question, and only the user can say whether its options, what settles it and what it blocks are right or `not given`. A general yes, such as "go ahead as you propose", covers only the text you showed, and only when you showed one version of it: when you offered options, ask which one before you write.
 
 Done when both files were read in this run, every new or changed point has a confirmed line, and every decided point has a named home or "none".
 

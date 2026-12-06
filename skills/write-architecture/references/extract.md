@@ -14,7 +14,7 @@ Record what an agent cannot see by opening one file: how the parts fit, where da
 
 ## Rules
 
-**Read the decisions and glossary first, when they exist: those in the area's docs folder and at the root.** Leave out candidate decisions a record already holds, and name parts and data with the glossary's terms.
+**Read first, when they exist, in the area's docs folder and at the root: the decision records, `GLOSSARY.md`, `UNDECIDED.md`, and the titles of the reports in `research/`.** Leave out candidate decisions a record already holds, name beside a candidate decision the open question or assumption that covers it and the report that weighed it, and name parts and data with the glossary's terms.
 
 **Name the decision record that settles each part, or "no record".** A record settles a part when its decision names the part's store, framework, boundary or owner.
 

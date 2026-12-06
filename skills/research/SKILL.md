@@ -43,6 +43,8 @@ These kinds are examples. For a question that fits none of them, split it into p
 
 **List the area's research folder and the root `docs/research/`, and read the front matter of each report in either whose title touches the question.** A report at the root may already answer it. When one holds the same question, this run rewrites it at its existing path, even when that is not the folder you picked, and the writer gets the old report as background.
 
+**Also read the heading of each record in the area's and the root `decisions/`, and the area's and the root `UNDECIDED.md` and `GLOSSARY.md` when they exist.** A record may already settle the choice the question serves, an open question may name what the report must answer, and the briefs use the glossary's terms.
+
 **Name a new report `NNNN-slug.md`, with the next number after the highest one among the files directly in the chosen research folder.** Subfolders do not count. The first report in a folder is `0001`, and the slug is the subject in kebab-case. The number keeps the reports of one folder in the order they were created; a report keeps its number when it is rewritten.
 
 **Give the report no ID.** A reader cites it by its path, and its path never changes: not when it is rewritten, and not when other reports are added. Two branches can add the same number in one folder; both paths stay.

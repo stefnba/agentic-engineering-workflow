@@ -26,6 +26,8 @@ description: Use when the user defines a domain term, says "add this to the glos
 
 **Read the area's glossary, and the root `docs/GLOSSARY.md` when it exists beside it, and sort each term you were given.** A term in either counts as in the glossary. Read both on every run of this skill, also when an earlier turn of the session read them: a compacted session keeps their names, not their entries. When the change spans several apps, also read the glossary of each. The area is the one the caller named in its hand-off; else, when every row of `areas.md` names the same docs folder, that folder, with no question; else the innermost row whose path holds the files the work touches, when the innermost rows of all those files name the same docs folder; else ask the user.
 
+**Also read the heading of each record in the area's and the root `decisions/`, the title of each report in both `research/` folders, and the area's and the root `UNDECIDED.md` when they exist.** A record may already settle a name, an open question may hold a term's meaning as not yet decided, and a report may already define a term from outside the project.
+
 **Sort each term as one of these:**
 
 - **General:** a general programming concept, such as a timeout or a retry. Skip it, even when the code uses it often.
@@ -51,7 +53,7 @@ Done when every new or conflicting term has a confirmed entry, or the user dropp
 
 **When the change makes an entry in another app's glossary wrong, propose an edit of that entry too, and write it only after the user confirms it.** This covers a change across several apps, such as a rename in two apps, and a new root entry for a term an app's glossary already defines. For such an app entry, ask whether to delete it, because the root now holds the meaning, or to keep the app's meaning under another word, because a term in either glossary counts. Edit no glossary of an app the change does not touch.
 
-**Show the final line of every entry you would change, in each glossary, for each option you offer, and write no line that differs from the one shown, bolding included.** A general yes, such as "go ahead as you propose", confirms a single proposal only: when you offered options, ask which one before you write.
+**Show the final line of every entry you would change, in each glossary, for each option you offer, and write no line that differs from the one shown, bolding included.** A general yes, such as "go ahead as you propose", covers only the text you showed, and only when you showed one version of it: when you offered options, ask which one before you write.
 
 **When a read of the glossary's exact path fails, start it from `templates/GLOSSARY.md`, and delete its comments.**
 

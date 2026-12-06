@@ -45,9 +45,17 @@ Done when the script has exited and you have its output.
 
 - **Exit 0 and no output:** no clash. Report that the IDs are free.
 - **A line "cannot compare with <ref>: ...":** a shallow clone, a missing ref or a failed merge base caused it. Ask the user how to get the full history, such as `git fetch --unshallow`, and do not open the pull request.
-- **"Used twice on this branch" or "Also added on <ref>", then IDs:** each line names a docs folder and an ID; a decision prints as `decision-0007`, and its ID is `D-0007`, or `D-<area>-0007` outside the root `docs/`. For each ID, take a new number as the guardrails say, change the ID in the record, and for a decision its file name and heading too. Find every citation with `git grep -n --untracked '<old ID>'` and change each one, then go back to the run-the-script step.
+- **"Used twice on this branch" or "Also added on <ref>", then IDs:** each line names a docs folder and an ID; a decision prints as `decision-0007`, and its ID is `D-0007`, or `D-<area>-0007` outside the root `docs/`. Renumber each of them in the renumber step.
 
-Done when the script exits 0 with no output, or the user has the "cannot compare" line and how to fix it.
+Done when the script exits 0 with no output, the user has the "cannot compare" line and how to fix it, or you have the list of IDs to renumber.
+
+### 3. Renumber each clashing record
+
+**For each ID, take a new number as the guardrails say, and change the ID in the record**, and for a decision its file name and heading too.
+
+**Find every citation of each old ID with `git grep -n --untracked '<old ID>'`, and change each one.**
+
+Done when every listed ID has a new number and `git grep -n --untracked '<old ID>'` finds no citation of it. Then go back to the run-the-script step.
 
 ## Checklist
 

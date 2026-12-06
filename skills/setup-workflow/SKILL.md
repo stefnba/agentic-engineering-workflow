@@ -177,7 +177,7 @@ Done when each slot of the templates in `templates/workflow/` has an observed va
 - **The Used by cells:** each cell lists the areas that import the row's area directly, proposed from the manifests. For each pair with no declared link, and for every pair when the links came from a manifest other than `package.json`, ask whether one imports the other, one line per pair. Say that a change runs the checks of the chain of users.
 - **The Setup cells:** with more than one row, the command from the install step of the repository reading, written to run from the worktree root. Ask for the command where no lockfile names one. With one row, propose the command in the checks confirmation, not as a question of its own.
 - **Each manifest folder that is no area**, only with more than one candidate row: whether it is an area, or goes on the "Not areas" line, so a change under it never stops the work to rerun this skill. Propose a fixture, example or vendored folder as not an area.
-- **The Scope table of `docs/conventions/git.md`**, only on a rerun, when the file still holds a hand-written Scope table: replace its per-area rows with the template's generic row, which points at `docs/workflow/areas.md`. The file is the user's, so write it only on a yes.
+- **The Scope table of `docs/conventions/git.md`**, only when the seed step's Scope table rule applies: whether to make that change.
 - **The models**, in one bullet, because models cannot be observed in the repository. Propose a model for each kind of work in `templates/workflow/models.md` and each harness, from `references/model-tiers.md`. Then name every model `codex debug models` listed, so the user can pick another.
 - **Each conflict** noted under `docs/conventions/`: which value `docs/workflow/` should hold.
 - **The issue types**, only when the query for them failed: whether the account has `Feature`, `Task` and `Bug`.
@@ -256,9 +256,9 @@ Done when every file in `docs/workflow/` exists, holds no comment and no `{{...}
 
 **For each template in `templates/conventions/` with no file of the same name in `docs/conventions/`, fill it and write it there.** Delete its comments as you fill. Keep the template's generic area row, which points at `docs/workflow/areas.md`, and write no row per area. Take the skills reading for the `<skill>` and `skills` rows, and the commit style, merge methods and file-name style from the confirm step.
 
-**On a rerun, for a `docs/conventions/git.md` that holds a hand-written Scope table, replace only the per-area rows of its Scope table with the template's generic row, after the user confirmed them in the confirm step.** Leave every other line of the file as it is.
+**On a rerun, when `docs/conventions/git.md` holds a hand-written Scope table, replace only its per-area rows with the template's generic row, which points at `docs/workflow/areas.md`, and only after the user said yes in the confirm step.** The file is the user's: leave every other line of it as it is.
 
-Done when every template in `templates/conventions/` has a file of the same name in `docs/conventions/`, each file written in this step holds no comment and no `{{...}}` marker, and no file that existed before changed, except the Scope table of a `docs/conventions/git.md` the user confirmed on a rerun.
+Done when every template in `templates/conventions/` has a file of the same name in `docs/conventions/`, each file written in this step holds no comment and no `{{...}}` marker, and no file that existed before changed, except by the Scope table rule above.
 
 ### 6. Point the instruction files to them
 
@@ -339,7 +339,7 @@ Done when the user has answered, and `gh label list --limit 200` no longer shows
 - [ ] Every row of `docs/workflow/areas.md` has a value in every column, a docs folder other than `none`, and a Setup command that runs from the worktree root; a repository with more than one row has the `root` row.
 - [ ] Every manifest folder is a row or on the "Not areas" line.
 - [ ] On a rerun, the user confirmed each drift one by one, and the only files written are in `docs/workflow/`, the workflow block between the markers in `AGENTS.md`, the confirmed Scope table, and the label of a new area.
-- [ ] No file in `docs/conventions/` that existed before was changed, except the Scope table the user confirmed on a rerun.
+- [ ] No file in `docs/conventions/` that existed before was changed, except by the seed step's Scope table rule.
 - [ ] `AGENTS.md` has one workflow block naming every file in both folders and every project doc, and `CLAUDE.md` imports `AGENTS.md`.
 - [ ] Every label in `docs/workflow/tracker.md` and `docs/workflow/areas.md` exists in the tracker, or the user declined it.
 - [ ] `.gitignore` ignores `.worktrees/`.
