@@ -11,6 +11,8 @@ description: Use before writing, editing, or reviewing any Markdown document —
 
 - `references/` paths are relative to this skill's folder, the folder holding this file.
 
+## Which kind the document is
+
 **Read `references/steer.md` before writing, editing or reviewing a document that steers.**
 
 **Read `references/explain.md` before writing, editing or reviewing a document that explains.**
