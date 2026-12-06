@@ -1,6 +1,6 @@
 # Architecture
 
-Built from commit `88dd0d4`.
+Built from commit `8021459`.
 
 A set of agent skills, each one folder of Markdown under `skills/`, that an agent reads and follows inside another repository. The skills that exist set up a repository's workflow facts and write its knowledge docs. No skill shapes, implements, reviews or ships work yet. Each skill writes only its own files, and a skill hands work to another skill by name.
 
@@ -26,6 +26,8 @@ flowchart LR
   undecided --> knowledge
   research[research] --> reports[(docs/research/)]
   readme[write-repo-readme] --> root[(root README)]
+  ids[check-record-ids] -->|"renumbers this branch's clashing records"| knowledge
+  ids -.->|"reads the target branch and docs folders"| facts
 ```
 
 | Part | Owns | Backed by | Cite |
@@ -33,14 +35,16 @@ flowchart LR
 | `setup-workflow` | `docs/workflow/`, missing files in `docs/conventions/`, the workflow block in `AGENTS.md`, the import line in `CLAUDE.md`, the tracker labels, and the layout and area rows, on a rerun too | D-0001 | `[skills/setup-workflow/SKILL.md:Guardrails]`, `[skills/setup-workflow/SKILL.md:3. Confirm with the user]` |
 | `describe-project` | The order in which the knowledge docs get written; it writes no doc itself | no record | `[skills/describe-project/SKILL.md:Guardrails]` |
 | `interview-me` | A summary that marks each point decided, assumed or open; it writes no file | no record | `[skills/interview-me/SKILL.md:Guardrails]` |
-| `update-project` | `PROJECT.md` in the area's docs folder | no record | `[skills/update-project/SKILL.md:Guardrails]` |
+| `update-project` | `PROJECT.md` in the area's docs folder | D-0019, for use case numbers | `[skills/update-project/SKILL.md:Guardrails]` |
 | `write-architecture` | `ARCHITECTURE.md` in the area's docs folder, and the candidate decisions and terms it finds in code | no record | `[skills/write-architecture/SKILL.md:Guardrails]` |
-| `update-glossary` | `GLOSSARY.md` in the area's docs folder, and the root one once two apps share a term | no record | `[skills/update-glossary/SKILL.md:Guardrails]`, `[skills/update-glossary/SKILL.md:2. Write the entries]` |
-| `record-decision` | The decision records in the area's `decisions/` folder, and the bar a decision must pass to get one | no record | `[skills/record-decision/SKILL.md:Guardrails]` |
-| `update-undecided` | `UNDECIDED.md` in the area's docs folder; the skill is marked experimental | no record | `[skills/update-undecided/SKILL.md:Guardrails]` |
+| `update-glossary` | `GLOSSARY.md` in the area's docs folder, the root one once two apps share a term, and an entry in another app's glossary that a change makes wrong, after the user confirms it | no record | `[skills/update-glossary/SKILL.md:Guardrails]`, `[skills/update-glossary/SKILL.md:2. Write the entries]` |
+| `record-decision` | The decision records in the area's `decisions/` folder, and the bar a decision must pass to get one | D-0019, for record numbers | `[skills/record-decision/SKILL.md:Guardrails]` |
+| `update-undecided` | `UNDECIDED.md` in the area's docs folder; the skill is marked experimental | D-0019, for question and assumption numbers | `[skills/update-undecided/SKILL.md:Guardrails]` |
 | `research` | The reports in the area's `research/` folder, or the root one on the user's word | no record | `[skills/research/SKILL.md:Guardrails]` |
 | `write-repo-readme` | The root README | no record | `[skills/write-repo-readme/SKILL.md:Guardrails]` |
 | `writing` | The rules for Markdown that steers or explains; it writes no file itself | no record | `[skills/writing/SKILL.md:Writing]` |
+| `check-record-ids` | The check that no decision, use case, question or assumption ID was taken on two branches, and the renumbering of this branch's clashing records and their citations; it takes each new number from the skill that writes the record | D-0019 | `[skills/check-record-ids/SKILL.md:Guardrails]`, `[skills/check-record-ids/scripts/check-record-ids.sh:ids]` |
+| `weigh-options` | The layout of a reply that recommends one of two or more options; it writes no file | no record | `[skills/weigh-options/SKILL.md:The layout]` |
 
 In this repository, `.agents/skills/<name>` links to `skills/<name>`, and `.claude/skills` links to `.agents/skills`, so both harnesses load the same folder. `[AGENTS.md:Guardrails]`
 
@@ -63,7 +67,7 @@ The only store is the set of files the skills write into the repository they run
 
 | Artifact | Holds | Written by | Read by | Cite |
 | --- | --- | --- | --- | --- |
-| `docs/workflow/git.md`, `areas.md`, `tracker.md`, `models.md` | The facts workflow skills read: branches, tracker, models, and in `areas.md` the Layout line, each area's checks, Setup, Used by and docs folder, and the duplicate check | `setup-workflow` | every knowledge-doc skill, for the area's docs folder; `describe-project`, for `tracker.md`; any agent, before the work each covers, through the workflow block | `[skills/setup-workflow/SKILL.md:4. Write docs/workflow/]`, `[skills/setup-workflow/templates/workflow/areas.md:Duplicate check]`, `[skills/setup-workflow/templates/agents-block.md:Workflow]` |
+| `docs/workflow/git.md`, `areas.md`, `tracker.md`, `models.md` | The facts workflow skills read: branches, tracker, models, and in `areas.md` the Layout line, each area's checks, Setup, Used by and docs folder, and the rule to run `check-record-ids` | `setup-workflow` | every knowledge-doc skill, for the area's docs folder; `check-record-ids`, for the target branch and every docs folder; `describe-project`, for `tracker.md`; any agent, before the work each covers, through the workflow block | `[skills/setup-workflow/SKILL.md:4. Write docs/workflow/]`, `[skills/setup-workflow/templates/workflow/areas.md:Record IDs]`, `[skills/check-record-ids/scripts/check-record-ids.sh:dirs]`, `[skills/setup-workflow/templates/agents-block.md:Workflow]` |
 | `docs/conventions/git.md`, `naming.md` | The repository's own git and naming rules | `setup-workflow`, only when missing | no skill; the workflow block in `AGENTS.md` names them | `[skills/setup-workflow/SKILL.md:5. Seed docs/conventions/]` |
 | The workflow block in `AGENTS.md`, the import line in `CLAUDE.md` | Which file to read before which kind of work, and how settled each project doc is | `setup-workflow` | the harness | `[skills/setup-workflow/SKILL.md:6. Point the instruction files to them]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
 | `PROJECT.md` in the area's docs folder | What the project is, its users, use cases, constraints and non-goals | `update-project` | `describe-project`, `interview-me`, any agent, through the workflow block in `AGENTS.md` | `[skills/update-project/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
@@ -81,5 +85,5 @@ GitHub is the one outside system. `setup-workflow` reads the repository, its iss
 - Questions to the user: `interview-me` owns the rounds and the summary, and `describe-project` runs it. `[skills/describe-project/SKILL.md:3. Interview the user]`
 - The bar for a decision record: `record-decision` owns it, and `interview-me` only tags candidates. `[skills/interview-me/SKILL.md:4. Hand back the summary]`
 - The area: every skill that reads or writes a knowledge doc takes the area the caller named, else the one docs folder every row names, else the innermost row holding the files, else asks, and reads the root set beside it. It writes to that area's folder, and to the root `docs/` only when the user says the point binds more than one app. `[skills/record-decision/SKILL.md:Path conventions]`, `[skills/research/SKILL.md:1. Look for an existing report]`, `[skills/update-glossary/SKILL.md:1. Compare each term with the glossary]`
-- Record numbers: `record-decision`, `update-undecided` and `update-project` each take the next number after the highest one the folder or file has held, with one command that reads the git history of the branch and the target branch plus the file as it stands, and stops on a shallow clone or a missing target branch. `[skills/record-decision/SKILL.md:2. Number the record]`, `[skills/update-undecided/SKILL.md:2. Write the lines]`, `[skills/update-project/SKILL.md:2. Write the lines]`
+- Record numbers: `record-decision`, `update-undecided` and `update-project` each take the next number after the highest one the folder or file has held, with one command that reads the git history of the branch and the target branch plus the file as it stands, and stops on a shallow clone or a missing target branch. Two branches can still take one number, and `check-record-ids` finds it by comparing this branch's working tree with what the target branch added since the two split. `[skills/record-decision/SKILL.md:2. Number the record]`, `[skills/update-undecided/SKILL.md:2. Write the lines]`, `[skills/update-project/SKILL.md:2. Write the lines]`, `[skills/check-record-ids/scripts/check-record-ids.sh:ids]`
 - Templates and references: each skill keeps its own in its folder, and paths to them are relative to that folder. `[skills/setup-workflow/SKILL.md:Path conventions]`
