@@ -45,7 +45,7 @@ gh auth status
 
 **If `git symbolic-ref` fails, read the default branch from `git remote show origin`.** It fails in a fresh clone or a repository created by `gh repo create --push`; say in the default branch line which command gave the value.
 
-**Send the Prerequisites block as your first message, before reading the repository, with every line of the example below on every run, whatever the outcome**, each with the value found. The git repository line is `❌` when `git rev-parse` fails. The remote line is `❌` when there is no remote or it is not on GitHub. A check that could not run because an earlier one failed is still `❌`, with the reason it could not run. A line whose fallback gave the value is `✅`.
+**Open the first message the user sees with the Prerequisites block, with every line of the example below on every run, whatever the outcome**, each with the value found. The git repository line is `❌` when `git rev-parse` fails. The remote line is `❌` when there is no remote or it is not on GitHub. A check that could not run because an earlier one failed is still `❌`, with the reason it could not run. A line whose fallback gave the value is `✅`.
 
 ```markdown
 **Prerequisites**
@@ -99,7 +99,7 @@ Done when every line is `✅`, or the user has the report and the commands.
   ```
 
   | Result | Report |
-  | --- | --- |
+  | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
   | HTTP 404 "Branch not protected", and `[]` | Not protected |
   | HTTP 403 "Upgrade to GitHub Pro or make this repository public" from either call | Not protected; a private repository on a free plan cannot have protection |
   | A protection object, or a non-empty rule list | The rules it names, such as required reviews |
@@ -127,6 +127,8 @@ Done when every line is `✅`, or the user has the report and the commands.
 - **Install commands:** the lockfile each area installs from, and the install command that works from the worktree root, because a fresh worktree has no dependencies and the command runs once per worktree from its root. A command run from an area's folder can break another area's checks: in a uv workspace, `uv sync` inside one app removed the other app's packages, and `uv sync --all-packages` from the root kept both. Propose the command that installs from the lockfile without changing it, such as `npm ci`, or `pnpm install --frozen-lockfile` from the root of a pnpm workspace, because an install that rewrites the lockfile leaves a change in every worktree. confirm: `pnpm` was not tested. `none` when the area has nothing to install.
 
 **Treat the layout as a reading the user confirms.** A vendored dependency or an examples folder trips the manifest glob.
+
+**Propose as not an area each manifest folder that is a fixture, an example, a vendored dependency or a dev task runner, such as an `xtask` crate, also when the workspace declares it as a member.** It builds or tests nothing the product ships.
 
 ```markdown
 **Repository**
@@ -176,9 +178,9 @@ Done when each slot of the templates in `templates/workflow/` has an observed va
 | More than one area | **Layout:** `one product` when the areas import each other, `independent apps` when none does, and name which areas the proposal rests on. Say that a product of its own, such as two products with a client and a server each, is `mixed`. The user picks; a wrong proposal needs only the pick, such as for a client and a server that talk over HTTP alone. In the one product layout, propose the root `docs/` for every row. In the independent apps and mixed layouts, propose for an app its own docs folder, such as `apps/rca/docs/`, and for an area that is not an app the folder that every area in its Used by cell shares, otherwise the root `docs/`. An area that is not an app and that no area uses, such as a migration tool, takes the root `docs/`. In the mixed layout, give each product folder a row of its own, named after the product, and propose for it and every row inside it the docs folder at the product's folder, such as `crates/docs/`, even before that folder exists. |
 | More than one area | **Rows:** an app with areas inside it gets a row of its own, so that the IDs of its docs name it. A product folder gets a row when the layout proposal or the repository gives it a docs folder that no other row's path holds; any other folder without a manifest gets none. Add a row for `.` named `root` with the label `area:root`; it owns every file outside the other rows. When an area's manifest sits at the repository root, such as a `pyproject.toml` at `.`, give the `root` row that area's checks, Run from and Setup too, so a change to its tests or lockfile runs them; keep the area's own row when its source has a folder of its own. |
 | More than one row | **Area names**, in one bullet: the folder's name for each area, which the user confirms or changes. A name is unique in the repository (two apps with a `web` folder become `rca-web` and `invoicing-web`) and holds lowercase letters, digits and hyphens. Say that a later rename changes the label on old work items and every ID of that app, the commit scope included, so this is the moment to shorten it. |
-| More than one area | **Used by:** each cell lists the areas that import the row's area directly, proposed from the manifests. Ask, one line per pair and naming both areas, whether one imports the other: for each pair with no declared link, and for every pair when the links came from a manifest other than `package.json`. Say that a change runs the checks of the chain of users. |
+| More than one area | **Used by:** each cell lists the areas that import the row's area directly, proposed from the manifests. Ask whether one imports the other, one line per pair, in the form `Used by — <a> and <b>: does one import the other?`, also when you propose an answer: for each pair with no declared link, and for every pair when the links came from a manifest other than `package.json`. In the mixed layout, pairs across products count too. Say that a change runs the checks of the chain of users. |
 | More than one row | **Setup:** the command from the install item of the Repository report, written to run from the worktree root. Ask for the command where no lockfile names one. With one row, propose the command in the checks bullet, not as a question of its own. |
-| More than one candidate row, and a manifest folder that is no area | **Each manifest folder that is no area:** whether it is an area, or goes on the "Not areas" line, so a change under it never stops the work to rerun this skill. Propose a fixture, example or vendored folder, and a dev task runner such as an `xtask` crate, as not an area. |
+| A manifest folder you propose as not an area | **Each such folder:** whether it is an area, or goes on the "Not areas" line, so a change under it never stops the work to rerun this skill. |
 | Always | **Models**, in one bullet, because models cannot be observed in the repository. Propose a model for each kind of work in `templates/workflow/models.md` and each harness, from `references/model-tiers.md`. Then name every model `codex debug models` listed, so the user can pick another. |
 | A conflict noted under `docs/conventions/` | **Each conflict:** which value `docs/workflow/` should hold. |
 | The query for issue types failed | **Issue types:** whether the account has `Feature`, `Task` and `Bug`. |
@@ -209,6 +211,7 @@ The comments in the example are fill rules; leave them out of the message.
 **Questions**
 
 <!-- One bullet per row of the question table that applies, also when Settings states the proposal. -->
+
 - Layout — `web` imports `ui`, so I propose one product with the root `docs/` for every row. Is that right, or are they independent apps?
 - Area names — `web`, `api`, `ui`, `root`. Each is unique, lowercase, digits and hyphens. A later rename changes the labels on old work items and every ID of that app. Keep them?
 <!-- Used by: one line per pair, naming both areas. -->
@@ -240,6 +243,7 @@ The comments in the example are fill rules; leave them out of the message.
 Added to `AGENTS.md`:
 
 <!-- Every line of the filled block, the Project docs and Answers sections included, in a code fence. -->
+
 <the workflow block filled from `templates/agents-block.md`>
 
 Proceed?
@@ -290,7 +294,7 @@ gh issue list --label "<name>" --state all --limit 1000 --json number --jq lengt
 gh pr list --label "<name>" --state all --limit 1000 --json number --jq length
 ```
 
-**Send the list as a message of its own, then end your turn and wait for the answer.** Put nothing else in that message; the report of the next step comes only after the answer. Propose keeping every label.
+**Send the list as a message of its own, then end your turn and wait for the answer.** Put nothing else in that message, on a rerun too: no line before or after it on the labels created or skipped, the files written or anything else. Those go in the report of the next step, which comes only after the answer. Propose keeping every label.
 
 ```markdown
 **Existing labels**
