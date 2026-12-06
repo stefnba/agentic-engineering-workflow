@@ -70,6 +70,12 @@ Internal structure follows the same split:
 
 **When several skills need the same procedure, such as finding the area, put it in one skill and have each of the others run that skill, as the first action of the step that first needs it.** A copy in each skill drifts from the others, and a rule in a top section such as Path conventions went unread after compaction in a test.
 
+**Move a procedure into a skill of its own only when it has a branch, a stop or a result to hand back.** A rule of one sentence, such as a Path conventions bullet, stays in each skill that needs it: a call loads a whole file to replace one line.
+
+**Keep the call in each caller as one line that names the skill and what the caller passes in.** The called skill says what it gives back, so the caller's next line can use it.
+
+**Give the called skill no `disable-model-invocation` flag.** Claude Code refuses an agent's call to a flagged skill, so every caller would stop at its first step.
+
 ## The description
 
 The description is the skill's top-level pointer and its only triggering mechanism — `steer.md`, Pointers decide reachability, applies in full, plus:
