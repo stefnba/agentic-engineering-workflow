@@ -11,7 +11,7 @@ Sources: the skills under `skills/` at the commit that added this file, and the 
 | File | Holds |
 | --- | --- |
 | `docs/workflow/git.md` | The target branch, branch names and worktree steps |
-| `docs/workflow/areas.md` | The layout, one row per area, and when to run `check-record-ids` |
+| `docs/workflow/areas.md` | The layout and one row per area |
 | `docs/workflow/tracker.md` | The commands and labels of the tracker |
 | `docs/workflow/models.md` | The model for each kind of work |
 | `docs/conventions/` | The repository's own git and naming rules, written only when missing |

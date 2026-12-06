@@ -24,7 +24,7 @@ A skill writes to its row's folder, and to the root only when the user says the 
 
 A rerun of `setup-workflow` works out the rows again and shows each drift for the user to confirm. `docs/workflow/`, `docs/conventions/` and the workflow block in the root `AGENTS.md` exist once, at the root, in every layout. A session may start in any folder of the repository.
 
-This binds `skills/setup-workflow/templates/workflow/areas.md`, `skills/setup-workflow/templates/agents-block.md`, `skills/setup-workflow/SKILL.md` and the Path conventions of every skill that reads or writes a knowledge doc.
+This binds `skills/setup-workflow/templates/workflow/areas.md`, `skills/setup-workflow/templates/agents-block.md`, `skills/setup-workflow/SKILL.md`, `skills/find-area/SKILL.md` and the area lookup that opens step 1 of every skill that reads or writes a knowledge doc.
 
 ## Alternatives
 

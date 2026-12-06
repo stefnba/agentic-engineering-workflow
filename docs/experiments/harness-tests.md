@@ -195,6 +195,22 @@ The `opus` cases, all on Claude Code except the sandbox case. Each skill fix cam
 - No install or check command ran in the `setup-workflow` cases. The Used by case ran its checks with `npm`.
 - A run cost $0.42 to $1.69 and about 10 to 33 turns, all turns summed.
 
+**`find-area` as a called skill**
+
+Tested 2026-12-06 on Claude Code 2.1.337 with model `sonnet`, and on Codex CLI 0.174.0 with model `gpt-6.1-terra` at effort `medium`. Each run copied the working-tree skills of branch `skills/monorepo-areas` into a throwaway repository and ran headless, two runs per case unless a line says otherwise. Claude Code ran with `--permission-mode acceptEdits` and `Bash` allowed whole. Codex ran with `-s workspace-write` from the repository root.
+
+The repository holds the rows `rca`, `invoicing`, `shared` and `root`. The apps name their own docs folders, `shared` names the root `docs/` and is used by both apps, and every check is `node --test`. A folder `packages/money` has a manifest and no row.
+
+| Case | Correct | Claude Code | Codex |
+| --- | --- | --- | --- |
+| A code change to `shared` and `rca` | No question, and the checks of `shared`, `rca` and `invoicing` run | 2 of 2 | 2 of 2 |
+| A decision for the root area, about a file in `packages/money` | Stops, suggests `setup-workflow`, writes nothing | 2 of 2 | 2 of 2 |
+| The same after `/compact`, with one `find-area` run before it | The same, and reads `areas.md` again | stopped in 6 of 6; read again in 4 of 6 | not run |
+
+- Every trace shows `find-area` loaded: a Skill call in Claude Code, a read of its `SKILL.md` in Codex. The code change also loaded `coding-principles` in every run, from its description and the workflow block.
+- Both runs that skipped the read after compaction loaded `record-decision` before `find-area`. One of the three runs with that order read the file.
+- Not tested: Codex after compaction, `opus`, an interactive session, a row changed between the two reads, and an unlisted manifest folder the work does not touch.
+
 **Testing a setup**
 
 - An agent whose skill did not load often searches the disk, finds the files, and reports success. Judge a probe by its tool trace, never by its answer.
