@@ -49,11 +49,13 @@ These docs exist only in this repository:
 Read these before the work they cover:
 
 - `docs/workflow/git.md` before creating a branch or a worktree for a work item.
-- `docs/workflow/areas.md` before running checks or opening a pull request.
+- `docs/workflow/areas.md` and the `coding-principles` skill before running checks or opening a pull request.
 - `docs/workflow/tracker.md` before creating, claiming or closing a work item.
 - `docs/workflow/models.md` before spawning a subagent.
 - `docs/conventions/git.md` before any commit or pull request.
 - `docs/conventions/naming.md` before naming a new file or folder.
+
+Run the `check-record-ids` skill before opening a pull request, and again when the user approves the merge.
 
 Merge a pull request only after the user approves that merge.
 
@@ -61,11 +63,11 @@ Merge a pull request only after the user approves that merge.
 
 Settled means the user confirmed it. Change a settled file only through the skill that writes it.
 
-**Find the docs folder in your area's row of `docs/workflow/areas.md`.** Your area is the innermost row whose path holds the files you work on. Ask the user which area only when the work touches no row's files, or rows with different docs folders. Paths in `areas.md` start at the repository root. The files below sit in that folder.
+**Run the `find-area` skill before reading or writing a project doc.** It names your area and that area's docs folder. The files below sit in that folder.
 
-**Read the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md` and, when it exists, `docs/GLOSSARY.md` beside your row's folder.** When your row's folder is the root `docs/`, that is the same folder.
+**Read the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md` and, when it exists, `docs/GLOSSARY.md` beside that folder.** When that folder is the root `docs/`, it is the same folder.
 
-**When `PROJECT.md` is missing from your row's docs folder, the project is not described yet:** ask the user, and suggest running `describe-project`. Skip this check when that folder is the root `docs/` and another row names a folder of its own.
+**When `PROJECT.md` is missing from that docs folder, the project is not described yet:** ask the user, and suggest running `describe-project`. Skip this check when that folder is the root `docs/` and another row of `docs/workflow/areas.md` names a folder of its own.
 
 - `PROJECT.md`: settled. Read it before proposing a work item or changing scope.
 - `GLOSSARY.md`: settled. Read it before writing a doc or naming anything, and use its terms in place of the words in their Avoid lists.
