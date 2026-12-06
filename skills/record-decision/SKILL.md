@@ -36,7 +36,7 @@ A decision that meets the bar is a numbered record in the `decisions/` folder of
 
 **Choose the `decisions/` folder: the one in the area's docs folder by default.** When that folder is not the root `docs/`, choose the root `docs/decisions/` only when the user says the decision binds more than one app, and name those apps in the record. A row that names the root writes to the root. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
 
-**First, open `PROJECT.md`, `GLOSSARY.md` and `UNDECIDED.md` in the area's docs folder and in the root `docs/` when they exist, the heading of each record in both `decisions/` folders, and the title of each report in both `research/` folders, with a file read in this run.** Read them also when an earlier turn of the session did: a list of file names is not a read, and a compacted session keeps only the names.
+**Open `PROJECT.md`, `GLOSSARY.md` and `UNDECIDED.md` in the area's docs folder and in the root `docs/` when they exist, the heading of each record in both `decisions/` folders, and the title of each report in both `research/` folders, with a file read in this run.** Read them also when an earlier turn of the session did: a list of file names is not a read, and a compacted session keeps only the names.
 
 **Record it only when all four hold:** it is hard to reverse, it affects more than one feature, a reader of the code would wonder why, and a real alternative existed. Most choices fail, and declining is the usual outcome: a record nobody needs buries the ones that matter.
 
