@@ -18,7 +18,7 @@ Layout: {{LAYOUT}}
 
 **When a change adds or removes an import between areas, update the Used by cell in the same pull request, and the Setup cell of the importing area when the import needs the other area installed.** A stale Used by cell skips the checks of an area that now depends on the change, and a stale Setup cell leaves a fresh worktree unable to build the importing area.
 
-**Stop and suggest rerunning `setup-workflow` when a work item changes a file whose nearest manifest sits in a folder that is no row's path and not on the Not areas line below the table.** A package added without a rerun would fall to the `root` row and run none of its users' checks.
+**Stop and suggest rerunning `setup-workflow` when a work item changes a file whose nearest manifest sits in a folder that is no row's path and not on the Not areas line below the table.** A manifest folder added without a rerun would fall to the `root` row and run none of its users' checks.
 
 **Read the Docs cell of the row for the folder that holds the area's knowledge docs.** Every row names a folder; the Docs cell is never `none`.
 
