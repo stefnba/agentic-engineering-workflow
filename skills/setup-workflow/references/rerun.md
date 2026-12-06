@@ -11,19 +11,19 @@ Add these items after the Install item.
 
 ## In the confirm message
 
-**In Settings, name the value each setting replaces.**
+**In Settings and in the Areas table, name the value each setting replaces, as `old → new`.**
 
 **Name a drift only where the file's value and the repository's value differ.** Write `Drift — none` when every value matches. The Scope table of `docs/conventions/git.md` is no drift; its question below covers it.
 
-**Give each drift a Settings bullet of its own, after the row bullets, so the user confirms them one by one: one bullet per changed cell of an existing row, and one per new or removed row.** A drift folded into an area's row bullet reads as part of a value already proposed.
+**Give each drift a bullet of its own, after the Areas table, so the user confirms them one by one: one bullet per changed cell of an existing row, and one per new or removed row.** A drift folded into a table row reads as part of a value already proposed.
 
 ```markdown
 - Drift, `ui` Used by — `web`, `api` in the file; the manifests show `web` only
 - Drift, `apps/admin` — has a `package.json` and no row; proposal: a new row `admin`
 ```
 
-**Ask about the Scope table of `docs/conventions/git.md` when it is hand-written:** whether to replace its per-area rows with the template's generic row. Give it its own Questions bullet.
+**Ask about the Scope table of `docs/conventions/git.md` when it is hand-written:** whether to replace its per-area rows with the template's generic row. Give it a numbered question of its own.
 
 **Ask the Models question on a rerun too, with the models in `docs/workflow/models.md` as the proposal.** A newer model may have appeared since the last run.
 
-**Show the workflow block in full on a rerun too, also when it matches the block between the markers.** The user confirms what the markers will hold.
+**In the `AGENTS.md` Writes bullet, say whether the workflow block changes, and name each section that does.** Write `unchanged` when it matches the block between the markers.
