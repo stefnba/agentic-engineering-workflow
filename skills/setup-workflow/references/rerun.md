@@ -1,0 +1,23 @@
+# Rerun
+
+What a rerun adds to the Repository report and to the confirm message, when `docs/workflow/` already exists.
+
+## In the Repository report
+
+Add these items after the Install item.
+
+- **Earlier install:** the Layout line and each row of `docs/workflow/areas.md`, its "Not areas" line, and the columns the file lacks compared with `templates/workflow/areas.md`. Then work out the rows again from the folders, manifests and lockfiles, as on a first run, and name each drift: an app with no row, a row whose folder or manifest is gone, a Used by cell that differs from the manifests, a Setup or Checks cell that differs from the repository, a manifest folder that is neither a row nor on the "Not areas" line. The file's values are the proposal; a differing value read from a manifest shows beside it.
+- **Knowledge docs:** each `PROJECT.md`, `GLOSSARY.md`, `ARCHITECTURE.md`, `UNDECIDED.md`, `decisions/` and `research/` found in a folder other than the docs folder of the row whose path holds it, or outside the root `docs/` when a row names the root. Name the skill that writes each doc; it moves the doc, because this skill writes no knowledge doc. When the Layout line changes, also name each knowledge doc the new layout keeps out of its folder, such as the root `PROJECT.md` under independent apps, and each record that belongs to one app. Say that a moved record gets a new ID with the area name, and that the old record stays in its folder, marked Superseded and pointing to the new one, so old citations still resolve.
+
+## In the confirm message
+
+**In Settings, name the value each setting replaces.**
+
+**Give each drift and each changed cell a Settings bullet of its own, after the row bullets, so the user confirms them one by one.** A drift folded into an area's row bullet reads as part of a value already proposed.
+
+```markdown
+- Drift, `ui` Used by — `web`, `api` in the file; the manifests show `web` only
+- Drift, `apps/admin` — has a `package.json` and no row; proposal: a new row `admin`
+```
+
+**Ask about the Scope table of `docs/conventions/git.md` when it is hand-written:** whether to replace its per-area rows with the template's generic row. Give it its own Questions bullet.

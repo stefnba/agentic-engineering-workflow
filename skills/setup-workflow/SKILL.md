@@ -76,7 +76,7 @@ Done when every line is `✅`, or the user has the report and the commands.
 
 **Report each item below under a Repository heading, in this order, naming what you found.** Send it as a message of its own and go on to the confirm step without waiting. `absent` is the normal value on a first run, not a failure.
 
-- **`docs/workflow/`:** present means a rerun. Read its files and offer their values as the proposal in the confirm step.
+- **`docs/workflow/`:** present means a rerun. Read its files and offer their values as the proposal in the confirm step. On a rerun, read `references/rerun.md` now, before the next item: it adds items to this report and bullets to the confirm message.
 - **`docs/conventions/`:** name each file. Note each fact that a `docs/workflow/` file would also state, such as a branch name for workflow work or a worktree path.
 - **`AGENTS.md` and `CLAUDE.md`:** which exist, whether `AGENTS.md` holds the workflow markers, and whether `CLAUDE.md` holds `@AGENTS.md`. Also name each line outside the markers, in either file, that tells an agent when to read a file the workflow block names, because the agent then gets two pointers to one file that can disagree.
 - **Repository:** the user and name from the command below. Use them for the tracker line of `docs/workflow/tracker.md`, not the folder or the manifest name.
@@ -125,8 +125,6 @@ Done when every line is `✅`, or the user has the report and the commands.
 
 - **Area links**, only with more than one area: whether the areas import each other, read from the manifests, such as `workspace:` dependencies in `package.json`. Name each link as `user` → `used`. Name each pair of areas whose manifests declare no link either way, so the confirm step can ask. Only `package.json` was checked as a source of links when this skill was written. For any other manifest format, such as a path dependency in `Cargo.toml` or a `require` in `go.mod`, name what you read as unverified and ask about every pair of areas in the confirm step.
 - **Install commands:** the lockfile each area installs from, and the install command that works from the worktree root, because a fresh worktree has no dependencies and the command runs once per worktree from its root. A command run from an area's folder can break another area's checks: in a uv workspace, `uv sync` inside one app removed the other app's packages, and `uv sync --all-packages` from the root kept both. Propose the command that installs from the lockfile without changing it, such as `npm ci`, or `pnpm install --frozen-lockfile` from the root of a pnpm workspace, because an install that rewrites the lockfile leaves a change in every worktree. confirm: `pnpm` was not tested. `none` when the area has nothing to install.
-- **Earlier install**, only on a rerun: the Layout line and each row of `docs/workflow/areas.md`, its "Not areas" line, and the columns the file lacks compared with `templates/workflow/areas.md`. Then work out the rows again from the folders, manifests and lockfiles, as on a first run, and name each drift: an app with no row, a row whose folder or manifest is gone, a Used by cell that differs from the manifests, a Setup or Checks cell that differs from the repository, a manifest folder that is neither a row nor on the "Not areas" line. The file's values are the proposal; a differing value read from a manifest shows beside it.
-- **Knowledge docs**, only on a rerun: each `PROJECT.md`, `GLOSSARY.md`, `ARCHITECTURE.md`, `UNDECIDED.md`, `decisions/` and `research/` found in a folder other than the docs folder of the row whose path holds it, or outside the root `docs/` when a row names the root. Name the skill that writes each doc; it moves the doc, because this skill writes no knowledge doc. When the Layout line changes, also name each knowledge doc the new layout keeps out of its folder, such as the root `PROJECT.md` under independent apps, and each record that belongs to one app. Say that a moved record gets a new ID with the area name, and that the old record stays in its folder, marked Superseded and pointing to the new one, so old citations still resolve.
 
 **Treat the layout as a reading the user confirms.** A vendored dependency or an examples folder trips the manifest glob.
 
@@ -140,7 +138,7 @@ Done when every line is `✅`, or the user has the report and the commands.
 - Issue types — `Feature`, `Task`, `Bug`, from the GraphQL query
 - Protection of `main` — required reviews, from the branch protection call
 - Layout — monorepo; `pnpm-workspace.yaml` declares `apps/web`, `apps/api`, `packages/ui`
-- Area links — `web` → `ui`, `api` → `ui`, from `workspace:*` in their `package.json`; `web` and `api` declare no link; proposal: one product, because the areas import each other
+- Area links — `web` → `ui`, from `workspace:*` in its `package.json`; `web` and `api`, and `api` and `ui`, declare no link; proposal: one product, because `web` imports `ui`
 - `web` — `apps/web`; `pnpm --filter web test`, `pnpm --filter web lint`, run from the root, from `.github/workflows/ci.yml`; docs folder `docs/`
 - `api` — `apps/api`; `pnpm test`, run from `apps/api`, from `apps/api/package.json`; CI runs no check for it; docs folder `docs/`
 - `ui` — `packages/ui`; none; its `build` script runs `vite build`, which does not check; docs folder `docs/`
@@ -155,48 +153,51 @@ Done when every line is `✅`, or the user has the report and the commands.
 
 Done when each slot of the templates in `templates/workflow/` has an observed value or a named gap, and, on a rerun, every drift is named.
 
-### 3. Confirm with the user
+### 3. Confirm with the user, then end your turn
 
 **Confirm the decisions, not the file bodies.** The user can read the templates any time; pasted whole, they bury the values.
 
-**Send one message in plain chat with these parts in order, then wait for a yes:**
+**Send one message in plain chat with these parts in order, then end your turn and wait for a yes:**
 
-1. **Settings:** one bullet each for the target branch, the layout, each area with its checks and where they run, its Used by, Setup and Docs cells, the tracker repository, the issue types, or `none` with the type labels that replace them, and, when a convention file will be created, the commit style, the pull request title limit and the file-name style. Give each its source. Say in the target branch bullet whether it is protected, or that it waits on the target branch question. On a rerun, name the value it replaces. On a rerun, give each drift its own bullet, so the user confirms them one by one.
-2. **Questions:** one bullet per gap, with your proposal.
+1. **Settings:** one bullet each for the target branch, the layout, each area with its checks and where they run, its Used by, Setup and Docs cells, the tracker repository, the issue types, or `none` with the type labels that replace them, and, when a convention file will be created, the commit style, the pull request title limit and the file-name style. Give each its source. Say in the target branch bullet whether it is protected, or that it waits on the target branch question. On a rerun, add the Settings bullets of `rerun.md`, In the confirm message.
+2. **Questions:** one bullet per gap, per row of the table below that applies, and on a rerun per question of `rerun.md`, each with your proposal.
 3. **Writes:** one bullet per path, with its action, which is create from template, update, skip with the reason, or add the block below.
 4. **Labels:** the labels to create, each with its description. Compare `gh label list --limit 200` with the labels in `templates/workflow/tracker.md`, the type labels when the account has no issue types, and one `area:<name>` label per area. Take each description from the text after the label's dash in `templates/workflow/tracker.md`, with the area's path filled in for an area label, or "Work anywhere in the repository" for an area at `.`. Leave existing labels out of this message; the step "Ask about existing labels" covers them.
-5. **Verbatim text:** the workflow block filled from `templates/agents-block.md` and the `@AGENTS.md` line, shown in full in a code fence, only for an instruction file that already exists. List in the block the convention files that will exist after the seed step.
+5. **Verbatim text:** the workflow block filled from `templates/agents-block.md` and the `@AGENTS.md` line, shown in full in a code fence, only for an instruction file that already exists. Show every line of the block, the Project docs and Answers sections included. List in the block the convention files that will exist after the seed step.
 6. **`Proceed?`**
 
-**Give each item below that applies its own Questions bullet, also when a Settings bullet already states the proposal.** The user answers questions; a proposal in Settings reads as already decided.
+**A single-area repository has one row, at `.`, named after the folder, with the docs folder `docs/` and no `root` row.** It gets no layout, rows or area names question.
 
-**Ask in the questions part:**
+**Give each row below that applies its own Questions bullet, also when a Settings bullet already states the proposal.** The user answers questions; a proposal in Settings reads as already decided.
 
-- **The target branch**, only when the default branch requires reviews, blocks direct pushes, requires linear history, or its protection is `unknown`: whether work may merge into it, or lands on another branch such as `dev`. Otherwise the default branch is a setting.
-- **The layout**, only with more than one area: `one product` when the areas import each other, `independent apps` when none does, and name which areas the proposal rests on. Say that a product of its own, such as two products with a client and a server each, is `mixed`. The user picks; a wrong proposal needs only the pick, such as for a client and a server that talk over HTTP alone. In the one product layout, propose the root `docs/` for every row. In the independent apps and mixed layouts, propose for an app its own docs folder, such as `apps/rca/docs/`, and for an area that is not an app the folder that every area in its Used by cell shares, otherwise the root `docs/`. In the mixed layout, give each product folder a row of its own, named after the product, and propose for it and every row inside it the docs folder at the product's folder, such as `crates/docs/`, even before that folder exists.
-- **The rows:** an app with areas inside it gets a row of its own, so that the IDs of its docs name it. A product folder gets a row when the layout proposal or the repository gives it a docs folder that no other row's path holds; any other folder without a manifest gets none. When the repository has more than one row, add a row for `.` named `root` with the label `area:root`; it owns every file outside the other rows. When an area's manifest sits at the repository root, such as a `pyproject.toml` at `.`, give the `root` row that area's checks, Run from and Setup too, so a change to its tests or lockfile runs them; keep the area's own row when its source has a folder of its own. Say that in a single-area repository there is one row and no `root` row.
-- **The area names**, only with more than one row, in one bullet: the folder's name for each area, which the user confirms or changes. A name is unique in the repository (two apps with a `web` folder become `rca-web` and `invoicing-web`) and holds lowercase letters, digits and hyphens. Say that a later rename changes the label on old work items and every ID of that app, the commit scope included, so this is the moment to shorten it. A single-area repository gets no name question: the row takes the folder's name.
-- **The Used by cells:** each cell lists the areas that import the row's area directly, proposed from the manifests. For each pair with no declared link, and for every pair when the links came from a manifest other than `package.json`, ask whether one imports the other, one line per pair. Say that a change runs the checks of the chain of users.
-- **The Setup cells:** with more than one row, the command from the install step of the repository reading, written to run from the worktree root. Ask for the command where no lockfile names one. With one row, propose the command in the checks confirmation, not as a question of its own.
-- **Each manifest folder that is no area**, only with more than one candidate row: whether it is an area, or goes on the "Not areas" line, so a change under it never stops the work to rerun this skill. Propose a fixture, example or vendored folder as not an area.
-- **The Scope table of `docs/conventions/git.md`**, only when the seed step's Scope table rule applies: whether to make that change.
-- **The models**, in one bullet, because models cannot be observed in the repository. Propose a model for each kind of work in `templates/workflow/models.md` and each harness, from `references/model-tiers.md`. Then name every model `codex debug models` listed, so the user can pick another.
-- **Each conflict** noted under `docs/conventions/`: which value `docs/workflow/` should hold.
-- **The issue types**, only when the query for them failed: whether the account has `Feature`, `Task` and `Bug`.
-- **The commit style**, when fewer than 80% of at least 10 subjects match: whether `docs/conventions/git.md` should describe the history's style instead.
-- **The file-name style**, when it differs from `templates/conventions/naming.md`: which style the file should state.
-- **Checks taken from a manifest** because CI runs none for the area: whether they count, and for a type-check that writes files, what it writes.
-- **Each pointer outside the markers** to a file the block names: whether the user deletes it. Quote the line and the block's line beside it. Leave that edit to the user; the line is theirs.
-- **Each config that scans worktrees:** whether to add `.worktrees` to its exclusions. When the config has no exclusion list yet, propose the tool's defaults with `.worktrees` added, because a new list replaces the defaults: for a `tsconfig.json`, `"exclude": ["node_modules", ".worktrees"]`. Name in the same bullet each area whose type-check falls back to that config, because its check then scans every worktree too, and the rest of what that config covers. Leave that edit to the user; it is outside what this skill writes.
+| Ask when | Question bullet |
+| --- | --- |
+| The default branch requires reviews, blocks direct pushes, requires linear history, or its protection is `unknown` | **Target branch:** whether work may merge into it, or lands on another branch such as `dev`. Otherwise the default branch is a setting. |
+| More than one area | **Layout:** `one product` when the areas import each other, `independent apps` when none does, and name which areas the proposal rests on. Say that a product of its own, such as two products with a client and a server each, is `mixed`. The user picks; a wrong proposal needs only the pick, such as for a client and a server that talk over HTTP alone. In the one product layout, propose the root `docs/` for every row. In the independent apps and mixed layouts, propose for an app its own docs folder, such as `apps/rca/docs/`, and for an area that is not an app the folder that every area in its Used by cell shares, otherwise the root `docs/`. An area that is not an app and that no area uses, such as a migration tool, takes the root `docs/`. In the mixed layout, give each product folder a row of its own, named after the product, and propose for it and every row inside it the docs folder at the product's folder, such as `crates/docs/`, even before that folder exists. |
+| More than one area | **Rows:** an app with areas inside it gets a row of its own, so that the IDs of its docs name it. A product folder gets a row when the layout proposal or the repository gives it a docs folder that no other row's path holds; any other folder without a manifest gets none. Add a row for `.` named `root` with the label `area:root`; it owns every file outside the other rows. When an area's manifest sits at the repository root, such as a `pyproject.toml` at `.`, give the `root` row that area's checks, Run from and Setup too, so a change to its tests or lockfile runs them; keep the area's own row when its source has a folder of its own. |
+| More than one row | **Area names**, in one bullet: the folder's name for each area, which the user confirms or changes. A name is unique in the repository (two apps with a `web` folder become `rca-web` and `invoicing-web`) and holds lowercase letters, digits and hyphens. Say that a later rename changes the label on old work items and every ID of that app, the commit scope included, so this is the moment to shorten it. |
+| More than one area | **Used by:** each cell lists the areas that import the row's area directly, proposed from the manifests. Ask, one line per pair and naming both areas, whether one imports the other: for each pair with no declared link, and for every pair when the links came from a manifest other than `package.json`. Say that a change runs the checks of the chain of users. |
+| More than one row | **Setup:** the command from the install item of the Repository report, written to run from the worktree root. Ask for the command where no lockfile names one. With one row, propose the command in the checks bullet, not as a question of its own. |
+| More than one candidate row, and a manifest folder that is no area | **Each manifest folder that is no area:** whether it is an area, or goes on the "Not areas" line, so a change under it never stops the work to rerun this skill. Propose a fixture, example or vendored folder, and a dev task runner such as an `xtask` crate, as not an area. |
+| Always | **Models**, in one bullet, because models cannot be observed in the repository. Propose a model for each kind of work in `templates/workflow/models.md` and each harness, from `references/model-tiers.md`. Then name every model `codex debug models` listed, so the user can pick another. |
+| A conflict noted under `docs/conventions/` | **Each conflict:** which value `docs/workflow/` should hold. |
+| The query for issue types failed | **Issue types:** whether the account has `Feature`, `Task` and `Bug`. |
+| Fewer than 80% of at least 10 subjects match | **Commit style:** whether `docs/conventions/git.md` should describe the history's style instead. |
+| The file-name style differs from `templates/conventions/naming.md` | **File-name style:** which style the file should state. |
+| Checks taken from a manifest because CI runs none for the area | **Checks:** whether they count, and for a type-check that writes files, what it writes. |
+| A line outside the markers points to a file the block names | **Each pointer:** whether the user deletes it. Quote the line and the block's line beside it. Leave that edit to the user; the line is theirs. |
+| A config scans worktrees | **Each config:** whether to add `.worktrees` to its exclusions. When the config has no exclusion list yet, propose the tool's defaults with `.worktrees` added, because a new list replaces the defaults: for a `tsconfig.json`, `"exclude": ["node_modules", ".worktrees"]`. Name in the same bullet each area whose type-check falls back to that config, because its check then scans every worktree too, and the rest of what that config covers. Leave that edit to the user; it is outside what this skill writes. |
+
+The comments in the example are fill rules; leave them out of the message.
 
 ```markdown
 **Settings**
 
 - Target branch — `main`, the default branch, pending the question below
-- Layout — one product, proposed because `web` and `api` import `ui`
+- Layout — one product, proposed because `web` imports `ui`
 - `web` — `apps/web`; `pnpm --filter web test`, `pnpm --filter web lint`, run from the root, from `.github/workflows/ci.yml`; used by none; setup `pnpm install --frozen-lockfile`; docs `docs/`
 - `api` — `apps/api`; `pnpm test`, run from `apps/api`, from `apps/api/package.json`; used by none; setup `pnpm install --frozen-lockfile`; docs `docs/`
-- `ui` — `packages/ui`; none; used by `web`, `api`; setup `pnpm install --frozen-lockfile`; docs `docs/`
+- `ui` — `packages/ui`; none; used by `web`; setup `pnpm install --frozen-lockfile`; docs `docs/`
 - `root` — `.`; none; used by none; setup `pnpm install --frozen-lockfile`; docs `docs/`; added because the repository has more than one row
 - Not areas — `tests/fixtures/`
 - Tracker — GitHub issues in `acme/billing`
@@ -207,9 +208,12 @@ Done when each slot of the templates in `templates/workflow/` has an observed va
 
 **Questions**
 
-- Layout — `web` and `api` both import `ui`, so I propose one product with the root `docs/` for every row. Is that right, or are they independent apps?
+<!-- One bullet per row of the question table that applies, also when Settings states the proposal. -->
+- Layout — `web` imports `ui`, so I propose one product with the root `docs/` for every row. Is that right, or are they independent apps?
 - Area names — `web`, `api`, `ui`, `root`. Each is unique, lowercase, digits and hyphens. A later rename changes the labels on old work items and every ID of that app. Keep them?
+<!-- Used by: one line per pair, naming both areas. -->
 - Used by — `web` and `api` declare no link either way. Does one import the other?
+- Used by — `api` and `ui` declare no link either way. Does one import the other?
 - `tests/fixtures/` — holds a `package.json`. Is it an area, or does it go on the "Not areas" line?
 - Target branch — `main` requires reviews. May work merge into it, or does it land on `dev`?
 - Models — Claude Code `opus` for shape and both reviews, `sonnet` for implement; Codex `gpt-6.1-sol`, `high` for shape and both reviews, `gpt-6.1-terra`, `medium` for implement? `codex debug models` lists `gpt-6.1-sol`, `gpt-6.1-terra`, `gpt-6-sol`, `gpt-6-luna`.
@@ -235,12 +239,13 @@ Done when each slot of the templates in `templates/workflow/` has an observed va
 
 Added to `AGENTS.md`:
 
-<the workflow block filled from `templates/agents-block.md`, in a code fence>
+<!-- Every line of the filled block, the Project docs and Answers sections included, in a code fence. -->
+<the workflow block filled from `templates/agents-block.md`>
 
 Proceed?
 ```
 
-Done when the user has answered yes, and has confirmed or corrected every setting and answered every question.
+Done when the message held a Questions bullet for each row of the table that applies, one Used by line per pair, and every line of the block, and the user has answered yes, confirmed or corrected every setting, and answered every question.
 
 ### 4. Write `docs/workflow/`
 
@@ -276,7 +281,7 @@ Done when `AGENTS.md` holds exactly one pair of markers, the block names every f
 
 Done when `gh label list --limit 200` shows every label named in `docs/workflow/tracker.md` and `docs/workflow/areas.md`, or the user declined it.
 
-### 8. Ask about existing labels
+### 8. Ask about existing labels, then end your turn
 
 **List every label that existed before this run and is not named in `docs/workflow/tracker.md` or `docs/workflow/areas.md`.** For each, count the issues and the pull requests that carry it:
 
