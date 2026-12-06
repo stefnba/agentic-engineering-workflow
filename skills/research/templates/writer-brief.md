@@ -9,7 +9,7 @@ Read these files:
 - The existing report, when this run rewrites one: {{EXISTING_REPORT_PATH}}
 - The report template: {{TEMPLATE_PATH}}
 
-Open no other file in `docs/research/`. Another report is not a model for this one, and its framing would carry over.
+Open no other file in any `research/` folder. Another report is not a model for this one, and its framing would carry over.
 
 Write the report to `{{REPORT_PATH}}`. Fill the template and delete its comments as you fill.
 

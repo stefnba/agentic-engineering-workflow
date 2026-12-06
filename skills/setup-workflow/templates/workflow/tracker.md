@@ -13,6 +13,7 @@ Work items are GitHub issues in `{{OWNER}}/{{REPO}}`.
 | Create a large or small work item | `gh issue create --title "<title>" --body "<body>" --type "<type>" --label "<labels>"` |
 | Create a slice of a large work item | `gh issue create --title "<title>" --body "<body>" --type Task --label "<labels>" --parent <work item number>` |
 | List open work items | `gh issue list --state open` |
+| List the open work items of one area | `gh issue list --state open --label area:<name>` |
 | Read a work item | `gh issue view <number> --comments` |
 | Claim a work item | `gh issue edit <number> --add-assignee @me` |
 | Find the open pull request of a work item | `gh pr list --state open --json number,headRefName`, then the one whose branch has the work item's number, as named in `docs/workflow/git.md` |
@@ -46,7 +47,10 @@ type labels:
 
 <!-- One line per row of docs/workflow/areas.md. For an area at path `.`, write
 "Work anywhere in the repository" in place of "Work in .". Example:
-- `area:web` — Work in apps/web -->
+- `area:web` — Work in apps/web
+A label that only one area uses, such as a `needs-design` label for a client, gets one more line
+under the label lines, with the area's label in the rule's place. Example:
+- `needs-design` — Waits on a design; only with `area:web` -->
 
 - `needs-decision` — Waits on a decision
 - `blocked` — Waits on other work or an outside party
@@ -54,9 +58,9 @@ type labels:
 <!-- Remove a label the user declined. When the user wants the labels created later, keep them,
 and put this line under the Classification intro:
 **The labels other than the type are not created on GitHub yet.** Create a work item or a slice with its type
-only, leaving out `--label`, until a rerun of `setup-workflow` creates them. -->
+alone: the issue type and no `--label`, or only the type label when types are labels, until a rerun of `setup-workflow` creates them. -->
 
-**Give every work item one type, one priority and one area label.** Add a flag label only while the flag holds.
+**Give every work item one type, one priority and the area label of every area it touches.** Add a flag label only while the flag holds.
 
 ## Status
 

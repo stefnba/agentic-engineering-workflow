@@ -11,7 +11,7 @@ Conventions for branches, commits and pull requests in this repository.
 
 **Let the workflow skills name the branches they create.** `docs/workflow/git.md` holds those names; the rule below covers every other branch.
 
-**Name any other branch `<scope>/<kebab-case-topic>`**, where scope is a row of the Scope table below, such as `docs/git-conventions`.
+**Name any other branch `<scope>/<kebab-case-topic>`**, where scope is a scope of the Scope section below, such as `docs/git-conventions`.
 
 ## Commit strategy
 
@@ -52,16 +52,15 @@ Pick the row whose condition matches the diff. A diff with source changes takes 
 
 ### Scope
 
-Pick the row whose condition matches the diff. Every file inside an area, including its docs, tests and manifest, takes that area's scope. Ripple in other areas, such as call sites updated because the area changed, adds no scope.
+Pick the row whose condition matches the diff. **Take an area's scope from the Area cell of its row in `docs/workflow/areas.md`.** Every file inside an area, including its docs, tests and manifest, takes that area's scope; a file belongs to the innermost row whose path holds it. A row of the table below whose path is more specific than the area's, such as `docs/` under the `root` row at `.`, wins. Ripple in other areas, such as call sites updated because the area changed, adds no scope.
 
-<!-- One row per area of docs/workflow/areas.md, with its path and a
-trailing slash, such as `apps/web/`. A repository with one area drops the
-area row. Keep `docs` and `agents`. Keep `<skill>` and `skills` only when
+<!-- Do not write a row per area: the scopes of the areas are read from docs/workflow/areas.md,
+so a new area needs no edit here. A repository with one area drops the Area cell row. Keep the other rows below. Keep `<skill>` and `skills` only when
 the repository holds a SKILL.md file. -->
 
 | Scope | Use when the change touches |
 | --- | --- |
-| `{{AREA}}` | `{{PATH}}` |
+| The Area cell of a row | A file inside that row's path |
 | `docs` | `docs/`, root `README.md` |
 | `agents` | Root `AGENTS.md`, root `CLAUDE.md`, harness settings files |
 | `<skill>` | One skill's directory, named by that directory |
@@ -70,9 +69,9 @@ the repository holds a SKILL.md file. -->
 ### Example
 
 <!-- Replace with a subject from this repository's history that follows the
-skeleton, using a scope of the table above. Keep the body only when the
+skeleton, using a scope of the Area cells or the table above. Keep the body only when the
 commit has one. When no subject fits, keep this example and change its
-scope to one of the table. -->
+scope to one of those. -->
 
 ```text
 refactor(client): move date formatting into a shared helper

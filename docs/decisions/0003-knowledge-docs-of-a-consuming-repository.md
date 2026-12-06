@@ -11,7 +11,7 @@ Agents need a record of what a repository is and what is settled, and the refere
 
 ## Decision
 
-A consuming repository's knowledge docs are `docs/PROJECT.md`, `docs/GLOSSARY.md`, `docs/ARCHITECTURE.md`, `docs/decisions/`, `docs/UNDECIDED.md` and `docs/research/`. The workflow block in `skills/setup-workflow/templates/agents-block.md` names each of them, and no skill writes a requirements file or a status file.
+A consuming repository's knowledge docs are `PROJECT.md`, `GLOSSARY.md`, `ARCHITECTURE.md`, `decisions/`, `UNDECIDED.md` and `research/`, in the docs folder that the area's row of `docs/workflow/areas.md` names. The workflow block in `skills/setup-workflow/templates/agents-block.md` names each of them, and no skill writes a requirements file or a status file.
 
 ## Alternatives
 

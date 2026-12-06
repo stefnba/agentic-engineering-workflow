@@ -17,6 +17,8 @@ Each skill is one folder under `skills/`.
 | [`write-architecture`](skills/write-architecture/SKILL.md) | Writes `docs/ARCHITECTURE.md` from the code, each claim citing the code that shows it |
 | [`update-glossary`](skills/update-glossary/SKILL.md) | Keeps `docs/GLOSSARY.md`, one meaning per term |
 | [`record-decision`](skills/record-decision/SKILL.md) | Writes a decision record in `docs/decisions/` for a choice that meets its bar |
+| [`check-record-ids`](skills/check-record-ids/SKILL.md) | Finds a decision, use case, question or assumption ID that two branches both took, before the pull request and before the merge |
+| [`find-area`](skills/find-area/SKILL.md) | Names the area a piece of work belongs to and that area's docs folder, from the rows of `docs/workflow/areas.md`; the skills above run it before they read or write a project doc |
 | [`update-undecided`](skills/update-undecided/SKILL.md) | Experimental. Keeps open questions and working assumptions in `docs/UNDECIDED.md`, and removes each one when it is decided |
 | [`research`](skills/research/SKILL.md) | Answers one question about outside facts in a report in `docs/research/`, each finding checked against its source |
 | [`write-repo-readme`](skills/write-repo-readme/SKILL.md) | Decides what a root README contains, and runs every command before showing it |
@@ -35,6 +37,7 @@ ln -s ../../skills/<name> .agents/skills/<name>
 
 ## More
 
+- [`docs/how-it-works.md`](docs/how-it-works.md): how the skills fit together, and how they work in a monorepo.
 - [`docs/PROJECT.md`](docs/PROJECT.md): what the product is, who it is for and what it leaves out.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): the skills that exist, and the files each one writes and reads.
 - [`docs/GLOSSARY.md`](docs/GLOSSARY.md): the terms the skills and docs use, one meaning each.

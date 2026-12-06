@@ -8,6 +8,10 @@ description: Use when the user says "hand over", "write a handover", "handoff", 
 
 A handover is a file that lets a new session continue the work without this conversation, with what was seen kept apart from what this session concluded.
 
+## Path conventions
+
+- `docs/workflow/` paths start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+
 ## Guardrails
 
 **Save what only this conversation holds before you measure anything.** The next session can measure the repository again; it cannot recover a user's decision, an observation or a failed attempt once this context is gone. Writing a handover at the limit has used up sessions before the file existed.

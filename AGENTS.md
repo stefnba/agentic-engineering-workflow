@@ -49,24 +49,32 @@ These docs exist only in this repository:
 Read these before the work they cover:
 
 - `docs/workflow/git.md` before creating a branch or a worktree for a work item.
-- `docs/workflow/areas.md` before running checks or opening a pull request.
+- `docs/workflow/areas.md` and the `coding-principles` skill before running checks or opening a pull request.
 - `docs/workflow/tracker.md` before creating, claiming or closing a work item.
 - `docs/workflow/models.md` before spawning a subagent.
 - `docs/conventions/git.md` before any commit or pull request.
 - `docs/conventions/naming.md` before naming a new file or folder.
 
+Run the `check-record-ids` skill before opening a pull request, and again when the user approves the merge.
+
 Merge a pull request only after the user approves that merge.
 
 ## Project docs
 
-Settled means the user confirmed it. Change a settled file only through the skill that writes it. When `docs/PROJECT.md` is missing, the project is not described yet: ask the user, and suggest running `describe-project`.
+Settled means the user confirmed it. Change a settled file only through the skill that writes it.
 
-- `docs/PROJECT.md`: settled. Read it before proposing a work item or changing scope.
-- `docs/GLOSSARY.md`: settled. Read it before writing a doc or naming anything, and use its terms in place of the words in their Avoid lists.
-- `docs/decisions/`: an Accepted record is settled, a Proposed one is not. Read the records before changing what one covers.
-- `docs/UNDECIDED.md`: open questions and working assumptions. Read it before building on a choice; build on an open question only after the user decides it.
-- `docs/ARCHITECTURE.md`: true to the commit it names. Read it to find where something lives, and before changing how the code is structured.
-- `docs/research/`: sourced reports on outside facts, evidence rather than decisions. Read the report on a topic before researching it again.
+**Run the `find-area` skill before reading or writing a project doc.** It names your area and that area's docs folder. The files below sit in that folder.
+
+**Read the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md` and, when it exists, `docs/GLOSSARY.md` beside that folder.** When that folder is the root `docs/`, it is the same folder.
+
+**When `PROJECT.md` is missing from that docs folder, the project is not described yet:** ask the user, and suggest running `describe-project`. Skip this check when that folder is the root `docs/` and another row of `docs/workflow/areas.md` names a folder of its own.
+
+- `PROJECT.md`: settled. Read it before proposing a work item or changing scope.
+- `GLOSSARY.md`: settled. Read it before writing a doc or naming anything, and use its terms in place of the words in their Avoid lists.
+- `decisions/`: an Accepted record is settled, a Proposed one is not. Read the records before changing what one covers.
+- `UNDECIDED.md`: open questions and working assumptions. Read it before building on a choice; build on an open question only after the user decides it.
+- `ARCHITECTURE.md`: true to the commit it names. Read it to find where something lives, and before changing how the code is structured.
+- `research/`: sourced reports on outside facts, evidence rather than decisions. Read the report on a topic before researching it again.
 
 ## Answers
 

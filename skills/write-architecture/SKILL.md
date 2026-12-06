@@ -1,19 +1,26 @@
 ---
 name: write-architecture
-description: Use when a repository with code has no `docs/ARCHITECTURE.md`, when that file no longer matches the code after a change to its structure, or when the user says "document the architecture", "map this codebase" or "how is this built". Also use when another skill asks for the architecture or for candidate decisions and terms drawn from code.
+description: Use when a repository with code has no `ARCHITECTURE.md` in its docs folder, when that file no longer matches the code after a change to its structure, or when the user says "document the architecture", "map this codebase" or "how is this built". Also use when another skill asks for the architecture or for candidate decisions and terms drawn from code.
 ---
 
 # Write the architecture
 
-`docs/ARCHITECTURE.md` describes the current shape of the system, and every claim in it cites the code that shows it.
+`ARCHITECTURE.md` in the docs folder in your area's row of `docs/workflow/areas.md` describes the current shape of the system, and every claim in it cites the code that shows it.
+
+## Path conventions
+
+- `templates/` and `references/` paths are relative to this skill's folder, the folder holding this file.
+- `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+- Below, "the file" is `ARCHITECTURE.md` in the area's docs folder.
+- A path written into a subagent's brief is absolute, because a subagent may resolve a relative one from its own current directory.
 
 ## Guardrails
 
-**Write only `docs/ARCHITECTURE.md`.** Candidate decisions and terms go back to the caller or the user, for `record-decision` and `update-glossary`.
+**Write only the file.** Candidate decisions and terms go back to the caller or the user, for `record-decision` and `update-glossary`.
 
-**Describe the code as it is.** Plans, intentions and choices the code does not show belong in decision records or in `docs/PROJECT.md`.
+**Describe the code as it is.** Plans, intentions and choices the code does not show belong in decision records or in the area's `PROJECT.md`.
 
-**Change an existing `docs/ARCHITECTURE.md` only after the user approves the change.** Show the lines you would change, each with the cite that makes it true.
+**Change an existing file only after the user approves the change.** Show the lines you would change, each with the cite that makes it true.
 
 **Leave every change uncommitted.** The user reviews the diff first.
 
@@ -21,7 +28,13 @@ description: Use when a repository with code has no `docs/ARCHITECTURE.md`, when
 
 ### 1. Check there is code to describe
 
-**Run `git ls-files` and look for source files**: files in a programming language, outside `docs/`, configuration and build manifests.
+**Run the `find-area` skill, and pass it the area the caller named in its hand-off when it named one.** It gives the area and its docs folder, or stops the work.
+
+**List every row whose Docs cell names the area's docs folder.** In one-product and single-area repositories every row names `docs/`, so the one file covers every area.
+
+**When another row names a docs folder of its own, write the root `ARCHITECTURE.md` only for rows that name the root `docs/`**, the areas that are not apps, such as shared libraries or `infra/`. An app's file never describes them, and the root file never describes an app. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
+
+**Run `git ls-files` from the repository root on the paths of those rows and look for source files**: files in a programming language, outside docs folders, configuration and build manifests. Keep only the files whose innermost row is one of those rows, and leave out the paths of other rows nested inside them, such as the apps under a `root` row with path `.`.
 
 **When there are none, write nothing and stop.** Say that the architecture is written after the first end-to-end slice exists, because an empty file invites guesses.
 
@@ -31,7 +44,7 @@ Done when you have the source files to read, or the user knows why nothing was w
 
 **Read `references/extract.md` and follow it.**
 
-**When `docs/ARCHITECTURE.md` exists, extract only the parts that changed.** Run `git diff --name-only <commit>..HEAD`, with the commit its "Built from" line names, and extract each part holding a listed file. When the line is missing, extract every part.
+**When the file exists, extract only the parts that changed.** Run `git diff --name-only <commit>..HEAD`, with the commit its "Built from" line names, and extract each part holding a listed file. When the line is missing, extract every part.
 
 Done when each claim cites `[path:symbol]`, and each candidate decision names where it was seen.
 
@@ -45,7 +58,7 @@ Done when every cite and link resolves.
 
 ### 4. Write the file
 
-**When `docs/ARCHITECTURE.md` is missing, fill `templates/ARCHITECTURE.md` from this skill's folder into it, and delete its comments as you fill.** When it exists, show the changes and wait for approval.
+**When a read of the file's exact path fails, fill `templates/ARCHITECTURE.md` into it, and delete its comments as you fill.** When it exists, show the changes and wait for approval.
 
 **Set the "Built from" line to the output of `git rev-parse --short HEAD`.** An uncommitted change in a cited file makes the line false; say so in the report.
 
@@ -68,7 +81,7 @@ Done when each answer is checked against the code and the line behind each wrong
 **Report in this shape:**
 
 ```markdown
-**Architecture** — `docs/ARCHITECTURE.md` written; 5 parts, 2 with no decision record; 2 data stores, 1 external system
+**Architecture** — `apps/rca/docs/ARCHITECTURE.md` written, covering `apps/rca/client` and `apps/rca/server`; 5 parts, 2 with no decision record; 2 data stores, 1 external system
 
 **Candidate decisions**
 
