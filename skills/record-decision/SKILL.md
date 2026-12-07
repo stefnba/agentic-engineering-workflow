@@ -26,6 +26,8 @@ A decision that meets the bar is a numbered record in the `decisions/` folder of
 
 **Treat a working draft as no source:** an `UNDECIDED.md`, an experiment log, a plan, a work item or a chat. Write what it showed and who said it, and leave out the file.
 
+**Write no secret and no private data, such as a token or a customer's email address: everything in a docs folder must be safe to publish.**
+
 **Leave every change uncommitted.** The user reviews the diff first.
 
 ## Process

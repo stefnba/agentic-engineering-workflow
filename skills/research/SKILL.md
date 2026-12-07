@@ -22,6 +22,8 @@ A report in a `research/` folder answers one question: the answer first, then th
 
 **Say what the evidence shows, and stop before the project's choice.** The report states facts, what they add up to, and what sources advise, attributed to them. What this project should do goes into a design doc or a decision record, written by the user or by `record-decision`.
 
+**Write no secret and no private data, such as a token or a customer's email address: everything in a docs folder must be safe to publish.**
+
 **Leave only the report behind, in the research folder you chose.** Delete the working folder at hand-over, and leave the report uncommitted; the user reviews the diff first.
 
 ## Kinds of question

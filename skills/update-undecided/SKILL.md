@@ -26,6 +26,8 @@ description: Use when the user says "note this as an open question", "we are ass
 
 **Keep out anything work could close:** a task, a bug, a missing test. Return it as a candidate work item instead. This file holds what waits on a decision.
 
+**Write no secret and no private data, such as a token or a customer's email address: everything in a docs folder must be safe to publish.**
+
 **Leave every change uncommitted.** The user reviews the diff first.
 
 ## Process

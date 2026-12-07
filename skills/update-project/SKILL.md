@@ -24,6 +24,8 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 
 **Write a constraint only when it comes from outside the code**, such as a customer, a law, a budget or a platform the project must run on. A technology the team chose is a candidate decision for `record-decision`, not a constraint.
 
+**Write no secret and no private data, such as a token or a customer's email address: everything in a docs folder must be safe to publish.**
+
 **Leave every change uncommitted.** The user reviews the diff first.
 
 ## Process

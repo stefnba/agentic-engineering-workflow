@@ -18,6 +18,8 @@ description: Use when the user defines a domain term, says "add this to the glos
 
 **Write an entry only as the user confirmed it, Avoid list included.** A name in the code shows that a term exists, not what it means, and readers follow an Avoid list as a rule.
 
+**Write no secret and no private data, such as a token or a customer's email address: everything in a docs folder must be safe to publish.**
+
 **Leave every change uncommitted.** The user reviews the diff first.
 
 ## Process

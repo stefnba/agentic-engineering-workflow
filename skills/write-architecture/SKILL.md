@@ -22,6 +22,8 @@ description: Use when a repository with code has no `ARCHITECTURE.md` in its doc
 
 **Change an existing file only after the user approves the change.** Show the lines you would change, each with the cite that makes it true.
 
+**Write no secret and no private data, such as a token or a customer's email address: everything in a docs folder must be safe to publish.**
+
 **Leave every change uncommitted.** The user reviews the diff first.
 
 ## Process
