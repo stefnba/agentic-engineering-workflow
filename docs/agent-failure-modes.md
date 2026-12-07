@@ -17,14 +17,14 @@ Ways coding agents go wrong in everyday use, independent of any one tool or work
 
 ## Agents produce too much
 
-- **Work splits into fragments:** five or six tiny backlog items come out of a single ticket, leaving a long, unstructured backlog.
-- **Records multiply:** agents are too eager to write decision records and backlog items.
+- **Work splits into fragments:** five or six tiny work items come out of a single one, leaving a long, unstructured backlog.
+- **Records multiply:** agents are too eager to write decision records and work items.
 
 ## Agents leave references that rot
 
 - **Temporary docs cite each other:** they go stale together and then mislead later agents.
 - **Comments cite docs:** a code comment says "see `docs/…`" instead of stating the reason. The doc gets moved, rewritten or deleted, and the comment keeps pointing at something that no longer says what it claimed.
-- **Comments cite briefs:** a code comment names the brief or ticket the code came from. The brief is gone once the work ships, and the code now leans on context nobody can read.
+- **Comments cite briefs:** a code comment names the brief or work item the code came from. The brief is gone once the work ships, and the code now leans on context nobody can read.
 
 ## Agent code is hard to understand
 
