@@ -37,6 +37,7 @@ These docs exist only in this repository:
 
 - `docs/design-notes.md`: the owner's working draft of the design. Read it before writing or changing a skill. Build on an item only when it says **Decided**; ask the owner about any other.
   - **When you move one of its items into a decision record, a project doc or a skill, delete the item from the notes in the same commit.**
+- `skills/<name>/notes.md`: the design notes for one skill not written yet, with the same **Decided**, **Assumed** and **Open** states. Read it before writing that skill, and delete it in the commit that writes the skill.
 - `docs/experiments/harness-tests.md`: what was tested in Claude Code and Codex. Read it before relying on a harness behaviour.
 - `docs/agent-failure-modes.md`: how coding agents go wrong in everyday use. Read it when designing a skill's guardrails.
 
