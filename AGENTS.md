@@ -11,11 +11,7 @@ This is version 2, designed from an empty tree because version 1 grew too comple
 - **Put every skill in `skills/<name>/`.** That folder is the product. To use a skill in this repository, link it: `.agents/skills/<name>` → `../../skills/<name>`.
 - **Run the `writing` skill before writing or editing any Markdown file.**
 - **Format every Markdown file you change with `uvx rumdl fmt <file>`.**
-- **Depend only on mechanisms that both Claude Code and Codex have (D-0006).** The skills must run under both.
-  - A skill depends only on the front matter keys `name` and `description`, in strict YAML. Metadata that one harness reads and the other ignores is allowed when the skill runs without it.
-  - Skill text names the action, never a harness tool, and asks the user in plain chat.
-  - A skill asks for a subagent in prose and ships no agent definition file.
-  - The files a skill ships, such as its references and templates, sit inside its own folder, and no path to them uses a harness variable.
+- **Depend only on mechanisms that both Claude Code and Codex have.** Read `docs/decisions/0006-one-harness-neutral-skill-text.md` (D-0006) before writing or changing a skill; its Decision section lists the rules.
 - **Name the file in `docs/workflow/` that holds a repository fact, never the value (D-0004).** Procedure lives in the skills, and facts live in the repository.
 - **Design without the earlier versions.** They are every commit up to the tag `v2-baseline`, and `git log` and `git blame` on this branch show them too; read them only when the owner asks.
 
