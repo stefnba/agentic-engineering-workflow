@@ -1,9 +1,11 @@
 # Areas
 
-Each directory that is built or tested on its own, with its checks. Written by the `setup-workflow` skill; edit by hand or rerun that skill.
+Each directory that is built or tested on its own, with its checks. Every path starts at the repository root. Written by the `setup-workflow` skill; edit by hand or rerun that skill.
 
-**Run every check of the work item's area, from the directory in its Run from cell, before opening a pull request.** A failing check blocks the pull request.
+Layout: single area. The root `docs/` folder holds all project docs, because the repository has one area.
 
-| Area | Path | Label | Checks | Run from | Docs |
-| --- | --- | --- | --- | --- | --- |
-| workflow | `.` | `area:workflow` | `uvx rumdl check .` | `.` | `docs/` |
+| Area | Path | Label | Checks | Run from | Setup | Used by | Docs |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| workflow | `.` | `area:workflow` | `uvx rumdl check .` | `.` | none | none | `docs/` |
+
+Not areas: none

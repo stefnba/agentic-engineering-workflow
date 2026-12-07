@@ -1,12 +1,12 @@
 ---
 status: "{{Accepted | Proposed}}"
 date: "{{YYYY-MM-DD}}" # the day the record was written
-supersedes: "{{D-NNNN}}" # delete this line when the record supersedes none
+supersedes: "{{D-NNNN or D-area-NNNN}}" # delete this line when the record supersedes none
 ---
 
 <!-- Fill every section; delete these comments as you fill. Remove a section only when it has nothing to say. -->
 
-# D-{{NNNN}}: {{TITLE}}
+# D-{{NNNN, or area-NNNN outside the root docs/}}: {{TITLE}}
 
 ## Context
 
@@ -14,7 +14,7 @@ supersedes: "{{D-NNNN}}" # delete this line when the record supersedes none
 
 ## Decision
 
-<!-- The choice, stated as a fact in the present tense, and what it binds: the files, settings, commands or process steps it governs, and what it rules out. A Decision that could apply to any repository is too vague to check. Example: Orders are stored in Postgres through `src/orders/repo.ts`; no other module opens a database connection. When it was found in code, cite the evidence as [path:symbol] or a commit. -->
+<!-- The choice, stated as a fact in the present tense, and what it binds: the files, settings, commands or process steps it governs, and what it rules out, no wider than the user or a source stated it. A Decision that could apply to any repository is too vague to check. Example: Orders are stored in Postgres through `src/orders/repo.ts`; no other module opens a database connection. When it was found in code, cite the evidence as [path:symbol] or a commit. -->
 
 ## Alternatives
 
@@ -22,7 +22,7 @@ supersedes: "{{D-NNNN}}" # delete this line when the record supersedes none
 
 ## Consequences
 
-<!-- What gets easier, what gets harder, and what changing this later would cost in concrete terms (the migration, the contract that breaks). -->
+<!-- Only the gains and costs, the cost of changing this later included, that the user or a source named, with who said it and when, such as "The owner said on 2026-11-28 that every stored amount would need migrating." When none was named, say so. -->
 
 ## Revisit if
 

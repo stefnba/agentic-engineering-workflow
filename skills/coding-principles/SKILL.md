@@ -7,6 +7,12 @@ description: Use when writing, changing or reviewing code — implementing a wor
 
 Rules for code that does what the work asks and nothing more, reads easily, and states plainly what was verified. _The work_ is the work item, or the user's request when there is none. _The report_ is your final message to whoever gave you the work, and the pull request body. A rule that is easy to over-apply ends with _Not when_: the case where applying it would cause the opposite failure.
 
+## Path conventions
+
+- `docs/workflow/` paths start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+
+## How these rules apply
+
 **Follow the repository's written rules over any rule here:** `AGENTS.md`, linter and formatter configuration, and Accepted decision records. Where a configured linter or check covers a rule here, leave that rule to it.
 
 **Let existing code settle naming, style and layout, following the code nearest the change.** It never overrides the Errors or the Tests and done rules: a habit repeated in old code is not a decision.
@@ -97,6 +103,20 @@ Rules for code that does what the work asks and nothing more, reads easily, and 
 
 **Run the listed checks before your first edit**, so the report can tell a failure you caused from one that was already there.
 
-**When you report your own work as done, give the checks you ran and their results, failed runs and reruns included.** The checks are those `docs/workflow/areas.md` lists for the area you changed; when none are listed, say so and name what you ran instead.
+**When you report your own work as done, give the checks you ran and their results, failed runs and reruns included.** The checks are those `docs/workflow/areas.md` lists for the area you changed and its Used by chain; when none are listed, say so and name what you ran instead.
 
 **Name as not verified each listed check you did not run and each requirement you did not verify.**
+
+## Areas
+
+**Run the `find-area` skill on the files the change will touch, before your first edit, and ask it for the rows whose checks to run.** It names every such row, and does not ask you to pick one.
+
+**Run it again before the checks when the change added a manifest, such as a `package.json` or a `pyproject.toml`.** It stops the work when the new folder has no row in `docs/workflow/areas.md`, because the checks of the areas that use that folder would not run.
+
+**Run the checks of the change's whole Used by chain, not only its own area's, before opening a pull request.** The chain is the checks of each of those rows plus those of every area in its Used by cell in `docs/workflow/areas.md`, and of every area in their cells in turn: when `shared` is used by `client` and `server`, a change to `shared` runs all three sets of checks. An area that imports the changed one can break without any edit of its own.
+
+**Run each check from the directory in its Run from cell.**
+
+**Open no pull request while a check fails.**
+
+**When a change adds or removes an import between areas, update the Used by cell in `docs/workflow/areas.md` in the same pull request, and the Setup cell of the importing area when the import needs the other area installed.** A stale Used by cell leaves out the checks of an area that now depends on the change, and a stale Setup cell leaves a fresh worktree unable to build the importing area.

@@ -11,6 +11,7 @@ Work items are GitHub issues in `stefnba/agentic-engineering-workflow`.
 | Create a large or small work item | `gh issue create --title "<title>" --body "<body>" --type "<type>" --label "<labels>"` |
 | Create a slice of a large work item | `gh issue create --title "<title>" --body "<body>" --type Task --label "<labels>" --parent <work item number>` |
 | List open work items | `gh issue list --state open` |
+| List the open work items of one area | `gh issue list --state open --label area:<name>` |
 | Read a work item | `gh issue view <number> --comments` |
 | Claim a work item | `gh issue edit <number> --add-assignee @me` |
 | Find the open pull request of a work item | `gh pr list --state open --json number,headRefName`, then the one whose branch has the work item's number, as named in `docs/workflow/git.md` |
@@ -32,7 +33,7 @@ Each label below has the meaning after its dash; that meaning is also its descri
 - `needs-decision` — Waits on a decision
 - `blocked` — Waits on other work or an outside party
 
-**Give every work item one type, one priority and one area label.** Add a flag label only while the flag holds.
+**Give every work item one type, one priority and the area label of every area it touches.** This repository has one area, so that is `area:workflow`. Add a flag label only while the flag holds.
 
 ## Status
 

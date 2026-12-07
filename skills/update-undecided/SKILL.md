@@ -1,17 +1,24 @@
 ---
 name: update-undecided
-description: Use when the user says "note this as an open question", "we are assuming this for now", "that is not decided yet" or "park this", when another skill hands over points the user left assumed or open, or when a question or assumption in `docs/UNDECIDED.md` has been decided or dropped. Also use when work is about to build on a choice nobody made.
+description: Use when the user says "note this as an open question", "we are assuming this for now", "that is not decided yet" or "park this", when another skill hands over points the user left assumed or open, or when a question or assumption in an `UNDECIDED.md` has been decided or dropped. Also use when work is about to build on a choice nobody made.
 ---
 
 # Update the undecided list
 
-`docs/UNDECIDED.md` holds each open question and each working assumption once, and nothing that is settled.
+`UNDECIDED.md` in the area's docs folder holds each open question and each working assumption once, and nothing that is settled.
 
 **Experimental: the format and the rules of this skill are new.** Add to your report each point that fitted no slot and each rule you could not follow as written, so the owner can change the skill.
 
+## Path conventions
+
+- `templates/` paths are relative to this skill's folder, the folder holding this file.
+- `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+
 ## Guardrails
 
-**Write only `docs/UNDECIDED.md`.**
+**Write only `UNDECIDED.md` in the area's docs folder, or in the root `docs/`.**
+
+**Do not build on a point in the area's `UNDECIDED.md` or the root one as settled.**
 
 **Write a point only as open or as assumed.** A point the user decided belongs in the file another skill writes, and a reader takes everything in this file as unsettled.
 
@@ -25,7 +32,13 @@ description: Use when the user says "note this as an open question", "we are ass
 
 ### 1. Sort each point
 
-**Read `docs/UNDECIDED.md`, and sort each point you were given:**
+**Run the `find-area` skill, and pass it the area the caller named in its hand-off when it named one.** It gives the area and its docs folder, or stops the work.
+
+**First, open the area's `UNDECIDED.md` and the root one with a file read in this run, also when an earlier turn of the session read them.** A compacted session keeps their names, not their lines.
+
+**Also read the heading of each record in the area's and the root `decisions/`, the title of each report in both `research/` folders, and the area's and the root `GLOSSARY.md` when they exist.** A record may already settle a point you were given, which then sorts as Decided, a report may already answer a question, and the lines you write use the glossary's terms.
+
+**Sort each point you were given:**
 
 - **Decided:** the user settled it. Remove its line when the file has one, and name the skill that writes its home:
 
@@ -45,11 +58,15 @@ description: Use when the user says "note this as an open question", "we are ass
 
 **Ask the user to settle each new or changed point without a confirmed line**, one numbered question per point, with the exact line you would write. A caller that ran an interview has already confirmed its points.
 
-Done when every new or changed point has a confirmed line, and every decided point has a named home or "none".
+**Ask also when the user worded the point themself and no caller confirmed it, and write nothing before the user confirms the exact line.** The user's wording gives the question, and only the user can say whether its options, what settles it and what it blocks are right or `not given`. A general yes, such as "go ahead as you propose", covers only the text you showed, and only when you showed one version of it: when you offered options, ask which one before you write.
+
+Done when both files were read in this run, every new or changed point has a confirmed line, and every decided point has a named home or "none".
 
 ### 2. Write the lines
 
-**When `docs/UNDECIDED.md` is missing, start it from `templates/UNDECIDED.md` in this skill's folder, and delete its comments.**
+**Write to the area's `UNDECIDED.md` by default.** When the area's docs folder is not the root `docs/`, write to the root `docs/UNDECIDED.md` only when the user says the point binds more than one app, and name those apps in the question or assumption itself, such as "Which logging library do rca and invoicing use?" A row that names the root writes to the root. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
+
+**When a read of the file's exact path fails, start it from `templates/UNDECIDED.md`, and delete its comments.**
 
 **Write an open question in this shape, under "Open questions":**
 
@@ -65,19 +82,11 @@ Done when every new or changed point has a confirmed line, and every decided poi
 
 The content of both examples is invented.
 
-**Give each line the next number of its kind, after the highest one the file has ever held.** Questions (`Q-n`) and assumptions (`A-n`) are two series. A decided or dropped point leaves the file, so the file alone can hide the highest number, and a reused number breaks the code and work items that cite it. Run this in a POSIX shell, with the target branch that `docs/workflow/git.md` names in place of `<target-branch>`, and with `A` in place of `Q` for assumptions:
+**Give each line the next number of its kind, after the highest one the file has ever held.** Questions (`Q-n`) and assumptions (`A-n`) are two series. A file in any docs folder but the root `docs/` carries, in each ID, the name of the innermost row whose path holds that folder, such as `Q-rca-3`. A decided or dropped point leaves the file, so the file alone can hide the highest number, and a reused number breaks the code and work items that cite it.
 
-```bash
-git rev-parse -q --verify <target-branch> >/dev/null && [ "$(git rev-parse --is-shallow-repository)" = false ] && { git log -p --format= HEAD <target-branch> -- docs/UNDECIDED.md; cat docs/UNDECIDED.md 2>/dev/null; } | grep -oE '\*\*Q-[0-9]+:' | grep -oE '[0-9]+:' | tr -d : | sort -n | tail -1 || echo STOP
-```
+**Take the number only from the `check-record-ids` skill: ask it for the next `question` or `assumption` ID in the docs folder you write to, which is the root `docs/` for a root line, and write the ID it gives as it is.** It reads the history of this branch and of the target branch, plus the folder as it stands, so deleted, moved and uncommitted lines count. When it returns a `STOP:` line, number nothing and tell the user its reason.
 
-It reads the history of the branch and of the target branch, plus the file as it stands, so a number added but not committed counts too.
-
-- **A number:** give the new line that number plus 1.
-- **No output:** the file has held no ID of that kind; start at 1.
-- **`STOP`:** the target branch is missing locally or the clone is shallow, so the history is incomplete. Number nothing, and tell the user, suggesting `git fetch origin <target-branch>:<target-branch>` or `git fetch --unshallow`.
-
-**When a question becomes an assumption, remove the question and write the assumption with a new number, ending in "Was Q-3."** A reader who follows an old cite then finds it.
+**When a question becomes an assumption, remove the question and write the assumption with the next free assumption number, ending in "Was Q-3."** An app's line ends in "Was Q-rca-3." Q-3 and A-3 can both exist, so the assumption never reuses the question's number. A reader who follows an old cite then finds it.
 
 **Keep each point on one line.** A search for any word in it then returns the whole point.
 

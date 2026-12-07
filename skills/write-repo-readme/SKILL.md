@@ -7,6 +7,11 @@ description: Use when creating, rewriting, updating or reviewing the README at t
 
 The repository has one root README that tells its reader what this is, whether it concerns them, how to run it and where to go next, and holds nothing they would skip.
 
+## Path conventions
+
+- `templates/` paths are relative to this skill's folder, the folder holding this file.
+- The root README sits in the repository root, the folder `git rev-parse --show-toplevel` prints, not the current directory.
+
 ## Guardrails
 
 **Write only the root README.** Content that belongs elsewhere goes into a file that already exists, or into the report. A new file created to hold moved content spreads the bloat instead of removing it.

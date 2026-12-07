@@ -1,11 +1,18 @@
 ---
 name: research
-description: Use when the user says "research this", "look into", "find out how other repositories do it", "what is the current best practice for", "how do we migrate from X to Y" or "check the docs for", when a Spike needs its evidence, or when a choice depends on outside facts, such as other tools, platform features or published practice, that no report in `docs/research/` holds yet. Also use when a report in `docs/research/` may be out of date. Not for a quick answer the user wants only in chat.
+description: Use when the user says "research this", "look into", "find out how other repositories do it", "what is the current best practice for", "how do we migrate from X to Y" or "check the docs for", when a Spike needs its evidence, or when a choice depends on outside facts, such as other tools, platform features or published practice, that no report in a `research/` folder holds yet. Also use when a report in a `research/` folder may be out of date. Not for a quick answer the user wants only in chat.
 ---
 
 # Research
 
-A report in `docs/research/` answers one question: the answer first, then the sourced findings it rests on, each checked against its source by a separate agent.
+A report in a `research/` folder answers one question: the answer first, then the sourced findings it rests on, each checked against its source by a separate agent.
+
+## Path conventions
+
+- `templates/` paths are relative to this skill's folder, the folder holding this file.
+- `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+- `research/` below means the one in the docs folder in your area's row of `docs/workflow/areas.md`, called the area's research folder, or the root `docs/research/` when the user sends the question there ("Look for an existing report").
+- A path written into a subagent's brief is absolute, because a subagent may resolve a relative one from its own current directory.
 
 ## Guardrails
 
@@ -15,7 +22,7 @@ A report in `docs/research/` answers one question: the answer first, then the so
 
 **Say what the evidence shows, and stop before the project's choice.** The report states facts, what they add up to, and what sources advise, attributed to them. What this project should do goes into a design doc or a decision record, written by the user or by `record-decision`.
 
-**Leave only the report behind, in `docs/research/`.** Delete the working folder at hand-over, and leave the report uncommitted; the user reviews the diff first.
+**Leave only the report behind, in the research folder you chose.** Delete the working folder at hand-over, and leave the report uncommitted; the user reviews the diff first.
 
 ## Kinds of question
 
@@ -32,15 +39,25 @@ These kinds are examples. For a question that fits none of them, split it into p
 
 ### 1. Look for an existing report
 
-**List `docs/research/` and read the front matter of each report whose title touches the question.** When one holds the same question, this run rewrites it under its existing file name, and the writer gets the old report as background.
+**Run the `find-area` skill, and pass it the area the caller named in its hand-off when it named one.** It gives the area and its docs folder, or stops the work.
 
-**Name a new report `NNNN-slug.md`, with the next number after the highest one among the files directly in `docs/research/`.** Subfolders do not count. The first report is `0001`, and the slug is the subject in kebab-case. The number keeps the reports in the order they were created; a report keeps its number when it is rewritten.
+**Pick the research folder.** It is the area's research folder by default. A question about outside facts that binds more than one app, or no app, goes to the root `docs/research/` when the user says so, and the report names those apps. A row that names the root `docs/` already writes there. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
+
+**List the area's research folder and the root `docs/research/`, and read the front matter of each report in either whose title touches the question.** A report at the root may already answer it. When one holds the same question, this run rewrites it at its existing path, even when that is not the folder you picked, and the writer gets the old report as background.
+
+**Also read the heading of each record in the area's and the root `decisions/`, and the area's and the root `UNDECIDED.md` and `GLOSSARY.md` when they exist.** A record may already settle the choice the question serves, an open question may name what the report must answer, and the briefs use the glossary's terms.
+
+**Name a new report `NNNN-slug.md`, with the next number after the highest one among the files directly in the chosen research folder.** Subfolders do not count. The first report in a folder is `0001`, and the slug is the subject in kebab-case. The number keeps the reports of one folder in the order they were created; a report keeps its number when it is rewritten.
+
+**Give the report no ID.** A reader cites it by its path, which stays when the report is rewritten and when other reports are added. Two branches can add the same number in one folder; both paths stay.
+
+**When a report moves, such as to an app's research folder after a layout change, find every citation of its old path with `git grep -n --untracked '<old path>'`, and change each one.** A path is the report's only ID, so a citation left behind points at nothing.
 
 Done when you know the report's path, new or existing.
 
 ### 2. Write the brief
 
-**Write the brief yourself and save it as `brief.md` in a new working folder, `docs/research/.work/<slug>/`:**
+**Write the brief yourself and save it as `brief.md` in a new working folder, `.work/<slug>/` inside the chosen research folder:**
 
 ```markdown
 - **Question:** What changes in the configuration format from examplelib 1.9 to examplelib 2.3.1?
@@ -58,7 +75,7 @@ Done when you know the report's path, new or existing.
 - **Answer gives:** The documented path in order, the known breakages, and what the maintainers advise.
 - **Narrower than asked:**
   - Covers the `latest` channel; the `stable` channel is at 2.2.4
-- **Report:** `docs/research/0007-examplelib-2-configuration.md` (new)
+- **Report:** `apps/rca/docs/research/0007-examplelib-2-configuration.md` (new)
 ```
 
 **Keep every working file of the run in that folder.** A folder outside the repository may refuse a subagent's writes.
@@ -91,7 +108,7 @@ Done when the user has confirmed the saved brief, or the run has noted that nobo
 
 ### 3. Run the researchers
 
-**Fill `templates/researcher-brief.md` from this skill's folder once per sub-question.** Each filled brief is a subagent's whole prompt and names the file in the working folder where that researcher saves its notes.
+**Fill `templates/researcher-brief.md` once per sub-question.** Each filled brief is a subagent's whole prompt and names the file in the working folder where that researcher saves its notes.
 
 **Spawn every researcher in one message**, so they run in parallel.
 
@@ -111,7 +128,7 @@ Done when every sub-question, including the added ones, has a notes file in the 
 
 ### 4. Write the report
 
-**Fill `templates/writer-brief.md` and spawn the writer.** It reads the brief and the researchers' notes, and writes the report at the path the brief names, from `templates/report.md`.
+**Fill `templates/writer-brief.md` and spawn the writer.** It reads the brief and the researchers' notes, and writes the report at the path the brief names, from `templates/report.md`. Fill each path slot with the absolute path, the report's included; `brief.md` holds that one from the repository root.
 
 Done when the report exists at its path.
 
@@ -123,12 +140,12 @@ Done when the checker has returned its list of changes.
 
 ### 6. Hand over
 
-**Delete the run's working folder, and `docs/research/.work/` when that leaves it empty.**
+**Delete the run's working folder, and the research folder's `.work/` when that leaves it empty.**
 
 **Tell the user the result in this shape:**
 
 ```markdown
-- `docs/research/0007-examplelib-2-configuration.md` — new; 3 researchers; checker narrowed 3 claims and moved 2 to Open questions, and checked every section
+- `apps/rca/docs/research/0007-examplelib-2-configuration.md` — new; 3 researchers; checker narrowed 3 claims and moved 2 to Open questions, and checked every section
 - Answer: 2.x renames `plugins` to `extensions` and drops `legacy_mode`; the maintainers document a two-step upgrade through 2.0.
 - Open: whether the old `plugins` key still loads with a warning
 - Follow-ups: researched the new `extensions.order` key; not researched: plugin API changes, outside the question
