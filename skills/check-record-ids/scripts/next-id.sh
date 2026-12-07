@@ -9,20 +9,40 @@ kind=${1-}; docs=${2-}
 export LC_ALL=C
 stop() { echo "STOP: $1"; exit 1; }
 [ -n "$kind" ] && [ -n "$docs" ] || stop "usage: sh next-id.sh decision|use-case|question|assumption <docs-folder>"
-cd "$(git rev-parse --show-toplevel)" || exit 1
+top=$(git rev-parse --show-toplevel 2>/dev/null) || stop "this folder is not inside a git repository"
+cd "$top" || exit 1
+# Take the folder as the repository-root path areas.md holds: an absolute path
+# inside the repository and a leading ./ are cut back to it.
+case $docs in
+  /*) r=$(cd "$docs" 2>/dev/null && pwd -P); docs=${r:-$docs} ;;
+esac
+case $docs in
+  "$top"/*) docs=${docs#"$top"/} ;;
+  /*) stop "$docs is outside the repository; pass the docs folder as areas.md names it" ;;
+esac
+while :; do case $docs in ./*) docs=${docs#./} ;; *) break ;; esac; done
 docs=${docs%/}
-t=$(sed -n 's/^- Target branch: `\([^`]*\)`.*/\1/p' docs/workflow/git.md)
+t=$(sed -n 's/^- Target branch: `\([^`]*\)`.*/\1/p' docs/workflow/git.md 2>/dev/null)
 [ -n "$t" ] || stop "no target branch in docs/workflow/git.md"
 [ "$(git rev-parse --is-shallow-repository)" = false ] || stop "this clone is shallow; ask the user to run git fetch --unshallow"
-git fetch -q origin "+refs/heads/$t:refs/remotes/origin/$t" || stop "fetching origin/$t failed"
+git remote get-url origin >/dev/null 2>&1 || stop "this repository has no remote named origin"
+if ! git fetch -q origin "+refs/heads/$t:refs/remotes/origin/$t" 2>/dev/null; then
+  git ls-remote --exit-code --heads origin "$t" >/dev/null 2>&1
+  [ $? -ne 2 ] || stop "origin has no branch $t; ask the user to push it"
+  stop "fetching origin/$t failed; ask the user to check the network and access"
+fi
 git rev-parse -q --verify "origin/$t^{commit}" >/dev/null || stop "origin/$t is missing"
+if [ "$docs" != docs ]; then
+  awk -F'|' -v d="$docs" '/^\|/ && /`/ { x = $(NF-1); gsub(/`/, "", x); gsub(/^ +| +$/, "", x); sub(/\/$/, "", x); if (x == d) f = 1 }
+    END { exit !f }' docs/workflow/areas.md 2>/dev/null || stop "$docs is not a docs folder in docs/workflow/areas.md"
+fi
 
 # The series carries the name of the innermost row whose path holds the docs
 # folder, except in the root docs/.
 area=
 if [ "$docs" != docs ]; then
   area=$(awk -F'|' -v d="$docs/" '/^\|/ && /`/ {
-      a = $2; p = $3; gsub(/[` ]/, "", a); gsub(/[` ]/, "", p); sub(/\/$/, "", p)
+      a = $2; p = $3; gsub(/[` ]/, "", a); gsub(/`/, "", p); gsub(/^ +| +$/, "", p); sub(/\/$/, "", p)
       if (p == ".") p = ""; else p = p "/"
       if (index(d, p) == 1 && length(p) >= best) { best = length(p); name = a }
     } END { print name }' docs/workflow/areas.md)

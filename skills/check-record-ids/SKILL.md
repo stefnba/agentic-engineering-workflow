@@ -44,10 +44,17 @@ Done when the script has exited and you have its output.
 ### 2. Act on the result
 
 - **Exit 0 and no output:** no clash. Report that the IDs are free.
-- **A line "cannot compare with <ref>: ...":** a shallow clone, a missing ref or a failed merge base caused it. Ask the user how to get the full history, such as `git fetch --unshallow`, and do not open the pull request.
-- **"Used twice on this branch" or "Also added on <ref>", then IDs:** each line names a docs folder and an ID; a decision prints as `decision-0007`, and its ID is `D-0007`, or `D-<area>-0007` outside the root `docs/`. Renumber each of them in the renumber step.
+- **A line starting "cannot compare":** the script could not see the whole history, so a clash could still be there. Do not open the pull request. Take the action for the reason after the colon, then run the script again:
+  - **"this clone is shallow":** ask the user to run `git fetch --unshallow`.
+  - **"not inside a git repository":** run the script from a folder of the repository.
+  - **"no remote named origin":** ask the user to add the remote, or which remote holds the target branch.
+  - **"origin has no branch <name>, push it first":** ask the user to push that branch. When the name is the target branch, ask which branch `docs/workflow/git.md` should name.
+  - **"fetching from origin failed":** ask the user to check the network and their access to origin.
+  - **"no merge base" or "ref missing":** the history of the branch and of origin is unrelated or incomplete. Ask the user.
+- **"No target branch in docs/workflow/git.md":** the file is missing or has no `- Target branch:` line. Run `setup-workflow`, or ask the user, and do not open the pull request.
+- **"Used twice on this branch" or "Also added on <ref>", then lines like `D-0007 (docs)` or `UC-rca-1 (apps/rca/docs)`:** each line is an ID and the docs folder that holds it. An ID that the target branch added and later deleted still counts as added, because a number stays taken. Renumber each of them in the renumber step.
 
-Done when the script exits 0 with no output, the user has the "cannot compare" line and how to fix it, or you have the list of IDs to renumber.
+Done when the script exits 0 with no output, the user has the "cannot compare" or "No target branch" line and how to fix it, or you have the list of IDs to renumber.
 
 ### 3. Renumber each clashing record
 
@@ -60,6 +67,6 @@ Done when every listed ID has a new number and `git grep -n --untracked '<old ID
 ## Checklist
 
 - [ ] The result came from `scripts/check-record-ids.sh` run as written, by you or by the user.
-- [ ] The last run exited 0 with no output, or the user has the "cannot compare" line.
+- [ ] The last run exited 0 with no output, or the user has the "cannot compare" or "No target branch" line.
 - [ ] Each renumbered record was added on this branch or slice, and took its number from `scripts/next-id.sh`.
 - [ ] `git grep -n --untracked '<old ID>'` finds no citation of a renumbered record's old ID.
