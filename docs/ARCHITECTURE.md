@@ -25,7 +25,7 @@ flowchart LR
   decision --> knowledge
   undecided --> knowledge
   research[research] --> reports[(docs/research/)]
-  readme[write-repo-readme] --> root[(root README)]
+  readme[write-readme] --> root[(root README and each app's README)]
   ids[check-record-ids] -->|"renumbers this branch's clashing records"| knowledge
   ids -.->|"reads the target branch and docs folders"| facts
   area[find-area] -.->|"reads the area rows"| facts
@@ -42,7 +42,7 @@ flowchart LR
 | `record-decision` | The decision records in the area's `decisions/` folder, and the bar a decision must pass to get one | D-0019, for record numbers | `[skills/record-decision/SKILL.md:Guardrails]` |
 | `update-undecided` | `UNDECIDED.md` in the area's docs folder; the skill is marked experimental | D-0019, for question and assumption numbers | `[skills/update-undecided/SKILL.md:Guardrails]` |
 | `research` | The reports in the area's `research/` folder, or the root one on the user's word | no record | `[skills/research/SKILL.md:Guardrails]` |
-| `write-repo-readme` | The root README | no record | `[skills/write-repo-readme/SKILL.md:Guardrails]` |
+| `write-readme` | The root README and the README of each app, and the root README's line naming each app | no record | `[skills/write-readme/SKILL.md:Guardrails]` |
 | `writing` | The rules for Markdown that steers or explains; it writes no file itself | no record | `[skills/writing/SKILL.md:Writing]` |
 | `check-record-ids` | The check that no decision, use case, question or assumption ID was taken on two branches, the renumbering of this branch's clashing records and their citations, and the next free ID for each new record, which the writing skills ask it for | D-0019 | `[skills/check-record-ids/SKILL.md:Guardrails]`, `[skills/check-record-ids/SKILL.md:Next ID]`, `[skills/check-record-ids/scripts/check-record-ids.sh:ids]`, `[skills/check-record-ids/scripts/next-id.sh]` |
 | `find-area` | The lookup of the area a piece of work belongs to and of that area's docs folder, the rows whose checks a code change runs, and the stop when a file the work touches sits in a manifest folder that has no row; it writes no file | D-0017 | `[skills/find-area/SKILL.md:2. Pick the area]` |
@@ -60,7 +60,7 @@ The example is the first description of a repository that already has code.
 2. `describe-project` reads the docs that exist and checks whether the repository has code. `[skills/describe-project/SKILL.md:1. Read what exists]`
 3. Because there is code, it runs `write-architecture`, which writes `ARCHITECTURE.md` in the area's docs folder and returns candidate decisions and terms. `[skills/describe-project/SKILL.md:2. Gather candidates]`
 4. It runs `interview-me`, which asks the user in rounds and ends in a summary the user confirms. `[skills/describe-project/SKILL.md:3. Interview the user]`
-5. It hands the confirmed points to `update-project`, `update-glossary` and `record-decision`, the open points to `update-undecided`, and the written files to `write-repo-readme`. `[skills/describe-project/SKILL.md:4. Write the docs]`
+5. It hands the confirmed points to `update-project`, `update-glossary` and `record-decision`, the open points to `update-undecided`, and the written files to `write-readme`. `[skills/describe-project/SKILL.md:4. Write the docs]`
 6. A subagent reads only the written files and restates them, and each gap goes back to the skill that writes the file. `[skills/describe-project/SKILL.md:5. Check with a subagent]`
 
 ## Data and external systems
@@ -78,7 +78,7 @@ The only store is the set of files the skills write into the repository they run
 | `decisions/NNNN-slug.md` in the area's docs folder | One decision that passed the bar, with its status | `record-decision` | `interview-me`, `write-architecture`, any agent, through the workflow block in `AGENTS.md` | `[skills/record-decision/SKILL.md:3. Write the record]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
 | `UNDECIDED.md` in the area's docs folder | Each open question and each working assumption, and nothing settled | `update-undecided` | `describe-project`, any agent, through the workflow block in `AGENTS.md` | `[skills/update-undecided/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
 | `research/NNNN-slug.md` in the area's docs folder, or the root `docs/research/` | The sourced answer to one question about outside facts | `research` | `research`, before a new report; any agent, through the workflow block in `AGENTS.md` | `[skills/research/SKILL.md:1. Look for an existing report]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
-| The root README | What the repository is, how to run it and where to go next | `write-repo-readme` | `describe-project` | `[skills/write-repo-readme/SKILL.md:Guardrails]` |
+| The root README, and the README in each app's folder | What the repository or the app is, how to run it and where to go next | `write-readme` | `describe-project` | `[skills/write-readme/SKILL.md:Guardrails]` |
 
 GitHub is the one outside system. `setup-workflow` reads the repository, its issue types and its branch protection through `gh`, and creates the tracker labels. `[skills/setup-workflow/SKILL.md:2. Read the repository]`, `[skills/setup-workflow/SKILL.md:7. Create the tracker labels]`
 
