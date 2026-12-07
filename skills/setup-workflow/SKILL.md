@@ -30,7 +30,7 @@ The repository has a `docs/workflow/` folder that holds the facts the workflow s
 
 **Report each step in the shape of its example:** a bold heading, then one bullet per item, written as `item — value`, with at most one clause of reason. The examples are the format; the values in them are invented. Questions and next steps are plain sentences.
 
-**State each fact once in a message, in one fact per bullet, except the `Nothing to act on` bullet.** A bullet that chains facts with semicolons, or that repeats a fact from an earlier block, makes the user read the message twice to find what to check.
+**State each fact once in a message, in one fact per bullet.** A bullet that chains facts with semicolons, or that repeats a fact from an earlier block, makes the user read the message twice to find what to check.
 
 **Name where a value came from only when it is a guess, a fallback or a choice between sources**, such as checks taken from a manifest because CI runs none. Leave command output, such as an HTTP error body, out of the message.
 
@@ -78,13 +78,9 @@ Done when every line is `✅`, or the user has the report and the commands.
 
 ### 2. Read the repository
 
-**Report under a Repository heading what you found about the items below, in this order.** Send it right after the Prerequisites block and go on to the confirm step without waiting. `absent` is the normal value on a first run, not a failure.
+**Read each item below, in this order, and send nothing in this step.** The findings fill the confirm message, so each fact reaches the user once. `absent` is the normal value on a first run, not a failure.
 
-**Put a value that becomes a setting only in the confirm message, not here:** the repository name, the issue types, the layout proposal, and each area's path, checks, Setup and docs folder. Here, name what you read to reach them, such as the workspace declaration, and each check that CI does not run.
-
-**Give a bullet of its own only to a finding that no Settings, Writes or Questions line of the confirm message states**, such as a script left out or an area without checks. A finding that leads to a question goes into that question only. Put every other item in one last bullet, `Nothing to act on`, in a few words each, such as `no skills`.
-
-- **`docs/workflow/`:** present means a rerun. Read its files and offer their values as the proposal in the confirm step. On a rerun, read `references/rerun.md` now, before the next item: it adds items to this report and bullets to the confirm message.
+- **`docs/workflow/`:** present means a rerun. Read its files and offer their values as the proposal in the confirm step. On a rerun, read `references/rerun.md` now, before the next item: it adds items to read and bullets to the confirm message.
 - **`docs/conventions/`:** name each file. Note each fact that a `docs/workflow/` file would also state, such as a branch name for workflow work or a worktree path.
 - **`AGENTS.md` and `CLAUDE.md`:** which exist, whether `AGENTS.md` holds the workflow markers, and whether `CLAUDE.md` holds `@AGENTS.md`. Also name each line outside the markers, in either file, that tells an agent when to read a file the workflow block names, because the agent then gets two pointers to one file that can disagree.
 - **Repository:** the user and name from the command below. Use them for the tracker line of `docs/workflow/tracker.md`, not the folder or the manifest name.
@@ -122,7 +118,7 @@ Done when every line is `✅`, or the user has the report and the commands.
   - Put a CI command that checks several areas at once from the root, such as `npm test --workspaces` or `cargo test --workspace`, as written into the row of each area it covers, run from `.`.
   - When CI runs none, take the checking scripts of the area's manifest or task runner file, and say that CI runs none. Write each as the command that runs the script from the area's folder, such as `pnpm build` for a `build` script, and give that folder as where it runs.
   - When neither has one, the area has no checks: write `none` for its checks and for where they run.
-  - Leave out a script of the root manifest that CI does not run, because it belongs to no area. Name each one left out in a Root scripts bullet, so the user sees it was dropped.
+  - Leave out a script of the root manifest that CI does not run, because it belongs to no area. Name each one left out in an `Also found` bullet of the confirm message, so the user sees it was dropped, and ask no question about it.
 - **Commit style**, only when `docs/conventions/git.md` is missing: how many of the last 30 subjects of `git log --format=%s` match `type(scope): summary` or `type: summary`, and the merge methods `gh repo view --json squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed` reports. The history follows the template's style when at least 80% match. With fewer than 10 commits, report it as too short to judge, such as `6 commits, too short to judge`, and use the template's style.
 - **File names**, only when `docs/conventions/naming.md` is missing: the case style of the directory and file names in `git ls-files`, leaving out names a tool requires, such as `package.json`.
 - **Skills:** whether any `SKILL.md` file exists in the repository outside `.agents/skills/` and `.claude/skills/`, which hold the installed workflow skills. Only then do the `<skill>` and `skills` scope rows of `templates/conventions/git.md` apply.
@@ -138,20 +134,6 @@ Done when every line is `✅`, or the user has the report and the commands.
 
 **Propose as not an area each manifest folder that is a fixture, an example, a vendored dependency or a dev task runner, such as an `xtask` crate, also when the workspace declares it as a member.** It builds or tests nothing the product ships.
 
-The comment in the example below is a fill rule; leave it out of the message.
-
-```markdown
-<!-- When this is the first message the user sees, the Prerequisites block opens it, every line. -->
-<the Prerequisites block>
-
-**Repository**
-
-- Layout — `pnpm-workspace.yaml` declares `apps/web`, `apps/api`, `packages/ui`
-- Checks of `ui` — none, because its `build` script runs only `vite build`
-- Root script `pnpm -r lint` — left out, because CI does not run it
-- Nothing to act on — first run, commit history and file names match the templates, no skills
-```
-
 Done when each slot of the templates in `templates/workflow/` has an observed value or a named gap, and, on a rerun, every drift is named.
 
 ### 3. Confirm with the user, then end your turn
@@ -160,14 +142,14 @@ Done when each slot of the templates in `templates/workflow/` has an observed va
 
 **Send one message in plain chat with these parts in order, then end your turn and wait for a yes:**
 
-1. **Settings:** one bullet each for the target branch, the layout, the tracker repository with its issue types, or `none` with the type labels that replace them, and, when a convention file will be created, the commit style, the pull request title limit and the file-name style. Say in the target branch bullet whether it is protected, or that it waits on its question.
+1. **Settings:** one bullet each for the target branch, the layout, the tracker repository with its issue types, or `none` with the type labels that replace them, and, when a convention file will be created, the commit style, the pull request title limit and the file-name style. Say in the target branch bullet whether it is protected, or that it waits on its question. End with one `Also found` bullet for each finding that no other line of the message states, such as a root script left out or an area without checks, and leave it out when there is none.
 2. **Areas:** a table with one row per area and the columns Area, Path, Checks, Run from, Used by and Docs. When every row has the same Setup command, give it in one line under the table; otherwise add a Setup column. Put the "Not areas" line under the table too. On a rerun, add the drift bullets of `rerun.md`, In the confirm message, after the table.
 3. **Writes:** one bullet per file, with its action, which is create, update, add the workflow block or skip with the reason, and in a few words what the file will hold for this repository. Name the settings it carries, not its lines. End with the line `I write these files without committing, so you can look at them before I commit.`
 4. **Labels:** the labels to create, each with its description. Compare `gh label list --limit 200` with the labels in `templates/workflow/tracker.md`, the type labels when the account has no issue types, and one `area:<name>` label per area. Take each description from the text after the label's dash in `templates/workflow/tracker.md`, with the area's path filled in for an area label, or "Work anywhere in the repository" for an area at `.`. Leave existing labels out of this message; the step "Ask about existing labels" covers them.
 5. **Questions:** a numbered list, one item per gap, per row of the table below that applies, and on a rerun per question of `rerun.md`, each with your proposal. Put them last, so the user reads them right before answering, and refer to them from Settings and Areas by number, such as `pending question 1`.
 6. **The closing line:** `Answer by number to change a proposal, or say yes to take them all. Proceed?` With no question, only `Proceed?`.
 
-**A single-area repository has one row, at `.`, named after the folder, with the docs folder `docs/` and no `root` row.** It gets no layout, rows or area names question.
+**A single-area repository has one row, at `.`, named after the folder, with the docs folder `docs/` and no `root` row.** It gets no layout or rows question, and an area names question only by its row in the table below.
 
 **Give each row below that applies its own numbered question, also when Settings or Areas already states the proposal.** The user answers questions; a proposal in Settings reads as already decided.
 
@@ -176,7 +158,7 @@ Done when each slot of the templates in `templates/workflow/` has an observed va
 | The default branch requires reviews, blocks direct pushes, requires linear history, or its protection is `unknown` | **Target branch:** whether work may merge into it, or lands on another branch such as `dev`. Otherwise the default branch is a setting. |
 | More than one area | **Layout:** `one product` when the areas import each other, `independent apps` when none does, and name which areas the proposal rests on. Say that a product of its own, such as two products with a client and a server each, is `mixed`. The user picks; a wrong proposal needs only the pick, such as for a client and a server that talk over HTTP alone. In the one product layout, propose the root `docs/` for every row. In the independent apps and mixed layouts, propose for an app its own docs folder, such as `apps/rca/docs/`, and for an area that is not an app the folder that every area in its Used by cell shares, otherwise the root `docs/`. An area that is not an app and that no area uses, such as a migration tool, takes the root `docs/`. In the mixed layout, give each product folder a row of its own, named after the product, and propose for it and every row inside it the docs folder at the product's folder, such as `crates/docs/`, even before that folder exists. |
 | More than one area | **Rows:** an app with areas inside it gets a row of its own, so that the IDs of its docs name it. A product folder gets a row when the layout proposal or the repository gives it a docs folder that no other row's path holds; any other folder without a manifest gets none. Add a row for `.` named `root` with the label `area:root`; it owns every file outside the other rows. When an area's manifest sits at the repository root, such as a `pyproject.toml` at `.`, give the `root` row that area's checks, Run from and Setup too, so a change to its tests or lockfile runs them; keep the area's own row when its source has a folder of its own. |
-| More than one row | **Area names**, in one bullet: the folder's name for each area, which the user confirms or changes. A name is unique in the repository (two apps with a `web` folder become `rca-web` and `invoicing-web`) and holds lowercase letters, digits and hyphens. Say that a later rename changes the label on old work items and every ID of that app, the commit scope included, so this is the moment to shorten it. |
+| More than one row, or one area whose manifest names a package other than its folder | **Area names**, in one bullet: the folder's name for each area, which the user confirms or changes. When the manifest names another package, offer both names. A name is unique in the repository (two apps with a `web` folder become `rca-web` and `invoicing-web`) and holds lowercase letters, digits and hyphens. Say that a later rename changes the label on old work items and every ID of that app, the commit scope included, so this is the moment to shorten it. |
 | More than one area | **Used by:** each cell lists the areas that import the row's area directly, proposed from the manifests. Ask whether one imports the other, one line per pair, in the form `Used by — <a> and <b>: does one import the other?`, also when you propose an answer: for each pair with no declared link, and for every pair when the links came from a manifest other than `package.json`. In the mixed layout, ask every pair across products too, one line each, as for a pair inside a product. Say that a change runs the checks of the chain of users. |
 | More than one row | **Setup:** the command from the Install commands item of the step "Read the repository", written to run from the worktree root. Ask for the command where no lockfile names one. With one row, propose the command in the line under the Areas table, not as a question of its own. |
 | A manifest folder you propose as not an area | **Each such folder:** whether it is an area, or goes on the "Not areas" line, so a change under it never stops the work to rerun this skill. Say that the entry covers every folder below it. |
@@ -192,6 +174,9 @@ Done when each slot of the templates in `templates/workflow/` has an observed va
 The comments in the example are fill rules; leave them out of the message.
 
 ```markdown
+<!-- When this is the first message the user sees, the Prerequisites block opens it, every line. -->
+<the Prerequisites block>
+
 **Settings**
 
 - Target branch — `main`, pending question 1
@@ -200,6 +185,8 @@ The comments in the example are fill rules; leave them out of the message.
 - Pull request titles — at most 65 characters, because squash merges are allowed
 - Commit style — `type(scope): summary`, the template's
 - File names — the template's rules
+- Also found — `pnpm -r lint` in the root `package.json` is left out, because CI does not run it
+- Also found — `ui` has no checks, because its `build` script runs only `vite build`
 
 **Areas**
 
