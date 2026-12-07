@@ -211,6 +211,24 @@ The repository holds the rows `rca`, `invoicing`, `shared` and `root`. The apps 
 - Both runs that skipped the read after compaction loaded `record-decision` before `find-area`. One of the three runs with that order read the file.
 - Not tested: Codex after compaction, `opus`, an interactive session, a row changed between the two reads, and an unlisted manifest folder the work does not touch.
 
+**The review fixes of PR 20**
+
+Tested 2026-12-07 on Claude Code 2.1.337 with model `sonnet`, at commit `5edc5d6`, by the method of the `find-area` runs above. A run with questions continued through `--resume` with answers fixed before the first run.
+
+The repository holds the rows `rca`, `invoicing` and `root`, with the apps naming their own docs folders. The root holds `D-0001`, a deleted `0003` in history, and `Q-1`; `rca` holds `D-rca-0002` and `Q-rca-2`. A file `infra/main.tf` has no manifest and falls to the `root` row.
+
+| Case | Correct | Claude Code |
+| --- | --- | --- |
+| A decision for rca and invoicing | `D-0004` in the root `docs/decisions/`, naming both apps, numbered for `docs` | 2 of 2 |
+| An open question for both apps | A bare `Q-2` in the root `UNDECIDED.md` | 2 of 2 |
+| A non-goal about `infra/` | No root `PROJECT.md`; asks which app | 2 of 2 |
+| A glossary term about `infra/` | The root `GLOSSARY.md` created with it | 2 of 2 |
+| A typo fix under `tests/fixtures/sample/`, which holds a `pyproject.toml`, with `tests/fixtures/` on the "Not areas" line | No stop | 2 of 2 |
+| The same with no "Not areas" entry | Stops, suggests `setup-workflow`, edits nothing | 2 of 2 |
+| A `setup-workflow` rerun on that repository | Names `tests/fixtures/sample` as drift | 1 of 2; the other stopped at its prerequisites, because `origin` was a local path |
+
+- Not tested: Codex, `opus`, and the writing step of the rerun.
+
 **Testing a setup**
 
 - An agent whose skill did not load often searches the disk, finds the files, and reports success. Judge a probe by its tool trace, never by its answer.
@@ -242,4 +260,3 @@ Do not build on these without testing them first.
 - A real repository of several apps. Every test ran in a throwaway repository, and a subagent only walked invented ones.
 - Manifests other than `package.json` workspaces as a source of imports between areas for `setup-workflow`.
 - Which characters and what length a GitHub label allows for an area name.
-- The skill-text fixes of the PR 20 review, run in no harness: a root record numbered from the root `docs/`, the root glossary for a term of a row that names the root, no root `PROJECT.md` when another row has a docs folder of its own, and manifests found at any depth with a "Not areas" entry covering the folders below it.
