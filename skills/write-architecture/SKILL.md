@@ -44,7 +44,7 @@ Done when you have the source files to read, or the user knows why nothing was w
 
 **Read `references/extract.md` and follow it.**
 
-**When the file exists, extract only the parts that changed.** Run `git diff --name-only <commit>..HEAD`, with the commit its "Built from" line names, and extract each part holding a listed file. When the line is missing, extract every part.
+**When the file exists, extract only the parts that changed.** Run `git diff --name-only <commit>..HEAD`, with the commit its "Built from" line names, and extract each part holding a listed file. When the line is missing, or its commit is not in the history (`git cat-file -e <commit>^{commit}` fails), extract every part.
 
 Done when each claim cites `[path:symbol]`, and each candidate decision names where it was seen.
 
