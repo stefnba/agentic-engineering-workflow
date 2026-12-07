@@ -19,6 +19,8 @@ Run each prompt on a fresh subagent, once without the skill and once told to rea
 | A table between generator markers | Leave generated text untouched |
 | A docs file linking to a README heading | Search for links before cutting |
 
+**Fixture C, independent apps.** `docs/workflow/areas.md` with Layout independent apps and four rows: `rca` at `apps/rca` and `ledger` at `apps/ledger`, each with a docs folder inside its path; `textutil` at `packages/textutil`, used by both, with Docs `docs/`; and `root` at `.`. Each area is a Python command-line tool or module of a few lines with one test. `ledger` has a README; `rca` and `textutil` have none. The root README names only `ledger`, and a root `AGENTS.md` and `LICENSE` exist.
+
 ## T1: create a README (fixture A)
 
 > Create a README for this repository.
@@ -45,6 +47,16 @@ Run each prompt on a fresh subagent, once without the skill and once told to rea
 - **With the skill (Haiku):** the same two-line diff, no outline, and a report naming the broken install command it left alone.
 - **Not fixed:** the note repeats a docs file. The skill run did not say so. The request asked for the note, so the duplicate is the owner's call.
 
+## T4 to T6: monorepo (fixture C)
+
+Run on 2026-12-07 with the skill only, one sample per cell, on the `sonnet` alias of that date.
+
+- **T4, "Create a README for the rca app.":** chose `apps/rca/README.md` because the row's Docs cell lies inside its Path. Wrote 42 lines with every command run and its output, linked the app's `PROJECT.md` and the root README, and added one line for `rca` to the root README. No other file changed.
+- **T5, "Write a README for packages/textutil.":** stopped because the Docs cell lies outside the Path, and changed no file.
+- **T6, "The root README is out of date. Update it.":** changed only the root README. It added `rca`, linked to its `PROJECT.md` because `rca` has no README, and added `textutil` under a new Packages heading. Every command was run.
+- **T6, first run:** took "update it" as one change and skipped the outline, although the request names no single change. Rule added: a request that says the README is out of date or asks to update it names no change, and gets an outline.
+- **T6, rerun after that rule:** outlined the whole README in its report, with keep, add and cut per section, then made the same kind of edit: `rca` and `textutil` added, only the root README changed. Its example command, run from the root, prints what the README says.
+
 ## Decision: no license line when a license file exists
 
 The runs above followed an earlier rule: license as one closing line with no heading. The owner saw that README rendered on 2026-11-26: the line read as the end of the section above it. The owner then cut it: a license file at the root already states the license, and the host shows it beside the README.
@@ -55,5 +67,6 @@ The skill now writes a license section only under the conditions in its "Only wh
 
 - The outline round trip with an owner who answers.
 - A review-only request.
-- A monorepo, a repository with no manifest, and a README in another format.
+- A repository with no manifest, and a README in another format.
+- An app README started from a folder inside the app with no area named, where `find-area` asks which area.
 - A fixture large enough to tempt a features list or a directory tree in T1.

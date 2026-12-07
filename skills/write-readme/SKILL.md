@@ -37,6 +37,8 @@ The repository's root README, and the README of each app in it, tells its reader
 
 **If the request names one change, such as adding a section or fixing a command, skip the outline step.** Test the new content against "What goes in", run its commands as the run step says, change only that part, and report problems you saw in the lines you touched without fixing them.
 
+**A request that says the README is out of date or asks to update it names no change, even when you then find only one gap.** Outline it.
+
 Done when your reply names the file you will edit or create, and whether this is one change or the whole README.
 
 ### 2. Read to fill the slots
