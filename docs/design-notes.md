@@ -107,7 +107,6 @@ D-0006 holds the decided rules: one skill text serves both harnesses.
 
 ## 9. Existing knowledge skills
 
-- **Decided.** Docs name a use case or a decision by its ID, such as `UC-3` or `D-0007`, not by its path.
 - **Assumed.** `PROJECT.md` shrinks to about half a page as architecture moves to decision records and use case detail into tests. Users, the one-line use case list and non-goals stay. It may become a README section that keeps the `UC-` IDs.
 
 ## 10. Still to brainstorm
