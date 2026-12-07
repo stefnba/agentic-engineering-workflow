@@ -31,6 +31,6 @@ Example rows:
 | {{AREA}} | `{{PATH}}` | `area:{{AREA}}` | {{CHECKS}} | `{{RUN_FROM}}` | {{SETUP}} | {{USED_BY}} | `{{DOCS}}` |
 
 <!-- Not areas: the folders with a manifest that the user declined as areas, such as `tests/fixtures/`,
-separated by commas; `none` when there are none. -->
+separated by commas; `none` when there are none. An entry covers every folder below it. -->
 
 Not areas: {{NOT_AREAS}}

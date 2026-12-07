@@ -29,7 +29,7 @@ Done when you have the rows and the "Not areas" line, or the user has the `setup
 
 ### 2. Pick the area
 
-**First, stop and suggest rerunning `setup-workflow` when a file the work touches has its nearest manifest, such as a `package.json` or a `pyproject.toml`, in a folder that is no row's path and is not on the "Not areas" line.** A manifest folder added since setup falls to the `.` row, and the checks of the areas that use it would not run. Name no area, also when the caller named one.
+**First, stop and suggest rerunning `setup-workflow` when a file the work touches has its nearest manifest, such as a `package.json` or a `pyproject.toml`, in a folder that is no row's path and that neither is on the "Not areas" line nor lies below a folder on it.** A manifest folder added since setup falls to the `.` row, and the checks of the areas that use it would not run. Name no area, also when the caller named one.
 
 **A file belongs to its innermost row: the row with the longest path that holds the file.** With the rows `apps/rca` and `.`, a file under `apps/rca/` belongs to `rca`, and a root lockfile belongs to the `.` row.
 

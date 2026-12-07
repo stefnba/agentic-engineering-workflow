@@ -116,7 +116,7 @@ Done when every line is `✅`, or the user has the report and the commands.
 - **Layout:** check every signal below, because one repository can hold several workspaces, such as a Cargo workspace beside a Go module. Name each signal that hits and the directories it found, or say single area and name what you checked.
   1. A workspace declaration: `pnpm-workspace.yaml`, `workspaces` in the root `package.json`, `[workspace]` in `Cargo.toml`, `[tool.uv.workspace]` in `pyproject.toml`, `go.work`.
   2. A monorepo build tool at the root: `turbo.json`, `nx.json`, `lerna.json`, `rush.json`, `moon.yml`.
-  3. More than one manifest below the root, by the globs `*/<manifest>` and `*/*/<manifest>` for `package.json`, `Cargo.toml`, `go.mod`, `pyproject.toml`, `build.gradle*`, `pom.xml`.
+  3. More than one manifest below the root, at any depth, found in the output of `git ls-files` for `package.json`, `Cargo.toml`, `go.mod`, `pyproject.toml`, `build.gradle*`, `pom.xml`.
 - **Areas and checks:** for each area, its path, its check commands, the directory each runs from, and the file each came from. They fill the Areas table of the confirm message. Also find the area's own docs folder, such as `apps/web/docs/`; every row names a folder, never `none`, and a single-area row names `docs/`. A check is a command that tests, lints or type-checks. Judge a script by what it runs, not by its name: a `build` script that runs only `tsc` type-checks. A type-check that writes files, such as `tsc` under a config without `noEmit`, is a build; name what it writes and ask in the confirm step whether it counts.
   - Take the commands CI runs for the area, as written in the CI configuration.
   - Put a CI command that checks several areas at once from the root, such as `npm test --workspaces` or `cargo test --workspace`, as written into the row of each area it covers, run from `.`.
@@ -179,7 +179,7 @@ Done when each slot of the templates in `templates/workflow/` has an observed va
 | More than one row | **Area names**, in one bullet: the folder's name for each area, which the user confirms or changes. A name is unique in the repository (two apps with a `web` folder become `rca-web` and `invoicing-web`) and holds lowercase letters, digits and hyphens. Say that a later rename changes the label on old work items and every ID of that app, the commit scope included, so this is the moment to shorten it. |
 | More than one area | **Used by:** each cell lists the areas that import the row's area directly, proposed from the manifests. Ask whether one imports the other, one line per pair, in the form `Used by — <a> and <b>: does one import the other?`, also when you propose an answer: for each pair with no declared link, and for every pair when the links came from a manifest other than `package.json`. In the mixed layout, ask every pair across products too, one line each, as for a pair inside a product. Say that a change runs the checks of the chain of users. |
 | More than one row | **Setup:** the command from the Install commands item of the step "Read the repository", written to run from the worktree root. Ask for the command where no lockfile names one. With one row, propose the command in the line under the Areas table, not as a question of its own. |
-| A manifest folder you propose as not an area | **Each such folder:** whether it is an area, or goes on the "Not areas" line, so a change under it never stops the work to rerun this skill. |
+| A manifest folder you propose as not an area | **Each such folder:** whether it is an area, or goes on the "Not areas" line, so a change under it never stops the work to rerun this skill. Say that the entry covers every folder below it. |
 | Always | **Models**, in one bullet, because models cannot be observed in the repository. Propose a model for each kind of work in `templates/workflow/models.md` and each harness, from `references/model-tiers.md`. Then name every model `codex debug models` listed, so the user can pick another. |
 | A conflict noted under `docs/conventions/` | **Each conflict:** which value `docs/workflow/` should hold. |
 | The query for issue types failed | **Issue types:** whether the account has `Feature`, `Task` and `Bug`. |
@@ -371,7 +371,7 @@ Done when the commit holds every file this run wrote and no other, or the user d
 - [ ] Every check command was read from the repository and every model confirmed by the user.
 - [ ] Every area name is unique, was confirmed, and the user was told a rename later changes labels and IDs.
 - [ ] Every row of `docs/workflow/areas.md` has a value in every column, a docs folder other than `none`, and a Setup command that runs from the worktree root; a repository with more than one row has the `root` row.
-- [ ] Every manifest folder is a row or on the "Not areas" line.
+- [ ] Every manifest folder is a row, on the "Not areas" line, or below a folder on it.
 - [ ] On a rerun, the user confirmed each drift one by one, and the only files written are in `docs/workflow/`, the workflow block between the markers in `AGENTS.md`, the confirmed Scope table, and the label of a new area.
 - [ ] No file in `docs/conventions/` that existed before was changed, except by the seed step's Scope table rule.
 - [ ] `AGENTS.md` has one workflow block naming every file in both folders and every project doc, and `CLAUDE.md` imports `AGENTS.md`.
