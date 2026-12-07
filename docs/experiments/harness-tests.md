@@ -232,3 +232,14 @@ Do not build on these without testing them first.
 - `npx skills update` from a git source, and what it does to a locally edited copy.
 - Whether a Codex session started in an area's folder can write to the root `docs/` under `approval_policy=never`. "The monorepo skills in use" shows it needs an escalated write.
 - Whether Claude Code runs the number lookup in an interactive session, or with `--add-dir` at the repository root. Headless `-p` cannot show an approval prompt, so the skills' "ask the user to allow it" path is untested.
+- The `setup-workflow` cases "Nested areas, a mixed repository, an app added later" and "A Codex session started in an app folder", listed in the table above as not rerun after their fixes.
+- The general yes that covers only what was shown, after the `update-glossary` fix that asks which option first, and the lookups after the fix that treats a file as missing only when a read of its exact path fails. Both are marked "Not rerun" above.
+- Commits after the last logged runs, none of them run in any harness:
+  - `4f05f39` gives the `root` row the checks of a root manifest's area, after e2e run r10 let a change to a Python app's `tests/`, `pyproject.toml` and `uv.lock` run nothing.
+  - `78dd4d4` changes the `record-decision` template comments so Consequences hold only gains and costs the user or a source named, and the Decision stays no wider than the user's scope.
+  - `f7713ec` changes `setup-workflow` and its `references/rerun.md` for the fifth e2e round: the Prerequisites block as a message of its own, the not-an-area question for `xtask`, Models kept and drifts shown one by one on a rerun, and Used by pairs asked across products in mixed layouts.
+  - `8f695f3` narrowed the `description` of `find-area` and added guardrails and a checklist. The `find-area` runs above may predate it, so "every trace shows `find-area` loaded" may not hold for the current description.
+- A real repository of several apps. Every test ran in a throwaway repository, and a subagent only walked invented ones.
+- Manifests other than `package.json` workspaces as a source of imports between areas for `setup-workflow`.
+- Which characters and what length a GitHub label allows for an area name.
+- The skill-text fixes of the PR 20 review, run in no harness: a root record numbered from the root `docs/`, the root glossary for a term of a row that names the root, no root `PROJECT.md` when another row has a docs folder of its own, and manifests found at any depth with a "Not areas" entry covering the folders below it.

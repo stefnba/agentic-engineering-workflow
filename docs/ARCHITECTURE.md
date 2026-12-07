@@ -33,7 +33,7 @@ flowchart LR
 
 | Part | Owns | Backed by | Cite |
 | --- | --- | --- | --- |
-| `setup-workflow` | `docs/workflow/`, missing files in `docs/conventions/`, the workflow block in `AGENTS.md`, the import line in `CLAUDE.md`, the tracker labels, and the layout and area rows, on a rerun too | D-0001 | `[skills/setup-workflow/SKILL.md:Guardrails]`, `[skills/setup-workflow/SKILL.md:3. Confirm with the user]` |
+| `setup-workflow` | `docs/workflow/`, missing files in `docs/conventions/`, the workflow block in `AGENTS.md`, the import line in `CLAUDE.md`, the tracker labels, and the layout and area rows, on a rerun too | D-0001 | `[skills/setup-workflow/SKILL.md:Guardrails]`, `[skills/setup-workflow/SKILL.md:3. Confirm with the user, then end your turn]` |
 | `describe-project` | The order in which the knowledge docs get written; it writes no doc itself | no record | `[skills/describe-project/SKILL.md:Guardrails]` |
 | `interview-me` | A summary that marks each point decided, assumed or open; it writes no file | no record | `[skills/interview-me/SKILL.md:Guardrails]` |
 | `update-project` | `PROJECT.md` in the area's docs folder | D-0019, for use case numbers | `[skills/update-project/SKILL.md:Guardrails]` |
