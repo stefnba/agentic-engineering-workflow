@@ -1,6 +1,6 @@
 # Undecided
 
-Nothing in this file is settled. Ask the owner before building on any of it.
+Nothing in this file is settled. Build on a working assumption and say that you did. Ask the owner before building on an open question.
 
 ## Open questions
 
