@@ -21,7 +21,9 @@ This is version 2, designed from an empty tree because version 1 grew too comple
 - **Leave out a claim you could have checked and did not.**
 - **End every answer that makes a claim with this line:** `Basis: <what you checked, with the file or command>. Not checked: <each claim you had no means to check, with what would settle it>.`
 - **When the user asks for a summary or recap, restate the earlier points without checking them again.**
-- **Give each suggestion together with the problem it fixes: what fails, or who is misled, when things stay as they are.** Leave out a suggestion that fixes no such problem. When no suggestion is left, say the thing is fine as it is.
+- **Give each suggestion together with the problem it fixes: what fails, or who is misled, when things stay as they are.**
+- **Leave out a suggestion that fixes no such problem.**
+- **When no suggestion is left, say the thing is fine as it is.**
 
 ## Docs
 
