@@ -23,7 +23,7 @@ Agent skills, installed into other repositories, for one engineering loop: shape
 
 ## Constraints
 
-- Every skill runs under both Claude Code and Codex, because both are widely used. A skill therefore depends only on mechanisms both harnesses have.
+- Every skill runs under both Claude Code and Codex, because both are widely used. Each skill therefore has one text that both harnesses read unchanged; D-0006 holds the rules that keep it neutral.
 
 ## Non-goals
 

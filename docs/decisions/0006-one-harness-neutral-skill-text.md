@@ -22,7 +22,7 @@ Each skill has one text, in `skills/<name>/`, that both harnesses read unchanged
 
 A skill may add metadata that only one harness reads, such as a further front matter key or an `agents/openai.yaml` beside its `SKILL.md`, when the skill still runs under the other harness without it.
 
-This rules out a branch or a tool map per harness inside a skill, a generated copy per harness, agent definition files for one harness, and files shared between skills through a plugin root. The guardrail that cites this record in `AGENTS.md` carries the rules.
+This rules out a branch or a tool map per harness inside a skill, a generated copy per harness, agent definition files for one harness, and files shared between skills through a plugin root.
 
 ## Alternatives
 
