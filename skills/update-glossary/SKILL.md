@@ -51,7 +51,7 @@ Done when every new or conflicting term has a confirmed entry, or the user dropp
 
 **Write to the area's docs folder by default.** A row that names the root `docs/` writes to the root. When the area's folder is not the root, write to the root glossary only when the user says two or more apps share the term, and name those apps in the entry's definition, such as "Used by rca and invoicing." A term only one app uses stays in that app's glossary. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
 
-**When another row names a docs folder of its own, start the root `docs/GLOSSARY.md` only once two apps share a term.** Until then the root has none. When every row names the root `docs/`, the root glossary is the area's own.
+**When another row names a docs folder of its own, start the root `docs/GLOSSARY.md` only for a term of a row that names the root `docs/`, or once two apps share a term.** Until then the root has none. When every row names the root `docs/`, the root glossary is the area's own.
 
 **When the change makes an entry in another app's glossary wrong, propose an edit of that entry too, and write it only after the user confirms it.** This covers a change across several apps, such as a rename in two apps, and a new root entry for a term an app's glossary already defines. For such an app entry, ask whether to delete it, because the root now holds the meaning, or to keep the app's meaning under another word, because a term in either glossary counts. Edit no glossary of an app the change does not touch.
 

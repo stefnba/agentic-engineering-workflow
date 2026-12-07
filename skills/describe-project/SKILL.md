@@ -30,7 +30,7 @@ The docs folder in each area's row of `docs/workflow/areas.md` says what the pro
 
 **Run the `find-area` skill, and pass it the area the caller named in its hand-off when it named one.** It gives the area and its docs folder, or stops the work.
 
-**Describe one area per run.** When every row names the same docs folder, describe once for that folder. When another row names a docs folder of its own, do not describe the `root` row as a project: the root then has no `PROJECT.md`.
+**Describe one area per run.** When every row names the same docs folder, describe once for that folder. When another row names a docs folder of its own, do not describe a row that names the root `docs/` as a project: the root then has no `PROJECT.md`. Ask the user which app to describe instead.
 
 **Read the files these skills write in the docs folder in your area's row, the root set, the root `README.md`, and every other doc**, such as design notes or decision records in another folder. The root set is the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md` when it exists.
 

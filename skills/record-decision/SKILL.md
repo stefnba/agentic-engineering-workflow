@@ -58,7 +58,7 @@ Done when each of those files was read in this run, and the decision passes the 
 
 **Take the next number after the highest the `decisions/` folder has ever held.** The first record is `0001`. A missing folder means no records yet; create it. A delete or a move does not free a number, so the folder alone can hide the highest one, and a reused number breaks every record and work item that cites it.
 
-**Take the number only from the `check-record-ids` skill: ask it for the next `decision` ID in the area's docs folder, and write the ID it gives as it is.** It reads the history of this branch and of the target branch, plus the folder as it stands, so deleted, moved and uncommitted records count. When it returns a `STOP:` line, number nothing and tell the user its reason.
+**Take the number only from the `check-record-ids` skill: ask it for the next `decision` ID in the docs folder you write to, which is the root `docs/` for a root record, and write the ID it gives as it is.** It reads the history of this branch and of the target branch, plus the folder as it stands, so deleted, moved and uncommitted records count. When it returns a `STOP:` line, number nothing and tell the user its reason.
 
 Two branches can take the same number in one folder. The `check-record-ids` skill finds that before the merge, and the later branch renumbers its draft.
 

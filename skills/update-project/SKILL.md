@@ -14,7 +14,7 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 
 ## Guardrails
 
-**Write only `PROJECT.md` in the area's docs folder, and in another app's docs folder for a point the user says binds that app too.** Hand any other point that binds several apps back to the caller.
+**Write only `PROJECT.md` in the area's docs folder, and in another app's docs folder for a point the user says binds that app too.** List any other point that binds several apps in the report, naming the apps it may bind, so the user can say which of them it binds.
 
 **Write a point only when the user decided it or the code shows a user can already do it.** Run `update-undecided` with the area and each point the user left assumed or open, and list it in the report, never in the file. `PROJECT.md` is settled, so a reader takes every line in it as decided.
 
@@ -52,11 +52,13 @@ Done when each of those files was read in this run, and every new or conflicting
 
 ### 2. Write the lines
 
+**When the docs folder is the root `docs/` and another row of `docs/workflow/areas.md` names a docs folder of its own, the root has no `PROJECT.md`: write nothing, and ask the user which app each point belongs to.** A root `PROJECT.md` would describe no product.
+
 **When a read of the exact path of `PROJECT.md` fails, fill `templates/PROJECT.md` into it, and delete its comments as you fill.**
 
 **Write one use case per thing a user can achieve, with the next free ID after the highest one the file has ever held.** A file in any docs folder but the root `docs/` carries, in each ID, the name of the innermost row whose path holds that folder, such as `UC-rca-2`. A screen, an endpoint or a step is part of a use case, not one of its own. A removed use case leaves the file, so the file alone can hide the highest number, and a reused ID breaks the work items and decision records that cite it.
 
-**Take the number only from the `check-record-ids` skill: ask it for the next `use-case` ID in the area's docs folder, and write the ID it gives as it is.** It reads the history of this branch and of the target branch, plus the folder as it stands, so deleted, moved and uncommitted use cases count. When it returns a `STOP:` line, number nothing and tell the user its reason.
+**Take the number only from the `check-record-ids` skill: ask it for the next `use-case` ID in the docs folder of the `PROJECT.md` you write, which is another app's folder for that app's copy, and write the ID it gives as it is.** It reads the history of this branch and of the target branch, plus the folder as it stands, so deleted, moved and uncommitted use cases count. When it returns a `STOP:` line, number nothing and tell the user its reason.
 
 **Write the roadmap as themes, at most about three each under Now, Next and Later, with no items under a theme.** A theme may name its milestone, so its detail stays in the tracker.
 
@@ -68,7 +70,7 @@ Done when each confirmed point has exactly one line, and the file holds nothing 
 
 ### 3. Report
 
-**List each point as added, changed or skipped.** Give the reason for each skip: same, the file it belongs in, or a work item.
+**List each point as added, changed or skipped.** Give the reason for each skip: same, the file it belongs in, a work item, or the apps a point may bind.
 
 **List the candidate work items separately**, so the caller or the user can create them in the tracker.
 

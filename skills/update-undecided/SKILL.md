@@ -84,7 +84,7 @@ The content of both examples is invented.
 
 **Give each line the next number of its kind, after the highest one the file has ever held.** Questions (`Q-n`) and assumptions (`A-n`) are two series. A file in any docs folder but the root `docs/` carries, in each ID, the name of the innermost row whose path holds that folder, such as `Q-rca-3`. A decided or dropped point leaves the file, so the file alone can hide the highest number, and a reused number breaks the code and work items that cite it.
 
-**Take the number only from the `check-record-ids` skill: ask it for the next `question` or `assumption` ID in the area's docs folder, and write the ID it gives as it is.** It reads the history of this branch and of the target branch, plus the folder as it stands, so deleted, moved and uncommitted lines count. When it returns a `STOP:` line, number nothing and tell the user its reason.
+**Take the number only from the `check-record-ids` skill: ask it for the next `question` or `assumption` ID in the docs folder you write to, which is the root `docs/` for a root line, and write the ID it gives as it is.** It reads the history of this branch and of the target branch, plus the folder as it stands, so deleted, moved and uncommitted lines count. When it returns a `STOP:` line, number nothing and tell the user its reason.
 
 **When a question becomes an assumption, remove the question and write the assumption with the next free assumption number, ending in "Was Q-3."** An app's line ends in "Was Q-rca-3." Q-3 and A-3 can both exist, so the assumption never reuses the question's number. A reader who follows an old cite then finds it.
 
