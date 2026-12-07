@@ -2,7 +2,7 @@
 
 The skills keep a repository's facts and decisions in files, so every agent reads what is settled instead of guessing. `setup-workflow` records the repository's facts once, in `docs/workflow/`. The other skills write the knowledge docs, each into the docs folder that its area's row of `docs/workflow/areas.md` names. The same skills serve a single app and a monorepo: only the rows of that file differ.
 
-Sources: the skills under `skills/` at the commit that added this file, and the tests in `docs/experiments/`.
+Sources: the skills under `skills/` and the tests in `docs/experiments/`.
 
 ## The files
 
@@ -38,9 +38,9 @@ The knowledge docs each have one skill that writes them:
 
 ## Areas and layouts
 
-An area is a folder built or tested on its own, such as one app. Each row of `docs/workflow/areas.md` names an area's path, checks, install command, the areas that use it, and its docs folder. A skill takes the innermost row whose path holds the files it works on, and reads that row's docs folder. It asks which area only when the work touches no row, or rows with different docs folders.
+An area is a folder built or tested on its own, such as one app. Each row of `docs/workflow/areas.md` names an area's path, checks, install command, the areas that use it, and its docs folder. The `find-area` skill takes the innermost row whose path holds the files the work touches, and gives that row's docs folder. It asks which area only when the work touches no file yet, or files whose rows name different docs folders. It stops and suggests rerunning `setup-workflow` when a touched file's nearest manifest sits in a folder that has no row and is not on the "Not areas" line, because that folder's checks would never run.
 
-`setup-workflow` proposes one of four layouts and you pick. It proposes "one product" when the areas import each other, and "independent apps" when none does.
+A repository with one area needs no layout. For more than one, `setup-workflow` proposes "one product" when the areas import each other, and "independent apps" when none does. You pick, and "mixed" is yours to pick.
 
 | Layout | Example | Knowledge docs |
 | --- | --- | --- |
@@ -56,11 +56,13 @@ The rest of this section follows a repository of independent apps, `apps/rca` an
 ```markdown
 Layout: independent apps.
 
-| Area      | Path             | Label            | Checks          | Run from         | Setup                               | Used by | Docs                   |
-| --------- | ---------------- | ---------------- | --------------- | ---------------- | ----------------------------------- | ------- | ---------------------- |
-| root      | `.`              | `area:root`      | none            | none             | none                                | none    | `docs/`                |
-| rca       | `apps/rca`       | `area:rca`       | `uv run pytest` | `apps/rca`       | `uv sync --directory apps/rca`      | none    | `apps/rca/docs/`       |
-| invoicing | `apps/invoicing` | `area:invoicing` | `pnpm test`     | `apps/invoicing` | `pnpm --dir apps/invoicing install` | none    | `apps/invoicing/docs/` |
+| Area      | Path             | Label            | Checks          | Run from         | Setup                                                 | Used by | Docs                   |
+| --------- | ---------------- | ---------------- | --------------- | ---------------- | ----------------------------------------------------- | ------- | ---------------------- |
+| root      | `.`              | `area:root`      | none            | none             | none                                                  | none    | `docs/`                |
+| rca       | `apps/rca`       | `area:rca`       | `uv run pytest` | `apps/rca`       | `uv sync --locked --directory apps/rca`               | none    | `apps/rca/docs/`       |
+| invoicing | `apps/invoicing` | `area:invoicing` | `pnpm test`     | `apps/invoicing` | `pnpm --dir apps/invoicing install --frozen-lockfile` | none    | `apps/invoicing/docs/` |
+
+Not areas: none
 ```
 
 The `root` row owns every file outside the other rows, such as `.github/`.
@@ -78,13 +80,13 @@ The `root` row owns every file outside the other rows, such as `.github/`.
 
 A skill writes to its row's folder, and to the root only when you say the point binds more than one app. It always reads the root `decisions/`, `research/`, `UNDECIDED.md` and `GLOSSARY.md` beside its row's folder, so an app record never contradicts a root record nobody read.
 
-An area that is not an app, such as `packages/ui`, names the docs folder its users share: an app's folder when one app uses it, otherwise the root.
+An area that is not an app, such as `packages/ui`, names the docs folder that every area using it shares, otherwise the root.
 
 ### IDs
 
-Each docs folder numbers its own records. The root keeps bare IDs such as `D-0002`; an app's IDs carry its area name, such as `D-rca-0003`, `UC-rca-2` or `Q-rca-3`. The area name therefore goes into labels, commit scopes and IDs, and is hard to change later.
+Each docs folder numbers its own records. The root keeps bare IDs such as `D-0002`. Any other folder's IDs carry the name of the innermost row that holds the folder, such as `D-rca-0003`, `UC-rca-2` or `Q-rca-3`; in the mixed layout that is the product's row. The row name therefore goes into labels, commit scopes and IDs, and is hard to change later.
 
-The writing skills ask `check-record-ids` for the next number. It fetches the target branch from `origin` and returns one above the highest the folder has ever held, read from git history on your branch and the target branch and from the files as they stand. A deleted or moved record keeps its number taken, so no citation ever points at a different record. A shallow clone or a failed fetch stops the numbering, and the skill tells you why.
+The writing skills ask `check-record-ids` for the next number in the folder they write to, so a record written to the root gets a root number. It fetches the target branch from `origin` first. It returns one above the highest number the folder has ever held, on your branch, on the target branch, or in the files as they stand. A deleted or moved record keeps its number taken, so no citation ever points at a different record. A shallow clone or a failed fetch stops the numbering, and the skill tells you why.
 
 Two branches can still take the same number. The `check-record-ids` skill runs before the pull request and again when you approve the merge, and the later branch renumbers its draft.
 
@@ -100,7 +102,7 @@ Two branches can still take the same number. The `check-record-ids` skill runs b
 
 In the one-product layout, steps 4 and 5 differ: `describe-project` runs once, and every record lands in the root `docs/` with a bare ID.
 
-A session can start at the root or inside an app's folder. Both load the root workflow block, and the skills resolve every path from the repository root.
+A session can start at the root or inside an app's folder. Both load the root workflow block, and the skills resolve every path from the repository root. A Codex session started inside an app's folder may be refused a write to the root `docs/`; the skill then writes nothing and suggests starting at the root.
 
 ### Checks and installs
 
