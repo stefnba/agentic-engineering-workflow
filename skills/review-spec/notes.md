@@ -17,3 +17,22 @@ A code review in another repository passed a change whose default the owner woul
 
 - **The reviewer flags a spec choice that rests only on precedent.** A default copied from the platform, a reference or existing code shows what others do, not what this work needs.
 - **The spec states the behaviour the owner wants as a condition.** Once it says, for example, what clearing a selection does, the code review checks it like any other requirement.
+
+## From the design notes
+
+Moved from `docs/design-notes.md` at commit `d25ae49` on 2026-12-07. Each point there starts with its state. **Decided** means the owner confirmed it. **Assumed** means the owner leans this way and has not confirmed it; ask before building on it. **Open** means it still needs a decision, and the point says what would settle it. "The first draft" is the draft named in the design notes, section "Earlier drafts".
+
+- **Decided.** The spec gets a review and the code gets a review. They are separate skills.
+- **Decided.** A review skill stops when the harness has no subagents, because UC-7 needs a reviewer that sees only the artifact.
+- **Open.** Which angles each review covers. The candidate below is a proposal of the design notes, drawn from the practices reported in `docs/research/0006-review-angles.md`. The owner has not reviewed it. The first draft kept each reviewer persona as a file in the review skill's `references/`.
+  - Spec review, reviewer with the spec only: can it restate the spec, and where must a builder guess.
+  - Spec review, reviewer with the spec and the repository: scope and simplicity, risks and failure modes, fit with the existing code and test coverage of each requirement.
+- **Open.** When small work may skip the spec review. The candidate rule below is a proposal of the design notes and untested. Every line must hold:
+  - It fits one slice and one pull request.
+  - It changes no public interface, data schema or stored format.
+  - It touches no authentication, payment, secret or destructive operation, and a revert undoes it.
+  - It adds no concurrency.
+  - It rests on no unverified assumption about an external system.
+  - Its intended behaviour and its check fit in two sentences. The code reviewer treats those sentences as the spec.
+- **Open.** The number of review rounds, who sorts the findings, and the severity scale.
+- **Open.** Human gates: a budget for how much review the owner reads.

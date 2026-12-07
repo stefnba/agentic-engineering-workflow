@@ -18,3 +18,17 @@ A code review in another repository passed a change with a design reviewer and a
 - **The reviewer lists the choices made for the owner.** Each choice that changes behaviour and that neither the goal, the spec nor a decision record settled: what the code does, the main alternative, and what the choice rests on. The list is not filtered for wrong choices; the owner decides.
 - **The reviewer flags a choice the code made that rests only on precedent.** A default copied from the platform, a reference or existing code shows what others do, not what this work needs. A choice the spec made is the spec review's to question.
 - **A stated goal turns a choice into a condition.** Once the goal or the spec states the behaviour the owner wants, such as what clearing a selection does, the correctness review checks it like any other requirement.
+
+## From the design notes
+
+Moved from `docs/design-notes.md` at commit `d25ae49` on 2026-12-07. Each point there starts with its state. **Decided** means the owner confirmed it. **Assumed** means the owner leans this way and has not confirmed it; ask before building on it. **Open** means it still needs a decision, and the point says what would settle it. "The first draft" is the draft named in the design notes, section "Earlier drafts".
+
+- **Decided.** The spec gets a review and the code gets a review. They are separate skills.
+- **Decided.** A review skill stops when the harness has no subagents, because UC-7 needs a reviewer that sees only the artifact.
+- **Open.** Which angles each review covers. The candidate below is a proposal of the design notes, drawn from the practices reported in `docs/research/0006-review-angles.md`. The owner has not reviewed it. The first draft kept each reviewer persona as a file in the review skill's `references/`.
+  - Code review: spec compliance, correctness of the diff, tests that prove the behaviour, repository rules, simplicity.
+  - Code review, only when the change touches them: security and operations that cannot be undone.
+  - Slice pull request: one fresh reviewer with two separate verdicts, spec first, then quality.
+  - Final pull request: one reviewer with the spec, and one blind reviewer with only the diff and the repository.
+- **Open.** The number of review rounds, who sorts the findings, and the severity scale.
+- **Open.** Human gates: a budget for how much review the owner reads.
