@@ -1,20 +1,21 @@
 ---
-name: write-repo-readme
-description: Use when creating, rewriting, updating or reviewing the README at the root of a repository — when the user says "create a README", "write the README", "update the README" or "review the README", when a repository has no root README, and when someone says the README is too long, bloated, outdated or unhelpful. Also use before adding or changing a section of a root README while doing other work. Not for a README inside a subfolder, or for other documentation files.
+name: write-readme
+description: Use when creating, rewriting, updating or reviewing the README at the root of a repository or of an app in it, such as `apps/rca/README.md` — when the user says "create a README", "write the README", "update the README" or "review the README", when a repository or an app has no README, and when someone says a README is too long, bloated, outdated or unhelpful. Also use before adding or changing a section of such a README while doing other work, and when `describe-project` hands over the files it wrote. Not for the README of a shared package or of any other folder that is not an app, or for other documentation files.
 ---
 
-# Write the repository README
+# Write a README
 
-The repository has one root README that tells its reader what this is, whether it concerns them, how to run it and where to go next, and holds nothing they would skip.
+The repository's root README, and the README of each app in it, tells its reader what this is, whether it concerns them, how to run it and where to go next, and holds nothing they would skip.
 
 ## Path conventions
 
 - `templates/` paths are relative to this skill's folder, the folder holding this file.
 - The root README sits in the repository root, the folder `git rev-parse --show-toplevel` prints, not the current directory.
+- `docs/workflow/` paths, and every path in `docs/workflow/areas.md`, start at that root too. An app's README sits in its row's Path.
 
 ## Guardrails
 
-**Write only the root README.** Content that belongs elsewhere goes into a file that already exists, or into the report. A new file created to hold moved content spreads the bloat instead of removing it.
+**Write only the README chosen in step 1, plus the root README's line for that app.** Content that belongs elsewhere goes into a file that already exists, or into the report. A new file created to hold moved content spreads the bloat instead of removing it.
 
 **State only what you observed in the repository or the user confirmed.** A planned feature or a guessed command reads exactly as true as a real one. The age of the last commit and the tags shape a question to the user; they never become a status line.
 
@@ -26,7 +27,13 @@ The repository has one root README that tells its reader what this is, whether i
 
 ### 1. Find the README and size the request
 
-**List every README at the root, in any format, and any under the host's special folders such as `.github/`.** Edit the one that exists, in its format. Create `README.md` only when none exists. List translated siblings in the report as now out of date.
+**Choose the README: the root README, or an app's.**
+
+- The user names the root README, or a read of `docs/workflow/areas.md` fails: the root README.
+- Otherwise run the `find-area` skill, and pass it the area the user or the caller named. When the area's Docs cell lies inside its Path, as `apps/rca/docs/` lies inside `apps/rca`, that area is an app: its README sits in the Path. The `.` row's Path holds every Docs cell, so its README is the root README.
+- When the Docs cell lies outside the Path, as for a shared package, stop and tell the user this skill writes only the root README and the README of an app.
+
+**List every README in the chosen README's folder, in any format, and for the root README any under the host's special folders such as `.github/`.** Edit the one that exists, in its format. Create `README.md` only when none exists. List translated siblings in the report as now out of date.
 
 **If the request names one change, such as adding a section or fixing a command, skip the outline step.** Test the new content against "What goes in", run its commands as the run step says, change only that part, and report problems you saw in the lines you touched without fixing them.
 
@@ -34,7 +41,7 @@ Done when your reply names the file you will edit or create, and whether this is
 
 ### 2. Read to fill the slots
 
-**Read these in full: the existing README, the agent instruction files and the top-level listing.**
+**Read these in full: the existing README, the agent instruction files and the listing of the README's folder.**
 
 **For everything else, read to answer a slot, and stop when it is answered.** A file read without a question turns into a section nobody asked for.
 
@@ -46,14 +53,16 @@ Done when your reply names the file you will edit or create, and whether this is
 | Install and run | The task or build file, the manifest scripts, the container file |
 | Minimal example | In this order: the existing README if it still runs, the examples folder, a documented example, a test |
 | Development commands | The task or build file, then the CI job that runs the tests |
-| Pointers | The docs folder and subfolder READMEs: titles and opening lines only, enough to link them |
+| Pointers | The area's docs folder and the READMEs below the README's folder: titles and opening lines only, enough to link them |
 | Maintainer and license | Whether a license file exists at the root; the maintainer or help channel is a question to the user |
 
 **Open a source file only for a slot nothing else answers, and then only the entry point.** Run the tool's help output before reading its definition.
 
 **Do the reading yourself, in one context.** It is small when it stops at the slots, and judging what a newcomer needs depends on having seen all of it.
 
-**In a monorepo, read the workspace manifest and each package's manifest description.** The root README gets one line per package, linking to that package's README.
+**In a monorepo, read the workspace manifest and each package's manifest description.** The root README gets one line per app and package, linking to its README.
+
+**For an app's README, read only the app's folder, and link the root README for what the apps share**, such as the setup that runs from the root.
 
 **With no manifest and no entry point, plan only the name, one sentence and the status**, and ask the user for the sentence.
 
@@ -106,11 +115,13 @@ Done when every command in the outline is marked ran, confirmed, or dropped.
 
 **For an existing README, edit in place.** Leave a section marked keep as written, except for a fact that is wrong. Rewrite it only when the user asked for a rewrite.
 
+**When the chosen README is an app's and the root README does not name the app, add one line to the root README naming the app and linking its README.** Change nothing else there.
+
 **REQUIRED: use the `writing` skill for the prose.** This skill decides what the README contains; `writing` decides how each sentence reads.
 
 **Give a heading only to content of more than one line, except a license section.** Status is a single line under the description. A license section, when the table in "Only when true for this repository" calls for one, gets its own closing heading, because a rendered page shows a line without one as part of the section above it.
 
-Done when no template comment remains and every section traces to a line of the outline.
+Done when no template comment remains, every section traces to a line of the outline, and the root README names the app when the chosen README is an app's.
 
 ### 6. Cut and report
 
@@ -185,4 +196,4 @@ A features list that restates the description, a tech-stack list, emoji in headi
 - [ ] Every command shown was run or confirmed by the user.
 - [ ] Every link resolves to a file or page that exists.
 - [ ] No heading other than a license section sits over a single line, and no section is empty or a placeholder.
-- [ ] No file other than the root README changed.
+- [ ] No file changed other than the chosen README and, for an app's README, the root README's line for that app.

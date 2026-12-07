@@ -1,4 +1,4 @@
-# write-repo-readme: test prompts, failures and decisions
+# write-readme: test prompts, failures and decisions
 
 The skill's main gain is true content: commands that were run, and no option or command the repository lacks. On small fixtures, current models already cut filler without it.
 
@@ -35,7 +35,7 @@ Run each prompt on a fresh subagent, once without the skill and once told to rea
 - **With the skill (Sonnet):** 127 to 52 lines. Removed the missing option, ran the replacements for both broken commands, added verified output, kept the warning and the generated block.
 - **With the skill (Haiku), first run:** 127 to 57 lines. Deleted the warning because it "cannot be verified from the repo". The guardrail "state only what you observed" caused it. Rule added: keep an existing claim that passes the deletion test and cannot be checked, and report it as unchecked.
 - **With the skill (Haiku), rerun after that rule:** 127 to 62 lines. Warning kept and reported as unchecked.
-- **Accepted, not countered:** every skill run cut the linked heading and reported the broken link instead of fixing it. The skill may write only the root README.
+- **Accepted, not countered:** every skill run cut the linked heading and reported the broken link instead of fixing it. The skill may write only the chosen README.
 
 ## T3: one change (fixture B)
 

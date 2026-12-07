@@ -14,7 +14,7 @@ The docs folder in each area's row of `docs/workflow/areas.md` says what the pro
 
 ## Guardrails
 
-**Write no doc yourself.** `update-project`, `write-architecture`, `update-glossary`, `record-decision`, `update-undecided` and `write-repo-readme` write the project description, the architecture, the glossary, the decision records, the open questions and the root README, each in the area's docs folder, and own their formats.
+**Write no doc yourself.** `update-project`, `write-architecture`, `update-glossary`, `record-decision`, `update-undecided` and `write-readme` write the project description, the architecture, the glossary, the decision records, the open questions and the README, each docs file in the area's docs folder, and own their formats.
 
 **Hand the writers only points the user decided or the code shows.** An assumed or open point goes to `update-undecided` and in the report, never in another doc.
 
@@ -86,7 +86,7 @@ Done when the user confirmed the interview summary.
 
 **Run `update-undecided` with the area and each assumed or open point from the summary**: an assumed point with its reason and what changing it would cost, an open point with what would settle it and what it blocks.
 
-**Run `write-repo-readme` last, with the files written in this run.** The README names what the repository is and where to go next, so it goes stale when those files change. When the app described in this run is not named in the root `README.md` yet, change the root `README.md` through `write-repo-readme` to name it with a link to its docs folder.
+**Run `write-readme` last, with the area and the files written in this run.** The README names what the repository or the app is and where to go next, so it goes stale when those files change. For an app, `write-readme` writes the app's README and names the app in the root `README.md`.
 
 Done when each point in the summary sits in exactly one file, or only in the report when it is rejected.
 
