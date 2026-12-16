@@ -31,4 +31,5 @@ Moved from `docs/design-notes.md` at commit `d25ae49` on 2026-12-07. Each point 
   - Slice pull request: one fresh reviewer with two separate verdicts, spec first, then quality.
   - Final pull request: one reviewer with the spec, and one blind reviewer with only the diff and the repository.
 - **Open.** The number of review rounds, who sorts the findings, and the severity scale.
+- **Open.** Where review findings go: comments on the pull request, or a report to the owner in the session. Raised by the owner on 2026-12-16 together with avoiding review rounds that find nothing new or only nits.
 - **Open.** Human gates: a budget for how much review the owner reads.

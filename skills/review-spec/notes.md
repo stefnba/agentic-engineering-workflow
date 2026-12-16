@@ -27,7 +27,8 @@ Moved from `docs/design-notes.md` at commit `d25ae49` on 2026-12-07. Each point 
 - **Open.** Which angles each review covers. The candidate below is a proposal of the design notes, drawn from the practices reported in `docs/research/0006-review-angles.md`. The owner has not reviewed it. The first draft kept each reviewer persona as a file in the review skill's `references/`.
   - Spec review, reviewer with the spec only: can it restate the spec, and where must a builder guess.
   - Spec review, reviewer with the spec and the repository: scope and simplicity, risks and failure modes, fit with the existing code and test coverage of each requirement.
-- **Open.** When small work may skip the spec review. The candidate rule below is a proposal of the design notes and untested. Every line must hold:
+- **Decided.** Every spec gets an agent review, small ones included, because a review of intent catches a wrong build before any code exists. A small spec gets a lighter review. Decided by the owner on 2026-12-16; the skip rule below no longer skips the review.
+- **Open.** What the lighter review of a small spec covers. The design notes proposed the rule below, untested, for skipping the review; its lines may instead mark a small spec that needs the full review. Every line must hold:
   - It fits one slice and one pull request.
   - It changes no public interface, data schema or stored format.
   - It touches no authentication, payment, secret or destructive operation, and a revert undoes it.
