@@ -50,7 +50,6 @@ flowchart LR
 | `find-area` | The lookup of the area a piece of work belongs to and of that area's docs folder, the rows whose checks a code change runs, and the stop when a file the work touches sits in a manifest folder that has no row; it writes no file | D-0017 | `[skills/find-area/SKILL.md:Guardrails]`, `[skills/find-area/SKILL.md:2. Pick the area]` |
 | `coding-principles` | The rules for a code change and for the report of what was verified: run the area's checks before the first edit and the whole Used by chain before a pull request, and update the Used by and Setup cells when an import between areas changes; it writes no file of its own | no record | `[skills/coding-principles/SKILL.md:How these rules apply]`, `[skills/coding-principles/SKILL.md:Areas]` |
 | `write-handover` | A file in `.handovers/` that lets a new session continue the work, with what was seen kept apart from this session's conclusions; it runs only when the user starts it | no record | `[skills/write-handover/SKILL.md:Guardrails]`, `[skills/write-handover/SKILL.md:2. Save what only this conversation holds]` |
-| `weigh-options` | The layout of a reply that recommends one of two or more options; it writes no file | no record | `[skills/weigh-options/SKILL.md:The layout]` |
 
 In this repository, `.agents/skills/<name>` links to `skills/<name>` for each folder with a `SKILL.md`, and the `.claude/skills` symlink points to `.agents/skills`, so both harnesses load the same folder. `[AGENTS.md:Guardrails]`
 
