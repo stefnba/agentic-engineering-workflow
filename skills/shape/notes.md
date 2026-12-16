@@ -17,7 +17,7 @@ Each point starts with its state. **Decided** means the owner confirmed it. **As
   - a question that does not block becomes a working assumption in `UNDECIDED.md`, or a non-goal;
   - a question too big for this work item becomes a work item of its own.
 - **Decided.** Every work item gets a spec, small ones included. Was Q-6, decided on 2026-12-16.
-- **Open.** What a small spec holds compared with a large one. Options: the same sections as a large spec, with one slice or none; or fewer sections, such as intent, non-goals and acceptance criteria that each name their check. Settles it: the extension of report `docs/research/0016-shaping-document.md` now in progress.
+- **Open.** What a small spec holds compared with a large one. Options: the same sections as a large spec, with one slice or none; or fewer sections, such as intent, non-goals and acceptance criteria that each name their check. Settles it: the owner's choice; report `docs/research/0016-shaping-document.md` holds the evidence in its sections "What each small path holds at the current releases" and "What a small task's description must hold: outside sources".
 - **Decided.** Every spec follows one path, whatever its size: drafted in a local file, reviewed as a diff, then moved to the body of the work item's issue at approval.
 - **Decided.** An agent reviews every spec, and the owner then approves it before implementation. A small spec gets a lighter review; what that covers is open in `skills/review-spec/notes.md`.
 - **Decided.** Small work keeps its pull request, as D-0002 sets: checks, code review and the owner's merge approval happen there.
