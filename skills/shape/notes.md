@@ -27,7 +27,7 @@ Each point starts with its state. **Decided** means the owner confirmed it. **As
 - **Open.** Whether the interview and the shaping are two skills or one.
 - **Assumed.** A greenfield repository builds a walking skeleton before any other work item: one thin end-to-end slice, reviewed by hand, because agents copy its patterns.
 - **Decided.** Prototyping is a skill of its own, run before the spec when a question needs building to answer, for backend logic as well as for UI. What the owner picks reaches the spec or a decision record.
-- **Open.** How the prototype skill links to the spec: who starts it, where its code lives, and in what form the pick enters the spec. Report `docs/research/0021-prototype-skills.md`, in progress, collects the evidence.
+- **Open.** How the prototype skill links to the spec: who starts it, where its code lives, and in what form the pick enters the spec. Report `docs/research/0021-prototype-skills.md` holds the evidence.
 - **Open.** Routing by size: whether a trivial fix needs a work item at all, and a path for bugs and hotfixes. The first draft had three tiers: trivial fix, small work item, and large work item.
 - **Decided.** A greenfield repository gets its own handling in shaping.
 - **Open.** What form the greenfield handling takes: a mode, a step of its own such as the walking skeleton, or a variant of the spec. Also open: reversible versus irreversible decisions, and when a repository leaves greenfield mode.
