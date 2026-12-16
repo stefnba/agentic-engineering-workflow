@@ -22,9 +22,9 @@ Each point starts with its state. **Decided** means the owner confirmed it. **As
 - **Decided.** One spec serves frontend and backend work alike. Each acceptance criterion names its check: a test, a command, or a look at the screen by the agent or the owner. Each area's checks stay in `docs/workflow/areas.md`.
 - **Decided.** Shaping routes work by its size and uncertainty, never by file type. A change to Markdown alone can be large work, such as a rewrite of a skill.
 - **Assumed.** Only work that is starting gets a full spec.
-- **Assumed.** Before writing the spec, `shape` checks the work in progress for overlap. It has the owner confirm or change the assumptions in the area, and turns blocking questions into decisions.
+- **Decided.** Before writing the spec, `shape` checks the work in progress for overlap. It has the owner confirm or change the assumptions in the area, and has the owner settle each blocking question. Most answers go into the spec as decided technical choices; a choice gets a decision record only when it meets the bar the `record-decision` skill sets.
 - **Open.** What spec approval means. Proposed in the GitHub draft: a comment on the work item's issue, and the slices created. A change to the plan is noted. A change to the intent pauses the work until the owner approves again.
-- **Open.** Whether the interview and the shaping are two skills or one.
+- **Decided.** The interview and the shaping are two skills that feed each other: an `interview-me` round can lead into `shape`, and `shape` runs `interview-me` again when something is still unclear.
 - **Assumed.** A greenfield repository builds a walking skeleton before any other work item: one thin end-to-end slice, reviewed by hand, because agents copy its patterns.
 - **Decided.** Prototyping is a skill of its own, run before the spec when a question needs building to answer, for backend logic as well as for UI. What the owner picks reaches the spec or a decision record.
 - **Open.** How the prototype skill links to the spec: who starts it, where its code lives, and in what form the pick enters the spec. Report `docs/research/0021-prototype-skills.md` holds the evidence.
