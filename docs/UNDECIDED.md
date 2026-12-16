@@ -36,4 +36,4 @@ None.
 
 ## Working assumptions
 
-- **A-2: Shaping iterates the spec of a large work item, slices included, in a local file until the owner approves it.** At approval the spec goes to the body of the work item's issue, and each slice becomes a sub-issue of it. The sub-issues follow the build order in the parent's list, with blocked-by links where a slice needs another first. Each sub-issue copies its slice's acceptance criteria word for word and points to the spec for the rest. Why: the spec gets git diffs while it changes most, and one place everyone sees once approved (D-0001); an issue keeps every edit as a full snapshot, not a git diff. Cost to change: the shaping skill only, which does not exist yet. Closing a parent leaves its sub-issues open, and an issue body holds at most 262,144 bytes, per report `docs/research/0001-github-native-issue-tracking.md`. Was Q-4.
+None.
