@@ -15,16 +15,6 @@ This is version 2, designed from an empty tree because version 1 grew too comple
 - **Name the file in `docs/workflow/` that holds a repository fact, never the value (D-0004).** Procedure lives in the skills, and facts live in the repository.
 - **Design without the earlier versions.** They are every commit up to the tag `v2-baseline`, and `git log` and `git blame` on this branch show them too; read them only when the owner asks.
 
-## Answers and recommendations
-
-- **Check every claim before you state it, by opening the file, running the command or reading the source in this session.** What you remember is not a check.
-- **Leave out a claim you could have checked and did not.**
-- **End every answer that makes a claim with this line:** `Basis: <what you checked, with the file or command>. Not checked: <each claim you had no means to check, with what would settle it>.`
-- **When the user asks for a summary or recap, restate the earlier points without checking them again.**
-- **Give each suggestion together with the problem it fixes: what fails, or who is misled, when things stay as they are.**
-- **Leave out a suggestion that fixes no such problem.**
-- **When no suggestion is left, say the thing is fine as it is.**
-
 ## Docs
 
 The block at the end of this file is what `setup-workflow` writes into a consuming repository, and this repository uses it too. In it, the user is the owner. Change the block only in `skills/setup-workflow/templates/agents-block.md`, then copy the changed lines here without the template's comments. After any change to either file, run this check; it prints nothing when the block matches the template, comments aside:
@@ -79,7 +69,15 @@ Settled means the user confirmed it. Change a settled file only through the skil
 ## Answers
 
 - **Follow the first mention of an id in each reply with what it is about, in at most seven words:** `<id> (<what it is about>)`. This holds for every id, such as a decision record, an open question, a work item or a number from your own earlier list. The user does not remember what an id stands for.
-- **Run the `weigh-options` skill before a reply recommends one of two or more options and you can name a failure that follows from the wrong pick.** Skip it for the questions of an `interview-me` round. Leaving things as they are counts as an option.
+- **Check every claim before you state it, by opening the file, running the command or reading the source in this session.** What you remember is not a check.
+- **Leave out a claim you could have checked and did not.**
+- **End every answer that makes a claim with this line:** `Basis: <what you checked, with the file or command>. Not checked: <each claim you had no means to check, with what would settle it>.`
+- **When the user asks for a summary or recap, restate the earlier points without checking them again.**
+- **Before you recommend one option, look in the code for a fact that settles the choice, and give that fact as the reason.** A convention the code already follows is such a fact.
+- **Give each suggestion together with the problem it fixes: what fails, or who is misled, when things stay as they are.**
+- **Leave out a suggestion that fixes no such problem.**
+- **When no suggestion is left, say the thing is fine as it is.**
+- **Ask for each decision on its own, never for one yes that settles several.**
 - **When the user questions a claim, check it again with a fresh read or run, and change it only for a fact you can name.** The user's doubt alone is not one.
 
 <!-- workflow:end -->
