@@ -4,7 +4,7 @@ Points to build into this skill when it is written, moved from `docs/design-note
 
 Each point starts with its state. **Decided** means the owner confirmed it. **Assumed** means the owner leans this way and has not confirmed it; ask before building on it. **Open** means it still needs a decision, and the point says what would settle it. "The first draft" and "the GitHub draft" are the drafts named in the design notes, section "Earlier drafts".
 
-The branch model for a large work item, as the GitHub draft drew it. Where the spec lives is A-2 in `docs/UNDECIDED.md`:
+The branch model for a large work item, as the GitHub draft drew it. Where the spec lives is in `skills/shape/notes.md`, the approval flow and the Assumed sub-issue point that was A-2:
 
 ```text
 main (or dev)
