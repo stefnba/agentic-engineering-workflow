@@ -13,7 +13,7 @@ Each point starts with its state. **Decided** means the owner confirmed it. **As
 - **Decided.** No plan file. The spec holds what and why, and each slice sub-issue holds the how: the likely files and how to verify.
 - **Decided.** The spec holds these sections: intent, non-goals, constraints, decided technical choices, stories, and slices. Each story carries its acceptance criteria beneath it; work without user-facing behavior writes requirements in place of stories. Constraints and decided choices hold what spans slices, since no plan file does. Was A-1, decided on 2026-12-16.
 - **Decided.** No open question remains in the spec at approval. Before approval, each one leaves it:
-  - an answered question becomes a decided technical choice, or a decision record when it is hard to reverse;
+  - an answered question becomes a decided technical choice, or a decision record when it meets the bar the `record-decision` skill sets;
   - a question that does not block becomes a working assumption in `UNDECIDED.md`, or a non-goal;
   - a question too big for this work item becomes a work item of its own.
 - **Decided.** Every spec follows one path, whatever its size: drafted in a local file, reviewed as a diff, then moved to the body of the work item's issue at approval.
