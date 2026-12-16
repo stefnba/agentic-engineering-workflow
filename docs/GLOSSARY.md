@@ -24,6 +24,8 @@ The words this project uses in its own sense, one meaning each. In code, docs an
 
 **Slice**: one vertical part of a large **Work item**, built and reviewed on its own, with its own branch, worktree and pull request into the **Work branch**. Avoid: ticket, task, sub-issue.
 
+**Spec**: the document that **Shaping** writes for every **Work item**, holding what to build and why but not how, which becomes the body of the work item's entry in the **Tracker** once the **User** approves it. Not a test file such as `*.spec.ts`, and not the plan of a harness's plan mode. Avoid: plan, design doc, PRD, brief, proposal.
+
 **Subagent**: an agent that a skill starts with a fresh context window, so it sees only what its brief gives it. Avoid: sub-agent, fresh reader.
 
 **Target branch**: the branch a **Work item** lands on, named in `docs/workflow/git.md`, usually `main`. Not the **Work branch**, which slices merge into.
