@@ -20,7 +20,7 @@ The words this project uses in its own sense, one meaning each. In code, docs an
 
 **Reference repository**: one of the agent-workflow skill repositories this project compares itself with in `docs/research/`, such as Matt Pocock's skills, the Elephant Goldfish Model, Spec Kit, OpenSpec, GSD, BMAD and superpowers.
 
-**Shaping**: turning a chosen **Work item** into what can be built, by questioning the **User** and, for a large work item, writing its spec and slices and having the spec reviewed, until the **User** approves what will be built; whether a small work item gets a spec is open (Q-6 in `docs/UNDECIDED.md`). Not Shape Up's shaping, which comes before work is chosen. Avoid: planning, refinement, grooming, specifying.
+**Shaping**: turning a chosen **Work item** into what can be built, by questioning the **User**, writing its spec, with slices for a large work item, and having the spec reviewed, until the **User** approves what will be built. Not Shape Up's shaping, which comes before work is chosen. Avoid: planning, refinement, grooming, specifying.
 
 **Slice**: one vertical part of a large **Work item**, built and reviewed on its own, with its own branch, worktree and pull request into the **Work branch**. Avoid: ticket, task, sub-issue.
 
