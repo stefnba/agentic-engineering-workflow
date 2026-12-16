@@ -16,6 +16,8 @@ Each point starts with its state. **Decided** means the owner confirmed it. **As
   - an answered question becomes a decided technical choice, or a decision record when it meets the bar the `record-decision` skill sets;
   - a question that does not block becomes a working assumption in `UNDECIDED.md`, or a non-goal;
   - a question too big for this work item becomes a work item of its own.
+- **Decided.** Every work item gets a spec, small ones included. Was Q-6, decided on 2026-12-16.
+- **Open.** What a small spec holds compared with a large one. Options: the same sections as a large spec, with one slice or none; or fewer sections, such as intent, non-goals and acceptance criteria that each name their check. Settles it: the extension of report `docs/research/0016-shaping-document.md` now in progress.
 - **Decided.** Every spec follows one path, whatever its size: drafted in a local file, reviewed as a diff, then moved to the body of the work item's issue at approval.
 - **Decided.** An agent reviews every spec, and the owner then approves it before implementation. A small spec gets a lighter review; what that covers is open in `skills/review-spec/notes.md`.
 - **Decided.** Small work keeps its pull request, as D-0002 sets: checks, code review and the owner's merge approval happen there.
@@ -23,7 +25,14 @@ Each point starts with its state. **Decided** means the owner confirmed it. **As
 - **Decided.** Shaping routes work by its size and uncertainty, never by file type. A change to Markdown alone can be large work, such as a rewrite of a skill.
 - **Assumed.** Only work that is starting gets a full spec.
 - **Decided.** Before writing the spec, `shape` checks the work in progress for overlap. It has the owner confirm or change the assumptions in the area, and has the owner settle each blocking question. Most answers go into the spec as decided technical choices; a choice gets a decision record only when it meets the bar the `record-decision` skill sets.
-- **Open.** What spec approval means. Proposed in the GitHub draft: a comment on the work item's issue, and the slices created. A change to the plan is noted. A change to the intent pauses the work until the owner approves again.
+- **Decided.** The spec approval flow, for both sizes:
+  - When shaping starts, the agent assigns the issue, so the tracker reads it as Claimed. The issue body keeps the backlog text, and no claim comment is posted: the issue timeline records the assignment.
+  - The agent drafts the spec in a local file, and the owner reviews each revision as the harness shows the edit.
+  - `review-spec` reviews the local file, and the main agent shows the owner the findings that pass its filter.
+  - The owner approves in the session. In one step the agent then replaces the issue body with the spec, creates the slice sub-issues of a large work item, posts a comment that records the approval and its date, and deletes the local file.
+- **Open.** How a spec changes after approval. Proposed: a change to the how edits the issue body and adds a comment; a change to the intent pauses the build until the owner approves again.
+- **Open.** Where the local draft lives so that each revision shows as a git diff. Options: an ignored `.work/specs/<issue>-<slug>.md`, with each reviewed revision kept beside it and compared by `git diff --no-index`; a tracked file in the main checkout that is never committed, staged once reviewed; or a tracked file on the work branch, in a worktree made when shaping starts.
+- **Open.** Whether two parallel sessions of one owner need a claim comment to tell them apart, since both assign as the same account. Belongs with the parallel-work point.
 - **Decided.** The interview and the shaping are two skills that feed each other: an `interview-me` round can lead into `shape`, and `shape` runs `interview-me` again when something is still unclear.
 - **Assumed.** A greenfield repository builds a walking skeleton before any other work item: one thin end-to-end slice, reviewed by hand, because agents copy its patterns.
 - **Decided.** Prototyping is a skill of its own, run before the spec when a question needs building to answer, for backend logic as well as for UI. What the owner picks reaches the spec or a decision record.
