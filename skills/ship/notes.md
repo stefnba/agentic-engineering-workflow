@@ -6,6 +6,7 @@ Each point starts with its state. **Decided** means the owner confirmed it. **As
 
 - **Assumed.** A slice squashes into the work branch. The work item lands with a merge commit, which keeps one commit per slice.
 - **Open.** Whether the owner approves every slice pull request or only the final one. The GitHub draft had every merge wait for the owner.
+- **Open.** Whether the final pull request of a large work item is a landing gate: it lists the reviewed slice pull requests and checks CI and the merge with the target, with no second code review. Proposed by a subagent debate on 2026-12-17. It holds only if the owner approves every slice pull request, the point above; otherwise the final pull request is the only code approval UC-8 asks for.
 - **Open.** Whether `ship` deletes the spec after moving lasting knowledge into `docs/`, or archives it as OpenSpec does. The first draft chose deletion.
   - None of the reference repositories deletes work files. OpenSpec moves a change to `changes/archive/` and updates its living specs, and GSD archives each phase.
   - The Elephant Goldfish Model keeps approved specs and checks them for drift. Spec Kit lets the team choose, and BMAD documents no archive step.
