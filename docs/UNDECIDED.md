@@ -6,7 +6,7 @@ Nothing in this file is settled. Build on a working assumption and say that you 
 
 ### Shaping
 
-None.
+None here. The open points of the shaping skill sit in `skills/shape/notes.md` until that skill is written.
 
 ### Distribution
 
