@@ -24,7 +24,7 @@ The words this project uses in its own sense, one meaning each. In code, docs an
 
 **Slice**: one part of a **Work item** that runs end to end through every layer its behaviour needs and leaves the system working, built in one session, reviewed on its own and landed as one pull request; every work item has one or more. Not a **Ticket**, which is the slice's entry in the **Tracker**. Avoid: task.
 
-**Spec**: the document that **Shaping** writes for every **Work item**, holding what to build and why but not how, which becomes the body of the work item's entry in the **Tracker** once the **User** approves it. Not a test file such as `*.spec.ts`, and not the plan of a harness's plan mode. Avoid: plan, design doc, PRD, brief, proposal.
+**Spec**: the document that **Shaping** writes for every **Work item**, holding what to build and why, which becomes the body of the work item's entry in the **Tracker** once the **User** approves it. Not a test file such as `*.spec.ts`, and not the plan of a harness's plan mode. Avoid: plan, design doc, PRD, brief, proposal.
 
 **Subagent**: an agent that a skill starts with a fresh context window, so it sees only what its brief gives it. Avoid: sub-agent, fresh reader.
 
