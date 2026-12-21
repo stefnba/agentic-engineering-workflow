@@ -24,7 +24,7 @@ The loop end to end, as the items below assume it. The issue state is derived, n
 | Set up | once per repository | `setup-workflow` | `docs/workflow/`, `docs/conventions/`, instruction blocks | — |
 | Write the knowledge | once, after setup | `describe-project` | `docs/`, first open questions | — |
 | Capture | any time | the owner, or `triage` | a feature, bug or task issue | Backlog |
-| Choose and shape | the owner picks an item | `interview-me`, `shape` | spec, slice sub-issues | Claimed |
+| Choose and shape | the owner picks an item | `interview-me`, `shape` | spec, tickets | Claimed |
 | Review the spec | spec written | `review-spec` | findings; the owner approves the spec | Claimed |
 | Build a slice | per slice, in parallel | `implement` | code, tests, the list of choices the spec did not cover | Claimed |
 | Review the code | per slice, and per work item | `review-code` | findings | In review |
@@ -93,9 +93,8 @@ D-0006 holds the decided rules: one skill text serves both harnesses.
 - **Open.** Whether "spec in progress" and "ready for work" need a label, a Project board, or nothing.
   - The GitHub draft proposed a Project Status field: Backlog, Shaping, Ready, In progress, In review, Done. It would store status a second time.
   - Project workflows would then set Backlog when an issue is added, In review when a pull request links, and Done on close.
-  - Another proposal: the work item's issue body says "Spec in progress on `feature/123-<slug>`" during shaping.
 - **Open.** Which GitHub account agents use. For now it is the owner's. Revisit when a team joins, or when GitHub itself should enforce approvals.
-- **Open.** Whether rulesets protect the target and `feature/*`: a pull request, green checks, and one approval for the final pull request.
+- **Open.** Whether rulesets protect the target and `work/*`: a pull request, green checks, and one approval for the final pull request.
 - **Open.** How an agent records a side finding. Proposed and not yet discussed: a new work item labelled `triage`, at most two per work item. Only the owner's triage moves it into the backlog, linked to a use case. GSD's capture step, which writes todos to local files, is a precedent. The first draft added these limits:
   - A side issue inside the files being touched is fixed or dropped, not recorded.
   - A follow-up for the same use case becomes a slice of the current work item.
