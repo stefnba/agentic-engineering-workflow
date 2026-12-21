@@ -24,7 +24,8 @@ A code review in another repository passed a change with a design reviewer and a
 Moved from `docs/design-notes.md` at commit `d25ae49` on 2026-12-07. Each point there starts with its state. **Decided** means the owner confirmed it. **Assumed** means the owner leans this way and has not confirmed it; ask before building on it. **Open** means it still needs a decision, and the point says what would settle it. "The first draft" is the draft named in the design notes, section "Earlier drafts".
 
 - **Decided.** The spec gets a review and the code gets a review. They are separate skills.
-- **Decided.** A review skill stops when the harness has no subagents, because UC-7 needs a reviewer that sees only the artifact.
+- **Decided.** A review skill stops when the harness has no subagents, because UC-7 needs reviewers that never saw the author's reasoning.
+- **Decided.** A review is done by several subagents, one per angle, never by one subagent that covers everything. Decided by the owner on 2026-12-21. Which angles exist is the Open point below.
 - **Open.** Which angles each review covers. The candidate below is a proposal of the design notes, drawn from the practices reported in `docs/research/0006-review-angles.md`. The owner has not reviewed it. The first draft kept each reviewer persona as a file in the review skill's `references/`.
   - Code review: spec compliance, correctness of the diff, tests that prove the behaviour, repository rules, simplicity.
   - Code review, only when the change touches them: security and operations that cannot be undone.

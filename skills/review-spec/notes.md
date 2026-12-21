@@ -23,12 +23,14 @@ A code review in another repository passed a change whose default the owner woul
 Moved from `docs/design-notes.md` at commit `d25ae49` on 2026-12-07. Each point there starts with its state. **Decided** means the owner confirmed it. **Assumed** means the owner leans this way and has not confirmed it; ask before building on it. **Open** means it still needs a decision, and the point says what would settle it. "The first draft" is the draft named in the design notes, section "Earlier drafts".
 
 - **Decided.** The spec gets a review and the code gets a review. They are separate skills.
-- **Decided.** A review skill stops when the harness has no subagents, because UC-7 needs a reviewer that sees only the artifact.
+- **Decided.** A review skill stops when the harness has no subagents, because UC-7 needs reviewers that never saw the author's reasoning.
+- **Decided.** A review is done by several subagents, one per angle, never by one subagent that covers everything. Decided by the owner on 2026-12-21. Which angles exist is the Open point below.
+- **Decided.** The cut is one angle of the spec review: its subagent checks the slices section against the slice rule in `skills/shape/notes.md`. Decided by the owner on 2026-12-21. Candidate questions, not reviewed by the owner: does every slice meet the four criteria, does each cut name a criterion a join would break, and could two slices be joined.
 - **Open.** Which angles each review covers. The candidate below is a proposal of the design notes, drawn from the practices reported in `docs/research/0006-review-angles.md`. The owner has not reviewed it. The first draft kept each reviewer persona as a file in the review skill's `references/`.
   - Spec review, reviewer with the spec only: can it restate the spec, and where must a builder guess.
   - Spec review, reviewer with the spec and the repository: scope and simplicity, risks and failure modes, fit with the existing code and test coverage of each requirement.
-- **Decided.** Every spec gets an agent review, small ones included, because a review of intent catches a wrong build before any code exists. A small spec gets a lighter review. Decided by the owner on 2026-12-16; the skip rule below no longer skips the review.
-- **Open.** What the lighter review of a small spec covers. The design notes proposed the rule below, untested, for skipping the review; its lines may instead mark a small spec that needs the full review. Every line must hold:
+- **Decided.** Every spec gets the same review, because a review of intent catches a wrong build before any code exists. No spec gets a lighter one: a work item has no size class, so nothing marks a spec as small. Decided by the owner on 2026-12-21; before that, a small spec got a lighter review.
+- **Open.** Whether the rule below has a use. The design notes proposed it, untested, for skipping the review, and version 2 skips none. It is a candidate test for the shortcut that `skills/shape/notes.md` leaves to a later version. Every line must hold:
   - It fits one slice and one pull request.
   - It changes no public interface, data schema or stored format.
   - It touches no authentication, payment, secret or destructive operation, and a revert undoes it.
