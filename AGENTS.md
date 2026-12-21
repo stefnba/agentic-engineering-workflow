@@ -31,6 +31,7 @@ These docs exist only in this repository:
 - `docs/how-it-works.md`: how the skills fit together, for users of the workflow. Describe in it only what a skill already does; a design point no skill carries yet goes to its home first.
 - `docs/experiments/harness-tests.md`: what was tested in Claude Code and Codex. Read it before relying on a harness behaviour.
 - `docs/agent-failure-modes.md`: how coding agents go wrong in everyday use. Read it when designing a skill's guardrails.
+- `docs/snapshot-review.md`: the ledger for reviewing the branch `docs/session-snapshot`, theme by theme. Read it before reading or merging anything from that branch; nothing on that branch is settled.
 
 <!-- workflow:start -->
 
