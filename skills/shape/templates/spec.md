@@ -1,0 +1,80 @@
+<!-- Keep every section and delete these comments as you fill. Write "None." in a section with nothing to say. The spec holds what to build and why: name no file path, and leave how a slice is built to its build. No open question stays in an approved spec.
+
+The running example is invented: bookkeepers export a month's invoices as a CSV file. -->
+
+# {{TITLE}}
+
+<!-- The title of the work item, in a few words that name what it delivers. At publish it becomes the title of the work item's entry in the tracker and stays out of the body.
+
+Example: Export a month's invoices as CSV -->
+
+## Intent
+
+<!-- The problem and the outcome wanted, in a few sentences: who has the problem, what it costs them, and what they can do once the work item ships.
+For a bug, state what is observed with the error text as it appears, the steps that reproduce it, and what is expected.
+For a change to behaviour that exists, state the current behaviour beside the wanted one.
+
+Example: Bookkeepers copy each invoice by hand from the invoice list into a spreadsheet at the end of the month, about two hours a month. They want to download a month's invoices as one file that their spreadsheet opens. -->
+
+{{INTENT}}
+
+## Non-goals
+
+<!-- What this work item leaves out, one line each, with the reason. A question the user parked without an answer goes here when the work does not need it.
+
+Example:
+- Export as PDF or Excel: the bookkeepers asked for CSV only. -->
+
+- {{WHAT_IS_LEFT_OUT}}: {{REASON}}
+
+## Constraints
+
+<!-- What binds the build, one line each, with its reason. Two kinds of line go here: what is given from outside, such as a platform, a law or code other work depends on, and each choice made during shaping, technical or not. A choice that has a decision record cites its ID and does not repeat the record.
+
+Example:
+- Fields are separated by semicolons, because the bookkeepers' spreadsheet reads a comma as the decimal mark.
+- Amounts are read from the ledger only, because D-0007 makes the ledger the one source of amounts. -->
+
+- {{CONSTRAINT}}, because {{REASON}}
+
+## Stories
+
+<!-- One story per behaviour a user sees, as one sentence that names who does what. Beneath it, its acceptance criteria: each states a result someone can observe and names its check, which is a test, a command, or a look at the screen by the agent or the user.
+Number the criteria through the whole spec, AC-1, AC-2 and on, never per story.
+What the work must do without a user seeing it is a requirement: write it as a story is written, with its criteria beneath, beside the stories.
+
+Example:
+**A bookkeeper downloads the invoices of one month as a CSV file.**
+
+- AC-1: The file of a month with invoices holds one row per invoice, with its number, date, customer and gross amount. Check: a test that exports a seeded month.
+- AC-2: The file of a month without invoices holds the header row only. Check: a test.
+- AC-3: The Export button sits beside the month picker on the invoice list. Check: a look at the screen by the user.
+
+**A bookkeeper limits the file to one customer.**
+
+- AC-4: With a customer picked, the file holds that customer's invoices of the month and no others. Check: a test.
+
+**Requirement: the file never holds another tenant's invoices.**
+
+- AC-5: With two tenants seeded, each tenant's file holds only its own invoices. Check: a test. -->
+
+**{{STORY_OR_REQUIREMENT}}**
+
+- AC-{{N}}: {{OBSERVABLE_RESULT}}. Check: {{CHECK}}.
+
+## Slices
+
+<!-- One line per slice. Its slots: the name, the IDs of the criteria it delivers, the reason for its cut, what it needs to exist first, and its flags.
+Cut: the criterion a join with a neighbouring slice would break, which is vertical, working, fitting or revertable.
+Needs: the name of each slice that must land first, or "nothing".
+Flags, or "none":
+- "enabling <slice name>" for a refactor or migration step with no behaviour of its own
+- "no layers" for docs, config or skill text
+- "keeps behaviour" when the check is that existing behaviour still holds
+- "not revertable" when git cannot undo it, with what cannot be undone
+
+Example:
+- **Export a month as CSV**: AC-1, AC-2, AC-3, AC-5. Cut: fitting, because with the customer filter the change no longer fits one review. Needs: nothing. Flags: none.
+- **Limit the export to one customer**: AC-4. Cut: fitting, for the same reason. Needs: Export a month as CSV. Flags: none. -->
+
+- **{{SLICE_NAME}}**: {{CRITERION_IDS}}. Cut: {{REASON_FOR_THE_CUT}}. Needs: {{SLICES_NEEDED_FIRST}}. Flags: {{FLAGS}}.
