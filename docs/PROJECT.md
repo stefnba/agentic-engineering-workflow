@@ -15,7 +15,7 @@ Agent skills, installed into other repositories, for one engineering loop: shape
 - UC-4: A user splits large work into slices, each tested and reviewed alone.
 - UC-5: A user drops an unfinished work item, and the target branch stays untouched.
 - UC-6: A user ships small work without the slices and work branch that large work needs.
-- UC-7: A user gets the spec and the code each reviewed by a subagent that sees only the artifact.
+- UC-7: A user gets the spec and the code each reviewed by subagents that never saw the author's reasoning.
 - UC-8: A user decides what reaches the target branch: nothing merges without their approval of the spec and the code.
 - UC-9: A user keeps the root README, and the README of each app, short and true: what the repository or the app is, how to run it and where to go next.
 - UC-10: A user chooses which work item an agent works on; an agent never picks one up on its own.
