@@ -20,9 +20,9 @@ The words this project uses in its own sense, one meaning each. In code, docs an
 
 **Reference repository**: one of the agent-workflow skill repositories this project compares itself with in `docs/research/`, such as Matt Pocock's skills, the Elephant Goldfish Model, Spec Kit, OpenSpec, GSD, BMAD and superpowers.
 
-**Shaping**: turning a chosen **Work item** into what can be built, by questioning the **User**, writing its spec, with slices for a large work item, and having the spec reviewed, until the **User** approves what will be built. Not Shape Up's shaping, which comes before work is chosen. Avoid: planning, refinement, grooming, specifying.
+**Shaping**: turning a chosen **Work item** into what can be built, by questioning the **User**, writing its spec with its slices, and having the spec reviewed, until the **User** approves what will be built. Not Shape Up's shaping, which comes before work is chosen. Avoid: planning, refinement, grooming, specifying.
 
-**Slice**: one vertical part of a large **Work item**, built and reviewed on its own, with its own branch, worktree and pull request into the **Work branch**. Avoid: ticket, task, sub-issue.
+**Slice**: one part of a **Work item** that runs end to end through every layer its behaviour needs and leaves the system working, built in one session, reviewed on its own and landed as one pull request; every work item has one or more. Not a **Ticket**, which is the slice's entry in the **Tracker**. Avoid: task.
 
 **Spec**: the document that **Shaping** writes for every **Work item**, holding what to build and why but not how, which becomes the body of the work item's entry in the **Tracker** once the **User** approves it. Not a test file such as `*.spec.ts`, and not the plan of a harness's plan mode. Avoid: plan, design doc, PRD, brief, proposal.
 
@@ -30,12 +30,14 @@ The words this project uses in its own sense, one meaning each. In code, docs an
 
 **Target branch**: the branch a **Work item** lands on, named in `docs/workflow/git.md`, usually `main`. Not the **Work branch**, which slices merge into.
 
+**Ticket**: the entry in the **Tracker** that tracks one **Slice**, a child of its **Work item**'s entry. Not the **Slice**, which is the work itself, and not the work item's own entry. Avoid: sub-issue, slice issue.
+
 **Tracker**: the one place that holds every **Work item** and its state, reached only through the commands in `docs/workflow/tracker.md`. Not the **Backlog**, which is one state of the work items in it. Avoid: issue tracker, board, GitHub issues.
 
 **User**: the person who uses the workflow in a **Consuming repository**. Not the **Owner**, though in this repository the **Owner** is also its **User**.
 
-**Work branch**: the branch of one large **Work item**, which its slices merge into and which lands on the **Target branch** in one final pull request.
+**Work branch**: the branch of one **Work item** that its slices merge into, and which lands on the **Target branch** in one final pull request.
 
-**Work item**: one piece of work from capture until it ships, meaning its tracker entry plus everything its number names, such as its branch, spec, slices and final pull request; it is large when it has slices and small when it has none. Avoid: feature, ticket, task, issue.
+**Work item**: one piece of work from capture until it ships, meaning its tracker entry plus everything its number names, such as its branch, spec, slices, tickets and pull requests. Not a **Ticket**, which tracks one of its slices. Avoid: feature, task, issue.
 
 **Working assumption**: a choice made so work can go on before the **User** has thought it through, cheap to reverse and recorded with what reversing it would cost; a hard-to-reverse choice is never one, because the **User** decides it. Not an **Open question**.

@@ -8,7 +8,7 @@ Work items are GitHub issues in `stefnba/agentic-engineering-workflow`.
 
 | Action | Command |
 | --- | --- |
-| Create a large or small work item | `gh issue create --title "<title>" --body "<body>" --type "<type>" --label "<labels>"` |
+| Create a work item | `gh issue create --title "<title>" --body "<body>" --type "<type>" --label "<labels>"` |
 | Create a slice of a large work item | `gh issue create --title "<title>" --body "<body>" --type Task --label "<labels>" --parent <work item number>` |
 | List open work items | `gh issue list --state open` |
 | List the open work items of one area | `gh issue list --state open --label area:<name>` |
@@ -16,7 +16,7 @@ Work items are GitHub issues in `stefnba/agentic-engineering-workflow`.
 | Claim a work item | `gh issue edit <number> --add-assignee @me` |
 | Find the open pull request of a work item | `gh pr list --state open --json number,headRefName`, then the one whose branch has the work item's number, as named in `docs/workflow/git.md` |
 | Close a slice after its pull request merges into the work branch | `gh issue close <number>` |
-| Close a large or small work item | `gh issue close <number>`, after its pull request merges into the target branch |
+| Close a work item | `gh issue close <number>`, after its pull request merges into the target branch |
 
 ## Classification
 
