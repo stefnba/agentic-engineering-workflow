@@ -67,11 +67,11 @@ Example:
 <!-- One line per slice. Its slots: the name, the IDs of the criteria it delivers, the reason for its cut, what it needs to exist first, and its flags.
 Cut: the criterion a join with a neighbouring slice would break, which is vertical, working, fitting or revertable.
 Needs: the name of each slice that must land first, or "nothing".
-Flags, or "none":
-- "enabling <slice name>" for a refactor or migration step with no behaviour of its own
-- "no layers" for docs, config or skill text
-- "keeps behaviour" when the check is that existing behaviour still holds
-- "not revertable" when git cannot undo it, with what cannot be undone
+Flags: a few words that say why the slice cannot be vertical, working, fitting or revertable as the slice rule asks, or "none". These cases get one:
+- a refactor or migration step with no behaviour of its own, which names the slice it enables
+- docs, config or skill text, which has no layers to cut through
+- work that keeps behaviour, whose check is that the existing behaviour still holds
+- a slice git cannot undo, which says what cannot be undone
 
 Example:
 - **Export a month as CSV**: AC-1, AC-2, AC-3, AC-5. Cut: fitting, because with the customer filter the change no longer fits one review. Needs: nothing. Flags: none.
