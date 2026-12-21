@@ -12,9 +12,9 @@ Agent skills, installed into other repositories, for one engineering loop: shape
 - UC-1: A user records a repository's workflow facts once, for every later skill to read.
 - UC-2: A user describes a project, new or existing, so that an agent new to the repository can tell what is settled from what is open.
 - UC-3: A user gets a question about outside facts answered in a report whose findings are checked against their sources.
-- UC-4: A user splits large work into slices, each tested and reviewed alone.
+- UC-4: A user splits a work item into slices, each tested and reviewed alone.
 - UC-5: A user drops an unfinished work item, and the target branch stays untouched.
-- UC-6: A user ships small work without the slices and work branch that large work needs.
+- UC-6: A user ships a work item with one slice in one pull request, without a work branch.
 - UC-7: A user gets the spec and the code each reviewed by subagents that never saw the author's reasoning.
 - UC-8: A user decides what reaches the target branch: nothing merges without their approval of the spec and the code.
 - UC-9: A user keeps the root README, and the README of each app, short and true: what the repository or the app is, how to run it and where to go next.
