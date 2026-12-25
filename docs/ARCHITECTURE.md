@@ -1,8 +1,8 @@
 # Architecture
 
-Built from commit `2650c42`.
+Built from commit `3af893a`.
 
-A set of agent skills, each one folder of Markdown under `skills/`, that an agent reads and follows inside another repository. The skills that exist set up a repository's workflow facts, write its knowledge docs and READMEs, set the rules for a code change, and save a session for a new one. No skill shapes, implements, reviews or ships work yet: `skills/implement/`, `shape/`, `review-code/`, `review-spec/` and `ship/` hold only `notes.md`, points for those skills once they are written. Each skill's Guardrails name the files it may write, and a skill hands work to another skill by name.
+A set of agent skills, each one folder of Markdown under `skills/`, that an agent reads and follows inside another repository. The skills that exist set up a repository's workflow facts, write its knowledge docs and READMEs, write, review and publish a work item's spec, set the rules for a code change, and save a session for a new one. No skill implements, reviews code or ships work yet: `skills/implement/`, `review-code/` and `ship/` hold only `notes.md`, points for those skills once they are written. A skill's Guardrails name what it may write. A skill hands work to another skill by name, except that only the user starts `write-spec`, `review-spec`, `publish-spec` and `interview-me`.
 
 ## Parts
 
@@ -11,12 +11,26 @@ flowchart LR
   setup[setup-workflow] -.->|"names as next step"| describe[describe-project]
   describe -.->|"names as next step when AGENTS.md has no workflow block"| setup
   describe --> arch[write-architecture]
-  describe --> interview[interview-me]
+  describe -.->|"asks the user to start"| interview[interview-me]
   describe --> project[update-project]
   describe --> glossary[update-glossary]
   describe --> decision[record-decision]
   describe --> undecided[update-undecided]
   describe --> readme
+  writespec[write-spec] -.->|"names as next command"| reviewspec[review-spec]
+  writespec -.->|"names as next command"| publishspec[publish-spec]
+  reviewspec -.->|"names as next command"| publishspec
+  writespec --> slicerule[slice-rule]
+  writespec --> area
+  writespec --> decision
+  writespec --> undecided
+  writespec --> glossary
+  writespec --> ids
+  reviewspec -->|"slices angle"| slicerule
+  writespec --> draft[(spec draft and review files in a spec worktree)]
+  reviewspec --> draft
+  publishspec -->|"reads, then removes"| draft
+  publishspec --> issues[(GitHub issue and tickets)]
   setup --> facts[(docs/workflow/ and docs/conventions/)]
   setup --> github[(GitHub labels)]
   arch --> knowledge[(knowledge docs in each area's docs folder)]
@@ -37,7 +51,11 @@ flowchart LR
 | --- | --- | --- | --- |
 | `setup-workflow` | `docs/workflow/`, missing files in `docs/conventions/`, the workflow block in `AGENTS.md`, the import line in `CLAUDE.md`, the `/.worktrees/` line in `.gitignore`, the tracker labels, and the layout and area rows, on a rerun too; it commits its own files only after the user's yes | D-0004, D-0017 | `[skills/setup-workflow/SKILL.md:Guardrails]`, `[skills/setup-workflow/SKILL.md:3. Confirm with the user, then end your turn]`, `[skills/setup-workflow/SKILL.md:10. Commit after the review]` |
 | `describe-project` | The order in which the knowledge docs of one area get written, and a subagent check of what was written; it writes no doc itself | no record | `[skills/describe-project/SKILL.md:Guardrails]`, `[skills/describe-project/SKILL.md:5. Check with a subagent]` |
-| `interview-me` | A summary that marks each point decided, assumed or open; it writes no file | no record | `[skills/interview-me/SKILL.md:Guardrails]` |
+| `interview-me` | A summary that marks each point decided, assumed or open; it writes no file, and only the user starts it | D-0005 | `[skills/interview-me/SKILL.md:Guardrails]` |
+| `write-spec` | The spec draft of a work item and its cut into slices, in a spec worktree; it claims the work item and may drop a draft | D-0005 | `[skills/write-spec/SKILL.md:Guardrails]`, `[skills/write-spec/SKILL.md:3. Open or resume the draft]` |
+| `review-spec` | The review files of a draft, one per angle, and the fixes the user accepted | D-0005 | `[skills/review-spec/SKILL.md:Guardrails]`, `[skills/review-spec/SKILL.md:4. Run the reviewers]` |
+| `publish-spec` | The published spec: the work item's title and body, its tickets, the carried commits and the removal of the draft | D-0005 | `[skills/publish-spec/SKILL.md:Guardrails]`, `[skills/publish-spec/SKILL.md:4. Write the title and body]` |
+| `slice-rule` | The rule for cutting work into slices; it writes no file | D-0005 | `[skills/slice-rule/SKILL.md:The slice rule]` |
 | `update-project` | `PROJECT.md` in the area's docs folder, and in another app's for a point the user says binds that app too; no root `PROJECT.md` while another row names a docs folder of its own | D-0019, for use case numbers | `[skills/update-project/SKILL.md:Guardrails]`, `[skills/update-project/SKILL.md:2. Write the lines]` |
 | `write-architecture` | `ARCHITECTURE.md` in the area's docs folder, and the candidate decisions and terms it finds in code | no record | `[skills/write-architecture/SKILL.md:Guardrails]` |
 | `update-glossary` | `GLOSSARY.md` in the area's docs folder, the root one for a term of a row that names the root `docs/` or once two apps share a term, and an entry in another app's glossary that a change makes wrong, after the user confirms it | no record | `[skills/update-glossary/SKILL.md:Guardrails]`, `[skills/update-glossary/SKILL.md:2. Write the entries]` |
@@ -62,18 +80,20 @@ The example is the first description of a repository that already has code.
 1. `setup-workflow` ends its report by naming `describe-project` as the next step when `docs/PROJECT.md` is missing. `[skills/setup-workflow/SKILL.md:9. Report]`
 2. `describe-project` reads the docs that exist and checks whether the repository has code. `[skills/describe-project/SKILL.md:1. Read what exists]`
 3. Because there is code, it runs `write-architecture`, which writes `ARCHITECTURE.md` in the area's docs folder and returns candidate decisions and terms. `[skills/describe-project/SKILL.md:2. Gather candidates]`
-4. It runs `interview-me`, which asks the user in rounds and ends in a summary the user confirms. `[skills/describe-project/SKILL.md:3. Interview the user]`
+4. It lists the candidates and topics and asks the user to type the `interview-me` command. That skill asks in rounds and ends in a summary the user confirms. `[skills/describe-project/SKILL.md:3. Have the user start the interview]`
 5. It hands the confirmed points to `update-project`, `update-glossary` and `record-decision`, the open points to `update-undecided`, and the written files to `write-readme`. `[skills/describe-project/SKILL.md:4. Write the docs]`
 6. A subagent reads only the written files and restates them, and each gap goes back to the skill that writes the file. `[skills/describe-project/SKILL.md:5. Check with a subagent]`
 
 ## Data and external systems
 
-The only store is the set of files the skills write into the repository they run in. The table lists each one.
+The skills store what they write in files in the repository they run in, except the published spec and its tickets, which are GitHub issues. The table lists each artifact.
 
 | Artifact | Holds | Written by | Read by | Cite |
 | --- | --- | --- | --- | --- |
-| `docs/workflow/git.md`, `areas.md`, `tracker.md`, `models.md` | The facts workflow skills read: branches, tracker, models, and in `areas.md` the Layout line, each area's checks, Setup, Used by and docs folder | `setup-workflow` | every knowledge-doc skill and `find-area`, for the area's docs folder; `check-record-ids`, for the target branch and every docs folder; `describe-project`, for `tracker.md`; `write-handover`, for the target branch in `git.md`; any agent, before the work each covers, through the workflow block | `[skills/setup-workflow/SKILL.md:4. Write docs/workflow/]`, `[skills/check-record-ids/scripts/check-record-ids.sh:dirmap]`, `[skills/setup-workflow/templates/agents-block.md:Workflow]` |
-| `docs/conventions/git.md`, `naming.md` | The repository's own git and naming rules | `setup-workflow`, only when missing | no skill; the workflow block in `AGENTS.md` names them | `[skills/setup-workflow/SKILL.md:5. Seed docs/conventions/]` |
+| `docs/workflow/git.md`, `areas.md`, `tracker.md`, `models.md` | The facts workflow skills read: branches, tracker, models, and in `areas.md` the Layout line, each area's checks, Setup, Used by and docs folder | `setup-workflow` | every knowledge-doc skill and `find-area`, for the area's docs folder; `check-record-ids`, for the target branch and every docs folder; `describe-project`, for `tracker.md`; `write-spec`, `review-spec` and `publish-spec`, for the spec draft's line, the tracker commands and the review models; `write-handover`, for the target branch in `git.md`; any agent, before the work each covers, through the workflow block | `[skills/setup-workflow/SKILL.md:4. Write docs/workflow/]`, `[skills/check-record-ids/scripts/check-record-ids.sh:dirmap]`, `[skills/setup-workflow/templates/agents-block.md:Workflow]` |
+| `.work/<number>/spec.md` and `reviews/<angle>.md`, on the branch `spec/<number>` in its own worktree | The spec draft and one review record per angle | `write-spec`, `review-spec` | `review-spec`, `publish-spec` | `[skills/write-spec/SKILL.md:Path conventions]`, `[skills/review-spec/SKILL.md:7. Record and commit]` |
+| The work item's title and body, and one ticket per slice when there is more than one, in GitHub | The published spec, ending in its Review section | `publish-spec` | `write-spec`, to change a published spec | `[skills/publish-spec/SKILL.md:3. Create the tickets]`, `[skills/publish-spec/SKILL.md:4. Write the title and body]` |
+| `docs/conventions/git.md`, `naming.md` | The repository's own git and naming rules | `setup-workflow`, only when missing | `write-spec`, `review-spec` and `setup-workflow`, for `git.md`; any agent, through the workflow block in `AGENTS.md` | `[skills/setup-workflow/SKILL.md:5. Seed docs/conventions/]` |
 | The workflow block in `AGENTS.md`, the import line in `CLAUDE.md` | Which file to read before which kind of work, and how settled each project doc is | `setup-workflow` | the harness | `[skills/setup-workflow/SKILL.md:6. Point the instruction files to them]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
 | `PROJECT.md` in the area's docs folder | What the project is, its users, use cases, constraints and non-goals | `update-project` | `describe-project`, `interview-me`, any agent, through the workflow block in `AGENTS.md` | `[skills/update-project/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
 | `ARCHITECTURE.md` in the area's docs folder | The current shape of the system, each claim with a cite | `write-architecture` | `interview-me`, any agent, through the workflow block in `AGENTS.md` | `[skills/write-architecture/SKILL.md:Guardrails]`, `[skills/setup-workflow/templates/agents-block.md:Project docs]` |
@@ -86,11 +106,14 @@ The only store is the set of files the skills write into the repository they run
 
 GitHub is the one outside system. `setup-workflow` reads the repository, its issue types and its branch protection through `gh`, and creates the tracker labels. `[skills/setup-workflow/SKILL.md:2. Read the repository]`, `[skills/setup-workflow/SKILL.md:7. Create the tracker labels]`
 
+`write-spec` reads, claims and creates work items there, and `publish-spec` writes the title, body, tickets and blocked-by links, each with the commands of `docs/workflow/tracker.md`. `[skills/write-spec/SKILL.md:1. Open and claim the work item]`, `[skills/publish-spec/SKILL.md:3. Create the tickets]`
+
 ## Shared code
 
-- Questions to the user: `interview-me` owns the rounds and the summary, and `describe-project` runs it. `[skills/describe-project/SKILL.md:3. Interview the user]`
+- Questions to the user: `interview-me` owns the rounds and the summary. `describe-project` asks the user to start it, and `write-spec` offers it for blocking questions. `[skills/describe-project/SKILL.md:3. Have the user start the interview]`, `[skills/write-spec/SKILL.md:4. Settle what and why]`
+- Slicing: `slice-rule` owns the rule, and `write-spec` and the slices angle of `review-spec` run it. `[skills/write-spec/SKILL.md:5. Slice]`, `[skills/review-spec/references/angles/slices.md]`
 - The bar for a decision record: `record-decision` owns it, and `interview-me` only tags candidates. `[skills/interview-me/SKILL.md:4. Hand back the summary]`
 - The area: `find-area` owns the lookup. It stops first when a file the work touches sits in a manifest folder with no row. Then it takes the area the caller named, else the one docs folder every row names, else the innermost row holding the files, and it asks the user when the work touches no file or rows with different docs folders. `coding-principles` asks it for the rows whose checks to run before the first edit of a code change, and again when the change added a manifest; it then gives every changed file's row and asks nothing. Every skill that reads or writes a knowledge doc runs `find-area`, passes it the area its caller named, and reads the root set beside the area's folder. That skill writes to the area's folder, and to the root `docs/` only when the area's row names it or the user says the point binds more than one app; `update-project` instead writes the point into each app's `PROJECT.md` it binds. `[skills/find-area/SKILL.md:2. Pick the area]`, `[skills/record-decision/SKILL.md:1. Test the decision against the bar]`, `[skills/coding-principles/SKILL.md:Areas]`
 - Record numbers: `record-decision`, `update-undecided` and `update-project` each ask `check-record-ids` for the next number, in the docs folder it writes to, which `next-id.sh` prints: one above the highest that folder has held in the git history of the branch and of the target branch fetched from `origin`, or in the files as they stand. The area part of the ID comes from `areas.md`, example IDs in shipped templates do not count, and the script prints a `STOP:` line on a shallow clone or a failed fetch. Two branches can still take one number, and `check-record-ids` finds it by comparing this branch's working tree with what the target branch added since the two split. `[skills/record-decision/SKILL.md:2. Number the record]`, `[skills/update-undecided/SKILL.md:2. Write the lines]`, `[skills/update-project/SKILL.md:2. Write the lines]`, `[skills/check-record-ids/SKILL.md:Next ID]`, `[skills/check-record-ids/scripts/next-id.sh]`, `[skills/check-record-ids/scripts/check-record-ids.sh:ids]`
 - Templates and references: each skill keeps its own in its folder, and paths to them are relative to that folder. A path in a subagent's brief is absolute. `[skills/setup-workflow/SKILL.md:Path conventions]`, `[skills/research/SKILL.md:Path conventions]`
-- Review before commit: `describe-project`, `update-project`, `update-glossary`, `record-decision`, `update-undecided` and `write-architecture` leave every change uncommitted, and the skills that write a docs file write no secret or private data. `[skills/update-project/SKILL.md:Guardrails]`, `[skills/research/SKILL.md:Guardrails]`
+- Review before commit: `describe-project`, `update-project`, `update-glossary`, `record-decision`, `update-undecided` and `write-architecture` leave every change uncommitted, and the skills that write a docs file write no secret or private data. In a spec worktree, `write-spec` and `review-spec` commit what the record skills write, apart from the draft, and `publish-spec` carries those commits to the work branch. `[skills/write-spec/SKILL.md:Guardrails]`, `[skills/publish-spec/SKILL.md:5. Carry the other commits to the work branch]` `[skills/update-project/SKILL.md:Guardrails]`, `[skills/research/SKILL.md:Guardrails]`

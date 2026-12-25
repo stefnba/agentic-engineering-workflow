@@ -8,6 +8,7 @@ Branches and worktrees the workflow skills create. Written by the `setup-workflo
 - Work branch: `work/<number>-<slug>`, cut from the target branch
 - Slice branch: `slice/<number>-<slug>`, cut from its work branch
 - Branch of a work item with one slice: `work/<number>-<slug>`, cut from the target branch
+- Spec draft: `.work/<number>/spec.md`, on the branch `spec/<number>`, cut from the target branch, or from the work item's work branch when that exists, in the worktree `.worktrees/spec-<number>`
 
 `<number>` is the number of the work item. `<slug>` is two to four words of its title in lowercase kebab-case.
 

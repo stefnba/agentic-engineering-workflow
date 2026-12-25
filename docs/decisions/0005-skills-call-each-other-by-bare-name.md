@@ -19,7 +19,7 @@ This record first banned the flag on every skill. The owner narrowed the ban on 
 
 ## Decision
 
-A skill may depend on invoking another skill, and it names that skill by its bare name, such as `interview-me`. Text that two skills need sits in one skill, and the other invokes it.
+A skill may depend on invoking another skill, and it names that skill by its bare name, such as `find-area`. Text that two skills need sits in one skill, and the other invokes it.
 
 A skill under `skills/` that another skill invokes sets no flag that limits it to the user, because on Claude Code such a flag also blocks calls from other skills. A skill that no other skill invokes may set one: `disable-model-invocation: true` in its `SKILL.md` for Claude Code, and `policy.allow_implicit_invocation: false` in an `agents/openai.yaml` beside it for Codex.
 

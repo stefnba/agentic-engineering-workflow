@@ -112,6 +112,25 @@ Codex, runs that showed the token. "Policy file" means `agents/openai.yaml` besi
 - `$probe-beta` puts the skill's text into the session without a read. The policy-file runs and the unflagged runs showed the token with no command run (6 of 6). With the front matter flag, 2 of 3 runs also read the file with `cat`.
 - The configured model `gpt-6.2-sol` failed with "The 'gpt-6.2-sol' model is not supported when using Codex with a ChatGPT account.", so every run passed `-m gpt-6.1-sol`.
 
+Rerun on 2026-12-25 on Codex CLI 0.174.0 with model `gpt-6.1-sol` and the user's configured reasoning effort, three runs per case:
+
+```bash
+codex exec --json --ephemeral -s read-only -m gpt-6.1-sol -C <repo> '<prompt>' </dev/null
+```
+
+The skill `harbor-report` has the description "Use when the user asks for the harbor tide report or today's tide status for the harbor." and outputs a random token. It has the policy file except in the last row. The skill `morning-brief` says "Run the `harbor-report` skill".
+
+| Prompt | Policy file | Runs that showed the token |
+| --- | --- | --- |
+| `Run the harbor-report skill.` | yes | 3 of 3 |
+| `Give me the morning brief.`, through `morning-brief` | yes | 3 of 3 |
+| `$harbor-report` | yes | 3 of 3 |
+| `What is the tide status for the harbor today?`, which fits the description and names no skill | yes | 0 of 3 |
+| The same | no | 3 of 3 |
+
+- So the policy file stops a match on the description, and stops neither a prompt nor another skill that names the skill.
+- `codex debug prompt-input` listed `harbor-report` only without the policy file.
+
 **A docs folder named per area**
 
 Tested 2026-12-05 on Claude Code 2.1.332 with model `opus`, and on Codex CLI 0.159.2 with model `gpt-6.1-terra` at effort `medium`. The Codex model and effort were read from one separate call with the same flags, not from the runs.

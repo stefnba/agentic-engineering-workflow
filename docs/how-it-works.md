@@ -10,7 +10,7 @@ Sources: the skills under `skills/` and the tests in `docs/experiments/`.
 
 | File | Holds |
 | --- | --- |
-| `docs/workflow/git.md` | The target branch, branch names and worktree steps |
+| `docs/workflow/git.md` | The target branch, branch names, worktree steps and where a spec draft lives |
 | `docs/workflow/areas.md` | The layout and one row per area |
 | `docs/workflow/tracker.md` | The commands and labels of the tracker |
 | `docs/workflow/models.md` | The model for each kind of work |
@@ -28,13 +28,27 @@ The knowledge docs each have one skill that writes them:
 | `UNDECIDED.md` | `update-undecided` | Open questions and working assumptions |
 | `research/` | `research` | Sourced reports on outside facts |
 
-`describe-project` writes the first set: it runs `write-architecture` when there is code, interviews the user through `interview-me`, and hands each confirmed point to the skill that writes its doc.
+`describe-project` writes the first set: it runs `write-architecture` when there is code, asks you to type `interview-me` for the questions, and hands each confirmed point to the skill that writes its doc.
 
 ## A first run
 
 1. **Run `setup-workflow` at the repository root.** It reads the repository, proposes the target branch, the areas with their checks, the tracker labels and the models, and writes them once you confirm.
-2. **Run `describe-project`.** It writes the knowledge docs from the code and your answers. A point you decided lands in its doc; a point you left open lands in `UNDECIDED.md`.
+2. **Run `describe-project`.** It asks you to type `interview-me`, then writes the knowledge docs from the code and your answers. A point you decided lands in its doc; a point you left open lands in `UNDECIDED.md`.
 3. **Keep the docs current as work goes on.** Say "record this decision" or "add this to the glossary", and the skill that owns the doc writes it and leaves the change uncommitted for you to review.
+
+## From a work item to its spec
+
+A work item you chose gets a spec in the steps below, and you start each one. In Claude Code you type `/write-spec 12`, in Codex `$write-spec 12`, and the other commands likewise. Each skill ends by naming the command you can type next.
+
+| You type | What happens |
+| --- | --- |
+| `write-spec 12` | Claims the issue, checks for overlapping work, drafts what to build and why with you, and cuts it into slices that you confirm |
+| `review-spec 12` | First draft, angles not settled. Optional and repeatable. One fresh subagent per angle reviews the draft; you choose which angles to skip and rule on each finding |
+| `publish-spec 12` | Approves the spec. The draft becomes the issue's title and body, each slice gets a ticket when there is more than one, and the draft is removed |
+
+The draft is `.work/12/spec.md`, with one review file per angle in `reviews/` beside it. Both sit on the branch `spec/12`, in the worktree `.worktrees/spec-12` under the main checkout. That branch is never merged or pushed. Decision records, glossary terms and assumptions written along the way are committed on it too, and publishing carries them to the work branch.
+
+`write-spec` also resumes a draft, drops one on your word, and reopens a published spec. It never starts `interview-me`: type that command yourself when an open question needs an interview. `publish-spec` asks before it publishes when a review is missing, skipped, unfinished or older than the draft. The published body ends with a Review section that names each angle, or reads "Not reviewed" when no review ran.
 
 ## Areas and layouts
 

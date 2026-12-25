@@ -2,7 +2,7 @@
 
 Agent skills for one engineering loop: shape work, implement, review and ship. A skill is a folder you install into your own repository, and each one runs under both Claude Code and Codex. Its main references are [Matt Pocock's skills](https://github.com/mattpocock/skills) and the [Elephant Goldfish Model](https://github.com/google/elephant-goldfish-model).
 
-Status: version 2 is in design and not ready for use. The skills for implementing, reviewing and shipping do not exist yet, and the way to install a skill is still to come.
+Status: version 2 is in design and not ready for use. The skills for implementing, reviewing code and shipping do not exist yet, and the way to install a skill is still to come.
 
 ## Skills
 
@@ -11,8 +11,12 @@ Each skill is one folder under `skills/`.
 | Skill | What it does |
 | --- | --- |
 | [`setup-workflow`](skills/setup-workflow/SKILL.md) | Records a repository's target branch, check commands, tracker labels and the model for each kind of work in `docs/workflow/`, for the other skills to read |
-| [`describe-project`](skills/describe-project/SKILL.md) | Writes a project's knowledge docs in `docs/`, new or from existing code, by running the skills below and an interview |
-| [`interview-me`](skills/interview-me/SKILL.md) | Questions the user until every point is marked decided, assumed or open, and writes nothing |
+| [`describe-project`](skills/describe-project/SKILL.md) | Writes a project's knowledge docs in `docs/`, new or from existing code, by running the skills below, after an interview you start |
+| [`interview-me`](skills/interview-me/SKILL.md) | Runs only when you start it. Questions you until every point is marked decided, assumed or open, and writes nothing |
+| [`write-spec`](skills/write-spec/SKILL.md) | Runs only when you start it. Drafts a work item's spec with you and cuts it into slices |
+| [`review-spec`](skills/review-spec/SKILL.md) | First draft; its angles are not settled. Runs only when you start it. Has one fresh subagent per angle review the spec draft, and applies the fixes you accept |
+| [`publish-spec`](skills/publish-spec/SKILL.md) | Runs only when you start it, which approves the spec. Moves the draft to the GitHub issue and creates a ticket per slice when there is more than one |
+| [`slice-rule`](skills/slice-rule/SKILL.md) | Holds the rule for cutting work into slices, for the other skills |
 | [`update-project`](skills/update-project/SKILL.md) | Keeps `docs/PROJECT.md`: problem, users, use cases, constraints, non-goals and roadmap |
 | [`write-architecture`](skills/write-architecture/SKILL.md) | Writes `docs/ARCHITECTURE.md` from the code, each claim citing the code that shows it |
 | [`update-glossary`](skills/update-glossary/SKILL.md) | Keeps `docs/GLOSSARY.md`, one meaning per term |
