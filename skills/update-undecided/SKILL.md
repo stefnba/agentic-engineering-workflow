@@ -58,7 +58,7 @@ description: Use when the user says "note this as an open question", "we are ass
 - **Same:** in the file with the same meaning. Skip it.
 - **Changed:** in the file with another answer, another option or another state, such as a question the user answered with "you choose".
 
-**Ask the user to settle each new or changed point without a confirmed line**, one numbered question per point, with the exact line you would write. A caller that ran an interview has already confirmed its points.
+**Ask the user to settle each new or changed point without a confirmed line**, one numbered question per point, with the exact line you would write. Points from a confirmed interview summary need no second yes.
 
 **Ask also when the user worded the point themself and no caller confirmed it, and write nothing before the user confirms the exact line.** The user's wording gives the question, and only the user can say whether its options, what settles it and what it blocks are right or `not given`. A general yes, such as "go ahead as you propose", covers only the text you showed, and only when you showed one version of it: when you offered options, ask which one before you write.
 

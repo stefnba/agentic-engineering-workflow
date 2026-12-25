@@ -1,0 +1,145 @@
+---
+name: write-spec
+disable-model-invocation: true
+description: "Use when the user types the write-spec command with a work item's number: to write its spec and cut it into slices, to resume or drop a spec draft, or to change a published spec."
+---
+
+# Write a spec
+
+A work item the user chose gets a spec draft: what to build, why, and the slices the user confirmed. Nothing gets built here.
+
+## Path conventions
+
+- `templates/` paths are relative to this skill's folder, the folder holding this file.
+- `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`.
+- The `Spec draft` line of `docs/workflow/git.md` gives the draft's worktree, branch and path. The worktree is relative to the main checkout, the first entry of `git worktree list`, and the draft's path to that worktree, also when the session runs elsewhere.
+
+## Guardrails
+
+**Write no file path and no step of how to build in the spec.** The build agent finds the files when the build starts.
+
+**Open no pull request for the spec, and never merge or push the spec branch.**
+
+**Ask the user each decision on its own.** Never put several decisions behind one yes. Number the questions in one message and take each answer for the number it names.
+
+**Commit each revision of the draft once the user has reviewed it, without asking.** Reviewed means the user saw the change and replied; commit before the next edit.
+
+**Commit the draft by its path alone, with `git add -f -- <draft>` and `git commit -m "<message>" -- <draft>` in the spec worktree.** Follow `docs/conventions/git.md` for the message when it exists.
+
+**Run `record-decision`, `update-undecided`, `update-glossary` and `check-record-ids` from inside the spec worktree, and commit what they write apart from the draft, in a commit that touches nothing under `.work/`.** Publishing carries those commits to the work branch.
+
+**To drop the draft on the user's word, follow "Drop a draft" instead of the process.**
+
+## Process
+
+### 1. Open and claim the work item
+
+**Take the work item's number from the user or the current `spec/<number>` branch.** When neither gives it, ask.
+
+**Read `docs/workflow/git.md` and `docs/workflow/tracker.md`.** When either is missing, or lacks a row or line this skill uses, tell the user to run `setup-workflow` and stop.
+
+**Read the work item with the Read row, comments included.**
+
+**Stop when the Status table of `tracker.md` makes it Done or In review.**
+
+**When it is Claimed and has no spec branch, show the assignee and ask whether to continue**, unless it is a published spec assigned to the user.
+
+**Claim it with the Claim row, and post no claim comment.**
+
+**Run the `find-area` skill and read the area's project docs.**
+
+Done when the work item is assigned, and it and the project docs are read.
+
+### 2. Check for overlap
+
+Skip when the spec branch exists.
+
+**Compare the work item, by intent, with every other Claimed or In review work item and that item's open pull request, leaving out the tickets of this work item.** List them all with the List row, adding the `assignees` field and going past any default limit of the command. Show the user each one that covers the same ground, and let them decide to continue, merge the two or stop.
+
+**On stop, unassign the work item with the unassign row, unless its body holds a published spec, and end.**
+
+**On merge, ask which work item stays.** When it is the other one, do as on stop.
+
+Done when the user has settled each overlap, or you found none.
+
+### 3. Open or resume the draft
+
+**Take the first case that matches.** `<worktree>`, `<spec branch>` and `<draft>` come from the `Spec draft` line, `<target>` from the Target branch line. `<base>` is the work item's `work/<number>-*` branch when one exists, else `<target>`. Run the commands in the main checkout.
+
+| Case | Do |
+| --- | --- |
+| `<draft>` exists | Resume it |
+| `<worktree>` exists, no draft | `git -C <worktree> cherry-pick --abort` when a cherry-pick is in progress there, then `git -C <worktree> switch <spec branch>`, then use it |
+| The spec branch exists | `git worktree prune`, then `git worktree add <worktree> <spec branch>` |
+| Neither exists | `git worktree add -b <spec branch> <worktree> <base>` |
+
+**When the draft exists, never copy the template over it.** Read it, the files in `reviews/` beside it and `git status` in the worktree. Tell the user what is open, and continue at the first unfinished part: an unfilled slot outside Slices, or a blocking question other than the unconfirmed slices, goes to "Settle what and why", an unfilled Slices section or a criterion in no slice to "Slice", and unconfirmed slices to "Confirm the slices". For a complete draft, ask what to change, or hand over.
+
+**When there is no draft and the work item's body ends with a `## Review` section saying it was published, rebuild the draft from the title and the body without that section.** The user is changing a published spec.
+
+**Otherwise copy `templates/spec.md` to `<draft>`.** The later steps fill it; delete a comment once its section is filled.
+
+Done when the draft exists, and you know which part comes next.
+
+### 4. Settle what and why
+
+**Ask the user to confirm or change each working assumption in the area's `UNDECIDED.md`, and each one in the root `UNDECIDED.md` that bears on the work item.** Hand a changed one to `update-undecided` with the area.
+
+**Fill the title, Intent, Non-goals, Constraints, Stories and Open questions from the work item, its comments and the project docs, and show the user the whole draft the first time and the diff after that.** Each question you cannot answer yourself is a line of Open questions.
+
+**List each blocking question with your recommendation, and tell the user they can answer here or type the `interview-me` command themselves.** Never run `interview-me`. When a question needs building to answer, propose a prototype and wait: the pick goes into Constraints, or into a decision record when it meets the bar of `record-decision`.
+
+**Send each question out by one of these exits, and take its line off Open questions:**
+
+- **Answered:** a constraint, a story or a non-goal. Run `record-decision` too when the answer meets its bar.
+- **Does not block and is cheap to reverse:** a working assumption through `update-undecided`, or a non-goal.
+- **Too big for this work item:** a new work item, created with the Create row and classified as `tracker.md` sets, after the user gave its priority. Name this work item in its body, and the new number in a non-goal line of the spec.
+- **Hard to reverse:** the user answers it. It never becomes a working assumption.
+
+Done when Open questions holds no line except, at most, the one about unconfirmed slices, and the user has reviewed and you have committed the last revision.
+
+### 5. Slice
+
+**Run the `slice-rule` skill, list the behaviours with the ids of their criteria, and cut them by that rule.** Write the Slices section in build order.
+
+**Return to "Settle what and why" when a slice cannot be made working on its own, or slicing raises a blocking question.** On the second return, ask the user what to do.
+
+Done when each criterion sits in exactly one slice, and each slice has its cut, needs and flags.
+
+### 6. Confirm the slices
+
+**In the same message as the slices diff, or the slices on a resume, ask the user to confirm the cut and the number of slices, as a question of its own.**
+
+**On a yes, remove the line about unconfirmed slices, write "None." when no line is left, and commit.** The line returns, and needs a new yes, only when slices are later added, removed, split or joined, or it is unclear which slice a criterion belongs to.
+
+Done when Open questions reads "None.", no template comment is left, and `git status --porcelain` in the spec worktree prints nothing.
+
+### 7. Hand over
+
+**End with this message, and stop.** The next command is the user's to type: do not run it. Write each command the way this harness has the user type one.
+
+```markdown
+The draft of #12 is complete: 2 slices, confirmed, no open question. This draft is not in the tracker, and nothing gets built from it yet.
+
+Next, for you to type:
+
+- `review-spec 12` to review the draft
+- `publish-spec 12` to publish it, which also approves it
+```
+
+Done when the user has that message.
+
+## Drop a draft
+
+**List what would be lost, and ask once:** the draft, its reviews, uncommitted changes, any tickets already created, which stay open, and the commits outside `.work/`, which `git log --oneline <base>..<spec branch> -- :/ ':(top,exclude).work'` prints.
+
+**On a yes, run these in the main checkout, the first one only when the worktree exists:**
+
+```bash
+git worktree remove --force <worktree>
+git branch -D <spec branch>
+```
+
+**Then unassign the work item with the unassign row of `tracker.md`, unless its body holds a published spec.**
+
+Done when `git worktree list` and `git branch` show neither, and an unpublished work item has no assignee.

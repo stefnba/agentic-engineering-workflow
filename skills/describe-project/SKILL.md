@@ -22,7 +22,7 @@ The docs folder in each area's row of `docs/workflow/areas.md` says what the pro
 
 **Leave every change uncommitted.** The user reviews the diff first.
 
-**Tag every hand-off to another skill with the area**, so the receiving skill writes to the docs folder in that area's row of `docs/workflow/areas.md`. The tag goes on `interview-me`, `record-decision`, `update-glossary`, `update-project`, `update-undecided` and `write-architecture`.
+**Tag every hand-off to another skill with the area**, so the receiving skill writes to the docs folder in that area's row of `docs/workflow/areas.md`. The tag goes on the `interview-me` topic list and on each hand-off to `record-decision`, `update-glossary`, `update-project`, `update-undecided` and `write-architecture`.
 
 ## Process
 
@@ -59,9 +59,9 @@ Done when the report names the area, the code, each file these skills write, and
 
 Done when every candidate has a source.
 
-### 3. Interview the user
+### 3. Have the user start the interview
 
-**REQUIRED: run the `interview-me` skill with the area and these topics:**
+**REQUIRED: list the area, the candidates and these topics in your reply:**
 
 - Problem, users, core use cases and non-goals for `PROJECT.md`. Use cases get IDs `UC-1`, `UC-2`; in a docs folder other than the root `docs/`, `UC-<area>-1`, `UC-<area>-2`, such as `UC-rca-1`.
 - Constraints from outside the code, such as a customer, a law, a budget or a platform the project must run on. A technology the team chose is a decision.
@@ -70,9 +70,13 @@ Done when every candidate has a source.
 - Each term that two people could read differently.
 - Each choice still to make that is hard to reverse, affects more than one feature, and had a real alternative.
 
-**Ask about each candidate with a recommended answer**, such as "The code stores orders in Postgres through one repository class. Record that as an accepted decision?"
+**Give each candidate a recommended answer**, such as "The code stores orders in Postgres through one repository class. Record that as an accepted decision?"
 
-Done when the user confirmed the interview summary.
+**Then ask the user to type the `interview-me` command, written the way this harness has the user type one, and end your turn.** Only the user starts that skill, so never run it or interview in its place.
+
+**Continue with the write step from the interview summary that the user confirmed in the conversation.**
+
+Done when the conversation holds that confirmed summary.
 
 ### 4. Write the docs
 

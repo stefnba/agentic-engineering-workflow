@@ -1,6 +1,7 @@
 ---
 name: interview-me
-description: Use when the user wants a plan, design, idea or project questioned until nothing in it is left assumed, says "interview me", "grill me", "question me on this" or "stress-test this", or when another skill needs the user's decisions before it writes anything. Also use when a plan rests on answers nobody has given yet, even if the user did not ask to be interviewed.
+disable-model-invocation: true
+description: Use when the user wants a plan, design, idea or project questioned until nothing in it is left assumed, says "interview me", "grill me", "question me on this" or "stress-test this", or when a plan rests on answers nobody has given yet.
 ---
 
 # Interview the user
@@ -29,13 +30,15 @@ The user and you share one understanding of the topic, and every point in it is 
 
 **Hold a recommendation when the user challenges it.** Say whether their point changes it and why, and change it only for a reason you can name.
 
-**Write no file and change nothing while interviewing.** The interview ends in a summary. The caller, or the user, decides what gets written.
+**Write no file and change nothing while interviewing.** The interview ends in a summary. The skill that asked for the interview, or the user, decides what gets written.
+
+**When a skill asked the user to start this interview, take that skill's topics and area from the conversation.**
 
 ## Process
 
 ### 1. Read the project docs
 
-**Run the `find-area` skill, and pass it the area the caller named in its hand-off when it named one.** It gives the area and its docs folder, or stops the work.
+**Run the `find-area` skill, and pass it the area that a skill's request for this interview named, when it named one.** It gives the area and its docs folder, or stops the work.
 
 **Read `PROJECT.md`, `GLOSSARY.md`, `ARCHITECTURE.md`, `UNDECIDED.md`, `decisions/` and `research/` in the docs folder in your area's row, and the root set, when they exist.** The root set is the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md`. Check an open question in either `UNDECIDED.md` before asking it again. Use the glossary's terms in your questions. When the user uses a term in a different sense than the glossary, ask about it as a decision.
 
@@ -43,7 +46,7 @@ Done when you have named the area and read each of these that exists, or found t
 
 ### 2. Map the decisions
 
-**List the decisions the topic needs, each with the decisions it depends on.** When the caller gave topics, start from those. When the repository has no docs and no code, start from these: the problem, who it is for, the core use cases, the constraints, what done means and what is out of scope.
+**List the decisions the topic needs, each with the decisions it depends on.** When a skill listed topics, start from those. When the repository has no docs and no code, start from these: the problem, who it is for, the core use cases, the constraints, what done means and what is out of scope.
 
 **Leave out a decision the repository or the conversation already settles, and one whose answer would not change the outcome.** Settle such a minor point yourself and mark it assumed. A decision that is hard to reverse is never minor.
 
@@ -122,4 +125,4 @@ Done when no decision on the map is askable and every decision has a mark.
 
 **When the user corrects the summary, change it and ask again.** When the correction brings new facts or changes the goal, go back to mapping the decisions.
 
-Done when the user confirms the summary. Hand it to the caller, or, when the user started the interview, ask what to do with it.
+Done when the user confirms the summary. When a skill asked for the interview, continue with that skill's steps, which take the summary from this conversation. Otherwise ask what to do with it.

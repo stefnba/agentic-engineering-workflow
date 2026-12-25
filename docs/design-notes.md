@@ -1,10 +1,10 @@
 # Design notes
 
-The owner's working draft of the workflow's design: open questions, assumed points and decided points that have no home yet. A point that concerns one skill not written yet sits in that skill's `notes.md` instead, such as `skills/shape/notes.md`. Build on nothing in this file without asking the owner, unless its item says **Decided**. An open or assumed item moves to [`UNDECIDED.md`](UNDECIDED.md) when work comes to need it, such as shaping the skill it concerns.
+The owner's working draft of the workflow's design: open questions, assumed points and decided points that have no home yet. A point that concerns one skill not written yet sits in that skill's `notes.md` instead, such as `skills/implement/notes.md`, and one about a written skill in `docs/skill-rationale/<name>.md`. Build on nothing in this file without asking the owner, unless its item says **Decided**. An open or assumed item moves to [`UNDECIDED.md`](UNDECIDED.md) when work comes to need it, such as shaping the skill it concerns.
 
 Each item starts with its state. **Decided** means the owner confirmed it. **Assumed** means the owner leans this way and has not confirmed it; ask before building on it. **Open** means it still needs a decision, and the item says what would settle it.
 
-An item leaves this file in the commit that gives it a home: [`PROJECT.md`](PROJECT.md), [`ARCHITECTURE.md`](ARCHITECTURE.md), a decision record, a skill, or the `notes.md` of the skill it concerns. A **Decided** item still listed here is waiting for that home.
+An item leaves this file in the commit that gives it a home: [`PROJECT.md`](PROJECT.md), [`ARCHITECTURE.md`](ARCHITECTURE.md), a decision record, a skill, or the `notes.md` or rationale file of the skill it concerns. A **Decided** item still listed here is waiting for that home.
 
 ## 1. Earlier drafts
 
@@ -24,14 +24,15 @@ The loop end to end, as the items below assume it. The issue state is derived, n
 | Set up | once per repository | `setup-workflow` | `docs/workflow/`, `docs/conventions/`, instruction blocks | — |
 | Write the knowledge | once, after setup | `describe-project` | `docs/`, first open questions | — |
 | Capture | any time | the owner, or `triage` | a feature, bug or task issue | Backlog |
-| Choose and shape | the owner picks an item | `interview-me`, `shape` | spec, tickets | Claimed |
-| Review the spec | spec written | `review-spec` | findings; the owner approves the spec | Claimed |
+| Choose and write the spec | the owner picks an item | `write-spec`, and `interview-me` when the owner starts it | spec draft with slices | Claimed |
+| Review the spec | the owner, optional | `review-spec` | findings, fixes in the draft | Claimed |
+| Publish the spec | the owner, as approval | `publish-spec` | spec in the issue, tickets | Claimed |
 | Build a slice | per slice, in parallel | `implement` | code, tests, the list of choices the spec did not cover | Claimed |
 | Review the code | per slice, and per work item | `review-code` | findings | In review |
 | Ship | review passed | `ship` | lasting knowledge in `docs/`; merge after the owner's yes | Done when merged |
 
-- **Assumed.** The loop has the skills in the table above. The names and the split are not settled.
-- **Assumed.** Most skills wrap existing ones: `docs-init` and `interview` come from Pocock's grilling skills, `shape` from his `to-spec` and `to-tickets`, `implement` from his `tdd`, and `review-spec` from the Elephant Goldfish review. Pocock's skills now use `GLOSSARY.md`, formerly `CONTEXT.md`.
+- **Assumed.** The loop has the skills in the table above. The names and the split are not settled, except `write-spec`, `review-spec` and `publish-spec`, which the owner settled on 2026-12-25.
+- **Assumed.** Most skills wrap existing ones: `docs-init` and `interview` come from Pocock's grilling skills, and `implement` from his `tdd`. Pocock's skills now use `GLOSSARY.md`, formerly `CONTEXT.md`.
 - **Open.** Where the map of the workflow lives. The first draft had a small router skill, so each other skill stated only its own inputs, outputs and next step. Its `capture`, `triage` and `status` skills are not in the table either.
 - **Open.** The workflow's name, and step names such as "distill" for moving lasting knowledge into `docs/`.
 - **Open.** Whether skill wording draws on the `v2-baseline` tag once the structure is settled. `AGENTS.md` allows reading the tags only when the owner asks.

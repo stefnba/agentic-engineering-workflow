@@ -44,7 +44,7 @@ description: Use when the user says "add a use case", "add a non-goal", "that is
 - **Same:** already in the file with the same meaning. Skip it.
 - **Conflict:** contradicts a line in the file, such as a non-goal the user now wants as a use case.
 
-**Ask the user to settle each conflict and each new point without a confirmed answer**, one numbered question per point, with the exact line you would write. A caller that ran an interview has already confirmed its points.
+**Ask the user to settle each conflict and each new point without a confirmed answer**, one numbered question per point, with the exact line you would write. Points from a confirmed interview summary need no second yes.
 
 **Show each non-goal and constraint with its reason in the line, and ask for the reason when the user gave none.** A reason you suggested becomes the user's only when they pick it by name. An answer to another question, such as which apps, picks none.
 

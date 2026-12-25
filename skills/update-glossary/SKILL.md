@@ -39,7 +39,7 @@ description: Use when the user defines a domain term, says "add this to the glos
 - **Same:** in the glossary with the same meaning. Skip it.
 - **Conflict:** in the glossary with another meaning, or a second word for a term already there, including a rename and a word in an Avoid list.
 
-**Ask the user to settle each conflict and each new term without a confirmed entry**, one numbered question per term, with the exact entry line you would write, in the shape "Write the entries" gives and with every term that has its own entry in the target glossary bolded. A caller that ran an interview has already confirmed its terms.
+**Ask the user to settle each conflict and each new term without a confirmed entry**, one numbered question per term, with the exact entry line you would write, in the shape "Write the entries" gives and with every term that has its own entry in the target glossary bolded. Terms from a confirmed interview summary need no second yes.
 
 **For two words that name one thing, ask which word to keep.** The other word goes in the kept entry's Avoid list.
 
@@ -68,6 +68,8 @@ Done when every new or conflicting term has a confirmed entry, or the user dropp
 ```
 
 **Keep each entry on one line, with the definition in one sentence.** A search for any word in the entry then returns the term with it.
+
+**Say what the term means, never how the project handles it.** Steps, rules and who does what belong in the doc or skill that owns them: an entry that repeats them turns wrong when the process changes.
 
 **Name the term it is confused with, when there is one.** That sentence stops the next reader from mixing up two different things.
 

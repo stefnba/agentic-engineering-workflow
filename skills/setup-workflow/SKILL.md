@@ -235,8 +235,8 @@ I write these files without committing, so you can look at them before I commit.
 6. Checks of `api` — CI runs none. Does `pnpm test` from `apps/api/package.json` count?
 7. `tests/fixtures/` — holds a `package.json` for tests. Is it an area, or does it go on the "Not areas" line?
 8. Models — I propose:
-   - Claude Code: `opus` for shape and both reviews, `sonnet` for implement
-   - Codex: `gpt-6.1-sol` at `high` for shape and both reviews, `gpt-6.1-terra` at `medium` for implement
+   - Claude Code: `opus` for shaping and both reviews, `sonnet` for implement
+   - Codex: `gpt-6.1-sol` at `high` for shaping and both reviews, `gpt-6.1-terra` at `medium` for implement
 
    Keep them? `codex debug models` also lists `gpt-6-sol` and `gpt-6-luna`.
 9. Your glossary line — "Read `docs/GLOSSARY.md` before writing any doc" in `AGENTS.md` duplicates the block's line "Read it before writing a doc or naming anything". Will you delete yours?
@@ -254,7 +254,7 @@ Done when the message held a numbered question for each row of the table that ap
 
 **Write the Layout line, one row per confirmed area, the `.` row named `root` when the repository has more than one row, and the "Not areas" line from the confirm step.** Every row names a docs folder; `none` is not a value, and a repository with one area has one row naming `docs/`.
 
-**On a rerun, change only the values that differ, and only those the user confirmed.** Take the file's values as the starting point, add each column the file lacks with the confirmed value, and keep every line the user added.
+**On a rerun, change only the values and texts named as a drift, and only those the user confirmed.** Take the file's values as the starting point, add each column the file lacks with the confirmed value, add each command row and each `- <Name>:` line that the template has and the file lacks, as the confirm message listed them, and keep every line the user added.
 
 **Add the line `/.worktrees/` at the end of `.gitignore`, unless `git check-ignore` already reported `.worktrees/` as ignored.** Create `.gitignore` if it is missing.
 
