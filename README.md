@@ -14,7 +14,7 @@ Each skill is one folder under `skills/`.
 | [`describe-project`](skills/describe-project/SKILL.md) | Writes a project's knowledge docs in `docs/`, new or from existing code, by running the skills below, after an interview you start |
 | [`interview-me`](skills/interview-me/SKILL.md) | Runs only when you start it. Questions you until every point is marked decided, assumed or open, and writes nothing |
 | [`write-spec`](skills/write-spec/SKILL.md) | Runs only when you start it. Drafts a work item's spec with you and cuts it into slices |
-| [`review-spec`](skills/review-spec/SKILL.md) | First draft; its angles are not settled. Runs only when you start it. Has one fresh subagent per angle review the spec draft, and applies the fixes you accept |
+| [`review-spec`](skills/review-spec/SKILL.md) | Runs only when you start it. Has one fresh subagent per angle review the spec draft and another check their findings, then applies the fixes you accept |
 | [`publish-spec`](skills/publish-spec/SKILL.md) | Runs only when you start it, which approves the spec. Moves the draft to the GitHub issue and creates a ticket per slice when there is more than one |
 | [`slice-rule`](skills/slice-rule/SKILL.md) | Holds the rule for cutting work into slices, for the other skills |
 | [`update-project`](skills/update-project/SKILL.md) | Keeps `docs/PROJECT.md`: problem, users, use cases, constraints, non-goals and roadmap |

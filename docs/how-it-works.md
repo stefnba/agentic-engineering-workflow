@@ -43,7 +43,7 @@ A work item you chose gets a spec in the steps below, and you start each one. In
 | You type | What happens |
 | --- | --- |
 | `write-spec 12` | Claims the issue, checks for overlapping work, drafts what to build and why with you, and cuts it into slices that you confirm |
-| `review-spec 12` | First draft, angles not settled. Optional and repeatable. One fresh subagent per angle reviews the draft; you choose which angles to skip and rule on each finding |
+| `review-spec 12` | Optional and repeatable. One fresh subagent per angle reviews the draft, and another checks and sorts their findings. You see how a fresh reader understood the spec and rule on each finding; you may skip angles |
 | `publish-spec 12` | Approves the spec. The draft becomes the issue's title and body, each slice gets a ticket when there is more than one, and the draft is removed |
 
 The draft is `.work/12/spec.md`, with one review file per angle in `reviews/` beside it. Both sit on the branch `spec/12`, in the worktree `.worktrees/spec-12` under the main checkout. That branch is never merged or pushed. Decision records, glossary terms and assumptions written along the way are committed on it too, and publishing carries them to the work branch.
