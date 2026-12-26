@@ -107,15 +107,7 @@ Done when each reviewed angle's file holds the committed round.
 
 **Show the kept findings in the shape of the file, blockers first, with the ruling you recommend and why in place of the Ruling line.** For a finding with options, recommend one, say so when it is not the one the file recommends, and ask for any fact the choice needs that only the user knows. Show them all in one message, and name each ruling that would add, remove, split or join slices, and each that would bring dropped findings back. When the validator dropped any, say how many and that the review files list them. Take each answer for the finding it names, by number or subject; a bare "yes" to several accepts nothing, and "fix all" accepts every one with the option you recommend.
 
-**Change nothing in the draft before the user has ruled, unless they asked for auto-fix,** with the command, such as `review-spec 12, auto-fix`, or at any point before the rulings. It holds for this round only; never suggest it.
-
-**With auto-fix, take every kept finding as accepted with the option you recommend, and set `fixed, auto` or `fixed, auto, <the option>`.** Fix a finding also when it removes or reverses a story. Show no list of findings; the user gets the auto-fix report at the end ("Report and hand back"). Three things still wait for the user, so ask for them now:
-
-- a finding whose change needs a fact only the user knows, which you ask for and leave `pending`
-- a choice that meets the whole bar of `record-decision`, which you put in Open questions as a blocking line instead of running that skill
-- the slices, when the cut changed by the test of step 8
-
-Most choices miss that bar: they concern this work item only. Take the option you recommend, write it into the spec, and name it in the report as a choice made for the user.
+**Change nothing in the draft before the user has ruled.**
 
 **When the user questions a finding, open its evidence again.** Withdraw it only for a fact you can name, as `withdrawn, <the fact>`; the user's doubt alone is not one.
 
@@ -137,9 +129,9 @@ Done when no Ruling reads `pending`.
 
 **When it reports nothing, tell the user that the fixes hold, and go on.**
 
-**Add each finding it reports, word for word, to the round in the file of the angle whose question it answers,** with the next free number and "(fix check 1)" at the end of its heading. Then take the rulings and fix as in step 6, auto-fix included.
+**Add each finding it reports, word for word, to the round in the file of the angle whose question it answers,** with the next free number and "(fix check 1)" at the end of its heading. Then take the rulings and fix as in step 6.
 
-**When that changed the draft, check once more, with the diff from the last checked version, and mark its findings "(fix check 2)".** Leave these for the user to rule on, also with auto-fix. Fix what they accept, name those last fixes to the user as unchecked, and run no third check.
+**When that changed the draft, check once more, with the diff from the last checked version, and mark its findings "(fix check 2)".** Take the rulings and fix as in step 6, name those last fixes to the user as unchecked, and run no third check.
 
 **When a check fails, retry it once, then tell the user that the fixes are unchecked and go on.**
 
@@ -161,21 +153,6 @@ Leave any other file's value: its reviewer never read an earlier change.
 Done when no angle of this round reads `Status: pending`, and `git status --porcelain` in the worktree prints nothing.
 
 ### 9. Report and hand back
-
-**With auto-fix, open with a report of what changed that the user needs to know, in a few bullets, one line each.** They ruled on nothing, so this is where they learn that the spec now asks for something else. Start with the `Understood:` line, word for word, as "Before the fixes, a fresh reader understood: …"; `reports/` is deleted by now, so take it from the commit of step 5. Then the bullets, in this order:
-
-- each story or criterion removed, reversed or added, with what it was, what it is now and why
-- each choice you made for them, with the option you left out
-- all other fixes together in one bullet
-
-```markdown
-- **Delete became archive:** customers leave the list and stay in the database, because deleting also wiped their invoices (1)
-- **Nightly delete removed:** nobody would have chosen which customers go (2)
-- **Your choice, made for you:** archived customers still get reminder letters; the other option was to stop them (5)
-- 3 smaller fixes: tests use a temporary database, requests from other sites are refused, one unneeded message is gone (3, 4, 6)
-```
-
-The numbers are the findings in the review files. Say that the user can take back any of them by its number. When they do, undo that fix, set its Ruling to `rejected, <the user's reason>`, and go through steps 6 to 9 again for what that changes.
 
 Give each angle's status, what was fixed, how the check of the fixes ended and which reviewer failed. When nothing was kept, say the spec is fine as it is by these angles, and suggest no further round. Then name the command the user can type next, written the way this harness has them type it. When both of the first two cases hold, name both, the slices first:
 
