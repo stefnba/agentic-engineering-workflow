@@ -18,6 +18,8 @@ The spec draft holds every fix the user accepted, and each angle's file records 
 
 **Stop before anything else when you cannot spawn subagents:** this session has seen the author's reasons. Tell the user they may publish without a review.
 
+**Spawn every subagent fresh, never as a fork or copy of this conversation.**
+
 **Never drop, soften or re-level a finding yourself.** You may have written the spec, so a fresh validator sorts and the user rules.
 
 **Only the user skips an angle.** Suggest no skip and infer none.
