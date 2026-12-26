@@ -97,7 +97,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: one wasted `publish-spec` run, which then redirects to `write-spec`. Nothing is lost.
 - Change: name `write-spec` at RS:183. WS:76 already resumes at blocking questions.
 - Checked by: two reviewers, refuter, orchestrator.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. The hand-back names `write-spec`.
 
 **A10. The trigger phrases of `interview-me` trigger nothing.**
 
@@ -105,7 +105,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: a reader of the description expects plain words to start the skill.
 - Change: word the description as "when the user types the command", like the other spec skills.
 - Checked by: reviewer, refuter.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. The description names the typed command.
 
 ## Group B: small rule fixes
 
@@ -586,7 +586,7 @@ The last commit deletes `docs/snapshot-review.md` and its line at `AGENTS.md:36`
 
 The guards against building a whole work item at once are already Open at `skills/implement/notes.md:38` (0023:130, 0023:144).
 
-- Verdict: open, one per row.
+- Verdict: accepted by the owner on 2026-12-26. Each row is an Open point in `skills/implement/notes.md`, and J6 in `skills/ship/notes.md`. J7 joined the existing point on hand edits.
 
 ## Before deleting this file
 
