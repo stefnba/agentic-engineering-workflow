@@ -83,11 +83,19 @@ Done when the user has settled each overlap, or you found none.
 2. Read the work item's tickets, closed ones included, by adding the `subIssues` field to the Read row. "Slice" needs them.
 3. Rebuild the draft from the title and the body without the `## Review` section.
 4. Write the confirmed reason to `change.md` beside `<draft>`; `<change>` is its path. `publish-spec` posts it with the change.
-5. Before any edit, commit both unchanged, with `git add -f -- <draft> <change>` and `git commit -m "<message>" -- <draft> <change>`. Show the user every later diff against this commit, so they see what changes from what they approved.
+5. Write `<request>` as below.
+6. Before any edit, commit the three unchanged, with `git add -f -- <draft> <change> <request>` and `git commit -m "<message>" -- <draft> <change> <request>`. Show the user every later diff against this commit, so they see what changes from what they approved.
 
-**Otherwise copy `templates/spec.md` to `<draft>`.** The later steps fill it; delete a comment once its section is filled.
+**Otherwise copy `templates/spec.md` to `<draft>`, write `<request>` as below, and commit both by path, with `git add -f` and `git commit -m "<message>" --`.** The later steps fill the draft; delete a comment once its section is filled.
 
-Done when the draft exists, the project docs are read in the spec worktree, and you know which part comes next.
+**Write `request.md` beside `<draft>`; `<request>` is its path.** It keeps what was asked, word for word, for the purpose reviewer of `review-spec`:
+
+1. For a published spec, write a first line saying that the body is the published spec, not the original request.
+2. Run the Read row with its output added straight to `<request>`, never retyped.
+3. Ask the user which interview summary they confirmed in this conversation belongs to this work item, or none. Add the one they name below the output, word for word.
+4. Show the user `<request>` before the commit.
+
+Done when the draft exists, a new or rebuilt draft has its `request.md` committed beside it, the project docs are read in the spec worktree, and you know which part comes next.
 
 ### 4. Settle what and why
 
