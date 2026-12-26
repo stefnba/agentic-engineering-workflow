@@ -83,9 +83,9 @@ Done when the draft exists, and you know which part comes next.
 
 ### 4. Settle what and why
 
-**Ask the user to confirm or change each working assumption in the area's `UNDECIDED.md`, and each one in the root `UNDECIDED.md` that bears on the work item.** Hand a changed one to `update-undecided` with the area.
+**Ask the user about each working assumption that bears on the work item, in the area's `UNDECIDED.md` and in the root one: keep it as an assumption, decide it, or change it.** Hand a decided or changed one to `update-undecided` with the area.
 
-**Fill the title, Intent, Non-goals, Constraints, Stories and Open questions from the work item, its comments and the project docs, and show the user the whole draft the first time and the diff after that.** Each question you cannot answer yourself is a line of Open questions.
+**Fill the title, Intent, Non-goals, Constraints, Stories and Open questions from the work item, its comments, the project docs and any interview summary the user confirmed in this conversation, and show the user the whole draft the first time and the diff after that.** Each question you cannot answer yourself is a line of Open questions.
 
 **List each blocking question with your recommendation, and tell the user they can answer here or type the `interview-me` command themselves.** Never run `interview-me`. When a question needs building to answer, propose a prototype and wait: the pick goes into Constraints, or into a decision record when it meets the bar of `record-decision`.
 
