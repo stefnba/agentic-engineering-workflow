@@ -157,7 +157,7 @@ Done when no angle of this round reads `Status: pending`, and `git status --porc
 Give each angle's status, what was fixed, how the check of the fixes ended and which reviewer failed. When nothing was kept, say the spec is fine as it is by these angles, and suggest no further round. Then name the command the user can type next, written the way this harness has them type it. When both of the first two cases hold, name both, the slices first:
 
 - **Cut reopened:** the `write-spec` command, which resumes at the slices.
-- **Another blocking line added:** what settles it, such as the skill that stopped, then `publish-spec`.
+- **Another blocking line added:** the `write-spec` command, which resumes at that question.
 - **Otherwise:** the `publish-spec` command, or, when a finding was fixed, `review-spec` again for a further round.
 
 Done when the user has that message.
