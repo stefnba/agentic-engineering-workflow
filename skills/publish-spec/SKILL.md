@@ -25,16 +25,19 @@ description: "Use when the user types the publish-spec command with a work item'
 
 **Take the work item's number from the user or the current `spec/<number>` branch.** When neither gives it, ask.
 
-**Make every check before any write,** reading `git.md` and `tracker.md` in `docs/workflow/`, the draft, the review files and the work item.
+**Make every check before any write,** reading `git.md` and `tracker.md` in `docs/workflow/`, the draft, the review files, and the work item with its tickets, closed ones included, by adding the `subIssues` field to the Read row.
 
 | Check | When it fails |
 | --- | --- |
 | `tracker.md` and `git.md` hold every row and line the steps below use | Tell the user to run `setup-workflow` |
-| The work item is neither Done nor In review, by the Status table | Say so |
+| The work item is not Done, by the Status table | Say so |
 | The draft exists | Say so. The user types the `write-spec` command for this number |
 | No template comment and no unfilled template slot is left in the draft | The same |
 | Open questions reads "None." | Name each line. The user types the `write-spec` command |
+| When the work item's body already ends with a published `## Review` section, `change.md` exists beside the draft | Say so. The user types the `write-spec` command for this number |
+| No slice whose ticket is closed has criteria that differ from the published body | Name each such slice. The user types the `write-spec` command |
 | `git status --porcelain` prints nothing in the spec worktree | Show the files and ask the user to have them committed |
+| `git status --porcelain` prints nothing in the worktree that has the work branch checked out, when one has | The same |
 
 Stop on any failed check.
 
@@ -55,6 +58,8 @@ Done when every angle is reviewed and current, or the user said to publish anywa
 ### 3. Create the tickets
 
 **Find the work item's existing tickets first, closed ones included, by adding the `subIssues` field to the Read row.**
+
+**When a ticket and a slice both match nothing, ask the user, before creating any ticket, whether the slice is that ticket renamed.** On a yes, write the slice's name into the ticket's title and body with the replace row, so its build notes stay with it.
 
 **When the spec has several slices, create the missing tickets, in build order, with the ticket row.** The title is the slice's name, the parent is the work item, and the body is `Slice "<slice name>" of the spec in #<number>`. Copy nothing else, neither the work item's labels nor criterion ids.
 
@@ -84,9 +89,20 @@ Published on 2026-12-25 with `publish-spec`, run by the user as approval.
 
 **Read the work item back with the Read row.** Its title and body must equal what you wrote. Correct a mismatch once and read again.
 
-Done when the readback matches.
+**When the body you replaced held a published spec, post one comment on the work item with the comment row,** built in a temporary file outside the repository. It says what changed, from the old body against the new; why, from `change.md`; and which review angles were not run on the change, from the Review section. Skip it on a rerun whose old body already equals the new one.
+
+Done when the readback matches, and a republish has its comment.
 
 ### 5. Carry the other commits to the work branch
+
+**When the work branch exists, fetch it, and fast-forward the local one when it is behind,** so the carry lands on what was pushed. `<remote>` is what `git config --get branch.<target branch>.remote` prints:
+
+```bash
+git fetch <remote> <work branch>
+git rev-list --count <work branch>..<remote>/<work branch>
+```
+
+When that count is more than 0, run `git merge --ff-only <remote>/<work branch>` in the worktree that has the work branch checked out, or `git branch -f <work branch> <remote>/<work branch>` when none has and `git merge-base --is-ancestor <work branch> <remote>/<work branch>` exits 0. When the branches have diverged, report it and keep the draft's worktree and branch. When there is no remote or the fetch fails, say so and go on.
 
 **List the spec branch's commits that touch anything outside `.work/` and are not carried yet.** `<base>` is the work item's `work/<number>-*` branch when one exists, else the target branch. Leave out any commit the user says they carried by hand:
 
