@@ -226,7 +226,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: publishing reports success and the new criterion is never built.
 - Change: compare the new spec with the issue's body, name each changed slice whose ticket is closed, and ask the user. The snapshot's rule is the candidate answer.
 - Checked by: two reviewers, two refuters, orchestrator.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. `write-spec` puts a criterion added to or changed in a slice whose ticket is closed into a new slice, which needs a new yes for the cut, and never reopens a closed ticket. `publish-spec` stops and names `write-spec` when such a slice differs from the published body.
 
 **D2. A spec cannot be fixed through the skills while its pull request is open.**
 
@@ -236,7 +236,7 @@ The groups run from the easiest decisions to the hardest.
   - stop only on Done, and warn on In review
   - keep the stop and name the route through closing the pull request
 - Checked by: three reviewers, two refuters, orchestrator.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26, wider than both options. The trigger is a published spec, not In review: `write-spec` and `publish-spec` stop only on Done, and a published spec changes only for a reason the user confirms, that it cannot be built or that building it as written is wrong, written to `change.md`. `publish-spec` posts what changed and why as a comment, fetches the work branch before the carry, and the build's stop is Decided in `skills/implement/notes.md`.
 
 **D3. A ticket is tied to its slice by name only.**
 
@@ -244,7 +244,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: a reworded slice name likely creates a second ticket, and the old one keeps its build notes.
 - Change: when a ticket and a slice are both unmatched, ask whether it is a rename before creating anything.
 - Checked by: two reviewers, two refuters, orchestrator.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. `publish-spec` asks whether it is a rename before creating any ticket, and on a yes rewrites the ticket's title and body with the replace row, which now names tickets too.
 
 **D4. A reopened spec has no committed baseline.**
 
@@ -252,7 +252,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: the user may never see a diff against what they approved.
 - Change: commit the rebuilt body unchanged before the first edit.
 - Checked by: reviewer, refuter, orchestrator (WS:78).
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. `write-spec` commits the rebuilt draft unchanged before any edit and shows diffs against that commit.
 
 **D5. A renumbered record leaves the published spec citing the wrong decision.**
 
@@ -260,7 +260,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: after a collision of ids, the issue cites a number that now names another decision. It needs a real collision.
 - Change: have the renumber step search the bodies of open work items, or run the clash check in `publish-spec` before it writes the body.
 - Checked by: reviewer, refuter.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26, the first option. The renumber step of `check-record-ids` lists open work items with their bodies, names each that cites an old ID, and tells the user to run `write-spec` and then `publish-spec` for it.
 
 **D6. Project docs are read from the session's checkout, not the spec worktree.**
 
@@ -268,7 +268,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: in a session run from the main checkout, records that exist only on the spec or work branch go unread.
 - Change: once the draft is open, read `docs/` from the spec worktree.
 - Checked by: reviewer, refuter.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. `write-spec` runs `find-area` and reads the project docs in step 3, in the spec worktree, and its `docs/` paths start at that worktree once it exists.
 
 ## Group E: how robust the review is
 
