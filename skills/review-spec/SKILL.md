@@ -38,7 +38,7 @@ The spec draft holds every fix the user accepted, and each angle's file records 
 
 **Take the work item's number from the user or the current `spec/<number>` branch.** When neither gives it and there are several drafts, ask. When there is no draft, tell the user to type the `write-spec` command and stop.
 
-**Read the draft and every review file.** A round under `Status: pending` was interrupted. All files with one belong to it: commit them when they are uncommitted, then finish it from the first step left open, the rulings, the check of the fixes or the record, before anything else. Its start hash is their `Spec reviewed`. A `pending` file without a round has not been reviewed yet.
+**Read the draft and every review file.** When `reports/` is committed and its last commit is newer than the last commit that touched `reviews/`, the sort was interrupted and the round is in no commit: restore the review files to their last commit, then redo "Sort and write" from the committed reports before anything else. Its start hash is `git hash-object` of the draft, which does not change before the rulings. Otherwise, a round under `Status: pending` was interrupted. All files with one belong to it: commit them when they are uncommitted, then finish it from the first step left open, the rulings, the check of the fixes or the record, before anything else. Its start hash is their `Spec reviewed`. A `pending` file without a round has not been reviewed yet.
 
 **Stop when Open questions holds a blocking line**, such as "Slices not confirmed by the user.", and tell the user to type the `write-spec` command.
 
@@ -70,7 +70,9 @@ Done when the angles to run are named and the files committed.
 
 **Note `git hash-object` of the draft as this round's start hash, and leave the draft unchanged until every reviewer has reported.**
 
-**Delete a `reports/` folder left behind.** No round is open here, so nothing needs it.
+**Delete a `reports/` folder left behind when it is uncommitted.** Reviewers cut off before all had reported left it; step 1 resumes from a committed one.
+
+**When this session's model differs from the Spec review row of `docs/workflow/models.md`, name the row's model to the user, offer them to name another for this round's subagents, and wait.**
 
 **Spawn one fresh subagent per chosen angle, all in one message so they run in parallel, on the Spec review row of `docs/workflow/models.md`.** Tell each to follow the first two files, and give it only this, with absolute paths:
 
@@ -79,6 +81,7 @@ Done when the angles to run are named and the files committed.
 - the worktree root, unless its angle file says the draft only
 - `reports/<angle>.md`, to write its report to
 - for the slices angle, the `SKILL.md` of the `slice-rule` skill
+- for the purpose angle, `request.md` and `change.md` beside the draft, each when it exists
 
 Pass no earlier findings, no rulings and no reasons of yours.
 
@@ -86,7 +89,9 @@ Pass no earlier findings, no rulings and no reasons of yours.
 
 **A reviewer has not reviewed when it fails, or when its report file is missing, lacks the `Read:` line or does not name the draft there, as an absolute or a relative path, or when the slices reviewer says it could not run the slice rule.** Check this with `grep`, and leave the findings to the validator. Retry it once; then delete its report, leave its review file as it is and tell the user.
 
-Done when each reviewer has reported or failed twice.
+**Commit `reports/` once every reviewer has reported or failed twice, before the validator runs,** so a validator that fails or is cut off leaves the reports to resume from.
+
+Done when each reviewer has reported or failed twice, and `reports/` is committed.
 
 ### 5. Sort and write
 
@@ -99,7 +104,7 @@ Done when each reviewer has reported or failed twice.
 
 **Run it also when every report reads `No findings.`**, as it writes the round. When it fails, retry it once with the review files restored to their last commit; when it fails again, tell the user and stop.
 
-**Check that each report's findings are all in the review files, as kept or dropped, by comparing the counts.** Send a gap back through one new validator. Then commit the review files and `reports/`, so an interrupted round survives.
+**Check that each report's findings are all in the review files, as kept or dropped, by comparing the counts.** Send a gap back through one new validator. Then commit the review files, so an interrupted round survives.
 
 Done when each reviewed angle's file holds the committed round.
 
@@ -156,7 +161,7 @@ Done when no angle of this round reads `Status: pending`, and `git status --porc
 
 ### 9. Report and hand back
 
-Give each angle's status, what was fixed, how the check of the fixes ended and which reviewer failed. When nothing was kept, say the spec is fine as it is by these angles, and suggest no further round. Then name the command the user can type next, written the way this harness has them type it. When both of the first two cases hold, name both, the slices first:
+Give each angle's status, what was fixed, how the check of the fixes ended and which reviewer failed. When nothing was kept, say the spec is fine as it is by these angles, and suggest no further round. When purpose or simplicity ran and kept nothing, add that models catch little on whether this is the right problem and the right scope, so the user's judgement decides there. Then name the command the user can type next, written the way this harness has them type it. When both of the first two cases hold, name both, the slices first:
 
 - **Cut reopened:** the `write-spec` command, which resumes at the slices.
 - **Another blocking line added:** the `write-spec` command, which resumes at that question.
