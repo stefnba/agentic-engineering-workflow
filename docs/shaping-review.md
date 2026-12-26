@@ -147,7 +147,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: after pull requests merge on GitHub, the spec and the fit review rest on old code.
 - Change: fetch first, and compare `<base>` with its origin branch.
 - Checked by: reviewer, refuter, orchestrator (WS:74).
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. `write-spec` fetches and asks when the base is behind.
 
 **B6. Publishing carries decision records to a branch it never pushes.**
 
@@ -155,7 +155,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: a build started on another machine sees the published issue without the records it cites.
 - Change: push the work branch, or report "local only, not pushed".
 - Checked by: reviewer, refuter.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. `publish-spec` pushes the work branch and reports "local only" when it cannot.
 
 **B7. The publish report does not ask for a fresh session.**
 
@@ -163,7 +163,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: the build starts in a long shaping session and carries reasons that were never published.
 - Change: add "in a fresh session" once `implement` exists.
 - Checked by: two reviewers, refuter, orchestrator (PS:136).
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. The report names a new session for the next command.
 
 **B8. A slices review that could not run may be recorded as clean.**
 
@@ -171,7 +171,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: the angle ends as reviewed with no findings. It is unlikely, because RS:79 passes the slice rule's file.
 - Change: treat "rule not loaded" as a failed reviewer at RS:85.
 - Checked by: two reviewers, two refuters.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. Such a reviewer counts as not having reviewed.
 
 **B9. The pull request lookup has no limit.**
 
@@ -179,7 +179,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: with more open pull requests, a work item In review reads as Claimed.
 - Change: add a limit to the row and to the template.
 - Checked by: reviewer, refuter, orchestrator (tracker.md:20).
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. The pull request row and both issue list rows carry `--limit 1000`, in `tracker.md` and in the template.
 
 ## Group C: what publishing keeps
 
