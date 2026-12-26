@@ -73,6 +73,8 @@ Done when the user has settled each overlap, or you found none.
 | The spec branch exists | `git worktree prune`, then `git worktree add <worktree> <spec branch>` |
 | Neither exists | `git worktree add -b <spec branch> <worktree> <base>` |
 
+**Before the command of "Neither exists", run `git fetch`, and when `git rev-list --count <base>..<base>@{upstream}` prints more than 0, tell the user that number and ask whether to update `<base>` first or go on.** A draft cut from a stale base rests on old code and old project docs. When the fetch fails or `<base>` has no upstream, say so and go on.
+
 **When the draft exists, never copy the template over it.** Read it, the files in `reviews/` beside it and `git status` in the worktree. Tell the user what is open, and continue at the first unfinished part: an unfilled slot outside Slices, or a blocking question other than the unconfirmed slices, goes to "Settle what and why", an unfilled Slices section or a criterion in no slice to "Slice", and unconfirmed slices to "Confirm the slices". For a complete draft, ask what to change, or hand over.
 
 **When there is no draft and the work item's body ends with a `## Review` section saying it was published, rebuild the draft from the title and the body without that section.** The user is changing a published spec.
