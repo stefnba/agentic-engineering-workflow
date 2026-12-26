@@ -62,7 +62,9 @@ Done when the script exits 0 with no output, the user has the "cannot compare" o
 
 **Find every citation of each old ID with `git grep -n --untracked '<old ID>'`, and change each one.**
 
-Done when every listed ID has a new number and `git grep -n --untracked '<old ID>'` finds no citation of it. Then go back to the run-the-script step.
+**List the open work items with the List row of `docs/workflow/tracker.md`, adding the `number`, `title` and `body` fields, and name to the user each one whose body cites an old ID.** `git grep` does not see an issue body, and only `publish-spec` writes a published spec's body: tell the user to type the `write-spec` command and then `publish-spec` for each, written the way this harness has the user type one.
+
+Done when every listed ID has a new number, `git grep -n --untracked '<old ID>'` finds no citation of it, and the user has each open work item whose body cites it. Then go back to the run-the-script step.
 
 ## Checklist
 
@@ -70,3 +72,4 @@ Done when every listed ID has a new number and `git grep -n --untracked '<old ID
 - [ ] The last run exited 0 with no output, or the user has the "cannot compare" or "No target branch" line.
 - [ ] Each renumbered record was added on this branch or slice, and took its number from `scripts/next-id.sh`.
 - [ ] `git grep -n --untracked '<old ID>'` finds no citation of a renumbered record's old ID.
+- [ ] The user has each open work item whose body cites a renumbered record's old ID, with `write-spec` and then `publish-spec` to type.
