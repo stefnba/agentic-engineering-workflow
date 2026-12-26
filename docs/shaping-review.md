@@ -4,7 +4,7 @@ The skills `write-spec`, `review-spec` and `publish-spec` agree with each other 
 
 Sources: the review session of 2026-12-26 on `v2` at `0d4ced2`, read-only. Reviewers read the skills, the rationale files, the research reports and the snapshot branch. No skill was run, so every failure below is traced from the text.
 
-Each finding waits for one verdict from the owner. Write it into the finding's **Verdict** slot. Delete this file in the commit that gives the last finding its verdict.
+Each finding waits for one verdict from the owner. Write it into the finding's **Verdict** slot. Delete this file in the commit that gives the last finding its verdict, after the steps under "Before deleting this file".
 
 ## How the findings were checked
 
@@ -39,7 +39,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: an agent copies the example and parks a costly choice as an assumption.
 - Change: move the example point to Open or Decided.
 - Checked by: reviewer, refuter, orchestrator.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. The example point is swapped for one that is cheap to reverse.
 
 **A2. The rationale claims no reference separates constraints from technical choices.**
 
@@ -47,7 +47,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: a later editor takes the shared section as backed by the references.
 - Change: correct the sentence. The shared section stays as the owner's choice.
 - Checked by: reviewer, refuter, orchestrator (RW:25 only).
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. The sentence is corrected.
 
 **A3. The review rationale leaves out the evidence against its choices.**
 
@@ -55,7 +55,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: a maintainer treats the split and auto-fix as better supported than they are.
 - Change: cite the evidence in RR, including 0024:181 for the cap on re-checks.
 - Checked by: reviewer, refuter, orchestrator (RR:66 only).
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. The four citations are added.
 
 **A4. The slice rationale cites half of its report.**
 
@@ -63,7 +63,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: nothing in the skill. A reader of the rationale gets a narrower picture than the report gives.
 - Change: correct both citations.
 - Checked by: reviewer, refuter.
-- Verdict: open.
+- Verdict: accepted in part by the owner on 2026-12-26. Google's advice is added to RSL:17. RSL:8 stays: a fresh read showed it repeats 0022:12 correctly, and RSL:15 already covers 0022:32.
 
 **A5. The review template lacks one ruling form.**
 
@@ -71,7 +71,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: little. A reader of a review file does not find the form in the template.
 - Change: add the form to the template.
 - Checked by: reviewer, refuter, orchestrator (RS:112 only).
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. The form is in the template.
 
 **A6. "Fresh reader" is on the glossary's Avoid list and in the skills.**
 
@@ -79,7 +79,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: a later glossary pass rewrites wording the owner chose, or users see two words for one thing.
 - Change: drop the term from the Avoid list, or reword the skills. The owner picks which.
 - Checked by: reviewer, refuter.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. The term is off the Avoid list, through `update-glossary`.
 
 **A7. The architecture diagram misses calls from `review-spec`.**
 
@@ -87,7 +87,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: someone changing a record skill overlooks `review-spec` as a caller.
 - Change: rerun `write-architecture`.
 - Checked by: reviewer, refuter.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26, to do last. See "Before deleting this file".
 
 **A8. A hand-back sends the user to a publish that must fail.**
 
@@ -622,3 +622,7 @@ The last commit deletes `docs/snapshot-review.md` and its line at `AGENTS.md:36`
 The guards against building a whole work item at once are already Open at `skills/implement/notes.md:38` (0023:130, 0023:144).
 
 - Verdict: open, one per row.
+
+## Before deleting this file
+
+- Rerun `write-architecture`, once the last finding has its verdict and its edits are in (A7). `docs/ARCHITECTURE.md` names commit `3af893a`, and the skills changed after it.

@@ -26,7 +26,7 @@ The words this project uses in its own sense, one meaning each. In code, docs an
 
 **Spec**: the document that says what a **Work item** should build and why. Not a test file such as `*.spec.ts`, and not the plan of a harness's plan mode. Avoid: plan, design doc, PRD, brief, proposal.
 
-**Subagent**: an agent that a skill starts with a fresh context window, so it sees only what its brief gives it. Avoid: sub-agent, fresh reader.
+**Subagent**: an agent that a skill starts with a fresh context window, so it sees only what its brief gives it. Avoid: sub-agent.
 
 **Target branch**: the branch a **Work item** lands on, named in `docs/workflow/git.md`, usually `main`. Not the **Work branch**, which slices merge into.
 
