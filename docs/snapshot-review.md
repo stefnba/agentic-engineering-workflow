@@ -115,7 +115,7 @@ Each theme has the same slots. A theme not listed here has not been compared yet
 
 ### Who reviews a spec
 
-- **Decided on `v2`:** one fresh subagent per angle, and every spec starts with all angles. Only the user skips one, and the user may publish without a review after one question. The cut is one angle. `review-spec` stops when the harness has no subagents (`skills/review-spec/SKILL.md`, `skills/publish-spec/SKILL.md`). This reverses the decision of 2026-12-21 that every spec gets the same review (`docs/skill-rationale/review-spec.md`). UC-7 in `docs/PROJECT.md`: reviewers "never saw the author's reasoning".
+- **Decided on `v2`:** one fresh subagent per angle, and every run asks which angles to review, with all as the default. Only the user leaves one out, and the user may publish without a review after one question. The cut is one angle. `review-spec` stops when the harness has no subagents (`skills/review-spec/SKILL.md`, `skills/publish-spec/SKILL.md`). This reverses the decision of 2026-12-21 that every spec gets the same review (`docs/skill-rationale/review-spec.md`). UC-7 in `docs/PROJECT.md`: reviewers "never saw the author's reasoning".
 - **The snapshot says:**
   - Reviewer A, a builder check, runs on every spec (W-11).
   - Reviewer B, a scope check, runs only when one of five trigger lines fails.
@@ -130,7 +130,7 @@ Each theme has the same slots. A theme not listed here has not been compared yet
 
 ### Review findings and their sorting
 
-- **Decided on `v2`:** each kept finding names a concrete state and a wrong result; a fresh validator drops the others, with a reason in the review file; the user rules on each kept one. The filter by the validator, the user's rulings and the two levels, blocker and concern, are the owner's; the form of a finding, the record of dropped ones and the further round below are not confirmed (`skills/review-spec/SKILL.md`, "Sort and write" and "Take the rulings and fix"). The user picks the angles of a further round. Open: how much review the user reads (`docs/skill-rationale/review-spec.md`).
+- **Decided on `v2`:** each kept finding names a concrete state and a wrong result; a fresh validator drops the others, with a reason in the review file; the user rules on each kept one. The filter by the validator, the record of dropped findings, the two levels, blocker and concern, the ruling before each fix with auto-fix as the exception, and the check of the fixes are the owner's; the form of a finding is not confirmed (`skills/review-spec/SKILL.md`, from "Sort and write" to "Check the fixes"). The user picks the angles of each round. Open: how much review the user reads (`docs/skill-rationale/review-spec.md`).
 - **The snapshot says:**
   - Each finding is typed Guess, Choice or Defect, labels its scenario as predicted, and cites a file line (W-12).
   - It has no severity and no count, beyond one `Dropped: N` (W-13).
@@ -139,8 +139,8 @@ Each theme has the same slots. A theme not listed here has not been compared yet
   - The main agent may drop only duplicates, answered findings and Defects it disproves, never a Guess or Choice (C-8).
   - The user reads one status line per review (W-16). A reviewer that fails is reported "did not run", never clean.
 - **Evidence:** `git show docs/session-snapshot:docs/loop-spec.md | sed -n '118,148p'` for the format and status line, `sed -n '338,374p'` for sorting and rounds. Report `docs/research/0006-review-angles.md` holds the evidence the snapshot cites: loops that do not converge, and the author's bias in sorting.
-- **Verdict:** Proposed, not the owner's: rework. Who may drop a finding is answered on `v2`. The label for a predicted scenario and a limit on what may be dropped are on `v2` in another form: harm to money or data is not dropped as unconfirmed. The finding kinds, the limit of C-8, the fix without a ruling and the status line are not on `v2`; the status line names Reviewer B's trigger lines, which the theme "Who reviews a spec" leaves behind. Leave behind the scoped re-review of W-14: on `v2` the user picks the angles of a further round, and each reviewer reads the whole spec.
-- **Still to do:** nothing beyond the points `docs/skill-rationale/review-spec.md` lists as Assumed, which include the drop limit and the ruling before each fix. The two levels the owner chose now sort the findings, so the finding kinds can stay behind (proposed).
+- **Verdict:** Proposed, not the owner's: rework. Who may drop a finding is answered on `v2`. The label for a predicted scenario and a limit on what may be dropped are on `v2` in another form: harm to money or data is not dropped as unconfirmed. A fix without a ruling happens on `v2` only when the user asks for auto-fix. The finding kinds, the limit of C-8 and the status line are not on `v2`; the status line names Reviewer B's trigger lines, which the theme "Who reviews a spec" leaves behind. The scoped re-review of W-14 is on `v2` as "Check the fixes": one fresh reviewer reads only the fixes, at most twice, whatever part of the spec they change.
+- **Still to do:** nothing beyond the points `docs/skill-rationale/review-spec.md` lists as Assumed. The two levels the owner chose now sort the findings, so the finding kinds can stay behind (proposed).
 
 ### Approval message and approval record
 
