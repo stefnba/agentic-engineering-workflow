@@ -6,6 +6,8 @@ Sources: the review session of 2026-12-26 on `v2` at `0d4ced2`, read-only. Revie
 
 Each finding waits for one verdict from the owner. Write it into the finding's **Verdict** slot. Delete this file in the commit that gives the last finding its verdict, after the steps under "Before deleting this file".
 
+The owner removed auto-fix, the mode that fixed findings without asking, from `review-spec` on 2026-12-26, and the findings about it were deleted from this file. The line numbers of RS and RR below are those at `0d4ced2`, before that removal.
+
 ## How the findings were checked
 
 - Nine reviewers, each with one angle, made the claims.
@@ -52,7 +54,7 @@ The groups run from the easiest decisions to the hardest.
 **A3. The review rationale leaves out the evidence against its choices.**
 
 - Evidence: RR:66 says splitting "finds more and raises more false alarms". 0024:206 and 0024:209 record two studies where one reviewer did as well or better, both with limits (0024:210). RR cites neither 0024:244 nor 0024:247 on agents applying cuts. RR:28 states that a review of intent catches a wrong build, with no source, against 0024:29 and 0024:33.
-- Fails: a maintainer treats the split and auto-fix as better supported than they are.
+- Fails: a maintainer treats these choices as better supported than they are.
 - Change: cite the evidence in RR, including 0024:181 for the cap on re-checks.
 - Checked by: reviewer, refuter, orchestrator (RR:66 only).
 - Verdict: accepted by the owner on 2026-12-26. The four citations are added.
@@ -67,15 +69,15 @@ The groups run from the easiest decisions to the hardest.
 
 **A5. The review template lacks one ruling form.**
 
-- Evidence: `skills/review-spec/templates/review.md:8` lists `fixed, auto`. RS:112 also defines `fixed, auto, <the option>`.
+- Evidence: RS:112 defined a ruling form that `skills/review-spec/templates/review.md:8` did not list.
 - Fails: little. A reader of a review file does not find the form in the template.
 - Change: add the form to the template.
 - Checked by: reviewer, refuter, orchestrator (RS:112 only).
-- Verdict: accepted by the owner on 2026-12-26. The form is in the template.
+- Verdict: accepted by the owner on 2026-12-26. The form was added to the template, and removed again with auto-fix the same day.
 
 **A6. "Fresh reader" is on the glossary's Avoid list and in the skills.**
 
-- Evidence: `docs/GLOSSARY.md:29` says "Avoid: sub-agent, fresh reader". RS:106, RS:130 and RS:165 use the term, as do `docs/how-it-works.md:46` and `skills/write-architecture/SKILL.md:69`.
+- Evidence: `docs/GLOSSARY.md:29` says "Avoid: sub-agent, fresh reader". RS:106 and RS:130 use the term, as do `docs/how-it-works.md:46` and `skills/write-architecture/SKILL.md:69`.
 - Fails: a later glossary pass rewrites wording the owner chose, or users see two words for one thing.
 - Change: drop the term from the Avoid list, or reword the skills. The owner picks which.
 - Checked by: reviewer, refuter.
@@ -95,14 +97,6 @@ The groups run from the easiest decisions to the hardest.
 - Fails: one wasted `publish-spec` run, which then redirects to `write-spec`. Nothing is lost.
 - Change: name `write-spec` at RS:183. WS:76 already resumes at blocking questions.
 - Checked by: two reviewers, refuter, orchestrator.
-- Verdict: open.
-
-**A9. Auto-fix asks for the slices, then reopens them.**
-
-- Evidence: RS:116 lists "the slices, when the cut changed" among the things to ask now. RS:157 then writes the line about unconfirmed slices whenever a fix changed the cut.
-- Fails: the user confirms the cut, then must run `write-spec` and confirm it again.
-- Change: drop the slices from the list at RS:116, or skip the line after a yes.
-- Checked by: reviewer, refuter, orchestrator.
 - Verdict: open.
 
 **A10. The trigger phrases of `interview-me` trigger nothing.**
@@ -189,14 +183,6 @@ The groups run from the easiest decisions to the hardest.
 
 ## Group C: what publishing keeps
 
-**C1. Publishing deletes the marks of auto-fix.**
-
-- Evidence: RR:49 says the file marks findings `fixed, auto` "so a later reader knows nobody ruled on them one by one". PS:70 writes round counts and "no finding and no correction". PS:120-121 removes the worktree and the branch.
-- Fails: the issue says "run by the user as approval" with no trace that fixes were automatic.
-- Change: add the count to the angle's line, such as `Simplicity: 2 rounds, 3 fixes made by auto-fix`. Both debaters on auto-fix propose this. It amends the owner's rule at RP:10, which is dated one day before auto-fix.
-- Checked by: three reviewers, two refuters, two debaters, orchestrator.
-- Verdict: open.
-
 **C2. Rejected findings can return after a spec is reopened.**
 
 - Evidence: `skills/review-spec/references/validator.md:22` drops a finding that a `rejected` ruling covers. WS:78 rebuilds a reopened draft from the issue body, and the review files are gone. Four references keep rejections (0024:271-273, 0006:98).
@@ -219,14 +205,6 @@ The groups run from the easiest decisions to the hardest.
 - Fails: `publish-spec` sees a current review and asks nothing.
 - Change: record "fixes unchecked" in the review file, and add it to the question in `publish-spec`.
 - Checked by: reviewer, refuter, orchestrator.
-- Verdict: open.
-
-**C5. The fix check treats an auto-fix as the user's decision.**
-
-- Evidence: `skills/review-spec/references/fix-check.md:11` says "Take each ruling as the user's decision. What the user accepted is no finding, such as a criterion that a `fixed` finding removes". It names no exception for `fixed, auto`.
-- Fails: a wrong automatic removal that carries out its finding cannot be reported.
-- Change: say that `fixed, auto` is not the user's decision on that fix. Report a fix that drops an outcome the Intent names.
-- Checked by: debater, orchestrator.
 - Verdict: open.
 
 **C6. The agent's own choices read as the owner's.**
@@ -315,14 +293,6 @@ The groups run from the easiest decisions to the hardest.
 - Evidence: RS:98 says "when it fails again, tell the user and stop". Reports are committed only at RS:100. RS:71 deletes a leftover `reports/` folder on the next run.
 - Fails: the next run discards every reviewer report.
 - Change: commit `reports/` before the validator runs, and resume from it.
-- Checked by: reviewer, refuter, orchestrator.
-- Verdict: open.
-
-**E4. Taking back an auto-fix points at reports already deleted.**
-
-- Evidence: RS:178 says to go through the fix steps again. The validator then wants "its full text from the reports" (`validator.md:34`), and RS:159 deleted that folder. RS:165 already takes one line "from the commit of step 5", so the text is recoverable. A second pass also skips other angles' hashes at RS:150.
-- Fails: findings the undone fix had made moot come back as one-line titles only. `publish-spec` may ask one false question about an outdated review.
-- Change: on a take-back, restore `reports/` from that commit and compare against the last recorded hash.
 - Checked by: reviewer, refuter, orchestrator.
 - Verdict: open.
 
@@ -466,11 +436,6 @@ Each change here is the owner's choice of content, so none has a default.
 
 - Agreed by both debaters: keep paths out of the spec and the tickets. WS:19 says "The build agent finds the files when the build starts", and `skills/implement/notes.md` has no step for that.
 - Proposal: add an Open point to the `implement` notes. Before the first edit, `implement` locates the code at the current commit and records it where build notes go. It is J8 below.
-- Verdict: open.
-
-**G6. Auto-fix without questions stays as decided.**
-
-- Agreed by both debaters: the mode is opt-in, holds for one round and reports each removed or reversed story. The evidence does not justify reopening "ask before a story is removed". C1 and C5 carry the two changes.
 - Verdict: open.
 
 ## Group H: repository rules and harness behaviour
