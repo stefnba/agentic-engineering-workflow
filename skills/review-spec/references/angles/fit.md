@@ -1,15 +1,15 @@
 # Fit
 
-Question: can this be built in this repository as written, and each criterion checked?
+Question: does the spec match what is already there?
 
 Reads: the draft and the repository, its `ARCHITECTURE.md`, `GLOSSARY.md` and decision records included where they exist.
 
 Checks:
 
-- Find a statement about current behaviour that the code contradicts.
-- Find a story or constraint that breaks an interface, stored format or behaviour other code relies on, and name that code.
+- List for yourself every statement the draft makes about today's behaviour, code or stored data, and open the code behind each. Report each false one. Report one you cannot settle from the repository only when the work fails if it is false, as `predicted`.
+- Find behaviour the spec asks to build that the repository already provides. A helper function the builder could reuse is not a finding: the code review looks for it.
+- Find existing behaviour, an interface or a stored format that the change breaks, or alters without a line saying so. Name the code that relies on it.
 - Find a conflict with an Accepted decision record, or a term used against the glossary.
-- Find existing behaviour the change would alter that no story or non-goal mentions.
-- Find a criterion whose Check cannot run here, or passes while the result is missing.
+- Find a criterion whose Check needs something the repository lacks, or passes while the result is missing.
 
-Another angle's: damage to stored data and irreversible steps (risks), access and secrets (security), whether the work is needed (simplicity).
+Another angle's: damage to stored data, an open choice that is hard to reverse (risks), access and secrets (security), whether the work is needed (purpose, simplicity). How modules and functions are laid out is the build's.

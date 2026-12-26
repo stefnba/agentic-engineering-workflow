@@ -14,4 +14,4 @@ Checks:
 - A slice needs something that its Needs slot does not bring first.
 - A slice the rule says to flag has no flag.
 
-Another angle's: whether a story or criterion is needed (simplicity) or clear (clarity).
+Another angle's: whether a story or criterion is needed (purpose, simplicity) or clear (clarity).
