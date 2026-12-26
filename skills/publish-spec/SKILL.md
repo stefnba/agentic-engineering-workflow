@@ -48,6 +48,7 @@ Done when every check passed.
 - A review file reads `Status: pending`.
 - A review file reads `Status: skipped by the user`.
 - A reviewed file's `Spec after fixes` differs from `git hash-object <draft>`: the spec changed after that review.
+- A review file's `Status` ends with `fixes unchecked`: no reviewer read the last fixes.
 
 Done when every angle is reviewed and current, or the user said to publish anyway.
 
@@ -67,7 +68,7 @@ Done when the spec has one slice, or each slice has one ticket whose `parent` an
 
 **Write the title from the draft's title line, and the body from everything below that line plus the Review section, with the replace row.** Build the body in a temporary file outside the repository.
 
-**Build the Review section from the review files alone, one line per file, under the date `date +%F` prints.** A reviewed angle gives its number of rounds, a skipped one `skipped by the user`, a pending one `not reviewed`. With no `reviews/` folder, write the one line `- Not reviewed`. Give no finding and no correction.
+**Build the Review section from the review files alone, one line per file, under the date `date +%F` prints.** A reviewed angle gives its number of rounds, then `spec changed since` or `fixes unchecked` when the question above listed that for it; a skipped one `skipped by the user`, a pending one `not reviewed`. With no `reviews/` folder, write the one line `- Not reviewed`. Give no finding and no correction.
 
 ```markdown
 ## Review
@@ -75,7 +76,8 @@ Done when the spec has one slice, or each slice has one ticket whose `parent` an
 Published on 2026-12-25 with `publish-spec`, run by the user as approval.
 
 - Simplicity: 2 rounds
-- Slices: 1 round
+- Slices: 1 round, spec changed since
+- Fit: 1 round, fixes unchecked
 - Security: skipped by the user
 - Risks: not reviewed
 ```
