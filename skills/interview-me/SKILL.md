@@ -104,7 +104,7 @@ Done when no decision on the map is askable and every decision has a mark.
 
 **Assumed**
 
-- Q4 `billing` Currency — euros only; a second currency means migrating every stored amount
+- Q4 `billing` Date format on the invoice — day, month, year; changing it later means editing one template
 - Q5 `billing` Log format — plain text; switching later means changing one writer
 
 **Open**
