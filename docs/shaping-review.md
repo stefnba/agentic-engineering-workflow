@@ -115,7 +115,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: a one-line fix raises one question per assumption, and the user learns to wave them through.
 - Change: apply "bears on the work item" to both files. Both debaters on the shortcut accept this.
 - Checked by: five reviewers, three refuters, orchestrator.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. The filter covers both files.
 
 **B2. A confirmed assumption never leaves the file.**
 
@@ -123,7 +123,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: each later spec asks about the same assumption again.
 - Change: say which of the two "confirm" means, and word the question that way.
 - Checked by: reviewer, refuter.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. The question has three answers: keep, decide or change.
 
 **B3. An interview held before `write-spec` is not a named source.**
 
@@ -131,7 +131,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: in a new session the answers are gone, and nothing warned the user.
 - Change: name a confirmed summary in the conversation as a source in WS:88. Have `interview-me` say the summary exists only in this session.
 - Checked by: two reviewers, two refuters, orchestrator (WS:88).
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. `write-spec` names the confirmed summary as a source, and `interview-me` says it lives only in the conversation.
 
 **B4. "Fresh subagent" is not defined in `review-spec`.**
 
@@ -139,7 +139,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: a reviewer that inherits the author's conversation has seen the author's reasons.
 - Change: use the wording of the `research` skill at the three spawns.
 - Checked by: three reviewers, two refuters, orchestrator (RS:73).
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. One guardrail line covers the three spawns.
 
 **B5. The spec worktree is cut from a local branch that may be stale.**
 
