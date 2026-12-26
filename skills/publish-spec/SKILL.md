@@ -110,7 +110,15 @@ git cherry-pick <commits, in the listed order>
 
 **If you switched the spec worktree, run `git switch <spec branch>` in it afterwards, after an abort too.** `write-spec` and a rerun look for the draft there.
 
-Done when no commit is left to carry.
+**Push the work branch**, so the records the published issue cites can be read from the remote. `<remote>` is what `git config --get branch.<target branch>.remote` prints:
+
+```bash
+git push -u <remote> <work branch>
+```
+
+**When that prints no remote or the push fails, go on, and say in the report that the work branch is local only.** This is the one failure that does not stop the skill: the spec is published by now.
+
+Done when no commit is left to carry, and the work branch is pushed or noted as local only.
 
 ### 6. Remove the draft
 
@@ -130,12 +138,12 @@ Done when neither is listed.
 ```markdown
 - #12 "Export a month's invoices as CSV" holds the published spec
 - Tickets: #13 Export a month as CSV; #14 Limit the export to one customer, blocked by #13
-- Carried to `work/12-invoice-export`: 1 commit
+- Carried to `work/12-invoice-export`: 1 commit, pushed
 - Draft removed
 
-Next, for you to type: `implement 13`
+Next, in a new session, for you to type: `implement 13`
 ```
 
-Leave out the Carried line when nothing was carried. Name `implement` only when that skill is installed; otherwise say no next command exists yet.
+Leave out the Carried line when nothing was carried, and end it with "local only, not pushed" when the push did not happen. Name `implement` only when that skill is installed; otherwise say no next command exists yet.
 
 Done when the user has the report.
