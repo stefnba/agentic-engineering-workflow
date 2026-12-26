@@ -20,20 +20,22 @@ Example: Bookkeepers copy each invoice by hand from the invoice list into a spre
 
 ## Non-goals
 
-<!-- What this work item leaves out, one line each, with the reason. A question the user parked without an answer goes here when the work does not need it.
+<!-- What this work item leaves out, one line each, with the reason. A question the user parked without an answer goes here when the work does not need it. A line that neither the user stated nor a cited project doc gives ends with `(not confirmed by the user)` until the user answers it.
 
 Example:
-- Export as PDF or Excel: the bookkeepers asked for CSV only. -->
+- Export as PDF or Excel: the bookkeepers asked for CSV only.
+- Export of more than one month at once: one month covers the monthly close. (not confirmed by the user) -->
 
 - {{WHAT_IS_LEFT_OUT}}: {{REASON}}
 
 ## Constraints
 
-<!-- What binds the build, one line each, with its reason. Two kinds of line go here: what is given from outside, such as a platform, a law or code other work depends on, and each choice made during shaping, technical or not. A constraint that binds one slice only goes here too. A choice that has a decision record cites its ID and does not repeat the record.
+<!-- What binds the build, one line each, with its reason. Two kinds of line go here: what is given from outside, such as a platform, a law or code other work depends on, and each choice made during shaping, technical or not. A constraint that binds one slice only goes here too. A choice that has a decision record cites its ID and does not repeat the record. A line that neither the user stated nor a cited project doc gives ends with `(not confirmed by the user)` until the user answers it.
 
 Example:
 - Fields are separated by semicolons, because the bookkeepers' spreadsheet reads a comma as the decimal mark.
-- Amounts are read from the ledger only, because D-0007 makes the ledger the one source of amounts. -->
+- Amounts are read from the ledger only, because D-0007 makes the ledger the one source of amounts.
+- Dates are written as day, month, year, because the bookkeepers work in German. (not confirmed by the user) -->
 
 - {{CONSTRAINT}}, because {{REASON}}
 

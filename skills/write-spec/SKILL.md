@@ -89,6 +89,16 @@ Done when the draft exists, and you know which part comes next.
 
 **Fill the title, Intent, Non-goals, Constraints, Stories and Open questions from the work item, its comments, the project docs and any interview summary the user confirmed in this conversation, and show the user the whole draft the first time and the diff after that.** Each question you cannot answer yourself is a line of Open questions.
 
+**End each non-goal and each constraint that neither the user stated nor a cited project doc gives with `(not confirmed by the user)`.** A line without the mark reads as the user's own, so a forgotten mark passes your choice off as theirs.
+
+**Below the draft, list the marked lines as numbered questions, hardest to reverse first, each with what changing it later would cost.** Do the same for each marked line you add later.
+
+**Take the mark off a line only on the user's answer to that line:**
+
+- **Confirmed or changed:** write the line as the user settled it, without the mark.
+- **Dropped:** delete the line.
+- **"You choose", or no answer:** leave the line and its mark.
+
 **List each blocking question with your recommendation, and tell the user they can answer here or type the `interview-me` command themselves.** Never run `interview-me`. When a question needs building to answer, propose a prototype and wait: the pick goes into Constraints, or into a decision record when it meets the bar of `record-decision`.
 
 **Send each question out by one of these exits, and take its line off Open questions:**
