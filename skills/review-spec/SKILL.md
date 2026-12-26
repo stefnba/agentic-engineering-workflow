@@ -36,11 +36,11 @@ The spec draft holds every fix the user accepted, and each angle's file records 
 
 **Take the work item's number from the user or the current `spec/<number>` branch.** When neither gives it and there are several drafts, ask. When there is no draft, tell the user to type the `write-spec` command and stop.
 
-**Read the draft and every review file.** A round under `Status: pending` was interrupted. All files with one belong to it: commit them when they are uncommitted, then finish it from the first step left open, the rulings or the record, before anything else. Its start hash is their `Spec reviewed`. A `pending` file without a round has not been reviewed yet.
+**Read the draft and every review file.** A round under `Status: pending` was interrupted. All files with one belong to it: commit them when they are uncommitted, then finish it from the first step left open, the rulings, the check of the fixes or the record, before anything else. Its start hash is their `Spec reviewed`. A `pending` file without a round has not been reviewed yet.
 
 **Stop when Open questions holds a blocking line**, such as "Slices not confirmed by the user.", and tell the user to type the `write-spec` command.
 
-**When the draft has uncommitted changes, show the diff, and commit it once the user has reviewed it.**
+**When the draft has uncommitted changes and no round is open, show the diff, and commit it once the user has reviewed it.**
 
 Done when the draft is committed and no round is left unfinished.
 
@@ -52,11 +52,13 @@ Done when every angle has a file.
 
 ### 3. Choose the angles
 
-**On a first review (no round or skip yet), run every angle the user did not name as skipped, without asking.** The user names a skip with the command, such as `review-spec 12, skip risks`. Say in one line which angles run.
+**Ask the user which angles to review, on every run, and wait for the answer.** List each angle with its question, and offer all of them as the default. On a later review, add each angle's status and whether the draft changed since. It changed when `Spec after fixes` differs from `git hash-object` of the draft; `git diff` of the two hashes shows how.
 
-**On a later review, run the angles the user named.** When the user named none, list every angle with its status and whether the draft changed since, and ask which to run. It changed when `Spec after fixes` differs from `git hash-object` of the draft; `git diff` of the two hashes shows how.
+**Take a plain "yes" or "all" as every angle.** When the user already named angles with the command, such as `review-spec 12, only risks and fit` or `review-spec 12, skip risks`, that is the answer: say in one line which angles run, and ask nothing.
 
-**Write each skip the user names** as `Status: skipped by the user`, keeping its rounds and hashes. A skip is undone only when the user names that angle: set `pending`, or `reviewed, <n> rounds` when it has rounds.
+**On a first review (no round or skip yet), an angle the user leaves out is a skip.** On a later one it keeps its status, unless the user says to skip it.
+
+**Write each skip** as `Status: skipped by the user`, keeping its rounds and hashes. A skip is undone only when the user names that angle or picks all: set `pending`, or `reviewed, <n> rounds` when it has rounds.
 
 **Commit the review files.**
 
@@ -103,7 +105,17 @@ Done when each reviewed angle's file holds the committed round.
 
 **Open your message with the `Understood:` line of `reports/clarity.md`, word for word, as "A fresh reader understood: …", also when no finding was kept.** A reviewer can misread the spec without noticing, and only the user can tell. Leave it out when clarity did not run, and wait for no answer about it. When the user says it is wrong, ask what they meant if they did not say, add a blocker with the next free number to the clarity review file, naming the line that was misread or what the spec leaves out, in place of `No findings.` when that stands there. Fix it like an accepted finding.
 
-**Show the kept findings in the shape of the file, blockers first, with the ruling you recommend and why in place of the Ruling line.** For a finding with options, recommend one, say so when it is not the one the file recommends, and ask for any fact the choice needs that only the user knows. Show them all in one message, and name each ruling that would add, remove, split or join slices, and each that would bring dropped findings back. When the validator dropped any, say how many and that the review files list them. Take each answer for the finding it names, by number or subject; a bare "yes" to several accepts nothing.
+**Show the kept findings in the shape of the file, blockers first, with the ruling you recommend and why in place of the Ruling line.** For a finding with options, recommend one, say so when it is not the one the file recommends, and ask for any fact the choice needs that only the user knows. Show them all in one message, and name each ruling that would add, remove, split or join slices, and each that would bring dropped findings back. When the validator dropped any, say how many and that the review files list them. Take each answer for the finding it names, by number or subject; a bare "yes" to several accepts nothing, and "fix all" accepts every one with the option you recommend.
+
+**Change nothing in the draft before the user has ruled, unless they asked for auto-fix,** with the command, such as `review-spec 12, auto-fix`, or at any point before the rulings. It holds for this round only; never suggest it.
+
+**With auto-fix, take every kept finding as accepted with the option you recommend, and set `fixed, auto` or `fixed, auto, <the option>`.** Fix a finding also when it removes or reverses a story. Show no list of findings; the user gets the auto-fix report at the end ("Report and hand back"). Three things still wait for the user, so ask for them now:
+
+- a finding whose change needs a fact only the user knows, which you ask for and leave `pending`
+- a choice that meets the whole bar of `record-decision`, which you put in Open questions as a blocking line instead of running that skill
+- the slices, when the cut changed by the test of step 8
+
+Most choices miss that bar: they concern this work item only. Take the option you recommend, write it into the spec, and name it in the report as a choice made for the user.
 
 **When the user questions a finding, open its evidence again.** Withdraw it only for a fact you can name, as `withdrawn, <the fact>`; the user's doubt alone is not one.
 
@@ -113,7 +125,27 @@ Done when each reviewed angle's file holds the committed round.
 
 Done when no Ruling reads `pending`.
 
-### 7. Record and commit
+### 7. Check the fixes
+
+**Skip this step when no finding was fixed.** Otherwise check the fixes, and only them: you wrote them, and no fresh reader has seen them.
+
+**Store the fixed draft with `git hash-object -w`, and spawn one fresh subagent on the Spec review row of `docs/workflow/models.md`.** Tell it to follow the first file, and give it only this, with absolute paths:
+
+- `references/fix-check.md` and `templates/review.md`, to read
+- the draft, the worktree root and the `reviews/` folder
+- the command `git -C <worktree> diff <start hash> <hash of the fixed draft>`
+
+**When it reports nothing, tell the user that the fixes hold, and go on.**
+
+**Add each finding it reports, word for word, to the round in the file of the angle whose question it answers,** with the next free number and "(fix check 1)" at the end of its heading. Then take the rulings and fix as in step 6, auto-fix included.
+
+**When that changed the draft, check once more, with the diff from the last checked version, and mark its findings "(fix check 2)".** Leave these for the user to rule on, also with auto-fix. Fix what they accept, name those last fixes to the user as unchecked, and run no third check.
+
+**When a check fails, retry it once, then tell the user that the fixes are unchecked and go on.**
+
+Done when a check reported nothing, a check's findings led to no fix, or the second check's findings are ruled on.
+
+### 8. Record and commit
 
 For each angle of this round, and each other reviewed file whose `Spec after fixes` equals the start hash:
 
@@ -128,9 +160,24 @@ Leave any other file's value: its reviewer never read an earlier change.
 
 Done when no angle of this round reads `Status: pending`, and `git status --porcelain` in the worktree prints nothing.
 
-### 8. Report and hand back
+### 9. Report and hand back
 
-Give each angle's status, what was fixed and which reviewer failed. When nothing was kept, say the spec is fine as it is by these angles, and suggest no further round. Then name the command the user can type next, written the way this harness has them type it. When both of the first two cases hold, name both, the slices first:
+**With auto-fix, open with a report of what changed that the user needs to know, in a few bullets, one line each.** They ruled on nothing, so this is where they learn that the spec now asks for something else. Start with the `Understood:` line, word for word, as "Before the fixes, a fresh reader understood: …"; `reports/` is deleted by now, so take it from the commit of step 5. Then the bullets, in this order:
+
+- each story or criterion removed, reversed or added, with what it was, what it is now and why
+- each choice you made for them, with the option you left out
+- all other fixes together in one bullet
+
+```markdown
+- **Delete became archive:** customers leave the list and stay in the database, because deleting also wiped their invoices (1)
+- **Nightly delete removed:** nobody would have chosen which customers go (2)
+- **Your choice, made for you:** archived customers still get reminder letters; the other option was to stop them (5)
+- 3 smaller fixes: tests use a temporary database, requests from other sites are refused, one unneeded message is gone (3, 4, 6)
+```
+
+The numbers are the findings in the review files. Say that the user can take back any of them by its number. When they do, undo that fix, set its Ruling to `rejected, <the user's reason>`, and go through steps 6 to 9 again for what that changes.
+
+Give each angle's status, what was fixed, how the check of the fixes ended and which reviewer failed. When nothing was kept, say the spec is fine as it is by these angles, and suggest no further round. Then name the command the user can type next, written the way this harness has them type it. When both of the first two cases hold, name both, the slices first:
 
 - **Cut reopened:** the `write-spec` command, which resumes at the slices.
 - **Another blocking line added:** what settles it, such as the skill that stopped, then `publish-spec`.
