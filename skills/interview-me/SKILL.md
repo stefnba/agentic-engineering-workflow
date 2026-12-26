@@ -125,4 +125,4 @@ Done when no decision on the map is askable and every decision has a mark.
 
 **When the user corrects the summary, change it and ask again.** When the correction brings new facts or changes the goal, go back to mapping the decisions.
 
-Done when the user confirms the summary. When a skill asked for the interview, continue with that skill's steps, which take the summary from this conversation. Otherwise ask what to do with it.
+Done when the user confirms the summary. Tell the user that the summary exists only in this conversation, so a new session starts without it. When a skill asked for the interview, continue with that skill's steps, which take the summary from this conversation. Otherwise ask what to do with it.
