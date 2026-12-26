@@ -1,5 +1,5 @@
 <!-- One file per angle. Delete these comments as you fill.
-Status: "pending", "reviewed, 1 round" (or "2 rounds"), or "skipped by the user".
+Status: "pending", "reviewed, 1 round" (or "2 rounds"), with ", fixes unchecked" at the end when no reviewer read the last fixes, or "skipped by the user".
 Spec reviewed: the git hash-object of the draft the last round's reviewer read, or "none".
 Spec after fixes: the git hash-object once the user's accepted fixes were in, or "none".
 Rounds go below these lines, newest first. Findings are numbered through the round across all angle files, so a file may start at 3.

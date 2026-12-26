@@ -144,7 +144,7 @@ Done when a check reported nothing, a check's findings led to no fix, or the sec
 For each angle of this round, and each other reviewed file whose `Spec after fixes` equals the start hash:
 
 1. Set `Spec after fixes` to `git hash-object -w` of the fixed draft, which stores that version for `git diff`.
-2. For an angle of this round, set `Status: reviewed, <n> rounds`, counting its rounds (`1 round` for one).
+2. For an angle of this round, set `Status: reviewed, <n> rounds`, counting its rounds (`1 round` for one). Add `, fixes unchecked` when you told the user in this round that fixes are unchecked.
 
 Leave any other file's value: its reviewer never read an earlier change.
 
