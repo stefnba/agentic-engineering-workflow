@@ -12,14 +12,14 @@ Work items are GitHub issues in `{{OWNER}}/{{REPO}}`.
 | --- | --- |
 | Create a work item | `gh issue create --title "<title>" --body "<body>" --type "<type>" --label "<labels>"` |
 | Create the ticket of a slice | `gh issue create --title "<title>" --body "<body>" --type Task --parent <work item number>` |
-| List open work items | `gh issue list --state open` |
-| List the open work items of one area | `gh issue list --state open --label area:<name>` |
+| List open work items | `gh issue list --state open --limit 1000` |
+| List the open work items of one area | `gh issue list --state open --label area:<name> --limit 1000` |
 | Read a work item | `gh issue view <number> --json title,body,state,assignees,comments` |
 | Claim a work item | `gh issue edit <number> --add-assignee @me` |
 | Unassign a work item | `gh issue edit <number> --remove-assignee @me` |
 | Replace the title and body of a work item | `gh issue edit <number> --title "<title>" --body-file <file>` |
 | Mark a ticket as blocked by another | `gh issue edit <number> --add-blocked-by <number of the other ticket>` |
-| Find the open pull request of a work item | `gh pr list --state open --json number,headRefName`, then the one whose branch has the work item's number, as named in `docs/workflow/git.md` |
+| Find the open pull request of a work item | `gh pr list --state open --limit 1000 --json number,headRefName`, then the one whose branch has the work item's number, as named in `docs/workflow/git.md` |
 | Close a ticket after its slice's pull request merges into the work branch | `gh issue close <number>` |
 | Close a work item | `Closes #<number>` in the body of the pull request to the target branch |
 
