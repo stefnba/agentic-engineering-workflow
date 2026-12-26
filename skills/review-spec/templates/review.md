@@ -5,7 +5,7 @@ Spec after fixes: the git hash-object once the user's accepted fixes were in, or
 Rounds go below these lines, newest first. Findings are numbered through the round across all angle files, so a file may start at 3.
 Evidence: "checked" with a file and line, a command and its result, or the spec lines; or "predicted" with each step to the failure.
 Change: the smallest change to the spec. When only the user can choose, each option and the recommended one.
-Ruling: "pending", "fixed", "fixed, <the option the user chose>", "fixed, auto" (accepted by the user's auto-fix), "rejected, <the user's reason>" or "withdrawn, <the fact>".
+Ruling: "pending", "fixed", "fixed, <the option the user chose>", "fixed, auto" or "fixed, auto, <the option>" (accepted by the user's auto-fix), "rejected, <the user's reason>" or "withdrawn, <the fact>".
 A finding from the check of the fixes ends its heading with "(fix check 1)" or "(fix check 2)".
 Dropped: one line per dropped finding with its reason. Leave the line and its list out when nothing was dropped.
 
