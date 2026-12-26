@@ -189,7 +189,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: the user rules on the same finding again.
 - Change: before removing the draft, post rejected findings with their reasons as one issue comment. The alternative is to accept the loss and say so in RP.
 - Checked by: two reviewers, refuter, orchestrator (validator.md:22).
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26: the loss stays, and RP says so.
 
 **C3. The published Review section hides an outdated review.**
 
@@ -197,7 +197,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: after "publish anyway", the issue shows rounds for text that reviewer never saw.
 - Change: append "spec changed since" to such a line.
 - Checked by: reviewer, refuter, orchestrator.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. Such a line ends with `spec changed since`.
 
 **C4. Unchecked fixes are published as reviewed.**
 
@@ -205,7 +205,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: `publish-spec` sees a current review and asks nothing.
 - Change: record "fixes unchecked" in the review file, and add it to the question in `publish-spec`.
 - Checked by: reviewer, refuter, orchestrator.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. The Status ends with `fixes unchecked`, and `publish-spec` asks about it and publishes it.
 
 **C6. The agent's own choices read as the owner's.**
 
@@ -216,7 +216,7 @@ The groups run from the easiest decisions to the hardest.
   - tag such lines in the spec
   - leave it Open
 - Checked by: three reviewers, two refuters, orchestrator (RW:45).
-- Verdict: open.
+- Verdict: decided on 2026-12-26, after a debate of four subagents. Such a line ends with `(not confirmed by the user)`, and `write-spec` asks about each, hardest to reverse first. Changed: WS step 4, T, RW. Four follow-up points are Open in RW: asking before the review, resuming, a line changed by a review fix, and "you choose" on a line that is hard to reverse.
 
 ## Group D: republishing and changing a spec
 
