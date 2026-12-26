@@ -84,7 +84,7 @@ Pass no earlier findings, no rulings and no reasons of yours.
 
 **When a reviewer's write is refused, save the report it returns to that file word for word.**
 
-**A reviewer has not reviewed when it fails, or when its report file is missing, lacks the `Read:` line or does not name the draft there, as an absolute or a relative path.** Check this with `grep`, and leave the findings to the validator. Retry it once; then delete its report, leave its review file as it is and tell the user.
+**A reviewer has not reviewed when it fails, or when its report file is missing, lacks the `Read:` line or does not name the draft there, as an absolute or a relative path, or when the slices reviewer says it could not run the slice rule.** Check this with `grep`, and leave the findings to the validator. Retry it once; then delete its report, leave its review file as it is and tell the user.
 
 Done when each reviewer has reported or failed twice.
 
