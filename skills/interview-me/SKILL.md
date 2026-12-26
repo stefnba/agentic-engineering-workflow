@@ -1,7 +1,7 @@
 ---
 name: interview-me
 disable-model-invocation: true
-description: Use when the user wants a plan, design, idea or project questioned until nothing in it is left assumed, says "interview me", "grill me", "question me on this" or "stress-test this", or when a plan rests on answers nobody has given yet.
+description: "Use when the user types the interview-me command: to have a plan, design, idea or project questioned until nothing in it is left assumed."
 ---
 
 # Interview the user
