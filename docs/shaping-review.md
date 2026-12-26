@@ -278,7 +278,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: a request the author misread, widened or cut still matches its own Intent, so every angle passes it.
 - Change: give the purpose reviewer the work item's title, body and comments, with a check for what was asked and is missing or altered. On a republish the body is the old spec, and the brief must say so.
 - Checked by: three reviewers, three refuters, orchestrator.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. `write-spec` writes `request.md` beside the draft: the work item as the Read row returns it, and the confirmed interview summary the user picks, word for word. `review-spec` gives it to the purpose reviewer, with `change.md` on a republish; the session transcript was rejected.
 
 **E2. An interrupted validator can lose findings.**
 
@@ -286,7 +286,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: a partial sort is committed and the unsorted reports are deleted later. On a later review, an unwritten angle keeps its old reviewed status.
 - Change: when the round or `reports/` is uncommitted, restore the review files and redo the sorting step.
 - Checked by: reviewer, refuter, orchestrator (RS:39).
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. When `reports/` is committed and the round is in no commit, `review-spec` restores the review files and redoes the sorting step from the committed reports.
 
 **E3. A validator that fails twice loses the reviewers' work.**
 
@@ -294,7 +294,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: the next run discards every reviewer report.
 - Change: commit `reports/` before the validator runs, and resume from it.
 - Checked by: reviewer, refuter, orchestrator.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. `review-spec` commits `reports/` before the validator runs, and deletes a leftover `reports/` only when it is uncommitted.
 
 **E5. A clean purpose or simplicity result reassures too much.**
 
@@ -302,7 +302,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: the user takes silence on "is this the right problem" as a check.
 - Change: when purpose or simplicity keeps nothing, say that models are weak there and the user's judgement decides.
 - Checked by: reviewer, refuter, orchestrator (RS:180).
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. When purpose or simplicity keeps nothing, the report says models catch little on the right problem and its scope, so the user's judgement decides.
 
 **E6. The model of the review is never compared with the model of the author.**
 
@@ -310,7 +310,7 @@ The groups run from the easiest decisions to the hardest.
 - Fails: a spec written on a stronger session model gets a weaker review, unnoticed.
 - Change: compare the row with the session's model and tell the user when it is weaker or unknown.
 - Checked by: reviewer, refuter.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. When the session's model differs from the Spec review row, `review-spec` names the review model and offers the user to name another for that dispatch.
 
 ## Group F: what the spec holds
 
