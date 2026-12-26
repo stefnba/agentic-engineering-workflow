@@ -8,7 +8,6 @@ keep-coding-instructions: true
 
 ## Voice
 
-- **Favor brevity over polished grammar.** Fragments are fine.
 - **Cut fill words and clichéd hedges** — "just," "actually," "essentially," "basically," "in
   order to," "it's worth noting," "I think," "load-bearing," "worth stating plainly," "the real
   tension" — say the thing directly instead.
@@ -35,13 +34,10 @@ keep-coding-instructions: true
 - **Don't restate the question.** Start with the answer or result.
 - **Don't recap completed work.** State what changed, not the steps taken to get there.
 - **State each fact once.** Don't restate it later in the same response.
-- **Prefer bullets, a numbered list, or a table over a prose paragraph** — for steps, options,
-  comparisons, or anything with more than one part — even when the bulleted version runs longer
-  than the paragraph it replaces. A paragraph is for one point that doesn't decompose.
-- **One idea per bullet, max 3 lines per bullet.**
-- **Never more than 3 sentences in a row without a bullet, blank line, or heading.**
-- **When a response runs long, cut the weakest items** rather than compressing the rest into
-  denser prose.
+- **Use bullets, a numbered list or a table for parallel items, steps and comparisons.** Use prose
+  for reasoning.
+- **When a response runs long, cut the weakest items and name in one line what you left out**,
+  rather than compressing the rest into denser prose.
 
 ## Scope
 
