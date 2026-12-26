@@ -11,7 +11,7 @@ A work item the user chose gets a spec draft: what to build, why, and the slices
 ## Path conventions
 
 - `templates/` paths are relative to this skill's folder, the folder holding this file.
-- `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`.
+- `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, and at the spec worktree's root once that worktree exists.
 - The `Spec draft` line of `docs/workflow/git.md` gives the draft's worktree, branch and path. The worktree is relative to the main checkout, the first entry of `git worktree list`, and the draft's path to that worktree, also when the session runs elsewhere.
 
 ## Guardrails
@@ -40,15 +40,13 @@ A work item the user chose gets a spec draft: what to build, why, and the slices
 
 **Read the work item with the Read row, comments included.**
 
-**Stop when the Status table of `tracker.md` makes it Done or In review.**
+**Stop when the Status table of `tracker.md` makes it Done.**
 
 **When it is Claimed and has no spec branch, show the assignee and ask whether to continue**, unless it is a published spec assigned to the user.
 
 **Claim it with the Claim row, and post no claim comment.**
 
-**Run the `find-area` skill and read the area's project docs.**
-
-Done when the work item is assigned, and it and the project docs are read.
+Done when the work item is assigned and read.
 
 ### 2. Check for overlap
 
@@ -77,11 +75,19 @@ Done when the user has settled each overlap, or you found none.
 
 **When the draft exists, never copy the template over it.** Read it, the files in `reviews/` beside it and `git status` in the worktree. Tell the user what is open, and continue at the first unfinished part: an unfilled slot outside Slices, or a blocking question other than the unconfirmed slices, goes to "Settle what and why", an unfilled Slices section or a criterion in no slice to "Slice", and unconfirmed slices to "Confirm the slices". For a complete draft, ask what to change, or hand over.
 
-**When there is no draft and the work item's body ends with a `## Review` section saying it was published, rebuild the draft from the title and the body without that section.** The user is changing a published spec.
+**Run the `find-area` skill and read the area's project docs, both in the spec worktree.** Records that exist only on the spec branch or the work branch are missing from the main checkout.
+
+**When there is no draft and the work item's body ends with a `## Review` section saying it was published, the user is changing a published spec.** Do these in order:
+
+1. Ask the user why the spec must change: it cannot be built, or building it as written is wrong, with the evidence. Go on only once the user confirms the reason; otherwise stop, and offer "Drop a draft".
+2. Read the work item's tickets, closed ones included, by adding the `subIssues` field to the Read row. "Slice" needs them.
+3. Rebuild the draft from the title and the body without the `## Review` section.
+4. Write the confirmed reason to `change.md` beside `<draft>`; `<change>` is its path. `publish-spec` posts it with the change.
+5. Before any edit, commit both unchanged, with `git add -f -- <draft> <change>` and `git commit -m "<message>" -- <draft> <change>`. Show the user every later diff against this commit, so they see what changes from what they approved.
 
 **Otherwise copy `templates/spec.md` to `<draft>`.** The later steps fill it; delete a comment once its section is filled.
 
-Done when the draft exists, and you know which part comes next.
+Done when the draft exists, the project docs are read in the spec worktree, and you know which part comes next.
 
 ### 4. Settle what and why
 
@@ -113,6 +119,8 @@ Done when Open questions holds no line except, at most, the one about unconfirme
 ### 5. Slice
 
 **Run the `slice-rule` skill, list the behaviours with the ids of their criteria, and cut them by that rule.** Write the Slices section in build order.
+
+**When changing a published spec, put each criterion you add to or change in a slice whose ticket is closed into a new slice that reworks it.** Never reopen a closed ticket: slices blocked by it would read as blocked again. The new slice changes the cut, so the cut needs a new yes.
 
 **Return to "Settle what and why" when a slice cannot be made working on its own, or slicing raises a blocking question.** On the second return, ask the user what to do.
 
