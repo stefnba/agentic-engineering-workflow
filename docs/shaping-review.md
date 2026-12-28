@@ -322,7 +322,7 @@ Each change here is the owner's choice of content, so none has a default.
 - Fails: an unreviewed spec leaves error behaviour to the builder.
 - Change: one template line asking for the empty, invalid and failing case of each story, where it applies.
 - Checked by: reviewer, refuter.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. The Stories comment in T asks for the result for empty, invalid and failing input as criteria of their own, where it applies.
 
 **F2. The template has no line for behaviour that must stay.**
 
@@ -330,7 +330,7 @@ Each change here is the owner's choice of content, so none has a default.
 - Fails: a builder changes neighbouring behaviour that no criterion protects.
 - Change: add the prompt to the Non-goals or the Constraints comment in T.
 - Checked by: three reviewers, two refuters.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. No new section: the Constraints comment in T takes a behaviour or interface that must stay, with who relies on it, and the fit angle names Constraints as where such a line belongs.
 
 **F3. A prototype pick becomes prose.**
 
@@ -338,7 +338,7 @@ Each change here is the owner's choice of content, so none has a default.
 - Fails: every later check compares the build with prose.
 - Change: link the kept prototype, and add a criterion that compares the built screen with it.
 - Checked by: reviewer, refuter, orchestrator (WS:90).
-- Verdict: open.
+- Verdict: deferred by the owner on 2026-12-26 to the prototype skill; the evidence is added to the Open point in RW.
 
 **F4. Nothing asks whether the work item is several.**
 
@@ -354,7 +354,7 @@ Each change here is the owner's choice of content, so none has a default.
 - Fails: an assumed point from the interview that blocks has no exit, so the agent loops or passes its choice off as the user's.
 - Change: add an exit: cheap, blocking and delegated becomes a constraint marked as the agent's choice. It pairs with C6.
 - Checked by: reviewer, refuter, orchestrator.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. `write-spec` has an exit for a blocking, cheap question answered "you choose": the agent's choice becomes a constraint or story line ending with `(not confirmed by the user)`.
 
 **F6. A criterion may name a check that proves nothing about it.**
 
@@ -362,7 +362,7 @@ Each change here is the owner's choice of content, so none has a default.
 - Fails: a check passes while the result is missing.
 - Change: one template clause asking for a check that fails when this result is missing.
 - Checked by: reviewer, refuter.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-26. A criterion names a check that fails when its result is missing, and the Open point in RW keeps only what record a look at the screen leaves.
 
 **F7. Slices: no check for a needless Needs edge, and no rule for which slice goes first.**
 
@@ -378,7 +378,7 @@ Each change here is the owner's choice of content, so none has a default.
 - Fails: the second area's decisions, glossary and assumptions go unread while writing.
 - Change: run `find-area` per touched area and read each set.
 - Checked by: reviewer, refuter.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-28. `write-spec` runs `find-area` once per area label of the work item and reads each area's docs folder, and asks about the assumptions that bear on the work item in each; the record skills still choose where a record is written.
 
 **F9. A user with only an idea has no path.**
 
@@ -386,7 +386,7 @@ Each change here is the owner's choice of content, so none has a default.
 - Fails: a user asked for a number is not told to create an issue first.
 - Change: say so at WS:37, or offer to create the item.
 - Checked by: reviewer, refuter, orchestrator (WS:37).
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-28. `write-spec` offers to create the work item with the Create row once the user gives its title, type and priority; the issue holds only the title and the user's words until `publish-spec` writes the spec.
 
 **F10. The tracker does not show that a spec is ready to build.**
 
@@ -394,7 +394,7 @@ Each change here is the owner's choice of content, so none has a default.
 - Fails: nobody can list the work that is ready.
 - Change: decide the Open point in the design notes.
 - Checked by: reviewer, refuter, orchestrator (tracker.md:49).
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-28. Claimed is split into Shaping and Published, keyed on the published `## Review` section; Building is an open draft pull request that `implement` opens at the start, and In review is a pull request marked ready.
 
 **F11. Rounds of three to five questions have no recorded reason.**
 
@@ -402,7 +402,7 @@ Each change here is the owner's choice of content, so none has a default.
 - Fails: a later editor cannot tell whether this was chosen.
 - Change: record the reason.
 - Checked by: reviewer, refuter.
-- Verdict: open.
+- Verdict: accepted by the owner on 2026-12-28. The rationale of `interview-me` gives fewer messages as the reason, and rejects one question per message; the skill is unchanged.
 
 ## Group G: debated design choices
 
