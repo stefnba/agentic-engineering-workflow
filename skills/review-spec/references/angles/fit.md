@@ -8,7 +8,7 @@ Checks:
 
 - List for yourself every statement the draft makes about today's behaviour, code or stored data, and open the code behind each. Report each false one. Report one you cannot settle from the repository only when the work fails if it is false, as `predicted`.
 - Find behaviour the spec asks to build that the repository already provides. A helper function the builder could reuse is not a finding: the code review looks for it.
-- Find existing behaviour, an interface or a stored format that the change breaks, or alters without a line saying so. Name the code that relies on it.
+- Find existing behaviour, an interface or a stored format that the change breaks, or alters without a line in Constraints saying so. Name the code that relies on it.
 - Find a conflict with an Accepted decision record, or a term used against the glossary.
 - Find a criterion whose Check needs something the repository lacks, or passes while the result is missing.
 
