@@ -34,8 +34,8 @@ description: "Use when the user types the publish-spec command with a work item'
 | The draft exists | Say so. The user types the `write-spec` command for this number |
 | No template comment and no unfilled template slot is left in the draft | The same |
 | Open questions reads "None." | Name each line. The user types the `write-spec` command |
-| When the work item's body already ends with a published `## Review` section, `change.md` exists beside the draft | Say so. The user types the `write-spec` command for this number |
-| No slice whose ticket is closed has criteria that differ from the published body | Name each such slice. The user types the `write-spec` command |
+| When the work item's body already ends with a published `## Review` section, and its title or spec differs from the draft, `change.md` exists beside the draft | Say so. The user types the `write-spec` command for this number |
+| No slice whose ticket is closed lists a criterion that the published body does not list under that slice, or under its old name, with the same text | Name each such criterion and its slice. The user types the `write-spec` command |
 | `git status --porcelain` prints nothing in the spec worktree | Show the files and ask the user to have them committed |
 | `git status --porcelain` prints nothing in the worktree that has the work branch checked out, when one has | The same |
 
@@ -59,7 +59,7 @@ Done when every angle is reviewed and current, or the user said to publish anywa
 
 **Find the work item's existing tickets first, closed ones included, by adding the `subIssues` field to the Read row.**
 
-**When a ticket and a slice both match nothing, ask the user, before creating any ticket, whether the slice is that ticket renamed.** On a yes, write the slice's name into the ticket's title and body with the replace row, so its build notes stay with it.
+**When a ticket and a slice both match nothing, ask the user, before creating any ticket, whether the slice is that ticket renamed.** On a yes, write the slice's name into the ticket's title and body with the replace row, so its build notes stay with it. When that ticket is closed, say in the question that on a yes the slice counts as built.
 
 **When the spec has several slices, create the missing tickets, in build order, with the ticket row.** The title is the slice's name, the parent is the work item, and the body is `Slice "<slice name>" of the spec in #<number>`. Copy nothing else, neither the work item's labels nor criterion ids.
 
@@ -70,8 +70,6 @@ Done when every angle is reviewed and current, or the user said to publish anywa
 Done when the spec has one slice, or each slice has one ticket whose `parent` and `blockedBy` fields show its parent and links.
 
 ### 4. Write the title and body
-
-**Write the title from the draft's title line, and the body from everything below that line plus the Review section, with the replace row.** Build the body in a temporary file outside the repository.
 
 **Build the Review section from the review files alone, one line per file, under the date `date +%F` prints.** A reviewed angle gives its number of rounds, then `spec changed since` or `fixes unchecked` when the question above listed that for it; a skipped one `skipped by the user`, a pending one `not reviewed`. With no `reviews/` folder, write the one line `- Not reviewed`. Give no finding and no correction.
 
@@ -87,9 +85,11 @@ Published on 2026-12-25 with `publish-spec`, run by the user as approval.
 - Risks: not reviewed
 ```
 
-**Read the work item back with the Read row.** Its title and body must equal what you wrote. Correct a mismatch once and read again.
+**When the body on the work item holds a published spec, and its title or spec differs from the draft, post one comment on the work item with the comment row before you write the body,** built in a temporary file outside the repository. It says what changed, from the old title and body against the new; why, from `change.md`; and which review angles were not run on the change, from the Review section. Skip it when a comment on the work item already gives this change.
 
-**When the body you replaced held a published spec, post one comment on the work item with the comment row,** built in a temporary file outside the repository. It says what changed, from the old body against the new; why, from `change.md`; and which review angles were not run on the change, from the Review section. Skip it on a rerun whose old body already equals the new one.
+**Write the title from the draft's title line, and the body from everything below that line plus the Review section, with the replace row.** Build the body in a temporary file outside the repository.
+
+**Read the work item back with the Read row.** Its title and body must equal what you wrote. Correct a mismatch once and read again.
 
 Done when the readback matches, and a republish has its comment.
 
@@ -110,7 +110,7 @@ When that count is more than 0, run `git merge --ff-only <remote>/<work branch>`
 git log --cherry-pick --right-only --no-merges --reverse --format=%H <base>...<spec branch> -- :/ ':(top,exclude).work'
 ```
 
-**Skip the rest of this step when no commit is left.**
+**When no commit is left, go on at the push when there is a work branch, and skip the rest of this step when there is none.**
 
 **When there is no work branch, make it where the spec branch began**, named by the Work branch line of `git.md`, so that a newer change on the target cannot stop the carry:
 
@@ -162,6 +162,6 @@ Done when neither is listed.
 Next, in a new session, for you to type: `implement 13`
 ```
 
-Leave out the Carried line when nothing was carried, and end it with "local only, not pushed" when the push did not happen. Name `implement` only when that skill is installed; otherwise say no next command exists yet.
+End the Carried line with "local only, not pushed" when the push did not happen. When nothing was carried, leave the line out, unless the work branch is local only. Name `implement` only when that skill is installed; otherwise say no next command exists yet.
 
 Done when the user has the report.
