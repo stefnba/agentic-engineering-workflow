@@ -23,11 +23,11 @@ The loop end to end, as the items below assume it. The issue state is derived, n
 | --- | --- | --- | --- | --- |
 | Set up | once per repository | `setup-workflow` | `docs/workflow/`, `docs/conventions/`, instruction blocks | — |
 | Write the knowledge | once, after setup | `describe-project` | `docs/`, first open questions | — |
-| Capture | any time | the owner, or `triage` | a feature, bug or task issue | Backlog |
-| Choose and write the spec | the owner picks an item | `write-spec`, and `interview-me` when the owner starts it | spec draft with slices | Claimed |
-| Review the spec | the owner, optional | `review-spec` | findings, fixes in the draft | Claimed |
-| Publish the spec | the owner, as approval | `publish-spec` | spec in the issue, tickets | Claimed |
-| Build a slice | per slice, in parallel | `implement` | code, tests, the list of choices the spec did not cover | Claimed |
+| Capture | any time | the owner, `write-spec`, or `triage` | a feature, bug or task issue | Backlog |
+| Choose and write the spec | the owner picks an item | `write-spec`, and `interview-me` when the owner starts it | spec draft with slices | Shaping |
+| Review the spec | the owner, optional | `review-spec` | findings, fixes in the draft | Shaping |
+| Publish the spec | the owner, as approval | `publish-spec` | spec in the issue, tickets | Published |
+| Build a slice | per slice, in parallel | `implement` | code, tests, the list of choices the spec did not cover | Building |
 | Review the code | per slice, and per work item | `review-code` | findings | In review |
 | Ship | review passed | `ship` | lasting knowledge in `docs/`; merge after the owner's yes | Done when merged |
 
@@ -91,9 +91,6 @@ D-0006 holds the decided rules: one skill text serves both harnesses.
   - the flag `needs-info`, and the risk labels `breaking-change`, `security`, `tech-debt` and `performance` for extra review attention.
 - **Assumed.** No blocked status and no won't-do status. Order between slices uses blocked-by links, an outside blocker gets the `blocked` label, and dropped work closes as _not planned_ or _duplicate_.
 - **Assumed.** Milestones only for releases or real deadlines.
-- **Open.** Whether "spec in progress" and "ready for work" need a label, a Project board, or nothing.
-  - The GitHub draft proposed a Project Status field: Backlog, Shaping, Ready, In progress, In review, Done. It would store status a second time.
-  - Project workflows would then set Backlog when an issue is added, In review when a pull request links, and Done on close.
 - **Open.** Which GitHub account agents use. For now it is the owner's. Revisit when a team joins, or when GitHub itself should enforce approvals.
 - **Open.** Whether rulesets protect the target and `work/*`: a pull request, green checks, and one approval for the final pull request.
 - **Open.** How an agent records a side finding. Proposed and not yet discussed: a new work item labelled `triage`, at most two per work item. Only the owner's triage moves it into the backlog, linked to a use case. GSD's capture step, which writes todos to local files, is a precedent. The first draft added these limits:
