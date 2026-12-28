@@ -77,18 +77,17 @@ Done when the user has settled each overlap, or you found none.
 
 **When the draft exists, never copy the template over it.** Read it, the files in `reviews/` beside it and `git status` in the worktree. Tell the user what is open, and continue at the first unfinished part: an unfilled slot outside Slices, or a blocking question other than the unconfirmed slices, goes to "Settle what and why", an unfilled Slices section or a criterion in no slice to "Slice", and unconfirmed slices to "Confirm the slices". For a complete draft, ask what to change, or hand over.
 
-**Run the `find-area` skill once for each area label of the work item, naming that area, and read each area's project docs, all in the spec worktree.** With no area label, run it once without a name. Records that exist only on the spec branch or the work branch are missing from the main checkout.
+**Run the `find-area` skill once for each area label of the work item, read by adding the `labels` field to the Read row, naming that area, and read each area's project docs, all in the spec worktree.** With no area label, run it once without a name. Records that exist only on the spec branch or the work branch are missing from the main checkout.
 
-**When there is no draft and the work item's body ends with a `## Review` section saying it was published, the user is changing a published spec.** Do these in order:
+**When the work item's body ends with a `## Review` section saying it was published, the user is changing a published spec.** Do these in order before any change to the draft, unless `<draft>`, `change.md` and `request.md` are all committed on the spec branch. Keep each of the three that exists, and ask for the reason only when `change.md` is missing. When the draft equals the published title and spec and the user wants no change, hand over instead, without the sentence that the draft is not in the tracker.
 
 1. Ask the user why the spec must change: it cannot be built, or building it as written is wrong, with the evidence. Go on only once the user confirms the reason; otherwise stop, and offer "Drop a draft".
-2. Read the work item's tickets, closed ones included, by adding the `subIssues` field to the Read row. "Slice" needs them.
-3. Rebuild the draft from the title and the body without the `## Review` section.
-4. Write the confirmed reason to `change.md` beside `<draft>`; `<change>` is its path. `publish-spec` posts it with the change.
-5. Write `<request>` as below.
-6. Before any edit, commit the three unchanged, with `git add -f -- <draft> <change> <request>` and `git commit -m "<message>" -- <draft> <change> <request>`. Show the user every later diff against this commit, so they see what changes from what they approved.
+2. Rebuild the draft from the title and the body without the `## Review` section.
+3. Write the confirmed reason to `change.md` beside `<draft>`; `<change>` is its path. `publish-spec` posts it with the change.
+4. Write `<request>` as below.
+5. Before any edit, commit the three unchanged, with `git add -f -- <draft> <change> <request>` and `git commit -m "<message>" -- <draft> <change> <request>`. Show the user every later diff against this commit, so they see what changes from what they approved.
 
-**Otherwise copy `templates/spec.md` to `<draft>`, write `<request>` as below, and commit both by path, with `git add -f` and `git commit -m "<message>" --`.** The later steps fill the draft; delete a comment once its section is filled.
+**When there is no draft and the body holds no published spec, copy `templates/spec.md` to `<draft>`, write `<request>` as below, and commit both by path, with `git add -f` and `git commit -m "<message>" --`.** The later steps fill the draft; delete a comment once its section is filled.
 
 **Write `request.md` beside `<draft>`; `<request>` is its path.** It keeps what was asked, word for word, for the purpose reviewer of `review-spec`:
 
@@ -97,13 +96,15 @@ Done when the user has settled each overlap, or you found none.
 3. Ask the user which interview summary they confirmed in this conversation belongs to this work item, or none. Add the one they name below the output, word for word.
 4. Show the user `<request>` before the commit.
 
+**When the user confirms an interview summary for this work item after `<request>` was written, add it to the end of `<request>`, word for word, and commit that file by its path.**
+
 Done when the draft exists, a new or rebuilt draft has its `request.md` committed beside it, the project docs are read in the spec worktree, and you know which part comes next.
 
 ### 4. Settle what and why
 
 **Ask the user about each working assumption that bears on the work item, in the `UNDECIDED.md` of each area read and in the root one: keep it as an assumption, decide it, or change it.** Hand a decided or changed one to `update-undecided` with its area.
 
-**Fill the title, Intent, Non-goals, Constraints, Stories and Open questions from the work item, its comments, the project docs and any interview summary the user confirmed in this conversation, and show the user the whole draft the first time and the diff after that.** Each question you cannot answer yourself is a line of Open questions.
+**Fill the title, Intent, Non-goals, Constraints, Stories and Open questions from the work item, its comments, the project docs and any interview summary in `<request>`, and show the user the whole draft the first time and the diff after that.** Each question you cannot answer yourself is a line of Open questions.
 
 **End each non-goal and each constraint that neither the user stated nor a cited project doc gives with `(not confirmed by the user)`.** A line without the mark reads as the user's own, so a forgotten mark passes your choice off as theirs.
 
@@ -131,7 +132,7 @@ Done when Open questions holds no line except, at most, the one about unconfirme
 
 **Run the `slice-rule` skill, list the behaviours with the ids of their criteria, and cut them by that rule.** Write the Slices section in build order.
 
-**When changing a published spec, put each criterion you add to or change in a slice whose ticket is closed into a new slice that reworks it.** Never reopen a closed ticket: slices blocked by it would read as blocked again. The new slice changes the cut, so the cut needs a new yes.
+**When changing a published spec, read the work item's tickets, closed ones included, by adding the `subIssues` field to the Read row, and put each criterion you add to or change in a slice whose ticket is closed into a new slice that reworks it.** Never reopen a closed ticket: slices blocked by it would read as blocked again. The new slice changes the cut, so the cut needs a new yes. When you delete a criterion from such a slice, ask the user whether the built behaviour goes too; on a yes, add a criterion that says it is gone.
 
 **Return to "Settle what and why" when a slice cannot be made working on its own, or slicing raises a blocking question.** On the second return, ask the user what to do.
 
