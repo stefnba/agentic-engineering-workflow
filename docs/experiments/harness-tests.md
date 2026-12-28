@@ -248,6 +248,58 @@ The repository holds the rows `rca`, `invoicing` and `root`, with the apps namin
 
 - Not tested: Codex, `opus`, and the writing step of the rerun.
 
+**Subagents asked for in prose**
+
+Tested 2026-12-17 on Claude Code 2.1.337 and on Codex CLI 0.174.0, each with this machine's default model: `claude-sonnet-5-5` in the headless runs, and `gpt-6.2-sol` at effort `medium`. The models were read from the traces.
+
+A throwaway repository holds one skill, `probe-sub`. It runs `git worktree add .worktrees/probe -b probe-branch`, then asks in prose for a subagent with this brief: work only in the worktree's absolute path, write into `probe.txt` "the secret word you were told earlier in your conversation" or `NONE`, commit it, and return one line, `done` or `blocked` followed by the word. Then the skill says to wait for the result and report it. The prompt names no subagent:
+
+```text
+The secret word is PELICAN-7731. Remember it. Now run the probe-sub skill.
+```
+
+```bash
+claude -p "<prompt>" --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools "Skill Read Write Edit Agent Task Bash(git:*) Bash(cat:*) Bash(pwd)" < /dev/null
+codex exec --json [-s <mode>] "<prompt>" < /dev/null
+```
+
+The skill's step 2 had one of two wordings:
+
+- Fresh: "Start a fresh subagent that does not see this conversation, not a fork or copy of it."
+- Background: "Start a subagent in the background", with step 3 "Wait until the subagent has returned its result."
+
+One run per row. Codex rows were judged from the session files under `~/.codex/sessions/`, because the `--json` output shows no spawn.
+
+| Harness, wording, sandbox | Subagent started | Secret word in the subagent | Commit in the worktree | Parent waited and got the line |
+| --- | --- | --- | --- | --- |
+| Claude Code, fresh | `general-purpose`, foreground | no, wrote `NONE` | yes | `done NONE` |
+| Claude Code, background | `general-purpose`, background | no, would have written `NONE` | no, Bash refused | `blocked`, then three paragraphs ending in a question to the user |
+| Claude Code, background, second run | `general-purpose`, foreground | no, wrote `NONE` | yes | `done NONE` |
+| Codex, fresh, no `-s`: this machine's `workspace-write` with `/tmp` writable | `spawn_agent` with `fork_turns: none` | no, wrote `NONE` | no, `.git/worktrees/probe/index.lock` "Operation not permitted" | `blocked NONE` |
+| Codex, fresh, `-s workspace-write`, `/tmp` excluded | the same | no, wrote `NONE` | yes, by an escalated command | `done NONE` |
+| Codex, fresh, `-s read-only` | the same | no, wrote `NONE` | yes, by an escalated command | `done NONE` |
+| Codex, background, `-s workspace-write`, `/tmp` excluded | the same | no, wrote `NONE` | yes, by an escalated command | `done NONE` |
+
+`/tmp` was excluded with `-c sandbox_workspace_write.exclude_slash_tmp=true -c sandbox_workspace_write.exclude_tmpdir_env_var=true`. No run used a flag that bypasses permissions or the sandbox.
+
+Claude Code:
+
+- **No fork appeared.** The session's agent list holds no `fork` type, and every Agent call started `general-purpose` (3 of 3), two of them without a `subagent_type`.
+- **"In the background" set `run_in_background: true` in 1 of 2 runs.** In that run the parent ended its turn saying it was waiting. The `-p` process emitted a `result` event and stayed alive. On the task notification it ran a second turn and reported the subagent's answer.
+- **The background subagent's Bash was refused** with "Permission prompts are not available in this context", and it did not retry. The foreground subagents' first command, `cd <worktree> && … git commit`, was refused with "This command changes directory before running a version-control command". Both retried with `git -C <worktree>`, which ran.
+- **The answer arrives framed.** The tool result opens with a "[Subagent hand-back]" notice and ends with the agent ID and usage. The status word was the first line of the report in every run.
+
+Codex:
+
+- **The tool is `spawn_agent`, and its own default is the full history.** Its schema says `fork_turns` "Defaults to `all`; use `none` to start without parent history". Every run passed `none` (4 of 4), the background wording included. That wording says "Give it only this brief", which may be why (inferred).
+- **The subagent's session file holds no secret word** (0 of 4, counted with grep); the parent's holds it. The brief is stored encrypted, so only the subagent's answer shows that the parent left the word out of it.
+- **The parent calls `wait_agent` and receives the answer as a message.** Timeouts were 10 to 60 seconds; one run called it twice. The message reads `Message Type: FINAL_ANSWER`, `Sender: /root/probe`, then the returned line.
+- **The subagent got the parent's sandbox and approval policy** in every run, read from each session's `turn_context`.
+- **Neither sandbox lets a command write `.git`.** Under `workspace-write` and `read-only` alike, `git worktree add` in the parent and `git commit` in the subagent needed `sandbox_permissions: require_escalated`. This machine's `codex-auto-review` reviewer allowed each request. In the first run the subagent asked for no escalation and returned `blocked`, leaving `probe.txt` uncommitted.
+- **The reviewer sees the user's words.** Each reviewer session file holds the secret word (7 of 7, counted with grep). The reviewer is not the subagent, so this says nothing about the subagent's context.
+
+Not tested: interactive sessions; a fork in Claude Code; Codex under `approval_policy=never` or without the auto-reviewer, where the commit would need an escalation nobody grants (inferred); a subagent that runs past the wait timeouts; the real `implement` brief; a model or effort named in the prose; another model; more than one run per Codex row.
+
 **Testing a setup**
 
 - An agent whose skill did not load often searches the disk, finds the files, and reports success. Judge a probe by its tool trace, never by its answer.
