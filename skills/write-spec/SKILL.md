@@ -81,7 +81,7 @@ Done when the user has settled each overlap, or you found none.
 
 **When the work item's body ends with a `## Review` section saying it was published, the user is changing a published spec.** Do these in order before any change to the draft, unless `<draft>`, `change.md` and `request.md` are all committed on the spec branch. Keep each of the three that exists, and ask for the reason only when `change.md` is missing. When the draft equals the published title and spec and the user wants no change, hand over instead, without the sentence that the draft is not in the tracker.
 
-1. Ask the user why the spec must change: it cannot be built, or building it as written is wrong, with the evidence. Go on only once the user confirms the reason; otherwise stop, and offer "Drop a draft".
+1. Ask the user why the spec must change: it cannot be built, or building it as written is wrong, with the evidence. Go on only once the user confirms the reason. Otherwise say that the published spec stays as it is, offer "Drop a draft" when a draft exists, and stop without naming a next command.
 2. Rebuild the draft from the title and the body without the `## Review` section.
 3. Write the confirmed reason to `change.md` beside `<draft>`; `<change>` is its path. `publish-spec` posts it with the change.
 4. Write `<request>` as below.
