@@ -20,7 +20,7 @@ Work items are GitHub issues in `{{OWNER}}/{{REPO}}`.
 | Replace the title and body of a work item or a ticket | `gh issue edit <number> --title "<title>" --body-file <file>` |
 | Comment on a work item | `gh issue comment <number> --body-file <file>` |
 | Mark a ticket as blocked by another | `gh issue edit <number> --add-blocked-by <number of the other ticket>` |
-| Find the open pull request of a work item | `gh pr list --state open --limit 1000 --json number,headRefName`, then the one whose branch has the work item's number, as named in `docs/workflow/git.md` |
+| Find the open pull request of a work item | `gh pr list --state open --limit 1000 --json number,headRefName,isDraft`, then the one whose branch has the work item's number, as named in `docs/workflow/git.md` |
 | Close a ticket after its slice's pull request merges into the work branch | `gh issue close <number>` |
 | Close a work item | `Closes #<number>` in the body of the pull request to the target branch |
 
@@ -73,6 +73,8 @@ Status is read from the tracker and never written anywhere else. **Take the firs
 | State | How to tell |
 | --- | --- |
 | Done | Closed |
-| In review | Open, has an open pull request |
-| Claimed | Open, has an assignee |
+| In review | Open, has an open pull request marked ready for review |
+| Building | Open, has an open draft pull request |
+| Published | Open, the body's `## Review` section says it was published ("Published on … run by the user as approval") |
+| Shaping | Open, has an assignee |
 | Backlog | Open, no assignee |
