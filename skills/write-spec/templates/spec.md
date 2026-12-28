@@ -30,18 +30,19 @@ Example:
 
 ## Constraints
 
-<!-- What binds the build, one line each, with its reason. Two kinds of line go here: what is given from outside, such as a platform, a law or code other work depends on, and each choice made during shaping, technical or not. A constraint that binds one slice only goes here too. A choice that has a decision record cites its ID and does not repeat the record. A line that neither the user stated nor a cited project doc gives ends with `(not confirmed by the user)` until the user answers it.
+<!-- What binds the build, one line each, with its reason. Two kinds of line go here: what is given from outside, such as a platform, a law or code other work depends on, and each choice made during shaping, technical or not. A behaviour or interface the work must leave as it is goes here too, with who relies on it. A constraint that binds one slice only goes here too. A choice that has a decision record cites its ID and does not repeat the record. A line that neither the user stated nor a cited project doc gives ends with `(not confirmed by the user)` until the user answers it.
 
 Example:
 - Fields are separated by semicolons, because the bookkeepers' spreadsheet reads a comma as the decimal mark.
 - Amounts are read from the ledger only, because D-0007 makes the ledger the one source of amounts.
+- The invoice list keeps its columns and their names, because the monthly accounting import reads them.
 - Dates are written as day, month, year, because the bookkeepers work in German. (not confirmed by the user) -->
 
 - {{CONSTRAINT}}, because {{REASON}}
 
 ## Stories
 
-<!-- One story per behaviour a user sees, as one sentence that names who does what. Beneath it, its acceptance criteria: each states a result someone can observe and names its check, which is a test, a command, or a look at the screen by the agent or the user.
+<!-- One story per behaviour a user sees, as one sentence that names who does what. Beneath it, its acceptance criteria: each states a result someone can observe and names a check that fails when this result is missing, which is a test, a command, or a look at the screen by the agent or the user. Where it applies, give the result for empty, invalid and failing input as criteria of their own.
 Number the criteria through the whole spec, AC-1, AC-2 and on, never per story.
 What the work must do without a user seeing it is a requirement: write it as a story is written, with its criteria beneath, beside the stories.
 

@@ -1,7 +1,7 @@
 ---
 name: write-spec
 disable-model-invocation: true
-description: "Use when the user types the write-spec command with a work item's number: to write its spec and cut it into slices, to resume or drop a spec draft, or to change a published spec."
+description: "Use when the user types the write-spec command with a work item's number or an idea: to write its spec and cut it into slices, to resume or drop a spec draft, or to change a published spec."
 ---
 
 # Write a spec
@@ -38,11 +38,13 @@ A work item the user chose gets a spec draft: what to build, why, and the slices
 
 **Read `docs/workflow/git.md` and `docs/workflow/tracker.md`.** When either is missing, or lacks a row or line this skill uses, tell the user to run `setup-workflow` and stop.
 
+**When the user has only an idea and no work item, offer to create it with the Create row, once the user gives its title, type and priority, classified as `tracker.md` sets; then go on with the new number.** Its body holds only the user's words until `publish-spec` writes the spec into it.
+
 **Read the work item with the Read row, comments included.**
 
 **Stop when the Status table of `tracker.md` makes it Done.**
 
-**When it is Claimed and has no spec branch, show the assignee and ask whether to continue**, unless it is a published spec assigned to the user.
+**When it is Shaping, or Published and assigned to someone other than the user, and has no spec branch, show the assignee and ask whether to continue.**
 
 **Claim it with the Claim row, and post no claim comment.**
 
@@ -52,7 +54,7 @@ Done when the work item is assigned and read.
 
 Skip when the spec branch exists.
 
-**Compare the work item, by intent, with every other Claimed or In review work item and that item's open pull request, leaving out the tickets of this work item.** List them all with the List row, adding the `assignees` field and going past any default limit of the command. Show the user each one that covers the same ground, and let them decide to continue, merge the two or stop.
+**Compare the work item, by intent, with every other Shaping, Published, Building or In review work item and that item's open pull request, leaving out the tickets of this work item.** List them all with the List row, adding the `assignees` field and going past any default limit of the command. Show the user each one that covers the same ground, and let them decide to continue, merge the two or stop.
 
 **On stop, unassign the work item with the unassign row, unless its body holds a published spec, and end.**
 
@@ -75,7 +77,7 @@ Done when the user has settled each overlap, or you found none.
 
 **When the draft exists, never copy the template over it.** Read it, the files in `reviews/` beside it and `git status` in the worktree. Tell the user what is open, and continue at the first unfinished part: an unfilled slot outside Slices, or a blocking question other than the unconfirmed slices, goes to "Settle what and why", an unfilled Slices section or a criterion in no slice to "Slice", and unconfirmed slices to "Confirm the slices". For a complete draft, ask what to change, or hand over.
 
-**Run the `find-area` skill and read the area's project docs, both in the spec worktree.** Records that exist only on the spec branch or the work branch are missing from the main checkout.
+**Run the `find-area` skill once for each area label of the work item, naming that area, and read each area's project docs, all in the spec worktree.** With no area label, run it once without a name. Records that exist only on the spec branch or the work branch are missing from the main checkout.
 
 **When there is no draft and the work item's body ends with a `## Review` section saying it was published, the user is changing a published spec.** Do these in order:
 
@@ -99,7 +101,7 @@ Done when the draft exists, a new or rebuilt draft has its `request.md` committe
 
 ### 4. Settle what and why
 
-**Ask the user about each working assumption that bears on the work item, in the area's `UNDECIDED.md` and in the root one: keep it as an assumption, decide it, or change it.** Hand a decided or changed one to `update-undecided` with the area.
+**Ask the user about each working assumption that bears on the work item, in the `UNDECIDED.md` of each area read and in the root one: keep it as an assumption, decide it, or change it.** Hand a decided or changed one to `update-undecided` with its area.
 
 **Fill the title, Intent, Non-goals, Constraints, Stories and Open questions from the work item, its comments, the project docs and any interview summary the user confirmed in this conversation, and show the user the whole draft the first time and the diff after that.** Each question you cannot answer yourself is a line of Open questions.
 
@@ -119,6 +121,7 @@ Done when the draft exists, a new or rebuilt draft has its `request.md` committe
 
 - **Answered:** a constraint, a story or a non-goal. Run `record-decision` too when the answer meets its bar.
 - **Does not block and is cheap to reverse:** a working assumption through `update-undecided`, or a non-goal.
+- **Blocks, is cheap to reverse, and the user answers "you choose":** your choice as a constraint or a story line, ending with `(not confirmed by the user)`.
 - **Too big for this work item:** a new work item, created with the Create row and classified as `tracker.md` sets, after the user gave its priority. Name this work item in its body, and the new number in a non-goal line of the spec.
 - **Hard to reverse:** the user answers it. It never becomes a working assumption.
 
