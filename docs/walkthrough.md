@@ -27,9 +27,9 @@ A work item moves through these stages:
 
 - **[Backlog](#backlog):** you note an idea for later.
 - **[Shape](#shape):** you and the agent settle what to build, and the agent writes the spec.
-- **[Build](#build):** the agent writes the code and its tests, and subagents review them.
+- **[Build](#build):** the agent writes the code and its tests, subagents review them, and the agent fixes the clear problems.
 - **[Review](#review):** you read the pull request and say what to change.
-- **[Ship](#ship):** the agent merges.
+- **[Ship](#ship):** you approve the merge, then the agent merges and cleans up.
 
 ## The loop: from a spec to merged code
 
@@ -45,34 +45,31 @@ When you are ready for something new, you pick a work item by issue number or as
 
 ### Shape
 
-Shaping creates a spec that is used for the implementation.
+Shaping turns an idea into a spec that you have approved. The spec says what to build and why, and the agent [builds](#build) from it.
 
-Two ways to start:
+Shaping starts in one of two ways:
 
-- From the backlog:
-- From a conversation. You have an idea, and there is no backlog issue yet.
+- **From the backlog:** you have picked a work item, as [Backlog](#backlog) describes, and its issue is the starting point.
+- **From a conversation:** you have an idea, and there is no issue for it yet.
 
-**Usually, the idea is big or vague:**, so the agent offers to interview you.
+**Usually, the idea is big or vague, so the agent offers to interview you.** The `interview-me` skill runs that interview.
 
-Where the draft lives:
-The shaping docs are drafted locally inside `` folder, already on a separte worktree.
-
-"Write the spec" creates a worktree from the target branch, so your own checkout can be on any branch. Nothing in it is committed, and publishing deletes it.
+**When you ask for the spec, the agent drafts it in a worktree of its own.** The `write-spec` skill creates that worktree from the [target branch](#branches-worktrees-and-pull-requests), so your own checkout can be on any branch. The drafts are in its `.work/` folder:
 
 ```text
 .worktrees/spec-invoice-export/.work/
-  spec.md       what to build and why
+  spec.md       the draft of the spec
   request.md    what you asked for, from the issue or the chat
   reviews/      what the reviewers found, and what you decided
 ```
 
-**Fresh subagents review the spec.** They check the spec against your request and the code. Different angles.
+Publishing the spec keeps this worktree and its branch. The branch becomes the [work branch](#branches-worktrees-and-pull-requests) that the slices merge into.
 
-After the spec is reviewed, it needs to be approved by the user through `` skill. The final spec text is then pasted into a GitHub Issue body (newly created or replaced if one existed already).
+**Fresh subagents review the spec.** Through the `review-spec` skill, they check it from different angles against your request and the code.
 
-- **You started from the backlog:** the spec goes into that issue.
-- **You started from a conversation:** the agent creates the issue.
-- **There are several slices:** each gets a ticket.
+**You approve the reviewed spec through the `publish-spec` skill.** The final text then becomes the body of a GitHub issue. If you started from the backlog, it replaces the body of that issue. If you started from a conversation, the agent creates the issue.
+
+A slice is one part of a work item that runs through every layer its behaviour needs and leaves the system working. When a work item has several slices, each one also gets a ticket, which is a child issue of the work item's issue.
 
 #### Shortcut
 
@@ -80,26 +77,25 @@ The idea is that a small request, such as "the date on the invoice is wrong, fix
 
 ### Build
 
-**The agent builds.** It works on a branch in its own worktree, writes code and tests (test driven design), and runs the checks. With its first pushed commit it opens a draft pull request, as [Branches, worktrees and pull requests](#branches-worktrees-and-pull-requests) describes.
+Build is a loop. The agent writes the code, fresh subagents review it, and the agent fixes the clear problems, until the review is clean. You wait for the agent during this stage, and the pull request stays a draft.
 
-A work item can have one or several slices. A slice is one part of a work item that runs through every layer its behaviour needs and leaves the system working.
+**The agent builds.** Through the `implement` skill, it works from the approved [spec](#shape) or your request. It writes each test before the code that makes it pass, and then runs the checks. The work happens on the branch of the work item or the slice, in a worktree, and shows up as a [draft pull request](#branches-worktrees-and-pull-requests).
 
-- Each slice goes through the steps above and comes back as its own small pull request.
-- One last pull request brings everything to the target branch, and you approve that one too.
+**Fresh subagents review the code.** Through the `review-code` skill, they compare it from several angles with the spec or your request, and look for bugs. The agent fixes the clear problems, runs the checks again, and the code goes back to review. Once the review is clean, the agent marks the pull request ready for review.
+
+**Each [slice](#shape) goes through this loop on its own.** When a work item has several slices, each one comes back to you as its own small pull request. One last pull request brings them all to the target branch, and you approve that one too.
 
 ### Review
 
- **Fresh subagents review.** They compare the code with the spec or your request, and look for bugs. The agent fixes clear problems and runs the checks again.
+Review is your turn. The agent has finished its part and waits while you read the pull request.
 
-Code review is done among several angles.
+**You say what to change.** What you ask for goes back through the [Build](#build) loop, and you wait for the agent again. Once the subagents' review is clean, the pull request returns to you. When you have nothing left to change, the work moves on to [Ship](#ship).
 
 ### Ship
 
-Cleanup work is done, if any.
+Ship brings the finished work in: you approve the merge, and the agent does the rest. Until you approve, the agent waits.
 
-Final PR is merged. User needs to approve first.
-
-The issue is closed and the branch and worktree removed.
+**The agent merges and cleans up.** Through the `ship` skill, it merges the pull request and removes its branch and worktree. When the whole work item has reached the [target branch](#branches-worktrees-and-pull-requests), the agent also closes its issue.
 
 ### Where work stands
 
@@ -131,7 +127,7 @@ Two ways to start:
 - **Brownfield (existing repository):** The agent reads the README, the code, the CI and the GitHub repository
 - **Greenfield (empty repository):** There is nothing to read, so the agent asks what you are building, for whom and what is out of scope.
 
-It leaves the settings, such as the target branch and the commands that check the code, and the first [project docs](#project-docs).
+It writes the settings, such as the target branch and the commands that check the code, into the [workflow docs](#workflow-docs), and creates the first [project docs](#project-docs).
 
 When you ask for setup, the agent takes what it can from the repository and asks you only for the rest. The result is a pull request that you merge.
 
@@ -150,13 +146,26 @@ A work item with one slice needs no work branch, only one branch and one pull re
 
 | Branch | Cut from | Its pull request goes into | Opened as a draft | Marked ready for review |
 | --- | --- | --- | --- | --- |
-| The branch of a work item with one slice | The target branch | The target branch | With its first pushed commit | When the agent has finished the work item |
-| A slice branch | The work branch | The work branch | With its first pushed commit | When the agent has finished the slice |
+| The branch of a work item with one slice | The target branch | The target branch | With its first pushed commit | When its review loop in [Build](#build) has ended |
+| A slice branch | The work branch | The work branch | With its first pushed commit | When its review loop in [Build](#build) has ended |
 | The work branch | The target branch | The target branch | When the first slice has merged into it | When the last slice has merged into it |
 
 A pull request opens with the first pushed commit and not earlier, because GitHub opens one only for a branch that has a commit its base lacks.
 
 The work branch keeps unfinished slices off the target branch. When you drop a work item, the agent deletes its work branch, and the target branch stays untouched.
+
+### Workflow docs
+
+The workflow docs hold the settings the agent works by, while the [project docs](#project-docs) are about what you build. They are in the root `docs/workflow/`:
+
+| Doc | What it holds |
+| --- | --- |
+| `areas.md` | The [layout and the areas](#monorepos) of the repository, the commands that check each area, and where its project docs go |
+| `git.md` | The target branch, the names of [branches and worktrees](#branches-worktrees-and-pull-requests), and where a spec draft is kept |
+| `tracker.md` | The commands that create, find and close work items, the types, priorities and labels they can get, and how to tell their status |
+| `models.md` | Which model does each kind of work, such as shaping, building or reviewing, in Claude Code and in Codex |
+
+[Setup](#setup) writes these files. To change a setting later, edit its file by hand or run setup again.
 
 ### Project docs
 
@@ -195,25 +204,31 @@ The agent picks the next free number when it writes the entry, and never reuses 
 
 ### Monorepos
 
-A monorepo holds several areas in one repository. An area is a folder that is built or tested on its own, such as an app, one layer of an app, or a shared package.
+A monorepo holds several areas: folders that are built or tested on their own, such as an app, a layer of an app or a shared package.
 
-The layout says which areas form an app together, and that decides where the [project docs](#project-docs) go:
+An app is a program or product with its own users, terms and architecture. A client and its server share these, so they are layers of one app.
 
-| Layout | Example | Where the project docs go |
-| --- | --- | --- |
-| One app in several layers | `apps/client`, `apps/server` | One set in the root `docs/` |
-| Independent apps | `apps/rca`, `apps/invoicing` | One set per app, such as `apps/rca/docs/` |
-| Mixed: several apps, some in layers | `apps/rca/client`, `apps/rca/server`, `apps/invoicing` | One set per app, which its layers share |
+The layout is the shape of the whole repository. A monorepo has one of these:
 
-Any layout can also hold areas that are not apps:
+- **One product:** one app in several layers, such as `apps/client` and `apps/server`.
+- **Independent apps:** several apps, none of them split into layers, such as `apps/rca` and `apps/invoicing`.
+- **Mixed:** several apps, at least one of them in layers, such as `apps/rca/client` and `apps/rca/server` beside `apps/invoicing`.
 
-- **Shared packages:** libraries that apps import, such as `packages/ui`.
-- **Supporting folders:** anything else that serves the apps, such as `infra/`.
+**Only an app can have a full set of [project docs](#project-docs) of its own, and only when the repository holds several apps.** The table shows where the project docs of each area go:
 
-Their docs go with the app that uses them, or into the root `docs/` when several apps or none do.
+| Area | Where its project docs go |
+| --- | --- |
+| The only app in the repository, with all its layers | The root `docs/` |
+| One of several apps, such as `apps/rca`, with all its layers | A folder inside that app, such as `apps/rca/docs/` |
+| A supporting folder, such as `infra/` | The docs folder of the app it serves, or the root `docs/` when it serves several apps or none |
+| A shared package, such as `packages/ui` | Its `ARCHITECTURE.md` in a folder inside that package, such as `packages/ui/docs/`. Its other docs in the docs folder of the app it serves, or the root `docs/` when it serves several apps or none |
 
-A client and its server have the same users, terms and architecture, so one set covers both. Independent apps share none of these, so each keeps its own. The root `docs/` then holds only what binds several apps or belongs to none.
+When the repository holds several apps, the root `docs/` holds only what binds several of them or belongs to none.
 
-**Setting it up.** You run [Setup](#setup) once for the whole repository. The agent proposes the layout and a short name for each area, and you confirm both. Check the layout, because independent apps that share a package can look like one app. Check the names too: they appear in labels and [record IDs](#record-ids), and are hard to change later. After you add an app or a package, run setup again.
+**Setting it up.** You run [Setup](#setup) once for the whole repository, and again after you add an app or a package. The agent proposes the layout, a short name for each area and the folder its project docs go to. Once you confirm them, setup records each area with that folder in `docs/workflow/areas.md`, one of the [workflow docs](#workflow-docs).
 
-**Working in it.** You work as you would in a single app. The agent finds the area from the files a change touches, and reads that area's docs and the root ones. It runs the checks of that area and of every area that uses it, so a change to `packages/ui` also checks the apps that import it. A change that touches several areas stays one work item.
+Check the layout before you confirm, because independent apps that share a package can look like one app. Check the names too: they appear in labels and [record IDs](#record-ids), and are hard to change later.
+
+**Working in it.** You work as you would in a repository with one app. The agent finds the area from the files a change touches, and writes its project docs where the table above puts them. It writes to the root `docs/` instead when you say that a point binds several apps, and it always reads the root docs too.
+
+The agent runs the checks of that area and of every area that uses it, so a change to `packages/ui` also checks the apps that import it. A change that touches several areas stays one work item.
