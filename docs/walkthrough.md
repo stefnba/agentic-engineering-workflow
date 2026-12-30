@@ -47,6 +47,33 @@ When you are ready for something new, you pick a work item by issue number or as
 
 Shaping creates a spec that is used for the implementation.
 
+Two ways to start:
+
+- From the backlog:
+- From a conversation. You have an idea, and there is no backlog issue yet.
+
+**Usually, the idea is big or vague:**, so the agent offers to interview you.
+
+Where the draft lives:
+The shaping docs are drafted locally inside `` folder, already on a separte worktree.
+
+"Write the spec" creates a worktree from the target branch, so your own checkout can be on any branch. Nothing in it is committed, and publishing deletes it.
+
+```text
+.worktrees/spec-invoice-export/.work/
+  spec.md       what to build and why
+  request.md    what you asked for, from the issue or the chat
+  reviews/      what the reviewers found, and what you decided
+```
+
+**Fresh subagents review the spec.** They check the spec against your request and the code. Different angles.
+
+After the spec is reviewed, it needs to be approved by the user through `` skill. The final spec text is then pasted into a GitHub Issue body (newly created or replaced if one existed already).
+
+- **You started from the backlog:** the spec goes into that issue.
+- **You started from a conversation:** the agent creates the issue.
+- **There are several slices:** each gets a ticket.
+
 #### Shortcut
 
 The idea is that a small request, such as "the date on the invoice is wrong, fix it", can be built without all the ceremony. TBD how exactly.
