@@ -100,9 +100,13 @@ Review is your turn. The agent has finished its part and waits while you read th
 
 **You say what to change.** What you ask for goes back through the [Build](#build) loop, and you wait for the agent again. Once the subagents' review is clean, the pull request returns to you. When you have nothing left to change, the work moves on to [Ship](#ship).
 
+**When your request changes what the spec says, the agent first changes the spec in the issue and shows you the new wording.** The reviewers and later slices then work from what you now want. A short comment on the issue says what changed and why.
+
 ### Ship
 
 Ship brings the finished work in: you approve the merge, and the agent does the rest. Until you approve, the agent waits.
+
+**The agent merges only what was tested.** Two changes that each pass alone can break together. So when the branch this work goes into has commits that the work lacks, the agent brings the work up to date and runs the checks again. It merges only once the checks pass, and the pull request's CI too, if there is any. If that takes a change to the code, such as solving a conflict, the work goes back through [Build](#build) and returns to you. Otherwise your approval still holds.
 
 **The agent merges and cleans up.** Through the `ship` skill, it merges the pull request and removes its branch and worktree. [Branches, worktrees and pull requests](#branches-worktrees-and-pull-requests) says which merge method it uses.
 
@@ -116,7 +120,8 @@ Every work item has a status that shows how far it is through the stages above. 
 | --- | --- | --- |
 | [Backlog](#backlog) | Backlog | The issue is open and shows none of the signs below |
 | [Shape](#shape) | Shaping | The issue has an assignee, who is shaping it |
-| [Build](#build) | Ready to build | The issue holds the reviewed spec that you approved |
+| [Build](#build) | Ready to build | The issue holds the reviewed spec that you approved, or it is the ticket of a slice |
+| [Ship](#ship) | Merged, not closed | The pull request is merged, but the issue is still open and nobody reopened it |
 | [Build](#build) | Building | The work has an open draft pull request |
 | [Review](#review) | Ready to review | A pull request is marked ready for review |
 | [Ship](#ship) | Done | The issue is closed |
@@ -145,7 +150,7 @@ Where it starts depends on the repository:
 - **Existing repository (brownfield):** the agent reads the README, the code, the CI and the GitHub repository.
 - **Empty repository (greenfield):** there is nothing to read, so the agent asks you for the settings.
 
-The agent writes the settings, such as the target branch and the commands that check the code, into the [workflow docs](#workflow-docs). You look at the files, and the agent commits them once you agree. Setup never opens a pull request.
+The agent writes the settings, such as the target branch and the commands that check the code, into the [workflow docs](#workflow-docs). You look at the files, and the agent commits and pushes them once you agree. Setup never opens a pull request.
 
 Setup does not write the [project docs](#project-docs). It recommends that you run each skill.
 
@@ -182,7 +187,7 @@ How a pull request merges depends on what it brings in:
 
 With a merge commit, a line of code leads back to the slice that wrote it, and you can undo one slice alone. So that the spec drafts stay out of the target branch's history, publishing the spec folds their commits away before the first slice is built.
 
-The work branch keeps unfinished slices off the target branch. When you drop a work item, the agent deletes its work branch and [closes its issue](#where-work-stands), and the target branch stays untouched.
+The work branch keeps unfinished slices off the target branch. When you drop a work item, the agent deletes its work branch and [closes its issue](#where-work-stands) with any open tickets, and the target branch stays untouched.
 
 ### Workflow docs
 
