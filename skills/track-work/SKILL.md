@@ -30,6 +30,7 @@ Work items and tickets are GitHub issues. Reach them only with the commands and 
 | Claim a work item | `gh issue edit <number> --add-assignee @me` |
 | Unassign a work item | `gh issue edit <number> --remove-assignee @me` |
 | Replace the title and body of a work item or a ticket | `gh issue edit <number> --title "<title>" --body-file <file>` |
+| Add or remove labels, such as a flag or a changed priority | `gh issue edit <number> --add-label "<labels>" --remove-label "<labels>"`, with only the option that applies |
 | Comment on a work item | `gh issue comment <number> --body-file <file>` |
 | Mark a ticket as blocked by another | `gh issue edit <number> --add-blocked-by <number of the other ticket>` |
 | Close a ticket after its slice's pull request merges into the work branch | `gh issue close <number>` |
