@@ -27,7 +27,7 @@ Agent skills, installed into other repositories, for one engineering loop: shape
 
 ## Non-goals
 
-- No scripts that encode the workflow itself, such as claim, publish or land. Version 1 had such scripts, and 28 of their 30 commits fell within five days. A script is still allowed where it clearly helps.
+- No script machinery that spans several skills or runs the workflow itself, such as claim, publish or land, because it grows too complex. A skill may hold a small script of its own when it needs one to do its job.
 - No hooks, for now. Each harness handles hooks differently, and the reference repositories barely use them. Revisit if a guardrail that prose cannot hold needs one.
 - Not a template repository. A template cannot be updated after it is copied.
 - Not enterprise grade. The skills serve one developer or a small team, and practices that only pay off in a large organization stay out.
