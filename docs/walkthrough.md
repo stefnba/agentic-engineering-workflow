@@ -41,7 +41,7 @@ When you are ready for something new, you pick a work item by its issue number o
 
 TBD: whether v2 gets a triage skill. It would compare the backlog with the code, recommend one work item and say why.
 
-- **An idea is already built or no longer wanted:** the agent closes its issue once you name it, and never on its own.
+- **An idea is already built or no longer wanted:** the agent closes its issue once you name it, and never on its own. [Where work stands](#where-work-stands) says how a dropped work item closes.
 
 ### Shape
 
@@ -75,9 +75,7 @@ A slice is one part of a work item that runs through every layer its behaviour n
 
 #### Shortcut
 
-A small request, such as "the date on the invoice is wrong, fix it", can be built without all the steps above.
-
-TBD: how the shortcut works.
+TBD: what the shortcut is, which is Q-22 in `docs/UNDECIDED.md`. It does not depend on whether the work is small or large.
 
 ### Build
 
@@ -99,7 +97,7 @@ Review is your turn. The agent has finished its part and waits while you read th
 
 Ship brings the finished work in: you approve the merge, and the agent does the rest. Until you approve, the agent waits.
 
-**The agent merges and cleans up.** Through the `ship` skill, it merges the pull request and removes its branch and worktree. The [workflow docs](#workflow-docs) record the merge method, which is a squash merge by default. When the whole work item has reached the [target branch](#branches-worktrees-and-pull-requests), the agent also closes its issue.
+**The agent merges and cleans up.** Through the `ship` skill, it merges the pull request and removes its branch and worktree. [Branches, worktrees and pull requests](#branches-worktrees-and-pull-requests) says which merge method it uses. When the whole work item has reached the [target branch](#branches-worktrees-and-pull-requests), the agent also closes its issue.
 
 ### Where work stands
 
@@ -117,6 +115,13 @@ Every work item has a status that shows how far it is through the stages above. 
 When several signs fit, the lowest row in the table counts. A work item with both an approved spec and an open draft pull request is therefore Building. Between the start of the build and the first pushed commit, it still reads as Ready to build.
 
 A work item with several slices shows the status of each slice and the progress of the whole, such as "2 of 3 slices merged".
+
+A work item you drop also reads as Done, because its issue is closed. The reason GitHub stores with the closed issue tells it apart from finished work:
+
+- **Not planned:** you no longer want it.
+- **Duplicate:** another issue covers it, and the closed issue links to that one.
+
+The agent uses no label for this and does not delete the issue, so you can still find it and reopen it.
 
 ## The workflow in general
 
@@ -158,7 +163,17 @@ A work item with one slice is built directly on its work branch. With several sl
 
 A pull request opens with the first pushed commit and not earlier, because GitHub opens one only for a branch that has a commit its base lacks.
 
-The work branch keeps unfinished slices off the target branch. When you drop a work item, the agent deletes its work branch, and the target branch stays untouched.
+How a pull request merges depends on what it brings in:
+
+| Pull request | Merge method | What the branch it goes into gets |
+| --- | --- | --- |
+| A slice | Squash merge | One commit for the slice |
+| A work item with one slice | Squash merge | One commit for the work item |
+| A work item with several slices | Merge commit | Every commit of the work branch, so each slice stays a commit of its own |
+
+With a merge commit, a line of code leads back to the slice that wrote it, and you can undo one slice alone. So that the spec drafts stay out of the target branch's history, publishing the spec folds their commits away before the first slice is built.
+
+The work branch keeps unfinished slices off the target branch. When you drop a work item, the agent deletes its work branch and [closes its issue](#where-work-stands), and the target branch stays untouched.
 
 ### Workflow docs
 
@@ -167,7 +182,7 @@ The workflow docs hold the settings the agent works by, while the [project docs]
 | Doc | What it holds |
 | --- | --- |
 | `areas.md` | The [layout and the areas](#monorepos) of the repository, the commands that check each area, and where its project docs go |
-| `git.md` | The target branch, the merge method, the names of [branches and worktrees](#branches-worktrees-and-pull-requests), and where a spec draft is kept |
+| `git.md` | The target branch, the merge methods, the names of [branches and worktrees](#branches-worktrees-and-pull-requests), and where a spec draft is kept |
 | `tracker.md` | The commands that create, find and close work items, the types, priorities and labels they can get, and how to tell their status |
 | `models.md` | Which model does each kind of work, such as shaping, building or reviewing, in Claude Code and in Codex |
 
@@ -249,6 +264,6 @@ Remove a bullet when it is done.
 - **Review:** whether your change requests turn the pull request back into a draft.
 - **Ship:** how you approve the merge, what cleanup covers, when a slice's ticket closes.
 - **Empty or unfinished:** Work item tracking on GitHub, the end of Project docs, the triage note in Backlog.
-- **To decide:** a sentence on `docs/conventions/` in Setup, the deviation bullets in Backlog and Record IDs, the merge method for a slice, Q-17 and Q-20 in `docs/UNDECIDED.md`.
-- **Skills:** rewrite `write-spec`, `publish-spec`, `review-spec` and `implement` to this design, with `docs/ARCHITECTURE.md`. Have `setup-workflow` ask for the merge method.
+- **To decide:** a sentence on `docs/conventions/` in Setup, the deviation bullets in Backlog and Record IDs, Q-17 and Q-20 in `docs/UNDECIDED.md`.
+- **Skills:** rewrite `write-spec`, `publish-spec`, `review-spec` and `implement` to this design, with `docs/ARCHITECTURE.md`. Have `publish-spec` fold the draft commits away. Have `setup-workflow` check that the repository allows merge commits, and record a squash merge for every pull request when it does not. Add the close reasons for a dropped work item to `docs/workflow/tracker.md` and its template.
 - **Test:** whether agents in both harnesses read issue comments reliably.

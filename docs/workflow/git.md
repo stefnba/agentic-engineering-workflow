@@ -5,7 +5,7 @@ Branches and worktrees the workflow skills create. Written by the `setup-workflo
 ## Branches
 
 - Target branch: `v2`, for now. Version 2 lands on `main` or `dev` later; change this line then, or rerun `setup-workflow`.
-- Merge method: squash merge, for the pull request into the target branch
+- Merge method: squash merge, for the pull request of a slice and of a work item with one slice; merge commit, for the pull request of a work item with several slices, which keeps one commit per slice
 - Work branch: `work/<number>-<slug>`, one for every work item, cut from the target branch. A work item with one slice is built on it.
 - Slice branch: `slice/<number>-<slug>`, cut from its work branch
 - Spec draft: `.work/spec.md`, with `request.md` and `reviews/` beside it, committed on the work branch in its worktree until the spec is published

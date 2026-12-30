@@ -6,11 +6,13 @@ Nothing in this file is settled. Build on a working assumption and say that you 
 
 ### Shaping
 
-None here. The open points of shaping sit under "Not settled" in the files of `docs/skill-rationale/`, such as `write-spec.md`.
+The other open points of shaping sit under "Not settled" in the files of `docs/skill-rationale/`, such as `write-spec.md`.
+
+- **Q-22: What is the shortcut?** It does not depend on whether the work is small or large. Options: a work item that has a spec and a review but is always built as one slice; or no shortcut, as `docs/skill-rationale/write-spec.md` records. Settles it: not given. Blocks: the Shortcut section of `docs/walkthrough.md`, and whether Build may start from a request without a spec.
 
 ### Distribution
 
-- **Q-2: How do consuming repositories install the skills?** Options: a plugin for both harnesses, `npx skills add`, or both; the first draft made the plugin primary, with updates through a version bump, and `npx skills add` the fallback. Settles it: not given. Blocks: distribution, the roadmap's Later theme.
+- **Q-2: How do consuming repositories install the skills?** Options: a plugin for both harnesses, `npx skills add`, or both, with the plugin as the main way, updated through a version bump, and `npx skills add` as the fallback. Settles it: not given. Blocks: distribution, the roadmap's Later theme.
 - **Q-3: Do the skill names share a unique prefix?** Options: a unique prefix, or none. Settles it: not given. Blocks: distribution, because renaming a skill after users install it breaks their installs.
 - **Q-21: How does a consuming repository's `docs/workflow/` take in a changed template?** A rerun of `setup-workflow` finds missing rows and named lines, and changed command rows and types. It misses other changed text, such as a renamed status in `tracker.md` or a changed `Spec draft` line in `git.md`. Options: a workflow version recorded in `docs/workflow/`, or a rerun that compares all template text. Settles it: not given. Blocks: distribution, the roadmap's Later theme.
 
@@ -21,7 +23,7 @@ None here. The open points of shaping sit under "Not settled" in the files of `d
 
 ### Tracker and setup
 
-- **Q-7: Are a work item's type and priority GitHub issue fields or labels?** Options: issue types and fields, as the GitHub draft used, with GitHub's default fields Priority (Urgent, High, Medium, Low), Effort, Start date and Target date, which every account, personal or organization, has had since 2026-11-11; or the labels `P0` to `P3` that the `setup-workflow` templates write, with type labels when the account has no issue types. Settles it: not given; report `docs/research/0001-github-native-issue-tracking.md` holds the facts. Blocks: the tracker templates of `setup-workflow`.
+- **Q-7: Are a work item's type and priority GitHub issue fields or labels?** Options: issue types and fields, with GitHub's default fields Priority (Urgent, High, Medium, Low), Effort, Start date and Target date, which every account, personal or organization, has had since 2026-11-11; or the labels `P0` to `P3` that the `setup-workflow` templates write, with type labels when the account has no issue types. Settles it: not given; report `docs/research/0001-github-native-issue-tracking.md` holds the facts. Blocks: the tracker templates of `setup-workflow`.
 - **Q-8: Does the tracker read GitHub's native issue status?** Options: the native status, in public preview since 2026-11-23, whose fixed set has no Shaping or Ready and which `gh` cannot set yet; or the status derived from the issue and its pull request, as `docs/workflow/tracker.md` does now. Settles it: not given; report `docs/research/0001-github-native-issue-tracking.md` holds the facts, in its sections on issue status. Blocks: `docs/workflow/tracker.md`.
 - **Q-9: Does `setup-workflow` write issue forms, a pull request template and `.github/labels.yml`?** Options: issue forms for Backlog item, Task and Bug with blank issues disabled, a pull request template holding `Closes #N`, what changed, whether spec sections changed and how it was verified, and a `labels.yml` that an Action syncs; or none of these. Settles it: not given. Blocks: `setup-workflow`.
 - **Q-20: How does a row of `docs/workflow/areas.md` record where a shared package keeps its `ARCHITECTURE.md`?** A row has one Docs cell, and D-0017 lets a shared package hold that one file in a docs folder of its own. Options: not given. Settles it: not given. Blocks: `setup-workflow` and `find-area` handling a shared package's `ARCHITECTURE.md`.
@@ -30,7 +32,7 @@ None here. The open points of shaping sit under "Not settled" in the files of `d
 
 - **Q-11: When does an open question go in this file, and when does it become a work item flagged `needs-decision`?** Options: as proposed, the work item when it blocks one work item, and this file when it concerns the foundation and blocks no single item yet; no other option given. Settles it: not given. Blocks: `update-undecided`.
 - **Q-13: When is this file deleted?** Options: as proposed, when it is empty, or when the repository leaves greenfield mode. Settles it: not given. Blocks: `update-undecided`.
-- **Q-15: How does code mark where it rests on an assumption?** Options: an `ASSUMPTION(A-n)` marker at its site, as the first draft's local-files design used; no other option given. Settles it: not given. Blocks: not given.
+- **Q-15: How does code mark where it rests on an assumption?** Options: an `ASSUMPTION(A-n)` marker at its site; no other option given. Settles it: not given. Blocks: not given.
 
 ### Repository layout
 
