@@ -273,6 +273,6 @@ Remove a bullet when it is done.
 - **Review:** whether your change requests turn the pull request back into a draft.
 - **Ship:** how you approve the merge, what cleanup covers.
 - **Empty or unfinished:** Work item tracking on GitHub, the end of Project docs, the triage note in Backlog.
-- **To decide:** a sentence on `docs/conventions/` in Setup, the deviation bullets in Backlog and Record IDs, Q-17 and Q-20 in `docs/UNDECIDED.md`.
+- **To decide:** a sentence on `docs/conventions/` in Setup, the deviation bullets in Backlog and Record IDs, Q-20 in `docs/UNDECIDED.md`.
 - **Skills:** rewrite `write-spec`, `publish-spec`, `review-spec` and `implement` to this design, with `docs/ARCHITECTURE.md`. Have `publish-spec` fold the draft commits away. Have `setup-workflow` check that the repository allows merge commits, and record a squash merge for every pull request when it does not. Add the close reasons for a dropped work item to the `track-work` skill.
 - **Test:** whether agents in both harnesses read issue comments reliably.
