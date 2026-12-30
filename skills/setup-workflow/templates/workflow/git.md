@@ -10,10 +10,10 @@ Branches and worktrees the workflow skills create. Written by the `setup-workflo
 
 <!-- The branch finished work lands on. Example: main -->
 
-- Merge method: {{MERGE_METHOD}}, for the pull request into the target branch
+- Merge method: squash merge, for the pull request of a slice and of a work item with one slice; merge commit, for the pull request of a work item with several slices, which keeps one commit per slice
 
-<!-- One the repository allows: squash merge, merge commit or rebase merge.
-     Default: squash merge -->
+<!-- When the repository does not allow merge commits, write instead:
+- Merge method: squash merge, for every pull request -->
 
 - Work branch: `work/<number>-<slug>`, one for every work item, cut from the target branch. A work item with one slice is built on it.
 - Slice branch: `slice/<number>-<slug>`, cut from its work branch
