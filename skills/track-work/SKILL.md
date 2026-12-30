@@ -1,0 +1,57 @@
+---
+name: track-work
+description: Use before creating, listing, reading, claiming, unassigning, changing, commenting on or closing a work item or a ticket, and before linking one ticket as blocked by another, in a repository with `docs/workflow/tracker.md`. Also use when choosing the type, priority or labels of a work item, when the user asks "where does this work item stand", "what is the status of all work items", "what is in the backlog" or "who is working on this", and when another skill asks for a tracker command or a work item's status.
+---
+
+# Track work
+
+Work items and tickets are GitHub issues. Reach them only with the commands and the script below.
+
+## Path conventions
+
+- `scripts/` paths are relative to this skill's folder, the folder holding this file.
+- `docs/workflow/` paths start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
+
+## Repository facts
+
+**Read `docs/workflow/tracker.md` before the first command.** It names the repository, the types, and the labels with their meanings. When the file is missing or lacks one of these, tell the user to run `setup-workflow` and stop.
+
+**Add `--repo <owner>/<repo>` to every command, with the repository that file names.**
+
+## Commands
+
+| Action | Command |
+| --- | --- |
+| Create a work item | `gh issue create --title "<title>" --body "<body>" --type "<type>" --label "<labels>"` |
+| Create the ticket of a slice | `gh issue create --title "<title>" --body "<body>" --type Task --parent <work item number>` |
+| List open work items | `gh issue list --state open --limit 1000` |
+| List the open work items of one area | `gh issue list --state open --label area:<name> --limit 1000` |
+| Read a work item | `gh issue view <number> --json title,body,state,assignees,comments` |
+| Claim a work item | `gh issue edit <number> --add-assignee @me` |
+| Unassign a work item | `gh issue edit <number> --remove-assignee @me` |
+| Replace the title and body of a work item or a ticket | `gh issue edit <number> --title "<title>" --body-file <file>` |
+| Comment on a work item | `gh issue comment <number> --body-file <file>` |
+| Mark a ticket as blocked by another | `gh issue edit <number> --add-blocked-by <number of the other ticket>` |
+| Close a ticket after its slice's pull request merges into the work branch | `gh issue close <number>` |
+| Close a work item | `gh issue close <number>`, after its pull request merges into the target branch |
+
+**When `docs/workflow/tracker.md` lists the types as `type:` labels, pass the type as a label.** For a work item, drop `--type` and put the type label first in `--label`. For a ticket, replace `--type Task` with `--label "type:task"`.
+
+## Classification
+
+**Give every work item one type, one priority and the area label of every area it touches.** Add a flag label, such as `blocked`, only while the flag holds.
+
+**When `docs/workflow/tracker.md` says the labels are not created on GitHub yet, create the work item with its type alone.**
+
+## Status
+
+**Take every status from `scripts/status.sh`, run with `sh` by its absolute path, from any folder of the repository.** It works the status out from GitHub, and no file or label stores it.
+
+- **Every open work item and ticket:** `sh <absolute path of scripts/status.sh>`
+- **One of them, open or closed:** `sh <absolute path of scripts/status.sh> <number>`
+
+It prints one line each, with the status, the assignees, the open pull request on the work branch, the parent and the title. A line with a parent is a ticket. When it prints a `STOP:` line, tell the user its reason and give no status.
+
+The states, from first to last: Backlog, Shaping, Ready to build, Building, Ready to review, Done.
+
+**When the user asks where all the work stands, show every open work item in one table, the state nearest to Done first, with each ticket under its parent.**
