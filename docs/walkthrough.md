@@ -2,13 +2,18 @@
 
 <!--
 
-What belongs here:
+Rules for this file:
 
-- **The walkthrough comes first.** We agree on a page, then write the skill that does what it says.
-- **A new deviation or question joins a page only after it came up in real work.**
-- **A deviation sits under the step where it happens.** Only what fits no step becomes a question at the end.
+- **The walkthrough comes first.** We agree on a section here, then write or cut the skill to match it.
+- **Write for two readers:** a person who works with the workflow, and an agent who writes a skill from a section.
+- **Describe the most common path as an overview, not as a step-by-step guide.** What only a skill needs stays in the skill.
+- **Open a section with what the thing is or holds.**
+- **Add a deviation only for a failure seen in real work, and record that failure in `docs/skill-rationale/<name>.md`.**
+- **Put that deviation in this file too when it belongs to the most common path,** as a bullet under the sentence where it happens.
+- **State a fact in one section and link to it from the others.**
+- **Use the terms of `docs/GLOSSARY.md`.**
 
- -->
+-->
 
 This file covers the most common paths. They leave out distant edge cases that may never happen.
 
@@ -30,9 +35,13 @@ A work item moves through these stages:
 
 ### Backlog
 
-The backlog is every work item nobody has chosen yet. You can add an idea at any time, even during other work: you tell the agent to keep it for later, and it creates the work item.
+The backlog holds the ideas you have not started yet. Each one is a work item, kept as an open GitHub issue. A line such as "customers want reminders on late invoices" is enough, because the details come later.
 
-You choose which one to start. If you ask for a recommendation, the agent compares the backlog with the code, names one and says why. The chosen work item moves to [Shape](#shape).
+An idea often comes up during other work. You ask the agent to note it for later. It creates the issue, and the other work goes on.
+
+When you are ready for something new, you pick a work item by issue number or ask the agent to triage (tbd if triage skill is coming to v2: It compares the backlog with the code, recommends one and says why). The one you pick moves to [Shape](#shape).
+
+- **An idea is already built or no longer wanted:** the agent closes its issue once you name it, and never on its own.
 
 ### Shape
 
