@@ -232,3 +232,17 @@ Check the layout before you confirm, because independent apps that share a packa
 **Working in it.** You work as you would in a repository with one app. The agent finds the area from the files a change touches, and writes its project docs where the table above puts them. It writes to the root `docs/` instead when you say that a point binds several apps, and it always reads the root docs too.
 
 The agent runs the checks of that area and of every area that uses it, so a change to `packages/ui` also checks the apps that import it. A change that touches several areas stays one work item.
+
+## Still to do
+
+Remove a bullet when it is done.
+
+- **Shape:** the reviewers' angles, who cuts the slices and when, the path without an interview, the Shortcut.
+- **Build:** what a clean review is, findings that are not clear problems, a review of the final pull request as a whole.
+- **Review:** whether your change requests turn the pull request back into a draft.
+- **Ship:** how you approve the merge, what cleanup covers, when a slice's ticket closes.
+- **Empty or unfinished:** Work item tracking on GitHub, the end of Project docs, the triage note in Backlog.
+- **To decide:** a sentence on `docs/conventions/` in Setup, the deviation bullets in Backlog and Record IDs, the merge method for a slice, Q-17 and Q-20 in `docs/UNDECIDED.md`.
+- **Skills:** rewrite `write-spec`, `publish-spec`, `review-spec` and `implement` to this design, with `docs/ARCHITECTURE.md`. Have `setup-workflow` ask for the merge method.
+- **Docs:** fold `docs/design-notes.md` and `docs/how-it-works.md` into this file.
+- **Test:** whether agents in both harnesses read issue comments reliably.

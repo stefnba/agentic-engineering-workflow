@@ -46,8 +46,8 @@ Status is read from the tracker and never written anywhere else. **Take the firs
 | State | How to tell |
 | --- | --- |
 | Done | Closed |
-| In review | Open, has an open pull request marked ready for review |
+| Ready to review | Open, has an open pull request marked ready for review |
 | Building | Open, has an open draft pull request |
-| Published | Open, the body's `## Review` section says it was published ("Published on … run by the user as approval") |
+| Ready to build | Open, the body's `## Review` section says it was published ("Published on … run by the user as approval") |
 | Shaping | Open, has an assignee |
 | Backlog | Open, no assignee |
