@@ -54,10 +54,10 @@ Shaping starts in one of two ways:
 
 **Usually, the idea is big or vague, so the agent offers to interview you.** The `interview-me` skill runs that interview.
 
-**When you ask for the spec, the agent drafts it in a worktree of its own.** The `write-spec` skill creates that worktree from the [target branch](#branches-worktrees-and-pull-requests), so your own checkout can be on any branch. The drafts are in its `.work/` folder:
+**When you ask for the spec, the agent drafts it in a worktree of its own.** If you started from a conversation, the agent first creates the issue, with what you asked for as its body. The `write-spec` skill then creates the worktree and its branch from the [target branch](#branches-worktrees-and-pull-requests) and names both after the issue number. Your own checkout can stay on any branch. The drafts are in its `.work/` folder:
 
 ```text
-.worktrees/spec-invoice-export/.work/
+.worktrees/123-invoice-export/.work/
   spec.md       the draft of the spec
   request.md    what you asked for, from the issue or the chat
   reviews/      what the reviewers found, and what you decided
@@ -67,7 +67,7 @@ Publishing the spec keeps this worktree and its branch. The branch becomes the [
 
 **Fresh subagents review the spec.** Through the `review-spec` skill, they check it from different angles against your request and the code.
 
-**You approve the reviewed spec through the `publish-spec` skill.** The final text then becomes the body of a GitHub issue. If you started from the backlog, it replaces the body of that issue. If you started from a conversation, the agent creates the issue.
+**You approve the reviewed spec through the `publish-spec` skill.** The final text then replaces the body of the work item's issue.
 
 A slice is one part of a work item that runs through every layer its behaviour needs and leaves the system working. When a work item has several slices, each one also gets a ticket, which is a child issue of the work item's issue.
 
@@ -95,7 +95,7 @@ Review is your turn. The agent has finished its part and waits while you read th
 
 Ship brings the finished work in: you approve the merge, and the agent does the rest. Until you approve, the agent waits.
 
-**The agent merges and cleans up.** Through the `ship` skill, it merges the pull request and removes its branch and worktree. When the whole work item has reached the [target branch](#branches-worktrees-and-pull-requests), the agent also closes its issue.
+**The agent merges and cleans up.** Through the `ship` skill, it merges the pull request with the merge method that the [workflow docs](#workflow-docs) record (default: sqash merge), and removes its branch and worktree. When the whole work item has reached the [target branch](#branches-worktrees-and-pull-requests), the agent also closes its issue.
 
 ### Where work stands
 
@@ -140,15 +140,15 @@ The agent builds every work item on branches of its own, each in its own worktre
 Two branches carry these names throughout:
 
 - **Target branch:** the branch finished work lands on, usually `main`. Setup records which one it is.
-- **Work branch:** the branch of one work item with several slices. Its slices merge into it, and it lands on the target branch in one final pull request.
+- **Work branch:** the branch of one work item. It is the branch the spec was drafted on in [Shape](#shape), and it lands on the target branch in one final pull request.
 
-A work item with one slice needs no work branch, only one branch and one pull request. Each branch reaches the branch it was cut from through one pull request:
+A work item with one slice is built directly on its work branch. With several slices, each slice has a branch of its own that merges into the work branch. Each branch reaches the branch it was cut from through one pull request:
 
 | Branch | Cut from | Its pull request goes into | Opened as a draft | Marked ready for review |
 | --- | --- | --- | --- | --- |
-| The branch of a work item with one slice | The target branch | The target branch | With its first pushed commit | When its review loop in [Build](#build) has ended |
+| The work branch of a work item with one slice | The target branch | The target branch | With its first pushed commit | When its review loop in [Build](#build) has ended |
 | A slice branch | The work branch | The work branch | With its first pushed commit | When its review loop in [Build](#build) has ended |
-| The work branch | The target branch | The target branch | When the first slice has merged into it | When the last slice has merged into it |
+| The work branch of a work item with several slices | The target branch | The target branch | When the first slice has merged into it | When the last slice has merged into it |
 
 A pull request opens with the first pushed commit and not earlier, because GitHub opens one only for a branch that has a commit its base lacks.
 
@@ -161,7 +161,7 @@ The workflow docs hold the settings the agent works by, while the [project docs]
 | Doc | What it holds |
 | --- | --- |
 | `areas.md` | The [layout and the areas](#monorepos) of the repository, the commands that check each area, and where its project docs go |
-| `git.md` | The target branch, the names of [branches and worktrees](#branches-worktrees-and-pull-requests), and where a spec draft is kept |
+| `git.md` | The target branch, the merge method, the names of [branches and worktrees](#branches-worktrees-and-pull-requests), and where a spec draft is kept |
 | `tracker.md` | The commands that create, find and close work items, the types, priorities and labels they can get, and how to tell their status |
 | `models.md` | Which model does each kind of work, such as shaping, building or reviewing, in Claude Code and in Codex |
 

@@ -28,7 +28,7 @@ The words this project uses in its own sense, one meaning each. In code, docs an
 
 **Subagent**: an agent that a skill starts with a fresh context window, so it sees only what its brief gives it. Avoid: sub-agent.
 
-**Target branch**: the branch a **Work item** lands on, named in `docs/workflow/git.md`, usually `main`. Not the **Work branch**, which slices merge into.
+**Target branch**: the branch a **Work item** lands on, named in `docs/workflow/git.md`, usually `main`. Not the **Work branch**, which lands on it.
 
 **Ticket**: the entry in the **Tracker** that tracks one **Slice**, a child of its **Work item**'s entry. Not the **Slice**, which is the work itself, and not the work item's own entry. Avoid: sub-issue, slice issue.
 
@@ -36,7 +36,7 @@ The words this project uses in its own sense, one meaning each. In code, docs an
 
 **User**: the person who uses the workflow in a **Consuming repository**. Not the **Owner**, though in this repository the **Owner** is also its **User**.
 
-**Work branch**: the branch of one **Work item** that its slices merge into, and which lands on the **Target branch** in one final pull request.
+**Work branch**: the branch of one **Work item**, which its **Spec** was drafted on and which lands on the **Target branch** in one final pull request.
 
 **Work item**: one piece of work from capture until it ships, meaning its tracker entry plus everything its number names, such as its branch, spec, slices, tickets and pull requests. Not a **Ticket**, which tracks one of its slices. Avoid: feature, task, issue.
 
