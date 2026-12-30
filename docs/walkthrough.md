@@ -73,6 +73,22 @@ The agent commits these files on the branch, so you can see how the draft change
 
 A slice is one part of a work item that runs through every layer its behaviour needs and leaves the system working. When a work item has several slices, each one also gets a ticket, which is a child issue of the work item's issue.
 
+#### Prototype
+
+A prototype answers one question that talking cannot settle, such as which of three layouts works best, before you approve the spec. The agent proposes one during the interview or while it drafts the spec, and you can ask for one yourself.
+
+What the agent makes depends on the question:
+
+| Question | What you get to compare |
+| --- | --- |
+| A screen or how a user moves through it | Three to five variants that differ in structure, not only in colour or wording. You switch between them in the browser. |
+| An API or an architecture | Three to five designs in writing, each with an example of its use and its trade-offs. The agent builds the ones you want to try. |
+| Logic, such as the states of an invoice | One small page on which you click through the cases. |
+
+**You pick, and the pick goes into the spec.** The spec describes it in words and links to the prototype. A pick that is hard to reverse also becomes a decision in the [project docs](#project-docs).
+
+**The prototype never becomes the product.** It has a branch and a worktree of its own, and that branch is never merged. In [Build](#build), the agent writes the code anew, and the reviewers compare the result with the prototype too, because words alone lose the details of a screen. The agent deletes the prototype's branch once the work item has merged.
+
 #### Shortcut
 
 TBD: what the shortcut is, which is Q-22 in `docs/UNDECIDED.md`. It does not depend on whether the work is small or large.
@@ -279,5 +295,5 @@ Remove a bullet when it is done.
 - **Ship:** how you approve the merge, what cleanup covers.
 - **Empty or unfinished:** Work item tracking on GitHub, the end of Project docs, the triage note in Backlog.
 - **To decide:** a sentence on `docs/conventions/` in Setup, the deviation bullets in Backlog and Record IDs, Q-20 in `docs/UNDECIDED.md`.
-- **Skills:** rewrite `write-spec`, `publish-spec`, `review-spec` and `implement` to this design, with `docs/ARCHITECTURE.md`. Have `publish-spec` fold the draft commits away. Have `setup-workflow` check that the repository allows merge commits, and record a squash merge for every pull request when it does not. Add the close reasons for a dropped work item to the `track-work` skill.
+- **Skills:** write the prototype skill, with report `docs/research/0021-prototype-skills.md`. Rewrite `write-spec`, `publish-spec`, `review-spec` and `implement` to this design, with `docs/ARCHITECTURE.md`. Have `publish-spec` fold the draft commits away. Have `setup-workflow` check that the repository allows merge commits, and record a squash merge for every pull request when it does not. Add the close reasons for a dropped work item to the `track-work` skill.
 - **Test:** whether agents in both harnesses read issue comments reliably.
