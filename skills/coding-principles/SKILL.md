@@ -33,7 +33,11 @@ Rules for code that does what the work asks and nothing more, reads easily, and 
 
 - _Not when:_ the change cannot work without touching nearby code. Make that change, and name it in the report.
 
-**Leave an improvement you noticed in code your change touches as it is, and name it in the report.** A drive-by refactor hides in the diff and gets less review than the change around it. Whether it becomes a work item is the user's call.
+**Leave an improvement the work does not need as it is, and do not mention it.** A drive-by refactor hides in the diff and gets less review than the change around it.
+
+**Name a problem outside the work only after a fresh subagent validated it independently.** Give the subagent the suspected problem and where it sits, without your proof or your opinion, and ask whether it is real and whether it matters. It passes when the subagent reproduced it on its own, with a failing test or a command, and can say who is hit and what goes wrong. Drop it otherwise.
+
+**Give a problem that passed one line with the subagent's proof in the report, under a last heading `Noticed, not fixed`.** Leave the heading out when there is none. Neither create nor suggest a work item for it: a backlog that collects every finding stops being useful.
 
 **Remove what your own change made unused:** imports, functions, parameters, files. On a request to clean up or remove dead code, remove unused code that was there before, too.
 
