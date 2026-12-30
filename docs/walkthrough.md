@@ -1,6 +1,18 @@
 # Walkthrough
 
-This file describes the most common paths.
+<!--
+
+What belongs here:
+
+- **The walkthrough comes first.** We agree on a page, then write the skill that does what it says.
+- **A new deviation or question joins a page only after it came up in real work.**
+- **A deviation sits under the step where it happens.** Only what fits no step becomes a question at the end.
+
+ -->
+
+This file covers the most common paths. They leave out distant edge cases that may never happen.
+
+These pages will replace `docs/how-it-works.md` and `docs/design-notes.md`. Each of those files goes once the pages and skills cover what we still need from it.
 
 ## Introduction
 
@@ -14,25 +26,65 @@ A work item moves through these stages:
 - **[Review](#review):** you read the pull request and say what to change.
 - **[Ship](#ship):** the agent merges.
 
-## The loop
-
-The tracker is GitHub Issues, and each work item is one issue there. What outlasts a work item, such as a decision or a term, goes into the [project docs](#project-docs).
+## The loop: from a spec to merged code
 
 ### Backlog
 
+The backlog is every work item nobody has chosen yet. You can add an idea at any time, even during other work: you tell the agent to keep it for later, and it creates the work item.
+
+You choose which one to start. If you ask for a recommendation, the agent compares the backlog with the code, names one and says why. The chosen work item moves to [Shape](#shape).
+
 ### Shape
+
+Shaping creates a spec that is used for the implementation.
+
+#### Shortcut
+
+The idea is that a small request, such as "the date on the invoice is wrong, fix it", can be built without all the ceremony. TBD how exactly.
 
 ### Build
 
+**The agent builds.** It works on a branch in its own worktree, writes code and tests (test driven design), and runs the checks.
+
+A work item can have one or several slices.
+
+- Each slice goes through the steps above and comes back as its own small pull request.
+- One last pull request brings everything to the target branch, and you approve that one too.
+
 ### Review
+
+ **Fresh subagents review.** They compare the code with the spec or your request, and look for bugs. The agent fixes clear problems and runs the checks again.
+
+Code review is done among several angles.
 
 ### Ship
 
+Cleanup work is done, if any.
+
+Final PR is merged. User needs to approve first.
+
+The issue is closed and the branch and worktree removed.
+
 ### Where work stands
 
-## The repository
+## The workflow in general
+
+Work items are tracked with GitHub Issues, and each work item is one issue there. What outlasts a work item, such as a decision or a term, goes into the [project docs](#project-docs).
 
 ### Setup
+
+Setup records what the agent needs to know to work in your repository.
+
+Two ways to start:
+
+- **Brownfield (existing repository):** The agent reads the README, the code, the CI and the GitHub repository
+- **Greenfield (empty repository):** There is nothing to read, so the agent asks what you are building, for whom and what is out of scope.
+
+It leaves the settings, such as the target branch and the commands that check the code, and the first [project docs](#project-docs).
+
+When you ask for setup, the agent takes what it can from the repository and asks you only for the rest. The result is a pull request that you merge.
+
+### Work item tracking on GitHub
 
 ### Branches, worktrees and pull requests
 
@@ -56,4 +108,19 @@ After setup, a change reaches the docs through the work item that causes it:
 
 ### Record IDs
 
+These entries in the [project docs](#project-docs) get an ID, so that specs, code and other docs can point to a single entry:
+
+| ID | What it is | Where it is |
+| --- | --- | --- |
+| `D-0002` | A decision | `decisions/` |
+| `UC-2` | A use case | `PROJECT.md` |
+| `Q-3` | An open question | `UNDECIDED.md` |
+| `A-3` | A working assumption | `UNDECIDED.md` |
+
+The agent picks the next free number when it writes the entry, and never reuses a number.
+
+- **Two branches took the same number:** the agent finds it before the merge and renumbers the later one.
+
 ### Monorepos
+
+- **You have several apps with their own docs:** the ID carries the app's name, such as `D-rca-0003`.
