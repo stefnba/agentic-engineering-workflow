@@ -80,9 +80,9 @@ The idea is that a small request, such as "the date on the invoice is wrong, fix
 
 ### Build
 
-**The agent builds.** It works on a branch in its own worktree, writes code and tests (test driven design), and runs the checks.
+**The agent builds.** It works on a branch in its own worktree, writes code and tests (test driven design), and runs the checks. With its first pushed commit it opens a draft pull request, as [Branches, worktrees and pull requests](#branches-worktrees-and-pull-requests) describes.
 
-A work item can have one or several slices.
+A work item can have one or several slices. A slice is one part of a work item that runs through every layer its behaviour needs and leaves the system working.
 
 - Each slice goes through the steps above and comes back as its own small pull request.
 - One last pull request brings everything to the target branch, and you approve that one too.
@@ -102,6 +102,21 @@ Final PR is merged. User needs to approve first.
 The issue is closed and the branch and worktree removed.
 
 ### Where work stands
+
+Every work item has a status that shows how far it is through the stages above. The status is derived, not stored.  
+
+| Stage | Status | How the agent knows |
+| --- | --- | --- |
+| [Backlog](#backlog) | Backlog | The issue is open and shows none of the signs below |
+| [Shape](#shape) | Shaping | The issue has an assignee, who is shaping it |
+| [Build](#build) | Ready to build | The issue holds the reviewed spec that you approved |
+| [Build](#build) | Building | The work has an open draft pull request |
+| [Review](#review) | Ready to review | A pull request is marked ready for review |
+| [Ship](#ship) | Done | The issue is closed |
+
+When several signs fit, the lowest row in the table counts. A work item with both an approved spec and an open draft pull request is therefore Building. Between the start of the build and the first pushed commit, it still reads as Ready to build.
+
+A work item with several slices shows the status of each slice and the progress of the whole, such as "2 of 3 slices merged".
 
 ## The workflow in general
 
@@ -123,6 +138,25 @@ When you ask for setup, the agent takes what it can from the repository and asks
 ### Work item tracking on GitHub
 
 ### Branches, worktrees and pull requests
+
+The agent builds every work item on branches of its own, each in its own worktree, so your checkout can stay on any branch. Work reaches the target branch only through a pull request that you approve.
+
+Two branches carry these names throughout:
+
+- **Target branch:** the branch finished work lands on, usually `main`. Setup records which one it is.
+- **Work branch:** the branch of one work item with several slices. Its slices merge into it, and it lands on the target branch in one final pull request.
+
+A work item with one slice needs no work branch, only one branch and one pull request. Each branch reaches the branch it was cut from through one pull request:
+
+| Branch | Cut from | Its pull request goes into | Opened as a draft | Marked ready for review |
+| --- | --- | --- | --- | --- |
+| The branch of a work item with one slice | The target branch | The target branch | With its first pushed commit | When the agent has finished the work item |
+| A slice branch | The work branch | The work branch | With its first pushed commit | When the agent has finished the slice |
+| The work branch | The target branch | The target branch | When the first slice has merged into it | When the last slice has merged into it |
+
+A pull request opens with the first pushed commit and not earlier, because GitHub opens one only for a branch that has a commit its base lacks.
+
+The work branch keeps unfinished slices off the target branch. When you drop a work item, the agent deletes its work branch, and the target branch stays untouched.
 
 ### Project docs
 
