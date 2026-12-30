@@ -19,7 +19,6 @@ The other open points of shaping sit under "Not settled" in the files of `docs/s
 ### Branches and shipping
 
 - **Q-5: Does the workflow support work landing on `dev`, with releases from `dev` to `main`?** Options: yes, with a temporary dev branch, or a long-lived `dev` that is the default branch or whose release pull request closes the work items; or no, with work landing on the default branch. Settles it: not given. Blocks: the shipping skill.
-- **Q-17: Which number and slug name a slice's branch and worktree?** Options: the number and title of the slice's ticket; or the parent work item's number with the slice's own slug. `docs/workflow/git.md` names only "the number of the work item" and "its title", and with both taken from the parent, a slice's worktree path `.worktrees/<number>-<slug>` is the same as its work branch's. With the parent's number, a slice's pull request also counts as the work item's own, so the work item can read as Ready to review while its slices are still being built. Only a work item with more than one slice has slice branches; a work item with one slice is built directly on its work branch, `work/<number>-<slug>` (D-0002). Settles it: not given. Blocks: the implement skill, `docs/workflow/git.md` and its template in `setup-workflow`.
 
 ### Tracker and setup
 

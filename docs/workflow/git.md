@@ -7,14 +7,15 @@ Branches and worktrees the workflow skills create. Written by the `setup-workflo
 - Target branch: `v2`, for now. Version 2 lands on `main` or `dev` later; change this line then, or rerun `setup-workflow`.
 - Merge method: squash merge, for the pull request of a slice and of a work item with one slice; merge commit, for the pull request of a work item with several slices, which keeps one commit per slice
 - Work branch: `work/<number>-<slug>`, one for every work item, cut from the target branch. A work item with one slice is built on it.
-- Slice branch: `slice/<number>-<slug>`, cut from its work branch
+- Slice branch: `slice/<number>-<slug>/<ticket>-<slice slug>`, cut from its work branch, such as `slice/123-invoice-export/124-export-one-invoice`
 - Spec draft: `.work/spec.md`, with `request.md` and `reviews/` beside it, committed on the work branch in its worktree until the spec is published
 
-`<number>` is the number of the work item. `<slug>` is two to four words of its title in lowercase kebab-case.
+`<number>` is the number of the work item, and `<slug>` is two to four words of its title in lowercase kebab-case, the same in every branch and path of the work item. `<ticket>` is the number of the slice's ticket, and `<slice slug>` is two to four words of the ticket's title in the same form.
 
 ## Worktrees
 
-- Worktree path: `.worktrees/<number>-<slug>`, relative to the repository root
+- Worktree path: `.worktrees/<number>-<slug>`, relative to the root of the main checkout
+- Slice worktree path: `.worktrees/<number>-<ticket>-<slice slug>`, relative to the root of the main checkout. It sits beside the work item's worktree, never inside it: from a `.worktrees/` folder in there, removing the work item's worktree deletes the slice's uncommitted files without a warning
 
 **Create and remove worktrees with plain `git worktree` commands.** `.gitignore` holds `/.worktrees/`, so the worktrees stay untracked; its leading slash anchors the pattern to the repository root, not the filesystem root.
 
