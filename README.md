@@ -22,6 +22,7 @@ Each skill is one folder under `skills/`.
 | [`update-glossary`](skills/update-glossary/SKILL.md) | Keeps `docs/GLOSSARY.md`, one meaning per term |
 | [`record-decision`](skills/record-decision/SKILL.md) | Writes a decision record in `docs/decisions/` for a choice that meets its bar |
 | [`check-record-ids`](skills/check-record-ids/SKILL.md) | Finds a decision, use case, question or assumption ID that two branches both took, before the pull request and before the merge |
+| [`track-work`](skills/track-work/SKILL.md) | Holds the commands that create, list, claim and close work items on GitHub, and a script that prints the status of one or all of them; the other skills run it |
 | [`find-area`](skills/find-area/SKILL.md) | Names the area a piece of work belongs to and that area's docs folder, from the rows of `docs/workflow/areas.md`; the skills above run it before they read or write a project doc |
 | [`update-undecided`](skills/update-undecided/SKILL.md) | Experimental. Keeps open questions and working assumptions in `docs/UNDECIDED.md`, and removes each one when it is decided |
 | [`research`](skills/research/SKILL.md) | Answers one question about outside facts in a report in `docs/research/`, each finding checked against its source |

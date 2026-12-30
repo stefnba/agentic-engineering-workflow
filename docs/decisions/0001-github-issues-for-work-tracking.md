@@ -9,9 +9,11 @@ date: 2026-11-28
 
 The workflow needs one place for the backlog and the work items, read and changed by agents and by people. The first draft of 2026-11-25 kept work state in local files under `work/`. The GitHub draft of the same day kept it in GitHub issues. The owner chose between them in the design session of 2026-11-26, before any trial of either.
 
+This record first kept the commands in `docs/workflow/tracker.md`. The owner moved them to a reference skill on 2026-12-30, because they are procedure under D-0004, and allowed this edit to a committed record.
+
 ## Decision
 
-GitHub issues hold the backlog and the work items. Skills reach them only through the commands in `docs/workflow/tracker.md`, and the repository has no `work/` folder, `BACKLOG.md` or `INBOX.md`.
+GitHub issues hold the backlog and the work items. Skills reach them only through one reference skill, which holds the commands and reads the repository's name, types and labels from `docs/workflow/tracker.md`. The repository has no `work/` folder, `BACKLOG.md` or `INBOX.md`.
 
 ## Alternatives
 
@@ -42,7 +44,7 @@ Harder:
 - `Closes #N` works only on the default branch, so a slice that merges into its work branch is closed by command or by an Action. Source: GitHub's documentation.
 - Side findings need a GitHub home instead of `INBOX.md`. Open questions and working assumptions stay in the repository, in the list the `update-undecided` skill writes, instead of `OPEN_QUESTIONS.md`. Source: the owner, 2026-11-28.
 
-Changing this later: no skill names a tracker, so the skills stay as they are. Local-file support would add the `work/` folder, the `capture`, `triage` and `status` skills, the claim commit, and ID checks in CI. The first draft of 2026-11-25 holds that design. Existing issues would have to be moved into files.
+Changing this later: only the reference skill names the tracker, so the other skills stay as they are. Local-file support would add the `work/` folder, the `capture`, `triage` and `status` skills, the claim commit, and ID checks in CI. The first draft of 2026-11-25 holds that design. Existing issues would have to be moved into files.
 
 ## Revisit if
 

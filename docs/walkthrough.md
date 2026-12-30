@@ -192,7 +192,7 @@ The workflow docs hold the settings the agent works by, while the [project docs]
 | --- | --- |
 | `areas.md` | The [layout and the areas](#monorepos) of the repository, the commands that check each area, and where its project docs go |
 | `git.md` | The target branch, the merge methods, the names of [branches and worktrees](#branches-worktrees-and-pull-requests), and where a spec draft is kept |
-| `tracker.md` | The commands that create, find and close work items, the types, priorities and labels they can get, and how to tell their status |
+| `tracker.md` | The GitHub repository that holds the work items, and the types, priorities and labels they can get |
 | `models.md` | Which model does each kind of work, such as shaping, building or reviewing, in Claude Code and in Codex |
 
 [Setup](#setup) writes these files. To change a setting later, edit its file by hand or run setup again.
@@ -274,5 +274,5 @@ Remove a bullet when it is done.
 - **Ship:** how you approve the merge, what cleanup covers.
 - **Empty or unfinished:** Work item tracking on GitHub, the end of Project docs, the triage note in Backlog.
 - **To decide:** a sentence on `docs/conventions/` in Setup, the deviation bullets in Backlog and Record IDs, Q-17 and Q-20 in `docs/UNDECIDED.md`.
-- **Skills:** rewrite `write-spec`, `publish-spec`, `review-spec` and `implement` to this design, with `docs/ARCHITECTURE.md`. Have `publish-spec` fold the draft commits away. Have `setup-workflow` check that the repository allows merge commits, and record a squash merge for every pull request when it does not. Add the close reasons for a dropped work item to `docs/workflow/tracker.md` and its template.
+- **Skills:** rewrite `write-spec`, `publish-spec`, `review-spec` and `implement` to this design, with `docs/ARCHITECTURE.md`. Have `publish-spec` fold the draft commits away. Have `setup-workflow` check that the repository allows merge commits, and record a squash merge for every pull request when it does not. Add the close reasons for a dropped work item to the `track-work` skill.
 - **Test:** whether agents in both harnesses read issue comments reliably.
