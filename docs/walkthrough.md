@@ -104,7 +104,9 @@ Review is your turn. The agent has finished its part and waits while you read th
 
 Ship brings the finished work in: you approve the merge, and the agent does the rest. Until you approve, the agent waits.
 
-**The agent merges and cleans up.** Through the `ship` skill, it merges the pull request and removes its branch and worktree. [Branches, worktrees and pull requests](#branches-worktrees-and-pull-requests) says which merge method it uses. When the whole work item has reached the [target branch](#branches-worktrees-and-pull-requests), the agent also closes its issue.
+**The agent merges and cleans up.** Through the `ship` skill, it merges the pull request and removes its branch and worktree. [Branches, worktrees and pull requests](#branches-worktrees-and-pull-requests) says which merge method it uses.
+
+**The agent closes the issue right after the merge.** When a slice's pull request merges into the [work branch](#branches-worktrees-and-pull-requests), it closes the slice's ticket. When the work item's pull request merges into the target branch, it closes the work item's issue.
 
 ### Where work stands
 
@@ -269,7 +271,7 @@ Remove a bullet when it is done.
 - **Shape:** the reviewers' angles, who cuts the slices and when, the path without an interview, the Shortcut.
 - **Build:** what a clean review is, findings that are not clear problems, a review of the final pull request as a whole.
 - **Review:** whether your change requests turn the pull request back into a draft.
-- **Ship:** how you approve the merge, what cleanup covers, when a slice's ticket closes.
+- **Ship:** how you approve the merge, what cleanup covers.
 - **Empty or unfinished:** Work item tracking on GitHub, the end of Project docs, the triage note in Backlog.
 - **To decide:** a sentence on `docs/conventions/` in Setup, the deviation bullets in Backlog and Record IDs, Q-17 and Q-20 in `docs/UNDECIDED.md`.
 - **Skills:** rewrite `write-spec`, `publish-spec`, `review-spec` and `implement` to this design, with `docs/ARCHITECTURE.md`. Have `publish-spec` fold the draft commits away. Have `setup-workflow` check that the repository allows merge commits, and record a squash merge for every pull request when it does not. Add the close reasons for a dropped work item to `docs/workflow/tracker.md` and its template.

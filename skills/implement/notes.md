@@ -9,7 +9,7 @@ The branch model for a work item with more than one slice, as the GitHub draft d
 ```text
 main (or dev)
   ▲
-  │  final pull request · merge commit · closes the work item's issue
+  │  final pull request · merge commit
   │
 work/123-slug
   ▲
@@ -53,7 +53,6 @@ work/123-slug
 - **Open.** What `implement` does with a merge conflict, when the work branch takes in the target or a slice branch takes in the work branch. `publish-spec` can leave a known conflict until the work branch takes in the target. Proposed by an unreviewed agent session, untested, and not reviewed by the owner: a fresh subagent resolves it from a brief of its own; when it does not succeed, the merge is aborted and the user gets the conflicted files and the report. Settles it: the owner's choice when this skill is written.
 - **Open.** What a slice subagent returns. Proposed on 2026-12-26 by the shaping review, from an unreviewed agent session, and not reviewed by the owner: one of a closed set of statuses, and the session runs the checks again itself. It prevents a slice counted as done on the subagent's report alone. Settles it: the owner's choice.
 - **Open.** Whether each criterion's test is shown failing before the change. Proposed on 2026-12-26 by the shaping review, from an unreviewed agent session, and not reviewed by the owner. It prevents a check that could never fail. It belongs with the verification point above. Settles it: the owner's choice.
-- **Open.** Who closes the ticket of a merged slice. Proposed on 2026-12-26 by the shaping review, from an unreviewed agent session, and not reviewed by the owner: `implement` closes it, so a slice blocked by it reads as unblocked. A slice merged into the work branch closes no issue by itself, because only the final pull request lands on the target branch; that is inferred and not tested. Settles it: a test on GitHub, then the owner's choice.
 - **Open.** Whether `implement` locates the code before the first edit. Proposed on 2026-12-26 by the shaping review, not reviewed by the owner: at the current commit it finds the files, their callers and anything that contradicts the spec, and records them with the build notes. `write-spec` keeps file paths out of the spec and says the build agent finds the files when the build starts, and no point here says how. It prevents a missed caller that nobody sees before the diff. Settles it: the owner's choice.
 - **Open.** Where the report ends and the build notes begin. The build notes go into the ticket's comments, as decided above, and `coding-principles` puts the report into the final message and the pull request body. No rule says which text is which. Settles it: the owner's choice.
 - **Decided.** The agent drops a problem it notices outside its task unless a fresh subagent, validating it independently, reproduced the problem and can name who is hit and what goes wrong. One that passes gets one line in the pull request body and never becomes a work item by itself; `coding-principles` holds the rule. Failure seen, reported by the owner on 2026-12-30: agents create backlog items over backlog items, many of them nits.
