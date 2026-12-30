@@ -21,7 +21,7 @@ A code review in another repository passed a change with a design reviewer and a
 
 ## From the design notes
 
-Moved from `docs/design-notes.md` at commit `d25ae49` on 2026-12-07. Each point there starts with its state. **Decided** means the owner confirmed it. **Assumed** means the owner leans this way and has not confirmed it; ask before building on it. **Open** means it still needs a decision, and the point says what would settle it. "The first draft" is the draft named in the design notes, section "Earlier drafts".
+Moved from `docs/design-notes.md` at commit `d25ae49` on 2026-12-07. Each point there starts with its state. **Decided** means the owner confirmed it. **Assumed** means the owner leans this way and has not confirmed it; ask before building on it. **Open** means it still needs a decision, and the point says what would settle it. "The first draft" is `git show 12cad08:docs/agentic-workflow-design.md`.
 
 - **Decided.** The spec gets a review and the code gets a review. They are separate skills.
 - **Decided.** A review skill stops when the harness has no subagents, because UC-7 needs reviewers that never saw the author's reasoning.

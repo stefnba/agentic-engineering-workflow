@@ -2,7 +2,7 @@
 
 Points to build into this skill when it is written, moved from `docs/design-notes.md` at commit `d25ae49` on 2026-12-07.
 
-Each point starts with its state. **Decided** means the owner confirmed it. **Assumed** means the owner leans this way and has not confirmed it; ask before building on it. **Open** means it still needs a decision, and the point says what would settle it. "The first draft" and "the GitHub draft" are the drafts named in the design notes, section "Earlier drafts".
+Each point starts with its state. **Decided** means the owner confirmed it. **Assumed** means the owner leans this way and has not confirmed it; ask before building on it. **Open** means it still needs a decision, and the point says what would settle it. "The first draft" is `git show 12cad08:docs/agentic-workflow-design.md`, and "the GitHub draft" is `git show 12cad08:docs/github-issues-workflow.md`.
 
 - **Assumed.** A slice squashes into the work branch. The work item lands with a merge commit, which keeps one commit per slice.
 - **Open.** Whether the owner approves every slice pull request or only the final one. The GitHub draft had every merge wait for the owner.
@@ -14,3 +14,4 @@ Each point starts with its state. **Decided** means the owner confirmed it. **As
 - **Assumed.** `ship` hands each term that the diff renames or redefines to `update-glossary`. `docs/GLOSSARY.md` is rarely in the diff that makes it wrong, as v1's decision 0014 recorded, and v1 kept it true with this check in every pull request. To do when `ship` is written.
 - **Open.** The definition of done. Proposed and not yet discussed: tests written first and passing, the repository's checks passing, no open finding of the top two severities, acceptance criteria met, docs updated, human approval.
 - **Open.** Whether CI runs on a pull request whose base is a work branch. Proposed on 2026-12-26 by the shaping review, not reviewed by the owner. When the CI configuration triggers only on the target branch, slices merge into the work branch with no CI run. Settles it: a read of the CI configuration in the consuming repository, then the owner's choice of who checks it.
+- **Open.** Which GitHub account agents use, and whether rulesets protect the target branch and `work/*`. For now agents use the owner's account. GitHub lets no author approve their own pull request, so a required approval would then block every merge without a bypass, an admin merge or a second account. That is inferred and not tested, in report `docs/research/0020-shipping-work.md`. Settles it: the owner's choice when this skill is written, or when a team joins.
