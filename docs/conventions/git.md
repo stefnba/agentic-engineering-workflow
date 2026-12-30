@@ -30,7 +30,13 @@ Skeleton:
 type(scope): summary in lowercase imperative, 72 characters or fewer
 
 Body only when the diff does not show why.
+
+Refs: #<number>, only when the commit belongs to a work item
 ```
+
+**End each commit that belongs to a work item with the line `Refs: #<number>`**: the number of the slice's ticket for a slice, and of the work item's issue for everything else, such as a decision record or a cleanup on the work branch. This includes the commit a squash merge or a merge commit makes.
+
+**Write `Refs` in a commit, and never `Closes` or `Fixes`.** GitHub closes the issue when a commit with one of those words reaches the default branch.
 
 ### Type
 
