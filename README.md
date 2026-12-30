@@ -41,7 +41,7 @@ ln -s ../../skills/<name> .agents/skills/<name>
 
 ## More
 
-- [`docs/how-it-works.md`](docs/how-it-works.md): how the skills fit together, and how they work in a monorepo.
+- [`docs/walkthrough.md`](docs/walkthrough.md): how the workflow and each stage works.
 - [`docs/PROJECT.md`](docs/PROJECT.md): what the product is, who it is for and what it leaves out.
 - [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md): the skills that exist, and the files each one writes and reads.
 - [`docs/GLOSSARY.md`](docs/GLOSSARY.md): the terms the skills and docs use, one meaning each.

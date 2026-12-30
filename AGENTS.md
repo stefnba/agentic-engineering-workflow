@@ -11,6 +11,7 @@ This is version 2, designed from an empty tree because version 1 grew too comple
 - **Put every skill in `skills/<name>/`.** That folder is the product. To use a skill in this repository, link it: `.agents/skills/<name>` → `../../skills/<name>`.
 - **Run the `writing` skill before writing or editing any Markdown file.**
 - **Format every Markdown file you change with `uvx rumdl fmt <file>`.**
+- **Beyond a skill's main path, add a rule only for a failure seen in real work, and record that failure in `docs/skill-rationale/<name>.md`.** One line holds the rule, what went wrong and the date. A failure found only in a dry run, an agent's review or a debate between agents does not count: leave its case out.
 - **Depend only on mechanisms that both Claude Code and Codex have.** Read `docs/decisions/0006-one-harness-neutral-skill-text.md` (D-0006) before writing or changing a skill; its Decision section lists the rules.
 - **Name the file in `docs/workflow/` that holds a repository fact, never the value (D-0004).** Procedure lives in the skills, and facts live in the repository.
 - **Design without the earlier versions.** They are every commit up to the tag `v2-baseline`, and `git log` and `git blame` on this branch show them too; read them only when the owner asks.
@@ -25,6 +26,7 @@ b() { awk '/^<!-- workflow:start -->$/{f=1} f&&/^<!--/&&!/^<!-- workflow:(start|
 
 These docs exist only in this repository:
 
+- `docs/walkthrough.md`: how the workflow and each stage works. Read the page that covers a skill before writing or changing it. Where it differs from the design notes or `docs/how-it-works.md`, follow the walkthrough, which will replace both.
 - `docs/design-notes.md`: the owner's working draft of the design. Read it before writing or changing a skill. Build on an item only when it says **Decided**; ask the owner about any other.
   - **When you move one of its items into a decision record, a project doc or a skill, delete the item from the notes in the same commit.**
 - `skills/<name>/notes.md`: the design notes for one skill not written yet, with the same **Decided**, **Assumed** and **Open** states. Read it before writing that skill. In the commit that writes the skill, move what stays useful to `docs/skill-rationale/<name>.md` and delete the notes.
