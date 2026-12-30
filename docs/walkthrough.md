@@ -17,8 +17,6 @@ Rules for this file:
 
 This file covers the most common paths and leaves out distant edge cases that may never happen.
 
-It will replace `docs/how-it-works.md` and `docs/design-notes.md`. Each of them goes once this file and the skills cover what we still need from it.
-
 ## Introduction
 
 Before the first work item, you set up the repository once, as [Setup](#setup) describes.
@@ -131,9 +129,11 @@ Setup records what the agent needs to know to work in your repository. When you 
 Where it starts depends on the repository:
 
 - **Existing repository (brownfield):** the agent reads the README, the code, the CI and the GitHub repository.
-- **Empty repository (greenfield):** there is nothing to read, so the agent asks what you are building, for whom and what is out of scope.
+- **Empty repository (greenfield):** there is nothing to read, so the agent asks you for the settings.
 
-The agent writes the settings, such as the target branch and the commands that check the code, into the [workflow docs](#workflow-docs). It also creates the first [project docs](#project-docs). The result is a pull request that you merge.
+The agent writes the settings, such as the target branch and the commands that check the code, into the [workflow docs](#workflow-docs). You look at the files, and the agent commits them once you agree. Setup never opens a pull request.
+
+Setup does not write the [project docs](#project-docs). It recommends that you run each skill.
 
 ### Work item tracking on GitHub
 
@@ -184,6 +184,7 @@ The project docs hold what outlasts a work item. The agent writes them, and crea
 | `decisions/` | Choices that are hard to reverse | You make such a choice |
 | `UNDECIDED.md` | Open questions and working assumptions | You leave a choice open, or make it only for now |
 | `ARCHITECTURE.md` | How the code fits together | A build changes how it fits together |
+| `research/` | Reports on outside facts, with their sources | You ask a question about such facts |
 
 **Every change to a project doc goes through the skill that writes that doc.** Neither you nor the agent edits the file directly.
 
@@ -250,5 +251,4 @@ Remove a bullet when it is done.
 - **Empty or unfinished:** Work item tracking on GitHub, the end of Project docs, the triage note in Backlog.
 - **To decide:** a sentence on `docs/conventions/` in Setup, the deviation bullets in Backlog and Record IDs, the merge method for a slice, Q-17 and Q-20 in `docs/UNDECIDED.md`.
 - **Skills:** rewrite `write-spec`, `publish-spec`, `review-spec` and `implement` to this design, with `docs/ARCHITECTURE.md`. Have `setup-workflow` ask for the merge method.
-- **Docs:** fold `docs/design-notes.md` and `docs/how-it-works.md` into this file.
 - **Test:** whether agents in both harnesses read issue comments reliably.

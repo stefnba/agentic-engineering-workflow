@@ -47,5 +47,4 @@ ln -s ../../skills/<name> .agents/skills/<name>
 - [`docs/GLOSSARY.md`](docs/GLOSSARY.md): the terms the skills and docs use, one meaning each.
 - [`docs/decisions/`](docs/decisions/): the decisions that are settled, one record each.
 - [`docs/UNDECIDED.md`](docs/UNDECIDED.md): the open questions and working assumptions.
-- [`docs/design-notes.md`](docs/design-notes.md): the owner's working design draft, not settled.
 - [`docs/research/`](docs/research/): sourced answers to questions about outside facts, such as how the reference repositories solve the same problems.

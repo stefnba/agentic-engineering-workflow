@@ -12,6 +12,7 @@ None here. The open points of shaping sit under "Not settled" in the files of `d
 
 - **Q-2: How do consuming repositories install the skills?** Options: a plugin for both harnesses, `npx skills add`, or both; the first draft made the plugin primary, with updates through a version bump, and `npx skills add` the fallback. Settles it: not given. Blocks: distribution, the roadmap's Later theme.
 - **Q-3: Do the skill names share a unique prefix?** Options: a unique prefix, or none. Settles it: not given. Blocks: distribution, because renaming a skill after users install it breaks their installs.
+- **Q-21: How does a consuming repository's `docs/workflow/` take in a changed template?** A rerun of `setup-workflow` finds missing rows and named lines, and changed command rows and types. It misses other changed text, such as a renamed status in `tracker.md` or a changed `Spec draft` line in `git.md`. Options: a workflow version recorded in `docs/workflow/`, or a rerun that compares all template text. Settles it: not given. Blocks: distribution, the roadmap's Later theme.
 
 ### Branches and shipping
 
