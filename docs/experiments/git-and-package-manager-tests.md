@@ -1,10 +1,10 @@
 # Git and package-manager tests: what we ran ourselves
 
-For an agent changing the ID lookups, the duplicate check or the Setup cell of the monorepo design: which git and package-manager behaviour was tested here, and what is still unknown.
+For an agent changing the ID lookups, the duplicate check, the Setup cell of the monorepo design or the names of slice branches and worktrees: which git and package-manager behaviour was tested here, and what is still unknown.
 
-Sources and method: tests in throwaway repositories, recorded first in the monorepo working plan, since deleted. The `uv` tests ran in a uv workspace of two apps. The tests of 2026-12-05 ran on macOS with git 2.52.0. The plan records no git version, date or machine for the other tests. Only the last section's tests also ran under GNU tools. This file holds what the tests showed, not the commands.
+Sources and method: tests in throwaway repositories, recorded first in the monorepo working plan, since deleted. The `uv` tests ran in a uv workspace of two apps. The tests of 2026-12-05 and later ran on macOS with git 2.52.0. The plan records no git version, date or machine for the tests without a date. Only the sections on the number lookups and the record ID scripts also ran on Linux, with GNU tools and BusyBox. This file holds what the tests showed, not the commands.
 
-**These results might have changed since the tests and need to be re-verified.** Only the number lookups of the last section also ran on Linux.
+**These results might have changed since the tests and need to be re-verified.**
 
 ## Tested
 
@@ -109,3 +109,40 @@ All cases passed on each, with output identical across the five, and a second ru
 
 - An app folder that moved twice, or was added and deleted, between the merge base and the target's tip.
 - Two rows that share a docs folder, as in the mixed layout: the check keys the folder by the first such row in `areas.md`, so a decision clash prints with that row's name, and a reorder of the rows on the target can hide a clash.
+
+## Where a slice's worktree sits, 2026-12-30
+
+Of the three places tested, only beside the work item's worktree does a slice's worktree survive every command run on the work item's worktree. Two subagents ran the cases in throwaway repositories on macOS with git 2.52.0, the second one with new, changed and staged files. Every branch commits a `.gitignore` with `/.worktrees/`, and the work item's worktree is `.worktrees/123-invoice-export`.
+
+**Branch names**
+
+- `slice/123-invoice-export/124-export-one` exists beside `work/123-invoice-export`.
+- Git refuses `work/123-invoice-export/124-export-one` with "cannot lock ref", because `work/123-invoice-export` is already a branch.
+
+**The three places for the slice's worktree**
+
+"Lost" means that the command deleted the slice's worktree with an uncommitted file in it. Each command ran on or in the work item's worktree:
+
+| Case | Beside: `.worktrees/123-124-export-one` | Nested: `.worktrees/` inside the work item's worktree | Inside: directly in the work item's worktree |
+| --- | --- | --- | --- |
+| `git worktree remove` | Kept | Lost, exit 0, no message | Refused, exit 128 |
+| `git clean -fdx` | Kept | Kept | Kept |
+| `git clean -ffdx` | Kept | Lost | Lost |
+| `git status --porcelain` | Empty | Empty | `?? 124-export-one/` |
+
+- `git worktree lock` on the slice did not save the file in the nested place, from either command that loses it.
+- Without the `/.worktrees/` line, Git refuses `git worktree remove` in the nested place too, and `git status` shows `?? .worktrees/`.
+- After a loss the slice's branch and commits remain. `git worktree list` shows its worktree as `prunable`, or as `locked` when it was locked.
+- **`git clean -ffdx` in the main checkout deletes every worktree under `.worktrees/`**, wherever the slice sits and even when it is locked. `git clean -fdx` skips them.
+- With the slice directly inside, `git add -A` in the work item's worktree stages it as an embedded repository.
+
+**Removing the slice branch after a squash merge into the work branch**
+
+| The slice branch was pushed | `git branch -d` |
+| --- | --- |
+| Not at all, or without `-u` | Refused, "not fully merged"; `-D` works |
+| With `-u`, and the remote branch still exists | Deletes it, with a warning |
+
+With an upstream, `-d` compares the branch with that upstream. Once the remote branch is deleted, `-d` refuses again. A successful `-d` therefore does not show that the slice reached the work branch.
+
+**Not covered:** `git worktree remove --force` and a squash merge on GitHub.

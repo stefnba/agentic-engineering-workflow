@@ -31,6 +31,24 @@ Sources and method: tests on Claude Code 2.1.247 and Codex CLI 0.159.2, in throw
 - Both harnesses loaded the skill from the worktree's own path, not from the main checkout.
 - A skill left uncommitted in the main checkout is missing in the worktree, in both harnesses. A worktree holds only what is committed.
 
+**A slice's worktree near its work item's worktree**
+
+Tested 2026-12-30 on Claude Code 2.1.337 with model `claude-sonnet-5-5`, and on Codex CLI 0.174.0 with model `gpt-6.1-terra`. Three headless runs per cell. The main checkout, the work item's branch and the slice's branch each commit another token in a skill and in `CLAUDE.md` or `AGENTS.md`. [`git-and-package-manager-tests.md`](git-and-package-manager-tests.md), section "Where a slice's worktree sits, 2026-12-30", describes the three places and what Git does with each.
+
+| Case | Beside | Nested | Inside |
+| --- | --- | --- | --- |
+| A session in the slice's worktree loads the slice's skill | Both harnesses 3 of 3 | Both harnesses 3 of 3 | Not run |
+| It has only the slice's `CLAUDE.md` or `AGENTS.md` in its instructions | Both harnesses 3 of 3 | Both harnesses 3 of 3 | Codex, by `codex debug prompt-input` alone |
+| A text search from the work item's worktree lists the slice's files, Claude Code | 0 of 3 | 0 of 3 | 3 of 3 |
+| The same, Codex | 0 of 3 | 3 of 3 | 3 of 3 |
+| The Glob tool with `**/SKILL.md` lists them, Claude Code | 0 of 3 | 3 of 3 | 3 of 3 |
+
+- In the nested place, Codex found the slice's files only after its first search came back empty and it searched again without the ignore rules.
+- Claude Code did load the parent folder's `CLAUDE.md` from a plain subfolder and from a separate repository inside another (3 of 3 each). Only the linked worktree left it out.
+- **Codex's `workspace-write` sandbox refuses `git add` in every place, the main checkout included**, with "Operation not permitted" on `index.lock`. That is 3 of 3 runs each of `codex sandbox`, without a model and with the temp folders left out of the writable area.
+- In a model session told to commit, the commit still landed on the slice's branch (2 of 2 per place). The model said that Git's metadata sits outside the writable area and that it asks for access. This machine sets `auto_review` as the reviewer; the traces record neither the refused command nor the approval.
+- Not tested: an interactive session, a subagent started in the slice's worktree, a file-name search in Codex, and Codex commits without `auto_review`.
+
 **Path wording in a skill**
 
 Tested 2026-11-29 on Claude Code and on Codex CLI 0.159.2 with model `gpt-6.1-terra`. The logs of the side-effect runs record Claude Code 2.1.332 and model `claude-fable-5-2`. The logs of the wording runs record neither for Claude Code.
