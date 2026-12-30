@@ -15,9 +15,9 @@ Rules for this file:
 
 -->
 
-This file covers the most common paths. They leave out distant edge cases that may never happen.
+This file covers the most common paths and leaves out distant edge cases that may never happen.
 
-These pages will replace `docs/how-it-works.md` and `docs/design-notes.md`. Each of those files goes once the pages and skills cover what we still need from it.
+It will replace `docs/how-it-works.md` and `docs/design-notes.md`. Each of them goes once this file and the skills cover what we still need from it.
 
 ## Introduction
 
@@ -37,9 +37,11 @@ A work item moves through these stages:
 
 The backlog holds the ideas you have not started yet. Each one is a work item, kept as an open GitHub issue. A line such as "customers want reminders on late invoices" is enough, because the details come later.
 
-An idea often comes up during other work. You ask the agent to note it for later. It creates the issue, and the other work goes on.
+An idea often comes up during other work. You ask the agent to note it for later, it creates the issue, and the other work goes on.
 
-When you are ready for something new, you pick a work item by issue number or ask the agent to triage (tbd if triage skill is coming to v2: It compares the backlog with the code, recommends one and says why). The one you pick moves to [Shape](#shape).
+When you are ready for something new, you pick a work item by its issue number or ask the agent to triage. The one you pick moves to [Shape](#shape).
+
+TBD: whether v2 gets a triage skill. It would compare the backlog with the code, recommend one work item and say why.
 
 - **An idea is already built or no longer wanted:** the agent closes its issue once you name it, and never on its own.
 
@@ -52,9 +54,11 @@ Shaping starts in one of two ways:
 - **From the backlog:** you have picked a work item, as [Backlog](#backlog) describes, and its issue is the starting point.
 - **From a conversation:** you have an idea, and there is no issue for it yet.
 
-**Usually, the idea is big or vague, so the agent offers to interview you.** The `interview-me` skill runs that interview.
+**The idea is usually big or vague, so the agent offers to interview you.** The `interview-me` skill runs that interview.
 
-**When you ask for the spec, the agent drafts it in a worktree of its own.** If you started from a conversation, the agent first creates the issue, with what you asked for as its body. The `write-spec` skill then creates the worktree and its branch from the [target branch](#branches-worktrees-and-pull-requests) and names both after the issue number. Your own checkout can stay on any branch. The drafts are in its `.work/` folder:
+**When you ask for the spec, the agent drafts it in a worktree of its own.** If you started from a conversation, the agent first creates the issue, with what you asked for as its body. The `write-spec` skill then creates the worktree and its branch from the [target branch](#branches-worktrees-and-pull-requests) and names both after the issue number. Your own checkout can stay on any branch.
+
+The drafts are in the `.work/` folder of the new worktree:
 
 ```text
 .worktrees/123-invoice-export/.work/
@@ -73,11 +77,13 @@ A slice is one part of a work item that runs through every layer its behaviour n
 
 #### Shortcut
 
-The idea is that a small request, such as "the date on the invoice is wrong, fix it", can be built without all the ceremony. TBD how exactly.
+A small request, such as "the date on the invoice is wrong, fix it", can be built without all the steps above.
+
+TBD: how the shortcut works.
 
 ### Build
 
-Build is a loop. The agent writes the code, fresh subagents review it, and the agent fixes the clear problems, until the review is clean. You wait for the agent during this stage, and the pull request stays a draft.
+Build is a loop: the agent writes the code, fresh subagents review it, and the agent fixes the clear problems, until the review is clean. You wait for the agent during this stage, and the pull request stays a draft.
 
 **The agent builds.** Through the `implement` skill, it works from the approved [spec](#shape) or your request. It writes each test before the code that makes it pass, and then runs the checks. The work happens on the branch of the work item or the slice, in a worktree, and shows up as a [draft pull request](#branches-worktrees-and-pull-requests).
 
@@ -95,11 +101,11 @@ Review is your turn. The agent has finished its part and waits while you read th
 
 Ship brings the finished work in: you approve the merge, and the agent does the rest. Until you approve, the agent waits.
 
-**The agent merges and cleans up.** Through the `ship` skill, it merges the pull request with the merge method that the [workflow docs](#workflow-docs) record (default: sqash merge), and removes its branch and worktree. When the whole work item has reached the [target branch](#branches-worktrees-and-pull-requests), the agent also closes its issue.
+**The agent merges and cleans up.** Through the `ship` skill, it merges the pull request and removes its branch and worktree. The [workflow docs](#workflow-docs) record the merge method, which is a squash merge by default. When the whole work item has reached the [target branch](#branches-worktrees-and-pull-requests), the agent also closes its issue.
 
 ### Where work stands
 
-Every work item has a status that shows how far it is through the stages above. The status is derived, not stored.  
+Every work item has a status that shows how far it is through the stages above. The status is not stored anywhere. The agent derives it from the signs in this table:
 
 | Stage | Status | How the agent knows |
 | --- | --- | --- |
@@ -120,18 +126,18 @@ Work items are tracked with GitHub Issues, and each work item is one issue there
 
 ### Setup
 
-Setup records what the agent needs to know to work in your repository.
+Setup records what the agent needs to know to work in your repository. When you ask for it, the agent takes what it can from the repository and asks you only for the rest.
 
-Two ways to start:
+Where it starts depends on the repository:
 
-- **Brownfield (existing repository):** The agent reads the README, the code, the CI and the GitHub repository
-- **Greenfield (empty repository):** There is nothing to read, so the agent asks what you are building, for whom and what is out of scope.
+- **Existing repository (brownfield):** the agent reads the README, the code, the CI and the GitHub repository.
+- **Empty repository (greenfield):** there is nothing to read, so the agent asks what you are building, for whom and what is out of scope.
 
-It writes the settings, such as the target branch and the commands that check the code, into the [workflow docs](#workflow-docs), and creates the first [project docs](#project-docs).
-
-When you ask for setup, the agent takes what it can from the repository and asks you only for the rest. The result is a pull request that you merge.
+The agent writes the settings, such as the target branch and the commands that check the code, into the [workflow docs](#workflow-docs). It also creates the first [project docs](#project-docs). The result is a pull request that you merge.
 
 ### Work item tracking on GitHub
+
+[to come]
 
 ### Branches, worktrees and pull requests
 
@@ -156,7 +162,7 @@ The work branch keeps unfinished slices off the target branch. When you drop a w
 
 ### Workflow docs
 
-The workflow docs hold the settings the agent works by, while the [project docs](#project-docs) are about what you build. They are in the root `docs/workflow/`:
+The workflow docs hold the settings the agent works by, while the [project docs](#project-docs) are about what you build. They are in `docs/workflow/` at the root of the repository:
 
 | Doc | What it holds |
 | --- | --- |
@@ -200,7 +206,7 @@ The agent picks the next free number when it writes the entry, and never reuses 
 
 - **Two branches took the same number:** the agent finds it before the merge and renumbers the later one.
 
-**Record IDs.** Each set of docs numbers its own records. IDs in the root `docs/` stay plain, such as `D-0002`. In an app's own docs they carry its short name, such as `D-rca-0003`.
+**Each set of docs numbers its own records.** IDs in the root `docs/` stay plain, such as `D-0002`. In an app's own docs they carry its short name, such as `D-rca-0003`.
 
 ### Monorepos
 
