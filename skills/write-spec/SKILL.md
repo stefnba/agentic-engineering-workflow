@@ -44,7 +44,7 @@ A work item the user chose gets a spec draft: what to build, why, and the slices
 
 **Stop when the Status table of `tracker.md` makes it Done.**
 
-**When it is Shaping, or Published and assigned to someone other than the user, and has no spec branch, show the assignee and ask whether to continue.**
+**When it is Shaping, or Ready to build and assigned to someone other than the user, and has no spec branch, show the assignee and ask whether to continue.**
 
 **Claim it with the Claim row, and post no claim comment.**
 
@@ -54,7 +54,7 @@ Done when the work item is assigned and read.
 
 Skip when the spec branch exists.
 
-**Compare the work item, by intent, with every other Shaping, Published, Building or In review work item and that item's open pull request, leaving out the tickets of this work item.** List them all with the List row, adding the `assignees` field and going past any default limit of the command. Show the user each one that covers the same ground, and let them decide to continue, merge the two or stop.
+**Compare the work item, by intent, with every other Shaping, Ready to build, Building or Ready to review work item and that item's open pull request, leaving out the tickets of this work item.** List them all with the List row, adding the `assignees` field and going past any default limit of the command. Show the user each one that covers the same ground, and let them decide to continue, merge the two or stop.
 
 **On stop, unassign the work item with the unassign row, unless its body holds a published spec, and end.**
 

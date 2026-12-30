@@ -10,10 +10,14 @@ Branches and worktrees the workflow skills create. Written by the `setup-workflo
 
 <!-- The branch finished work lands on. Example: main -->
 
-- Work branch: `work/<number>-<slug>`, cut from the target branch
+- Merge method: {{MERGE_METHOD}}, for the pull request into the target branch
+
+<!-- One the repository allows: squash merge, merge commit or rebase merge.
+     Default: squash merge -->
+
+- Work branch: `work/<number>-<slug>`, one for every work item, cut from the target branch. A work item with one slice is built on it.
 - Slice branch: `slice/<number>-<slug>`, cut from its work branch
-- Branch of a work item with one slice: `work/<number>-<slug>`, cut from the target branch
-- Spec draft: `.work/<number>/spec.md`, on the branch `spec/<number>`, cut from the target branch, or from the work item's work branch when that exists, in the worktree `.worktrees/spec-<number>`
+- Spec draft: `.work/spec.md`, with `request.md` and `reviews/` beside it, committed on the work branch in its worktree until the spec is published
 
 `<number>` is the number of the work item. `<slug>` is two to four words of its title in lowercase kebab-case.
 
