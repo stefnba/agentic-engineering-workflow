@@ -157,6 +157,29 @@ The agent picks the next free number when it writes the entry, and never reuses 
 
 - **Two branches took the same number:** the agent finds it before the merge and renumbers the later one.
 
+**Record IDs.** Each set of docs numbers its own records. IDs in the root `docs/` stay plain, such as `D-0002`. In an app's own docs they carry its short name, such as `D-rca-0003`.
+
 ### Monorepos
 
-- **You have several apps with their own docs:** the ID carries the app's name, such as `D-rca-0003`.
+A monorepo holds several areas in one repository. An area is a folder that is built or tested on its own, such as an app, one layer of an app, or a shared package.
+
+The layout says which areas form an app together, and that decides where the [project docs](#project-docs) go:
+
+| Layout | Example | Where the project docs go |
+| --- | --- | --- |
+| One app in several layers | `apps/client`, `apps/server` | One set in the root `docs/` |
+| Independent apps | `apps/rca`, `apps/invoicing` | One set per app, such as `apps/rca/docs/` |
+| Mixed: several apps, some in layers | `apps/rca/client`, `apps/rca/server`, `apps/invoicing` | One set per app, which its layers share |
+
+Any layout can also hold areas that are not apps:
+
+- **Shared packages:** libraries that apps import, such as `packages/ui`.
+- **Supporting folders:** anything else that serves the apps, such as `infra/`.
+
+Their docs go with the app that uses them, or into the root `docs/` when several apps or none do.
+
+A client and its server have the same users, terms and architecture, so one set covers both. Independent apps share none of these, so each keeps its own. The root `docs/` then holds only what binds several apps or belongs to none.
+
+**Setting it up.** You run [Setup](#setup) once for the whole repository. The agent proposes the layout and a short name for each area, and you confirm both. Check the layout, because independent apps that share a package can look like one app. Check the names too: they appear in labels and [record IDs](#record-ids), and are hard to change later. After you add an app or a package, run setup again.
+
+**Working in it.** You work as you would in a single app. The agent finds the area from the files a change touches, and reads that area's docs and the root ones. It runs the checks of that area and of every area that uses it, so a change to `packages/ui` also checks the apps that import it. A change that touches several areas stays one work item.

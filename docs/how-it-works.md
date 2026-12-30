@@ -56,14 +56,7 @@ An area is a folder built or tested on its own, such as one app. Each row of `do
 
 A repository with one area needs no layout. For more than one, `setup-workflow` proposes "one product" when the areas import each other, and "independent apps" when none does. You pick, and "mixed" is yours to pick.
 
-| Layout | Example | Knowledge docs |
-| --- | --- | --- |
-| Single area | One app at the root | Root `docs/` |
-| One product | `apps/client`, `apps/server`, `apps/shared` | Root `docs/`, one set for every area |
-| Independent apps | `apps/rca`, `apps/invoicing` | A full set per app, plus a small root set |
-| Mixed | Two products, each with a client and a server | Each product's docs folder, for its rows |
-
-A client and its server share users, terms and one architecture, so they share one set of docs. Independent apps share none of these, so each keeps its own.
+[Monorepos](walkthrough.md#monorepos) in the walkthrough shows each layout with an example and where its docs go.
 
 The rest of this section follows a repository of independent apps, `apps/rca` and `apps/invoicing`. Its `areas.md` reads:
 
@@ -94,15 +87,11 @@ The `root` row owns every file outside the other rows, such as `.github/`.
 
 A skill writes to its row's folder, and to the root only when you say the point binds more than one app. It always reads the root `decisions/`, `research/`, `UNDECIDED.md` and `GLOSSARY.md` beside its row's folder, so an app record never contradicts a root record nobody read.
 
-An area that is not an app, such as `packages/ui`, names the docs folder that every area using it shares, otherwise the root.
-
 ### IDs
 
-Each docs folder numbers its own records. The root keeps bare IDs such as `D-0002`. Any other folder's IDs carry the name of the innermost row that holds the folder, such as `D-rca-0003`, `UC-rca-2` or `Q-rca-3`; in the mixed layout that is the product's row. The row name therefore goes into labels, commit scopes and IDs, and is hard to change later.
+Outside the root `docs/`, a folder's IDs carry the name of the innermost row that holds the folder, such as `D-rca-0003`, `UC-rca-2` or `Q-rca-3`; in the mixed layout that is the product's row. The row name therefore goes into labels, commit scopes and IDs, and is hard to change later.
 
 The writing skills ask `check-record-ids` for the next number in the folder they write to, so a record written to the root gets a root number. It fetches the target branch from `origin` first. It returns one above the highest number the folder has ever held, on your branch, on the target branch, or in the files as they stand. A deleted or moved record keeps its number taken, so no citation ever points at a different record. A shallow clone or a failed fetch stops the numbering, and the skill tells you why.
-
-Two branches can still take the same number. The `check-record-ids` skill runs before the pull request and again when you approve the merge, and the later branch renumbers its draft.
 
 ### Walkthrough
 
