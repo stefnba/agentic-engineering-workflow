@@ -50,7 +50,7 @@ Work items and tickets are GitHub issues. Reach them only with the commands and 
 - **Every open work item and ticket:** `sh <absolute path of scripts/status.sh>`
 - **One of them, open or closed:** `sh <absolute path of scripts/status.sh> <number>`
 
-It prints one line each, with the status, the assignees, the open pull request on the work branch, the parent and the title. A line with a parent is a ticket. When it prints a `STOP:` line, tell the user its reason and give no status.
+It prints one line each, with the status, the assignees, the open pull request on its work branch or slice branch, the parent and the title. A line with a parent is a ticket. When it prints a `STOP:` line, tell the user its reason and give no status.
 
 The states, from first to last: Backlog, Shaping, Ready to build, Building, Ready to review, Done.
 

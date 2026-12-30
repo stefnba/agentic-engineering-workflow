@@ -13,16 +13,16 @@ main (or dev)
   │
 work/123-slug
   ▲
-  ├── slice/124-slug  pull request · squash   (bottom of a stack, if stacks are used)
+  ├── slice/123-slug/124-slug  pull request · squash   (bottom of a stack, if stacks are used)
   │     ▲
-  │     └── slice/125-slug                   (stacked on 124)
+  │     └── slice/123-slug/125-slug                   (stacked on 124)
   │
-  └── slice/126-slug  pull request · squash   (parallel, merges in any order)
+  └── slice/123-slug/126-slug  pull request · squash   (parallel, merges in any order)
 ```
 
 - **Assumed.** The work branch has its own worktree too.
 - **Assumed.** A worktree is made and removed by two `git worktree` commands written in the skill. The branch naming rule sits in `docs/workflow/git.md`.
-- **Assumed.** A slice branch never nests under its work branch, as `work/123/124` would. Git cannot hold both refs.
+- **Decided.** A slice branch is named after its work item and its ticket, and its worktree sits beside the work item's; `docs/workflow/git.md` holds both names. It never nests under the work branch itself, as `work/123-slug/124-slug` would, because Git cannot hold both refs. Decided by the owner on 2026-12-30.
 - **Open.** Whether dependent slices use stacked pull requests (`gh stack`), with the bottom of the stack on the work branch. Its availability is not verified.
 - **Assumed.** The work branch takes in the target before each new slice starts. A work item older than about two weeks is split.
 - **Open.** Whether one orchestrator session per work item holds the context and hands each slice to a fresh subagent, as the GitHub draft proposed. The orchestrator would hold spec, plan and dependencies, integrate the work and record progress on GitHub. A subagent would return a pull request or a review.
@@ -44,7 +44,7 @@ work/123-slug
 - **Decided.** Build notes of a slice go into the comments of its ticket, and the ticket otherwise only tracks. Decided by the owner on 2026-12-21.
 - **Open.** Proposed on 2026-12-25, not reviewed by the owner: `publish-spec` may already have created the work branch, with commits of project docs, so `implement` continues on a `work/<number>-*` branch that exists. Settles it: the owner's choice.
 - **Decided.** A published spec is recognised by the `## Review` section at the end of the issue body, as the status script of the `track-work` skill reads it. Decided by the owner on 2026-12-28.
-- **Decided.** `implement` opens the final pull request, from the work branch into the target, as a draft, at the moment the table in `docs/walkthrough.md`, section "Branches, worktrees and pull requests", gives: with the first pushed commit for one slice, and when the first slice has merged for several. The status script of the `track-work` skill then reads the work item as Building, and marking the pull request ready for review moves it to Ready to review. With several slices, no final pull request exists before the first merge, so only a slice's pull request could show the work item as Building until then. Whether it counts depends on Q-17 (slice branch numbers) in `docs/UNDECIDED.md`. Decided by the owner on 2026-12-30, replacing the ruling of 2026-12-28 that it opens when the build starts.
+- **Decided.** `implement` opens the final pull request, from the work branch into the target, as a draft, at the moment the table in `docs/walkthrough.md`, section "Branches, worktrees and pull requests", gives: with the first pushed commit for one slice, and when the first slice has merged for several. The status script of the `track-work` skill then reads the work item as Building, and marking the pull request ready for review moves it to Ready to review. With several slices, no final pull request exists before the first merge, so until then the work item reads as Ready to build while its first slice's ticket reads as Building: a slice's pull request counts for its ticket alone. Decided by the owner on 2026-12-30, replacing the ruling of 2026-12-28 that it opens when the build starts.
 - **Open.** Whether `implement` checks the issue body for hand edits made after publishing. Proposed on 2026-12-26 by the shaping review, not reviewed by the owner: `publish-spec` reads the body back after writing it and records a hash of that output, and `implement` refuses a body whose hash differs, so no slice is built from an edited spec. Both hash the output of the same read command: `gh issue view --json body --jq .body` adds a newline to the stored body, so a hash of the written file would differ for a spec nobody edited (issue #21, 723 bytes against 722, on 2026-12-28). A republish through `publish-spec` records a new hash, so a changed spec published that way is not refused. Settles it: the owner's choice when this skill is written.
 - **Open.** How the design meets the measured cost of chained pull requests. With one pull request per slice, every work item with dependent slices is a chain. Report `docs/research/0022-vertical-slicing-and-change-size.md` finds that chain members take a median of 2.6 times longer to merge (Gerrit), that a change reviewed out of its stack can get a worse review (GitHub), and that no source compares one change with a split series. Report `docs/research/0020-shipping-work.md` finds no reference workflow that chains slice pull requests into a work branch. Possible answers already in the design: the spec is reviewed before the build, and the final pull request shows the whole diff. Settles it: the owner's choice, together with the stacking point above.
 - **Open.** Whether to run a research report on test-first development for agent-built slices, apart from report `docs/research/0022-vertical-slicing-and-change-size.md`. It would serve the verification point above. Settles it: the owner asks for it or drops it.

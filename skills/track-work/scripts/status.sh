@@ -13,16 +13,22 @@ repo=$(sed -n 's/^Work items are GitHub issues in `\([^`]*\)`.*/\1/p' docs/workf
 [ -n "$repo" ] || stop "no repository in docs/workflow/tracker.md; ask the user to run setup-workflow"
 BRANCH=$(sed -n 's/^- Work branch: `\([^`]*<number>[^`]*\)`.*/\1/p' docs/workflow/git.md 2>/dev/null)
 [ -n "$BRANCH" ] || stop "no work branch with <number> in docs/workflow/git.md; ask the user to run setup-workflow"
-PRS=$(gh pr list --repo "$repo" --state open --limit 1000 --json number,headRefName,isDraft) ||
+SLICE=$(sed -n 's/^- Slice branch: `\([^`]*<ticket>[^`]*\)`.*/\1/p' docs/workflow/git.md)
+[ -n "$SLICE" ] || stop "no slice branch with <ticket> in docs/workflow/git.md; ask the user to copy the Slice branch line and the paragraph on its placeholders from the git.md template of setup-workflow, because a rerun keeps an old line"
+PRS=$(gh pr list --repo "$repo" --state open --limit 1000 --json number,headRefName,isDraft,isCrossRepository) ||
   stop "gh could not list the pull requests of $repo"
-export BRANCH PRS
+export BRANCH SLICE PRS
 
 # The first branch that holds gives the status.
 filter='
   (if type == "array" then .[] else . end) | . as $i
   | if .url | test("/pull/") then error("#\(.number) is a pull request, not an issue") else . end
-  | ("^" + ($ENV.BRANCH | gsub("<number>"; $i.number | tostring) | gsub("<slug>"; "[^/]+")) + "$") as $branch
-  | [$ENV.PRS | fromjson | .[] | select(.headRefName | test($branch))] as $prs
+  # An issue with a parent is the ticket of a slice, built on a slice branch.
+  | (if .parent then $ENV.SLICE | gsub("<number>"; $i.parent.number | tostring) | gsub("<ticket>"; $i.number | tostring)
+     else $ENV.BRANCH | gsub("<number>"; $i.number | tostring) end) as $name
+  | ("^" + ($name | gsub("<(slice )?slug>"; "[^/]+")) + "$") as $branch
+  # A fork can use the same branch name for other work.
+  | [$ENV.PRS | fromjson | .[] | select((.isCrossRepository | not) and (.headRefName | test($branch)))] as $prs
   | (if .state == "CLOSED" then "Done"
      elif any($prs[]; .isDraft | not) then "Ready to review"
      elif ($prs | length) > 0 then "Building"
