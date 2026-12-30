@@ -138,6 +138,6 @@ Done when the answers match the summary, or each mismatch left after the second 
 
 **Offer to edit each overlapping doc**, and change it only after the user approves.
 
-**When `docs/workflow/tracker.md` exists, offer to create one work item per candidate work item from `update-project`, and one per open question that blocks work, flagged as that file says for a needed decision.** Create them only after the user says yes, because work items are visible to everyone with access.
+**When `docs/workflow/tracker.md` exists, offer to create one work item per candidate work item from `update-project`, and one per open question that blocks work, flagged as that file says for a needed decision.** Create them with the `track-work` skill, and only after the user says yes, because work items are visible to everyone with access.
 
 Done when the user has the report and the diff is uncommitted.

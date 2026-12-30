@@ -25,12 +25,14 @@ description: "Use when the user types the publish-spec command with a work item'
 
 **Take the work item's number from the user or the current `spec/<number>` branch.** When neither gives it, ask.
 
-**Make every check before any write,** reading `git.md` and `tracker.md` in `docs/workflow/`, the draft, the review files, and the work item with its tickets, closed ones included, by adding the `subIssues` field to the Read row.
+**Run the `track-work` skill.** It holds each tracker row and the status script that the steps below name.
+
+**Make every check before any write,** reading `docs/workflow/git.md`, the draft, the review files, and the work item with its tickets, closed ones included, by adding the `subIssues` field to the Read row.
 
 | Check | When it fails |
 | --- | --- |
-| `tracker.md` and `git.md` hold every row and line the steps below use | Tell the user to run `setup-workflow` |
-| The work item is not Done, by the Status table | Say so |
+| `docs/workflow/git.md` holds every line the steps below use | Tell the user to run `setup-workflow` |
+| The work item is not Done, by the status script | Say so |
 | The draft exists | Say so. The user types the `write-spec` command for this number |
 | No template comment and no unfilled template slot is left in the draft | The same |
 | Open questions reads "None." | Name each line. The user types the `write-spec` command |

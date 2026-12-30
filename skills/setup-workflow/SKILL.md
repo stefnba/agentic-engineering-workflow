@@ -254,7 +254,7 @@ Done when the message held a numbered question for each row of the table that ap
 
 **Write the Layout line, one row per confirmed area, the `.` row named `root` when the repository has more than one row, and the "Not areas" line from the confirm step.** Every row names a docs folder; `none` is not a value, and a repository with one area has one row naming `docs/`.
 
-**On a rerun, change only the values and texts named as a drift, and only those the user confirmed.** Take the file's values as the starting point, add each column the file lacks with the confirmed value, add each command row and each `- <Name>:` line that the template has and the file lacks, as the confirm message listed them, and keep every line the user added.
+**On a rerun, change only the values and texts named as a drift, and only those the user confirmed.** Take the file's values as the starting point, add each column the file lacks with the confirmed value, add each `- <Name>:` line that the template has and the file lacks, as the confirm message listed them, and keep every line the user added.
 
 **Add the line `/.worktrees/` at the end of `.gitignore`, unless `git check-ignore` already reported `.worktrees/` as ignored.** Create `.gitignore` if it is missing.
 

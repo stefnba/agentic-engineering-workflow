@@ -62,7 +62,7 @@ Done when the script exits 0 with no output, the user has the "cannot compare" o
 
 **Find every citation of each old ID with `git grep -n --untracked '<old ID>'`, and change each one.**
 
-**List the open work items with the List row of `docs/workflow/tracker.md`, adding the `number`, `title` and `body` fields, and name to the user each one whose body cites an old ID.** `git grep` does not see an issue body, and only `publish-spec` writes a published spec's body: tell the user to type the `write-spec` command and then `publish-spec` for each, written the way this harness has the user type one.
+**List the open work items with the List row of the `track-work` skill, adding the `number`, `title` and `body` fields, and name to the user each one whose body cites an old ID.** `git grep` does not see an issue body, and only `publish-spec` writes a published spec's body: tell the user to type the `write-spec` command and then `publish-spec` for each, written the way this harness has the user type one.
 
 Done when every listed ID has a new number, `git grep -n --untracked '<old ID>'` finds no citation of it, and the user has each open work item whose body cites it. Then go back to the run-the-script step.
 

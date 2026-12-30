@@ -36,13 +36,15 @@ A work item the user chose gets a spec draft: what to build, why, and the slices
 
 **Take the work item's number from the user or the current `spec/<number>` branch.** When neither gives it, ask.
 
-**Read `docs/workflow/git.md` and `docs/workflow/tracker.md`.** When either is missing, or lacks a row or line this skill uses, tell the user to run `setup-workflow` and stop.
+**Read `docs/workflow/git.md`.** When it is missing or lacks a line this skill uses, tell the user to run `setup-workflow` and stop.
 
-**When the user has only an idea and no work item, offer to create it with the Create row, once the user gives its title, type and priority, classified as `tracker.md` sets; then go on with the new number.** Its body holds only the user's words until `publish-spec` writes the spec into it.
+**Run the `track-work` skill.** It holds each tracker row and the status script that the steps below name.
+
+**When the user has only an idea and no work item, offer to create it with the Create row, once the user gives its title, type and priority, classified as `track-work` sets; then go on with the new number.** Its body holds only the user's words until `publish-spec` writes the spec into it.
 
 **Read the work item with the Read row, comments included.**
 
-**Stop when the Status table of `tracker.md` makes it Done.**
+**Stop when the status script prints Done for it.**
 
 **When it is Shaping, or Ready to build and assigned to someone other than the user, and has no spec branch, show the assignee and ask whether to continue.**
 
@@ -54,7 +56,7 @@ Done when the work item is assigned and read.
 
 Skip when the spec branch exists.
 
-**Compare the work item, by intent, with every other Shaping, Ready to build, Building or Ready to review work item and that item's open pull request, leaving out the tickets of this work item.** List them all with the List row, adding the `assignees` field and going past any default limit of the command. Show the user each one that covers the same ground, and let them decide to continue, merge the two or stop.
+**Compare the work item, by intent, with every other Shaping, Ready to build, Building or Ready to review work item and that item's open pull request, leaving out the tickets of this work item.** List them all with the status script, run without a number. Show the user each one that covers the same ground, and let them decide to continue, merge the two or stop.
 
 **On stop, unassign the work item with the unassign row, unless its body holds a published spec, and end.**
 
@@ -123,7 +125,7 @@ Done when the draft exists, a new or rebuilt draft has its `request.md` committe
 - **Answered:** a constraint, a story or a non-goal. Run `record-decision` too when the answer meets its bar.
 - **Does not block and is cheap to reverse:** a working assumption through `update-undecided`, or a non-goal.
 - **Blocks, is cheap to reverse, and the user answers "you choose":** your choice as a constraint or a story line, ending with `(not confirmed by the user)`.
-- **Too big for this work item:** a new work item, created with the Create row and classified as `tracker.md` sets, after the user gave its priority. Name this work item in its body, and the new number in a non-goal line of the spec.
+- **Too big for this work item:** a new work item, created with the Create row and classified as `track-work` sets, after the user gave its priority. Name this work item in its body, and the new number in a non-goal line of the spec.
 - **Hard to reverse:** the user answers it. It never becomes a working assumption.
 
 Done when Open questions holds no line except, at most, the one about unconfirmed slices, and the user has reviewed and you have committed the last revision.
@@ -172,6 +174,6 @@ git worktree remove --force <worktree>
 git branch -D <spec branch>
 ```
 
-**Then unassign the work item with the unassign row of `tracker.md`, unless its body holds a published spec.**
+**Then unassign the work item with the unassign row of `track-work`, unless its body holds a published spec.**
 
 Done when `git worktree list` and `git branch` show neither, and an unpublished work item has no assignee.
