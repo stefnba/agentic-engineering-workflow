@@ -87,6 +87,13 @@ Build is a loop: the agent writes the code, fresh subagents review it, and the a
 
 **Each [slice](#shape) goes through this loop on its own.** When a work item has several slices, each one comes back to you as its own small pull request. One last pull request brings them all to the target branch, and you approve that one too.
 
+**The agent drops most problems it notices outside its task.** Agents always find something, and a backlog that collects every finding stops being useful. When the current work needs the fix, the agent makes it as part of that work. It mentions any other problem only after an independent validation. A fresh subagent gets the suspected problem, without the first agent's proof or opinion, and both of these must hold:
+
+- **It is real:** the subagent reproduced it on its own, with a failing test or a command.
+- **It matters:** the subagent can name who is hit and what goes wrong, such as a customer who gets a wrong invoice total. Style, naming and "could be cleaner" never count.
+
+Such a problem gets one line at the end of the pull request's body, with its proof. The agent neither creates a work item for it nor suggests one, so it reaches the [backlog](#backlog) only when you say so. A real problem that the agent cannot prove is lost, which is the price of a short backlog.
+
 ### Review
 
 Review is your turn. The agent has finished its part and waits while you read the pull request.
