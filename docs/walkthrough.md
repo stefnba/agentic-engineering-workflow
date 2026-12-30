@@ -63,11 +63,11 @@ Shaping starts in one of two ways:
   reviews/      what the reviewers found, and what you decided
 ```
 
-Publishing the spec keeps this worktree and its branch. The branch becomes the [work branch](#branches-worktrees-and-pull-requests) that the slices merge into.
+The agent commits these files on the branch, so you can see how the draft changes. Publishing the spec keeps this worktree and its branch. The branch becomes the [work branch](#branches-worktrees-and-pull-requests) that the slices merge into.
 
 **Fresh subagents review the spec.** Through the `review-spec` skill, they check it from different angles against your request and the code.
 
-**You approve the reviewed spec through the `publish-spec` skill.** The final text then replaces the body of the work item's issue.
+**You approve the reviewed spec through the `publish-spec` skill.** The final text then replaces the body of the work item's issue. The findings you rejected go into a comment on that issue, each with your reason, so the code reviewers in [Build](#build) do not raise them again. The agent then removes `.work/` from the branch, because the issue now holds what the build needs.
 
 A slice is one part of a work item that runs through every layer its behaviour needs and leaves the system working. When a work item has several slices, each one also gets a ticket, which is a child issue of the work item's issue.
 

@@ -30,7 +30,7 @@ This rules out slice pull requests into the target branch when a work item has s
 
 ## Alternatives
 
-**A work branch only for a work item with more than one slice.** This was the rule of this record until 2026-12-30. Reason not recorded.
+**A work branch only for a work item with more than one slice.** This was the rule of this record until 2026-12-30. Under it the spec's branch and worktree were removed at publishing, so a glossary change or a decision that came up during shaping had to be moved to another branch first. Keeping that branch as the work branch leaves them where they were written. Source: the owner, 2026-12-30.
 
 **Trunk-based work behind feature flags.** Small repositories, the ones these skills serve, rarely have feature flags. Source: the owner, 2026-11-28.
 
