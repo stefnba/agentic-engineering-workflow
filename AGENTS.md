@@ -41,7 +41,7 @@ Read these before the work they cover:
 
 - `docs/workflow/git.md` before creating a branch or a worktree for a work item.
 - `docs/workflow/areas.md` and the `coding-principles` skill before running checks or opening a pull request.
-- `docs/workflow/tracker.md` before creating, claiming or closing a work item.
+- `docs/workflow/tracker.md` and the `track-work` skill before creating, claiming or closing a work item.
 - `docs/workflow/models.md` before spawning a subagent.
 - `docs/conventions/git.md` before any commit or pull request.
 - `docs/conventions/naming.md` before naming a new file or folder.
