@@ -17,7 +17,11 @@ SLICE=$(sed -n 's/^- Slice branch: `\([^`]*<ticket>[^`]*\)`.*/\1/p' docs/workflo
 [ -n "$SLICE" ] || stop "no slice branch with <ticket> in docs/workflow/git.md; ask the user to copy the Slice branch line and the paragraph on its placeholders from the git.md template of setup-workflow, because a rerun keeps an old line"
 PRS=$(gh pr list --repo "$repo" --state open --limit 1000 --json number,headRefName,isDraft,isCrossRepository) ||
   stop "gh could not list the pull requests of $repo"
-export BRANCH SLICE PRS
+# The branch names alone: a merged pull request matters only by its branch.
+MERGED=$(gh pr list --repo "$repo" --state merged --limit 1000 --json headRefName,isCrossRepository \
+  --jq '[.[] | select(.isCrossRepository | not) | .headRefName]') ||
+  stop "gh could not list the merged pull requests of $repo"
+export BRANCH SLICE PRS MERGED
 
 # The first branch that holds gives the status.
 filter='
@@ -32,19 +36,23 @@ filter='
   | (if .state == "CLOSED" then "Done"
      elif any($prs[]; .isDraft | not) then "Ready to review"
      elif ($prs | length) > 0 then "Building"
+     elif .stateReason != "REOPENED" and any($ENV.MERGED | fromjson | .[]; test($branch)) then "Merged, not closed"
+     # A ticket exists only once the spec of its work item is approved.
+     elif .parent then "Ready to build"
      elif (.body | test("(^|\n)## Review\\s+Published on [^\n]*run by the user as approval")) then "Ready to build"
      elif (.assignees | length) > 0 then "Shaping"
      else "Backlog" end) as $status
   | def list: if length > 0 then join(",") else "-" end;
     ["#\(.number)", $status, ([.assignees[].login] | list), ([$prs[] | "#\(.number)"] | list),
-     (if .parent then "#\(.parent.number)" else "-" end), .title]
+     (if .parent then "#\(.parent.number)" else "-" end),
+     ([.blockedBy.nodes[] | select(.state == "OPEN") | "#\(.number)"] | list), .title]
   | @tsv'
-fields=number,title,state,body,assignees,parent,url
+fields=number,title,state,stateReason,body,assignees,parent,blockedBy,url
 if [ -n "$n" ]; then
   out=$(gh issue view "$n" --repo "$repo" --json "$fields" --jq "$filter") || stop "gh could not read #$n in $repo"
 else
   out=$(gh issue list --repo "$repo" --state open --limit 1000 --json "$fields" --jq "$filter") ||
     stop "gh could not list the issues of $repo"
 fi
-printf 'number\tstatus\tassignees\tpull request\tparent\ttitle\n'
+printf 'number\tstatus\tassignees\tpull request\tparent\tblocked by\ttitle\n'
 [ -z "$out" ] || printf '%s\n' "$out"
