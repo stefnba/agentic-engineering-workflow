@@ -24,7 +24,7 @@ The repository has a `docs/workflow/` folder that holds the facts the workflow s
 
 **Delete an existing label only in the step "Ask about existing labels", and only a label the user named there.** Deleting a label removes it from every issue and pull request that carries it, and cannot be undone.
 
-**Commit only after the user has looked at the written files and said yes in the step "Commit after the review".** The user judges the files themselves, not a paste of them in chat. Push nothing.
+**Commit only after the user has looked at the written files and said yes in the step "Commit after the review".** The user judges the files themselves, not a paste of them in chat. Push only as that step says.
 
 ## Process
 
@@ -339,7 +339,7 @@ Done when the user has answered, and `gh label list --limit 200` no longer shows
 - On a rerun: `apps/rca/docs/GLOSSARY.md` sits in the wrong folder for its row. Run `update-glossary`; it moves the file.
 - Run `describe-project` next, so agents know what this repository is for. `docs/PROJECT.md` is missing.
 
-Nothing is committed yet. Look over the files with `git diff` and `git status`. Commit them, or tell me what to change?
+Nothing is committed yet. Look over the files with `git diff` and `git status`. Commit and push them, or tell me what to change?
 ```
 
 Done when the user has the report and has answered the review question.
@@ -350,7 +350,13 @@ Done when the user has the report and has answered the review question.
 
 **When the user says yes, commit every file this run wrote, and only those, in one commit on the current branch.** Write the message by `docs/conventions/git.md`. When the user declines the commit, leave the files uncommitted.
 
-Done when the commit holds every file this run wrote and no other, or the user declined it.
+**Then push the target branch, so that every work item starts from these files.** An unpushed commit ends up in the first work item's pull request, and after its squash merge the local target branch no longer fast-forwards. First run `git fetch origin` and `git log --oneline origin/<target branch>..HEAD`. When it lists a commit besides this one, name each one and ask before pushing, because the push sends them too. Push with `git push origin <target branch>`.
+
+**When the target branch is not the default branch, run the two protection commands of the step "Read the repository" for it before pushing.** That step reads only the default branch.
+
+**Do not push when the target branch is protected against direct pushes or its protection is `unknown`, when the current branch is not the target branch, or when the user declined the push.** Tell the user that the commit is only local and has to reach the target branch before the first work item. When a push is refused, say the same and give the error.
+
+Done when the commit holds every file this run wrote and no other and is pushed, or the user knows that it is only local, or the user declined the commit.
 
 ## Checklist
 
@@ -365,4 +371,4 @@ Done when the commit holds every file this run wrote and no other, or the user d
 - [ ] Every label in `docs/workflow/tracker.md` and `docs/workflow/areas.md` exists in the tracker, or the user declined it.
 - [ ] `.gitignore` ignores `.worktrees/`.
 - [ ] Every deleted label was named by the user in the step "Ask about existing labels".
-- [ ] Nothing was committed before the user said yes in the step "Commit after the review", and nothing was pushed.
+- [ ] Nothing was committed before the user said yes in the step "Commit after the review", and the commit is pushed or the user knows it is only local.
