@@ -137,19 +137,21 @@ Ship brings the finished work in: you approve the merge, and the agent does the 
 
 ### Where work stands
 
-Every work item has a status that shows how far it is through the stages above. The status is not stored anywhere. The agent derives it from the signs in this table:
+Every work item has a status that shows how far it is through the stages above. The agent derives it from the signs in this table, and sets GitHub's own status from it:
 
-| Stage | Status | How the agent knows |
-| --- | --- | --- |
-| [Backlog](#backlog) | Backlog | The issue is open and shows none of the signs below |
-| [Shape](#shape) | Shaping | The issue has an assignee, who is shaping it |
-| [Build](#build) | Ready to build | The issue holds the reviewed spec that you approved, or it is the ticket of a slice |
-| [Ship](#ship) | Merged, not closed | The pull request is merged, but the issue is still open and nobody reopened it |
-| [Build](#build) | Building | The work has an open draft pull request |
-| [Review](#review) | Ready to review | A pull request is marked ready for review |
-| [Ship](#ship) | Done | The issue is closed |
+| Stage | Status | How the agent knows | Status on GitHub |
+| --- | --- | --- | --- |
+| [Backlog](#backlog) | Backlog | The issue is open and shows none of the signs below | Backlog |
+| [Shape](#shape) | Shaping | The issue has an assignee, who is shaping it | Todo |
+| [Build](#build) | Ready to build | The issue holds the reviewed spec that you approved, or it is the ticket of a slice | Todo |
+| [Ship](#ship) | Merged, not closed | The pull request is merged, but the issue is still open and nobody reopened it | In review |
+| [Build](#build) | Building | The work has an open draft pull request | In progress |
+| [Review](#review) | Ready to review | A pull request is marked ready for review | In review |
+| [Ship](#ship) | Done | The issue is closed | Done, Not planned or Duplicate, which GitHub sets |
 
 When several signs fit, the lowest row in the table counts. A work item with both an approved spec and an open draft pull request is therefore Building. Between the start of the build and the first pushed commit, it still reads as Ready to build.
+
+**Filter and group by the status on GitHub, but do not change it there on an open issue.** The agent never reads it, and its next sync sets it back. The sync runs after each step that changes the status, and for all open issues when you ask where the work stands. After you change a pull request by hand, GitHub can show an old status until then. Add `no:parent-issue` to a search on GitHub to see work items without their tickets.
 
 A work item with several slices shows the status of each slice and the progress of the whole, such as "2 of 3 slices merged".
 
