@@ -1,6 +1,6 @@
 ---
 name: track-work
-description: Use before creating, listing, reading, claiming, unassigning, changing, commenting on or closing a work item or a ticket, and before linking one ticket as blocked by another, in a repository with `docs/workflow/tracker.md`. Also use when choosing the type, priority or labels of a work item, when the user asks "where does this work item stand", "what is the status of all work items", "what is in the backlog" or "who is working on this", and when another skill asks for a tracker command or a work item's status.
+description: Use before creating, listing, reading, claiming, unassigning, changing, commenting on or closing a work item or a ticket, and before linking one ticket as blocked by another, in a repository with `docs/workflow/tracker.md`. Also use when choosing the type, priority or labels of a work item, when the user asks "where does this work item stand", "what is the status of all work items", "what is in the backlog", "who is working on this" or "sync the status to GitHub", and when another skill asks for a tracker command or a work item's status.
 ---
 
 # Track work
@@ -66,7 +66,7 @@ Done when the status script prints Done for the work item and each ticket.
 
 ## Status
 
-**Take every status from `scripts/status.sh`, run with `sh` by its absolute path, from any folder of the repository.** It works the status out from GitHub, and no file or label stores it.
+**Take every status from `scripts/status.sh`, run with `sh` by its absolute path, from any folder of the repository.** It works the status out from the issue, its branches and its pull requests.
 
 - **Every open work item and ticket:** `sh <absolute path of scripts/status.sh>`
 - **One of them, open or closed:** `sh <absolute path of scripts/status.sh> <number>`
@@ -80,3 +80,13 @@ The states, from first to last: Backlog, Shaping, Ready to build, Building, Read
 **When the user asks where all the work stands, show every open work item in one table, the state nearest to Done first, with each ticket under its parent.**
 
 **For a work item with several slices, add how many are merged, such as "2 of 3 slices merged".** Read its tickets, closed ones included, with `gh issue view <number> --json subIssues`: a closed ticket is a merged slice.
+
+### GitHub's own status
+
+The user filters and groups issues on github.com by the status GitHub shows there. `scripts/sync-status.sh` sets it from the status above and holds the mapping between the two.
+
+**Run `sh <absolute path of scripts/sync-status.sh> <number>` after each step that changes a status:** a claim, an unassign, a published spec, a ticket created after that, and a pull request that is opened, marked ready or put back to draft. Closing an issue needs no run, because GitHub then sets the status itself.
+
+**Run it without a number, for every open issue, when the user asks to sync, and before you answer where all the work stands.** That corrects what the user changed by hand.
+
+**When it prints a `STOP:` or `FAILED:` line, tell the user and go on with the work.** No skill reads GitHub's own status.

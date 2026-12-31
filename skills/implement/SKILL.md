@@ -34,7 +34,7 @@ A published spec ends the issue body with a `## Review` section. When the user o
 
 **When there is no issue for the work, stop the same way.** Every work item has a spec before it is built.
 
-**Claim the issue you build** with `track-work`, a ticket as well as a work item. When someone else is assigned, ask the user first.
+**Claim the issue you build** with `track-work`, a ticket as well as a work item, and run its status sync on it. When someone else is assigned, ask the user first.
 
 Done when you know the slice, its issue and its base branch: the work branch for a ticket, otherwise the target branch.
 
@@ -66,7 +66,7 @@ Done when you can name each required result.
 
 **Commit by `docs/conventions/git.md`, when it exists.**
 
-**With the first commit, push the branch with `git push -u origin <branch>` and run `gh pr create --draft --base <base branch> --title "<title>" --body "<body>"`,** with the title by the same file and `Refs: #<number>` as the body's last line. The number is the ticket's for a slice, otherwise the work item's.
+**With the first commit, push the branch with `git push -u origin <branch>` and run `gh pr create --draft --base <base branch> --title "<title>" --body "<body>"`,** with the title by the same file and `Refs: #<number>` as the body's last line. The number is the ticket's for a slice, otherwise the work item's. Then run the status sync of `track-work` on that number.
 
 Done when every criterion has its behaviour and its test, or the other check the spec names, the checks pass, and all is pushed.
 
@@ -104,7 +104,7 @@ Refs: #<number>
 
 **For a slice of several, comment on its ticket what the next slice needs to know,** when there is something.
 
-**Run `gh pr ready <pull request number>`.**
+**Run `gh pr ready <pull request number>`, then the status sync of `track-work` on the issue.**
 
 Done when the user has the pull request, its open points and the next command to type: `ship <pull request number>`.
 
@@ -112,7 +112,7 @@ Done when the user has the pull request, its open points and the next command to
 
 **Collect the requests from the chat and the pull request's comments, line comments included.**
 
-**Run `gh pr ready --undo <pull request number>`**, then set up its branch and read as in the steps above.
+**Run `gh pr ready --undo <pull request number>` and the status sync of `track-work` on the issue**, then set up its branch and read as in the steps above.
 
 **When a request changes the spec, change the spec first**, as the section below says.
 
@@ -128,7 +128,7 @@ Then go on from "Build". The final pull request of several slices is changed on 
 
 1. Replace the issue body with `track-work`, keeping its `## Review` section.
 2. Post a short comment on the issue: what changed and why.
-3. When the cut changed, create or rewrite tickets so each slice has one, with the body `Slice "<slice name>" of the spec in #<number>` and the blocked-by links its Needs names. When the work branch already holds code of the old cut, ask the user how to divide it first.
+3. When the cut changed, create or rewrite tickets so each slice has one, with the body `Slice "<slice name>" of the spec in #<number>` and the blocked-by links its Needs names. When the work branch already holds code of the old cut, ask the user how to divide it first. Run the status sync of `track-work` on each new ticket.
 
 **Never reopen a closed ticket.** Put a criterion you add to or change in its slice into a new slice with its own ticket. Name to the user each open ticket that no slice matches any more.
 

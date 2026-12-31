@@ -125,6 +125,8 @@ rm -rf .work
 
 Run it unchanged after a failure: it picks up where it stopped. Keep the worktree and the branch: the build happens there.
 
+**Then run the status sync of `track-work` on the work item and on each of its open tickets.**
+
 Done when `.work/` is gone, `git status --porcelain` prints nothing, and the remote has the work branch.
 
 ### 7. Report

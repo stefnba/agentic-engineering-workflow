@@ -50,7 +50,7 @@ A work item the user chose gets a spec draft: what to build, why, and the slices
 
 **When it is Shaping and assigned to someone other than the user, and has no work branch, show the assignee and ask whether to continue.**
 
-**Claim it with the Claim row, and post no claim comment.**
+**Claim it with the Claim row, run the status sync of `track-work` on it, and post no claim comment.**
 
 Done when the work item is assigned and read.
 
@@ -60,7 +60,7 @@ Skip when the work branch exists.
 
 **Compare the work item, by intent, with every other Shaping, Ready to build, Building or Ready to review work item and that item's open pull request, leaving out the tickets of this work item.** List them all with the status script, run without a number. Show the user each one that covers the same ground, and let them decide to continue, merge the two or stop.
 
-**On stop, unassign the work item with the unassign row, and end.**
+**On stop, unassign the work item with the unassign row, run the status sync on it, and end.**
 
 **On merge, ask which work item stays.** When it is the other one, do as on stop.
 
@@ -169,6 +169,6 @@ git worktree remove --force <worktree>
 git branch -D <work branch>
 ```
 
-**Then unassign the work item with the unassign row of `track-work`.**
+**Then unassign the work item with the unassign row of `track-work`, and run its status sync on it.**
 
 Done when `git worktree list` and `git branch` show neither, and the work item has no assignee.

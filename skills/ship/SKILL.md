@@ -92,6 +92,8 @@ Done when both are gone here and on `origin`, or the user knows what was kept an
 
 **When every ticket is closed, run `check-record-ids` in the work branch's worktree, then `gh pr ready <final number>`.**
 
+**After a slice of several, then run the status sync of `track-work` on the work item.**
+
 **After the work item's own or final merge, delete the prototype its spec links:** its worktree, local branch and branch on `origin`. It was never merged, so this needs no merge check.
 
 Done when the final pull request matches its tickets, or no prototype of the work item is left.
