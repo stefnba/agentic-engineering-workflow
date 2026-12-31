@@ -187,6 +187,8 @@ Each work item gets a type, a priority and the label of every [area](#monorepos)
 - **Bug:** the product does something wrong.
 - **Task:** any other work, and the ticket of a slice.
 
+The priority is GitHub's own Priority field: Urgent, High, Medium or Low. You can set it on the issue yourself or have the agent do it. A ticket has none.
+
 The agent reaches the issues through the `track-work` skill, which also derives [where work stands](#where-work-stands).
 
 ### Branches, worktrees and pull requests

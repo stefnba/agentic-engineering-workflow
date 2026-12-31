@@ -18,10 +18,6 @@ Nothing in this file is settled. Build on a working assumption and say that you 
 
 - **Q-5: Does the workflow support work landing on `dev`, with releases from `dev` to `main`?** Options: yes, with a temporary dev branch, or a long-lived `dev` that is the default branch or whose release pull request closes the work items; or no, with work landing on the default branch. Settles it: not given. Blocks: releases from `dev`, which the `ship` skill does not cover.
 
-### Tracker and setup
-
-- **Q-7: Are a work item's type and priority GitHub issue fields or labels?** Options: issue types and fields, with GitHub's default fields Priority (Urgent, High, Medium, Low), Effort, Start date and Target date, which every account, personal or organization, has had since 2026-11-11; or the labels `P0` to `P3` that the `setup-workflow` templates write, with type labels when the account has no issue types. Settles it: not given; report `docs/research/0001-github-native-issue-tracking.md` holds the facts. Blocks: the tracker templates of `setup-workflow`.
-
 ### This file and assumptions
 
 - **Q-11: When does an open question go in this file, and when does it become a work item flagged `needs-decision`?** Options: as proposed, the work item when it blocks one work item, and this file when it concerns the foundation and blocks no single item yet; no other option given. Settles it: not given. Blocks: `update-undecided`.
@@ -34,4 +30,4 @@ Nothing in this file is settled. Build on a working assumption and say that you 
 
 ## Working assumptions
 
-- **A-3: A work item's type names the kind of work: `Feature` adds or changes what the product does, `Bug` is something wrong, `Task` is any other work and the ticket of a slice.** Why: the type is set at capture, before slicing knows the number of slices. Stands in for the choice among the earlier options: by number of slices, set or changed at publish; by kind of work, with tickets taking `Task`, which this is; or types for work items only, with tickets untyped. Cost to change: the Type line of `docs/workflow/tracker.md` and of its template in `setup-workflow`, a rerun in each installed repository, and new types on existing issues; untyped tickets also change the ticket command. The filter `no:parent-issue` tells a work item from a ticket without a type (tested with gh 2.106.1 on 2026-12-21).
+None.
