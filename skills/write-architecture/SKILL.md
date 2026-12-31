@@ -11,7 +11,7 @@ description: Use when a repository with code has no `ARCHITECTURE.md` in its doc
 
 - `templates/` and `references/` paths are relative to this skill's folder, the folder holding this file.
 - `docs/` paths, and every path in `docs/workflow/areas.md`, start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
-- Below, "the file" is `ARCHITECTURE.md` in the area's docs folder.
+- Below, "the file" is each file this run writes: `ARCHITECTURE.md` in the area's docs folder, or a shared package's own, `<package>/docs/ARCHITECTURE.md`, where `<package>` is the Path of its row.
 - A path written into a subagent's brief is absolute, because a subagent may resolve a relative one from its own current directory.
 
 ## Guardrails
@@ -32,9 +32,15 @@ description: Use when a repository with code has no `ARCHITECTURE.md` in its doc
 
 **Run the `find-area` skill, and pass it the area the caller named in its hand-off when it named one.** It gives the area and its docs folder, or stops the work.
 
-**List every row whose Docs cell names the area's docs folder.** In one-product and single-area repositories every row names `docs/`, so the one file covers every area.
+**When the user asks for a shared package's architecture, write only that package's own file.** Its row is the only row of this run, so take no rows from a docs folder. Create a package's own file only on such a request.
+
+**For any other request, list every row whose Docs cell names the area's docs folder.** In one-product and single-area repositories every row names `docs/`, so the one file covers every area.
 
 **When another row names a docs folder of its own, write the root `ARCHITECTURE.md` only for rows that name the root `docs/`**, the areas that are not apps, such as shared libraries or `infra/`. An app's file never describes them, and the root file never describes an app. When a write to the root `docs/` is refused, write nothing elsewhere: tell the user, and suggest starting the session at the repository root.
+
+**In an area's file, leave out the inside of a row that has its own architecture file, `<Path>/docs/ARCHITECTURE.md` outside every Docs cell.** Where the area's file names that row, say what it owns and link its own file.
+
+**Also update each row's own architecture file that `find-area` gave, when that row's code changed.** Add that row to the rows of this run, for its own file only: such a file covers its row alone.
 
 **Run `git ls-files` from the repository root on the paths of those rows and look for source files**: files in a programming language, outside docs folders, configuration and build manifests. Keep only the files whose innermost row is one of those rows, and leave out the paths of other rows nested inside them, such as the apps under a `root` row with path `.`.
 

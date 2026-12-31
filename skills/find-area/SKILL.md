@@ -44,6 +44,8 @@ Done when you have the rows and the "Not areas" line, or the user has the `setup
 
 **Give the caller, or the user when no skill called, the area's name and its docs folder as a path from the repository root**, such as `rca` and `apps/rca/docs/`. A caller that asked for the rows whose checks to run gets the name of each row.
 
+**Also give every caller each row's own architecture file, such as `packages/ui/docs/ARCHITECTURE.md`.** Look for `<Path>/docs/ARCHITECTURE.md` of the area's row and of the innermost row of each file the work touches. It is that row's own when it exists and `<Path>/docs/` is no row's Docs cell, and it describes the inside of that row. The docs folder stays the one above.
+
 Done when the caller has a docs folder that is one row's Docs cell or the rows whose checks to run, or the user has the `setup-workflow` suggestion.
 
 ## Checklist
