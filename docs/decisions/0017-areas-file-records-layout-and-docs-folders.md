@@ -11,11 +11,13 @@ UC-11 has a user run the workflow in a monorepo. The skills named fixed paths su
 
 On 2026-12-30 the owner changed one point, after a debate between two subagents, and had this record edited in place on that day. Until then a shared package had no project docs of its own. Now it may hold its own `ARCHITECTURE.md`, and its other docs stay where this record already put them.
 
+On 2026-12-31 the owner fixed where that file sits and when it is written, and had this record edited in place again.
+
 On 2026-12-30 the record also stopped placing the area lookup in step 1 of each skill, because `write-spec` and `implement` run it later.
 
 ## Decision
 
-`docs/workflow/areas.md` holds a Layout line, one of `single area`, `one product`, `independent apps` or `mixed`, and one row per area with the cells Area, Path, Label, Checks, Run from, Setup, Used by and Docs. Every repository with more than one row has a `.` row named `root`. A skill takes the innermost row whose path holds the files it works on and reads that row's Docs cell; no skill names a fixed docs path or branches on the Layout line. It asks the user which area only when the work touches no row's files, or rows with different docs folders.
+`docs/workflow/areas.md` holds a Layout line, one of `single area`, `one product`, `independent apps` or `mixed`, and one row per area with the cells Area, Path, Label, Checks, Run from, Setup, Used by and Docs. Every repository with more than one row has a `.` row named `root`. A skill takes the innermost row whose path holds the files it works on and reads that row's Docs cell; apart from a package's own `ARCHITECTURE.md`, no skill names a fixed docs path, and none branches on the Layout line. It asks the user which area only when the work touches no row's files, or rows with different docs folders.
 
 `setup-workflow` proposes the layout from whether the areas import each other, and the user picks. It proposes each row's Docs cell from the layout, and the user confirms it:
 
@@ -24,7 +26,7 @@ On 2026-12-30 the record also stopped placing the area lookup in step 1 of each 
 - **Mixed:** each row inside a product names that product's docs folder, and each product folder gets a row of its own.
 - **An area that is not an app,** such as a shared package or `infra/`, names the folder its Used by areas share or, when no area uses it, the folder of the one app it serves, otherwise the root `docs/`. No row's Docs cell is `none`.
 
-A shared package may hold its own `ARCHITECTURE.md` in a docs folder inside the package, such as `packages/ui/docs/ARCHITECTURE.md`, and no other project doc there. Its decisions, terms and open questions go to the folder its row names. A choice about a package's API, or a term it introduces, binds every app that uses it, so it belongs where the agents of those apps read. How the package is built inside binds no other area, so its description belongs next to the code. This covers shared packages only, not other areas that are not apps, such as `infra/`.
+A shared package may hold its own `ARCHITECTURE.md` at `<Path>/docs/ARCHITECTURE.md`, where `<Path>` is its row's Path, and no other project doc there. It is written when the user asks for that package's architecture; from then on its existence is the sign that it is used. Its decisions, terms and open questions go to the folder its row names. A choice about a package's API, or a term it introduces, binds every app that uses it, so it belongs where the agents of those apps read. How the package is built inside binds no other area, so its description belongs next to the code. This covers shared packages only, not other areas that are not apps, such as `infra/`.
 
 Apart from a package's own `ARCHITECTURE.md`, a skill writes to its row's folder, and to the root only when the user says the point binds more than one app, naming those apps. Every skill reads the root `decisions/`, `research/`, `UNDECIDED.md` and `GLOSSARY.md` beside its row's folder.
 

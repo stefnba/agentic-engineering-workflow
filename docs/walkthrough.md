@@ -295,6 +295,8 @@ The layout is the shape of the whole repository. A monorepo has one of these:
 
 When the repository holds several apps, the root `docs/` holds only what binds several of them or belongs to none.
 
+A shared package gets its own `ARCHITECTURE.md` when you ask for that package's architecture. From then on the agent reads it and keeps it up to date.
+
 **Setting it up.** You run [Setup](#setup) once for the whole repository, and again after you add an app or a package. The agent proposes the layout, a short name for each area and the folder its project docs go to. Once you confirm them, setup records each area with that folder in `docs/workflow/areas.md`, one of the [workflow docs](#workflow-docs).
 
 Check the layout before you confirm, because independent apps that share a package can look like one app. Check the names too: they appear in labels and [record IDs](#record-ids), and are hard to change later.
@@ -307,5 +309,5 @@ The agent runs the checks of that area and of every area that uses it, so a chan
 
 Remove a bullet when it is done.
 
-- **To decide:** Q-20 in `docs/UNDECIDED.md`, on where a shared package keeps its `ARCHITECTURE.md`; and Q-22, on what the [Shortcut](#shortcut) is.
+- **To decide:** Q-22 in `docs/UNDECIDED.md`, on what the [Shortcut](#shortcut) is.
 - **Test:** whether agents in both harnesses read issue comments reliably.
