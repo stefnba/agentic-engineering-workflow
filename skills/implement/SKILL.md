@@ -72,7 +72,9 @@ Done when every criterion has its behaviour and its test, or the other check the
 
 ### 5. Review
 
-**Run `review-code` on the pull request.** Fix its clear problems, run the checks, commit, push and run it again.
+**Run `review-code` on the pull request for a full review, the first round.** Note the head commit it reviewed.
+
+**While a round reports clear problems, fix them, run the checks, commit and push. Then start the next round: run `review-code` for a check of the fixes,** with the commit the last round reviewed and the clear problems you fixed. Keep the points for the user to decide from every round for the pull request body.
 
 **When the third round still reports a clear problem, stop.** Show what is left, keep the draft and ask the user.
 
@@ -118,7 +120,7 @@ Done when the user has the pull request, its open points and the next command to
 
 **When `ship` sent the pull request back, fetch and merge `origin/<base branch>` into its branch first.**
 
-Then go on from "Build". The final pull request of several slices is changed on the work branch, and `review-code` gets the commit before your first change as its base.
+Then go on from "Build", with a full review as the first round again. The final pull request of several slices is changed on the work branch, and `review-code` gets the commit before your first change as its base.
 
 ## When the spec is wrong or a slice does not fit
 

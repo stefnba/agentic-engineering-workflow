@@ -5,7 +5,7 @@ description: Use when code is to be reviewed against its spec or request before 
 
 # Review code
 
-Fresh subagents review a change, one per angle. You check what they found and report it.
+Fresh subagents review a change, one per angle. A fresh validator then tries to disprove what they found, and you report what holds.
 
 ## Path conventions
 
@@ -17,8 +17,11 @@ Fresh subagents review a change, one per angle. You check what they found and re
 
 - **Change no code, commit nothing and post nothing.**
 - **When you cannot start a fresh subagent, stop and say so.** A review in this session is no review.
+- **Never drop, soften or re-level a finding yourself.** You may have written the code, so the validator sorts the findings.
 
 ## Process
+
+**When the caller asks for a check of fixes, follow only "Check the fixes" below.** Otherwise review in full.
 
 ### 1. Gather the input
 
@@ -47,32 +50,30 @@ Done when you have the diff, the spec or request, the comments and, when the spe
 
 Done when each angle has returned findings or "none". Name any angle that did not run.
 
-### 3. Sort the findings
+### 3. Validate the findings
 
-**Open the evidence of each finding yourself.** Drop one whose evidence does not show what it claims, that names no wrong result, broken spec line, broken rule or unapproved choice, or that a comment on the issue already rejected. Merge duplicates.
+**Skip this step when every angle returned "none".**
 
-**Never drop silently a finding on lost money, or on exposed, lost or corrupted data.** When you cannot confirm it, put it under "For you to decide" with what you checked.
+**Spawn one fresh subagent as the validator, on the Code review row of `docs/workflow/models.md`.** Give it this brief and nothing else: the absolute path of `references/validator.md` to follow, the worktree's absolute path, the base and head commits, whether to read uncommitted changes, the spec or request, the issue's comments, and each reviewer's findings word for word under its angle.
 
-Done when each finding is in one group.
+**When it fails, retry it once. When it fails again, stop and say that the findings are not validated.** Such a review is not clean.
+
+**Check that each finding is in its reply, kept, merged or dropped.** Send a gap back through one new validator.
+
+Done when each finding is accounted for.
 
 ### 4. Report
 
-**Report in this shape**, to the calling skill or the user:
-
-```markdown
-Angles run: spec, correctness, tests, simplicity and rules
-
-## Clear problems
-
-1. <angle> `path:line`: <input or state> gives <wrong result, or the spec line or rule broken>. Change: <proposal>.
-
-## For you to decide
-
-1. <angle> `path:line`: <the finding, or the choice the code made and what it rests on>, the main alternative, and what each leads to.
-
-Dropped: <count>
-```
-
-A **clear problem** has a named input or state with a wrong result, breaks a spec line or a repository rule, or is a criterion that no test or named check would catch when it breaks. Everything else that survived is **for you to decide**. So is every choice nobody approved that changes behaviour, even when a rule covers it. Write "None." under an empty heading.
+**Report to the calling skill or the user:** the line `Angles run: spec, correctness, tests, simplicity and rules`, naming only those that ran, then the validator's reply word for word. When every angle returned "none", write "None." under each of its headings, `Clear problems`, `For you to decide` and `Dropped`.
 
 Done when the caller or the user has the report.
+
+## Check the fixes
+
+**Take from the caller the last reviewed commit and the clear problems that were fixed since, word for word.** Fetch the spec or request and the comments as in "Gather the input".
+
+**Spawn one fresh subagent on the Code review row of `docs/workflow/models.md`.** Give it this brief and nothing else: the absolute paths of `references/fix-check.md` to follow and `references/validator.md`, the worktree's absolute path, the last reviewed commit and the head, the fixed findings, the spec or request, and the issue's comments.
+
+**When it fails, retry it once. When it fails again, stop and say that the fixes are unchecked.** Such a review is not clean.
+
+Done when the caller or the user has its reply word for word.

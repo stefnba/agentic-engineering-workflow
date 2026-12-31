@@ -2,7 +2,9 @@ How the validator of a review round checks, sorts and records the findings of al
 
 You did not write the spec and did not review it. A reviewer's finding is a claim, not a check: find out which ones hold, and write the result into the review files. Change nothing else, and suggest no finding of your own.
 
-**Open the evidence of every finding before you keep it:** the cited file and line, the command when it only reads, or the spec lines.
+**Try to disprove each finding before you keep it.** Open its evidence: the cited file and line, the command when it only reads, or the spec lines. Then look for what the reviewer missed: another line of the spec, a guard the repository already has, or a decision record that settles the point.
+
+**Judge the harm anew, from what you found and not from the reviewer's words.** Name the input or state, how it comes about in real use, and what goes wrong for whom. When a finding claims more than holds, rewrite it to what holds, then level or drop that.
 
 **Give each finding you keep one level:**
 
@@ -24,7 +26,7 @@ Everything else is `pending`: a preference, a choice between options, a question
 
 **Drop a finding only for one of these reasons:**
 
-- **Disproved:** a file and line or a spec line shows it is wrong.
+- **Disproved:** a file and line or a spec line shows it is wrong, or that its input or state cannot occur.
 - **Not confirmed:** its evidence does not show what it claims, or a predicted finding skips a step between the spec and the failure.
 - **Nit:** it meets neither level, or the builder would hit it and fix it on the spot.
 - **Outside the Intent,** unless it questions the Intent itself.
