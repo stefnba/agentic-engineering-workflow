@@ -34,13 +34,13 @@ A work item the user chose gets a spec draft: what to build, why, and the slices
 
 ### 1. Open and claim the work item
 
-**Take the work item's number from the user or the current work branch.** When neither gives it, ask.
+**Take the work item's number from the user.** When they gave neither a number nor an idea, take it from the current work branch, or ask.
 
 **Read `docs/workflow/git.md`.** When it is missing or lacks a line this skill uses, tell the user to run `setup-workflow` and stop.
 
 **Run the `track-work` skill.** It holds each tracker row and the status script that the steps below name.
 
-**When the user has only an idea and no work item, offer to create it with the Create row, once the user gives its title, type and priority, classified as `track-work` sets; then go on with the new number.** Its body holds only the user's words until `publish-spec` writes the spec into it.
+**When the user gave an idea and no work item, follow the Create row, tell the user the new number, title and type, and go on with that number.** When an open work item is the same as the idea, create nothing yet: show it and ask whether to go on with that one. Create a new one only when the user says theirs is different. Its body holds only the user's words until `publish-spec` writes the spec into it.
 
 **Read the work item with the Read row, comments included.**
 
@@ -88,7 +88,7 @@ Done when the user has settled each overlap, or you found none.
 **Write `request.md` beside `<draft>`; `<request>` is its path.** It keeps what was asked, word for word, for the purpose reviewer of `review-spec`:
 
 1. Run the Read row with its output added straight to `<request>`, never retyped.
-2. Ask the user which interview summary they confirmed in this conversation belongs to this work item, or none. Add the one they name below the output, word for word.
+2. Ask the user which interview summary they confirmed in this conversation belongs to this work item, or none. Add the one they name below the output, word for word. When the user went on with an existing work item for their idea, add the idea too, as they typed it.
 3. Show the user `<request>` before the commit.
 
 **When the user confirms an interview summary for this work item after `<request>` was written, add it to the end of `<request>`, word for word, and commit that file by its path.**
@@ -120,7 +120,7 @@ Done when the draft exists, a new draft has its `request.md` committed beside it
 - **Answered:** a constraint, a story or a non-goal. Run `record-decision` too when the answer meets its bar, and `update-glossary` when it settles a term.
 - **Does not block and is cheap to reverse:** a working assumption through `update-undecided`, or a non-goal.
 - **Blocks, is cheap to reverse, and the user answers "you choose":** your choice as a constraint or a story line, ending with `(not confirmed by the user)`.
-- **Too big for this work item:** a new work item, created with the Create row and classified as `track-work` sets, after the user gave its priority. Name this work item in its body, and the new number in a non-goal line of the spec.
+- **Too big for this work item:** after the user's yes, a new work item through the Create row, compared with every open work item but this one. When one is the same, use its number instead. Write the question and this work item's number in the new one's body, and the new or existing number in a non-goal line of the spec.
 - **Hard to reverse:** the user answers it. It never becomes a working assumption.
 
 Done when Open questions holds no line except, at most, the one about unconfirmed slices, and the user has reviewed and you have committed the last revision.

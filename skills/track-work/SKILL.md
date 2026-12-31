@@ -9,7 +9,7 @@ Work items and tickets are GitHub issues. Reach them only with the commands and 
 
 ## Path conventions
 
-- `scripts/` paths are relative to this skill's folder, the folder holding this file.
+- `scripts/` and `references/` paths are relative to this skill's folder, the folder holding this file.
 - `docs/workflow/` paths start at the repository root, `git rev-parse --show-toplevel`, not the current directory.
 
 ## Repository facts
@@ -22,7 +22,7 @@ Work items and tickets are GitHub issues. Reach them only with the commands and 
 
 | Action | Command |
 | --- | --- |
-| Create a work item | `gh issue create --title "<title>" --body "<body>" --type "<type>" --label "<labels>"` |
+| Create a work item | Read `references/create.md` and follow it; it holds the check for an existing one and the command |
 | Set or change the priority of a work item | `sh <absolute path of scripts/set-priority.sh> <number> <priority>` |
 | Create the ticket of a slice | `gh issue create --title "<title>" --body "<body>" --type Task --parent <work item number>` |
 | List open work items | `gh issue list --state open --limit 1000` |
@@ -48,11 +48,15 @@ gh api --paginate "repos/<owner>/<repo>/issues?state=open&per_page=100" --jq '.[
 
 **When `docs/workflow/tracker.md` lists the types as `type:` labels, pass the type as a label.** For a work item, drop `--type` and put the type label first in `--label`. For a ticket, replace `--type Task` with `--label "type:task"`.
 
+**Create a work item only where a skill's step says to, and only one the user asked for or said yes to by itself.** Outside such a step, suggest none. When the user wants to keep an idea for later, name the `add-backlog` command for them to type.
+
 ## Classification
 
-**Give every work item one type, one priority and the area label of every area it touches.** Create it first, then set its priority. Add a flag label, such as `blocked`, only while the flag holds.
+**Give every work item one type and the area label of every area it touches.** Add a flag label, such as `blocked`, only while the flag holds.
 
 **When `docs/workflow/tracker.md` says the labels are not created on GitHub yet, leave out `--label`.**
+
+**Set a priority only when the user gave one or asked you to choose, after creating the work item.** Otherwise leave it unset.
 
 ## Drop a work item
 

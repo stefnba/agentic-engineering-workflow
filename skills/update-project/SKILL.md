@@ -74,6 +74,6 @@ Done when each confirmed point has exactly one line, and the file holds nothing 
 
 **List each point as added, changed or skipped.** Give the reason for each skip: same, the file it belongs in, a work item, or the apps a point may bind.
 
-**List the candidate work items separately**, so the caller or the user can create them in the tracker.
+**List the candidate work items separately, numbered**, so the caller can pass them on, or the user can add the ones they want with the `add-backlog` command.
 
 Done when the caller or the user has both lists.

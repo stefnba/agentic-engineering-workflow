@@ -132,12 +132,17 @@ Done when the answers match the summary, or each mismatch left after the second 
 **Overlapping docs** — `docs/design-notes.md` repeats `D-0001` and still names the rejected queue
 
 **Subagent check** — matched the summary; one gap fixed in `PROJECT.md`
+
+**Candidate work items** — none created; type the `add-backlog` command with the numbers to keep, such as `1 and 2`
+
+1. Export orders as CSV
+2. Choose the payment provider, which blocks `UC-3` — `needs-decision`
 ```
 
 **Run `grep -c '^<!-- workflow:start -->$' AGENTS.md` as a command of its own, and when it prints `0` or the file is missing, end the report with running `setup-workflow` as the next step.** Any other number means the block exists. Its block in `AGENTS.md` names these docs; without it, an agent working outside a skill never reads them.
 
 **Offer to edit each overlapping doc**, and change it only after the user approves.
 
-**When `docs/workflow/tracker.md` exists, offer to create one work item per candidate work item from `update-project`, and one per open question that blocks work, flagged as that file says for a needed decision.** Create them with the `track-work` skill, and only after the user says yes, because work items are visible to everyone with access.
+**When `docs/workflow/tracker.md` exists, number under Candidate work items each candidate work item a skill returned in this run and each open question that blocks work, the question with the label that file gives for a needed decision.** Leave the part out when there is none. Create no work item: the user adds the ones they want with the `add-backlog` command, written the way this harness has the user type one.
 
 Done when the user has the report and the diff is uncommitted.
