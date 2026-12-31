@@ -4,6 +4,7 @@
 
 Rules for this file:
 
+- **Everything here is a draft until it has worked in real use.** Where a skill, a decision record or another doc says something else, this file wins.
 - **The walkthrough comes first.** We agree on a section here, then write or cut the skill to match it.
 - **Write for two readers:** a person who works with the workflow, and an agent who writes a skill from a section.
 - **Describe the most common path as an overview, not as a step-by-step guide.** What only a skill needs stays in the skill.
@@ -39,22 +40,24 @@ An idea often comes up during other work. You ask the agent to note it for later
 
 When you are ready for something new, you pick a work item by its issue number or ask the agent to triage. The one you pick moves to [Shape](#shape).
 
-TBD: whether v2 gets a triage skill. It would compare the backlog with the code, recommend one work item and say why.
+TBD: whether v2 gets a triage skill, which is Q-23 in `docs/UNDECIDED.md`. It would compare the backlog with the code, recommend one work item and say why.
 
 - **An idea is already built or no longer wanted:** the agent closes its issue once you name it, and never on its own. [Where work stands](#where-work-stands) says how a dropped work item closes.
 
 ### Shape
 
-Shaping turns an idea into a spec that you have approved. The spec says what to build and why, and the agent [builds](#build) from it.
+Shaping turns an idea into a spec that you have approved. The spec says what to build and why, and the agent [builds](#build) from it. Every work item needs a spec before it is built.
 
 Shaping starts in one of two ways:
 
 - **From the backlog:** you have picked a work item, as [Backlog](#backlog) describes, and its issue is the starting point.
 - **From a conversation:** you have an idea, and there is no issue for it yet.
 
-**The idea is usually big or vague, so the agent offers to interview you.** The `interview-me` skill runs that interview.
+**The idea is usually big or vague, so the agent offers to interview you.** The `interview-me` skill runs that interview. When you skip it, the agent asks you to write down everything you have in mind, in any order. If that is enough, it drafts the spec. If not, it first asks for what is missing.
 
 **When you ask for the spec, the agent drafts it in a worktree of its own.** If you started from a conversation, the agent first creates the issue, with what you asked for as its body. The `write-spec` skill then creates the worktree and its branch from the [target branch](#branches-worktrees-and-pull-requests) and names both after the issue number. Your own checkout can stay on any branch.
+
+**The agent cuts the work into slices as part of the draft.** A slice is one part of a work item that runs through every layer its behaviour needs and leaves the system working. The agent makes as few as possible, and you see the cut with the draft.
 
 The drafts are in the `.work/` folder of the new worktree:
 
@@ -67,11 +70,11 @@ The drafts are in the `.work/` folder of the new worktree:
 
 The agent commits these files on the branch, so you can see how the draft changes. Publishing the spec keeps this worktree and its branch. The branch becomes the [work branch](#branches-worktrees-and-pull-requests) that the slices merge into.
 
-**Fresh subagents review the spec.** Through the `review-spec` skill, they check it from different angles against your request and the code.
+**Fresh subagents review the spec.** Through the `review-spec` skill, they check it against your request and the code, each from one angle: purpose, simplicity, clarity, fit with the code, risks, security and slices. The agent fixes the clear problems by itself, such as a line that contradicts what you asked for, and shows you what it changed. You decide the rest, such as preferences, scope and any choice between options.
 
 **You approve the reviewed spec through the `publish-spec` skill.** The final text then replaces the body of the work item's issue. The findings you rejected go into a comment on that issue, each with your reason, so the code reviewers in [Build](#build) do not raise them again. The agent then removes `.work/` from the branch, because the issue now holds what the build needs.
 
-A slice is one part of a work item that runs through every layer its behaviour needs and leaves the system working. When a work item has several slices, each one also gets a ticket, which is a child issue of the work item's issue.
+When a work item has several slices, publishing also gives each one a ticket, which is a child issue of the work item's issue.
 
 #### Prototype
 
@@ -85,23 +88,27 @@ What the agent makes depends on the question:
 | An API or an architecture | Three to five designs in writing, each with an example of its use and its trade-offs. The agent builds the ones you want to try. |
 | Logic, such as the states of an invoice | One small page on which you click through the cases. |
 
-**You pick, and the pick goes into the spec.** The spec describes it in words and links to the prototype. A pick that is hard to reverse also becomes a decision in the [project docs](#project-docs).
+**You pick, and the pick goes into the spec.** The spec describes it in words and links to the prototype.
 
-**The prototype never becomes the product.** It has a branch and a worktree of its own, and that branch is never merged. In [Build](#build), the agent writes the code anew, and the reviewers compare the result with the prototype too, because words alone lose the details of a screen. The agent deletes the prototype's branch once the work item has merged.
+**The prototype never becomes the product.** The `prototype` skill gives it a branch and a worktree of its own, and that branch is never merged. In [Build](#build), the agent writes the code anew, and the reviewers compare the result with the prototype too, because words alone lose the details of a screen. The agent deletes the prototype's branch once the work item has merged.
 
 #### Shortcut
 
-TBD: what the shortcut is, which is Q-22 in `docs/UNDECIDED.md`. It does not depend on whether the work is small or large.
+TBD: what the shortcut is, which is Q-22 in `docs/UNDECIDED.md`. It does not depend on whether the work is small or large, and the work still has a spec.
 
 ### Build
 
 Build is a loop: the agent writes the code, fresh subagents review it, and the agent fixes the clear problems, until the review is clean. You wait for the agent during this stage, and the pull request stays a draft.
 
-**The agent builds.** Through the `implement` skill, it works from the approved [spec](#shape) or your request. It writes each test before the code that makes it pass, and then runs the checks. The work happens on the branch of the work item or the slice, in a worktree, and shows up as a [draft pull request](#branches-worktrees-and-pull-requests).
+**The agent builds.** Through the `implement` skill, it works from the approved [spec](#shape). It writes each test before the code that makes it pass, and then runs the checks. The work happens on the branch of the work item or the slice, in a worktree, and shows up as a [draft pull request](#branches-worktrees-and-pull-requests).
 
-**Fresh subagents review the code.** Through the `review-code` skill, they compare it from several angles with the spec or your request, and look for bugs. The agent fixes the clear problems, runs the checks again, and the code goes back to review. Once the review is clean, the agent marks the pull request ready for review.
+**Fresh subagents review the code.** Through the `review-code` skill, they check it, each from one angle: whether it matches the spec, whether it is correct and secure, whether the tests prove it, and whether it is simple and follows the repository's rules. The agent fixes the clear problems, runs the checks again, and the code goes back to review. The review is clean when it finds no clear problem any more. Then the agent marks the pull request ready for review.
 
-**Each [slice](#shape) goes through this loop on its own.** When a work item has several slices, each one comes back to you as its own small pull request. One last pull request brings them all to the target branch, and you approve that one too.
+**What is not a clear problem is yours to decide.** The agent lists such findings in the pull request's body, for example a choice the spec left open. When clear problems are left after three rounds, it stops and shows them to you.
+
+**Each [slice](#shape) goes through this loop on its own.** When a work item has several slices, each one comes back to you as its own small pull request. One last pull request brings them all to the target branch, and you approve that one too. The subagents do not review it again, because they reviewed every slice.
+
+**When the spec turns out to be wrong, the agent stops and asks you.** It shows what does not work and proposes a change, and the spec changes only once you agree, as [Review](#review) describes.
 
 **The agent drops most problems it notices outside its task.** Agents always find something, and a backlog that collects every finding stops being useful. When the current work needs the fix, the agent makes it as part of that work. It mentions any other problem only after an independent validation. A fresh subagent gets the suspected problem, without the first agent's proof or opinion, and both of these must hold:
 
@@ -114,17 +121,17 @@ Such a problem gets one line at the end of the pull request's body, with its pro
 
 Review is your turn. The agent has finished its part and waits while you read the pull request.
 
-**You say what to change.** What you ask for goes back through the [Build](#build) loop, and you wait for the agent again. Once the subagents' review is clean, the pull request returns to you. When you have nothing left to change, the work moves on to [Ship](#ship).
+**You say what to change.** The pull request becomes a draft again, what you ask for goes back through the [Build](#build) loop, and you wait for the agent. Once the subagents' review is clean, the pull request returns to you. When you have nothing left to change, the work moves on to [Ship](#ship).
 
 **When your request changes what the spec says, the agent first changes the spec in the issue and shows you the new wording.** The reviewers and later slices then work from what you now want. A short comment on the issue says what changed and why.
 
 ### Ship
 
-Ship brings the finished work in: you approve the merge, and the agent does the rest. Until you approve, the agent waits.
+Ship brings the finished work in: you approve the merge, and the agent does the rest. You approve by starting the `ship` skill for that pull request, and until then the agent waits.
 
 **The agent merges only what was tested.** Two changes that each pass alone can break together. So when the branch this work goes into has commits that the work lacks, the agent brings the work up to date and runs the checks again. It merges only once the checks pass, and the pull request's CI too, if there is any. If that takes a change to the code, such as solving a conflict, the work goes back through [Build](#build) and returns to you. Otherwise your approval still holds.
 
-**The agent merges and cleans up.** Through the `ship` skill, it merges the pull request and removes its branch and worktree. [Branches, worktrees and pull requests](#branches-worktrees-and-pull-requests) says which merge method it uses.
+**The agent merges and cleans up.** It merges the pull request and removes its branch and worktree, both on your computer and on GitHub. After the last merge of a work item, a [prototype](#prototype) goes too. [Branches, worktrees and pull requests](#branches-worktrees-and-pull-requests) says which merge method it uses.
 
 **The agent closes the issue right after the merge.** When a slice's pull request merges into the [work branch](#branches-worktrees-and-pull-requests), it closes the slice's ticket. When the work item's pull request merges into the target branch, it closes the work item's issue.
 
@@ -166,13 +173,21 @@ Where it starts depends on the repository:
 - **Existing repository (brownfield):** the agent reads the README, the code, the CI and the GitHub repository.
 - **Empty repository (greenfield):** there is nothing to read, so the agent asks you for the settings.
 
-The agent writes the settings, such as the target branch and the commands that check the code, into the [workflow docs](#workflow-docs). You look at the files, and the agent commits and pushes them once you agree. Setup never opens a pull request.
+The agent writes the settings, such as the target branch and the commands that check the code, into the [workflow docs](#workflow-docs). It also adds starting rules for commits and names in `docs/conventions/` when the repository has none. You look at the files, and the agent commits and pushes them once you agree. Setup never opens a pull request.
 
 Setup does not write the [project docs](#project-docs). It recommends that you run each skill.
 
 ### Work item tracking on GitHub
 
-[to come]
+A work item is one GitHub issue from the first idea to the merge. Its body holds your request at first and the spec once you approve it. Its comments hold what comes up on the way, such as rejected findings and changes to the spec.
+
+Each work item gets a type, a priority and the label of every [area](#monorepos) it touches. The type says what kind of work it is:
+
+- **Feature:** adds or changes what the product does.
+- **Bug:** the product does something wrong.
+- **Task:** any other work, and the ticket of a slice.
+
+The agent reaches the issues through the `track-work` skill, which also derives [where work stands](#where-work-stands).
 
 ### Branches, worktrees and pull requests
 
@@ -235,7 +250,10 @@ The project docs hold what outlasts a work item. The agent writes them, and crea
 
 After setup, a change reaches the docs through the work item that causes it:
 
-[to come]
+- **In [Shape](#shape):** what you settle, such as a decision, a term or an open question, is written on the work branch beside the spec draft.
+- **In [Build](#build):** when the work changes how the code fits together, the agent also updates `ARCHITECTURE.md` before it gives you the pull request, so you review both together.
+
+The change therefore reaches the target branch with the work item, and disappears with it when you drop the work item.
 
 ### Record IDs
 
@@ -289,11 +307,5 @@ The agent runs the checks of that area and of every area that uses it, so a chan
 
 Remove a bullet when it is done.
 
-- **Shape:** the reviewers' angles, who cuts the slices and when, the path without an interview, the Shortcut.
-- **Build:** what a clean review is, findings that are not clear problems, a review of the final pull request as a whole.
-- **Review:** whether your change requests turn the pull request back into a draft.
-- **Ship:** how you approve the merge, what cleanup covers.
-- **Empty or unfinished:** Work item tracking on GitHub, the end of Project docs, the triage note in Backlog.
-- **To decide:** a sentence on `docs/conventions/` in Setup, the deviation bullets in Backlog and Record IDs, Q-20 in `docs/UNDECIDED.md`.
-- **Skills:** write the prototype skill, with report `docs/research/0021-prototype-skills.md`. Rewrite `write-spec`, `publish-spec`, `review-spec` and `implement` to this design, with `docs/ARCHITECTURE.md`. Have `publish-spec` fold the draft commits away. Have `setup-workflow` check that the repository allows merge commits, and record a squash merge for every pull request when it does not. Add the close reasons for a dropped work item to the `track-work` skill.
+- **To decide:** Q-20 in `docs/UNDECIDED.md`, on where a shared package keeps its `ARCHITECTURE.md`; Q-22, on what the [Shortcut](#shortcut) is, and Q-23, on whether v2 gets a triage skill for the [Backlog](#backlog).
 - **Test:** whether agents in both harnesses read issue comments reliably.
