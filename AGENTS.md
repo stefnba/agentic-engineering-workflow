@@ -26,10 +26,8 @@ b() { awk '/^<!-- workflow:start -->$/{f=1} f&&/^<!--/&&!/^<!-- workflow:(start|
 
 These docs exist only in this repository:
 
-- `docs/walkthrough.md`: how the workflow and each stage works. Read the page that covers a skill before writing or changing it.
-- `skills/<name>/notes.md`: the design notes for one skill not written yet. Read it before writing that skill. Build on a point only when it says **Decided**; ask the owner about any other. In the commit that writes the skill, move what stays useful to `docs/skill-rationale/<name>.md` and delete the notes.
-- `docs/skill-rationale/<name>.md`: why one skill is built as it is, with the reasons, rejected alternatives, failures seen, and Assumed and Open points. Read it, when it exists, before changing that skill. The skill wins where the two differ.
-  - **Change a reason in the same commit as its rule.**
+- `docs/walkthrough.md`: how the workflow and each stage works. Read the section that covers a skill before writing or changing it. It wins over a skill, a decision record and any other doc that says something else, and it is itself a draft until it has worked in real use.
+- `docs/skill-rationale/<name>.md`: the failures seen in real use behind one skill's rules, one line each. Read it, when it exists, before changing that skill.
 - `docs/experiments/harness-tests.md`: what was tested in Claude Code and Codex. Read it before relying on a harness behaviour.
 - `docs/agent-failure-modes.md`: how coding agents go wrong in everyday use. Read it when designing a skill's guardrails.
 
@@ -40,13 +38,13 @@ These docs exist only in this repository:
 Read these before the work they cover:
 
 - `docs/workflow/git.md` before creating a branch or a worktree for a work item.
-- `docs/workflow/areas.md` and the `coding-principles` skill before running checks or opening a pull request.
+- `docs/workflow/areas.md` and the `coding-principles` skill before running checks or marking a pull request ready for review.
 - `docs/workflow/tracker.md` and the `track-work` skill before creating, claiming or closing a work item.
 - `docs/workflow/models.md` before spawning a subagent.
 - `docs/conventions/git.md` before any commit or pull request.
 - `docs/conventions/naming.md` before naming a new file or folder.
 
-Run the `check-record-ids` skill before opening a pull request, and again when the user approves the merge.
+Run the `check-record-ids` skill before marking a pull request ready for review, and again when the user approves the merge.
 
 Merge a pull request only after the user approves that merge.
 
