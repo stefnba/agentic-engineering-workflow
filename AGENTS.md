@@ -62,7 +62,7 @@ Settled means the user confirmed it. Change a settled file only through the skil
 - `GLOSSARY.md`: settled. Read it before writing a doc or naming anything, and use its terms in place of the words in their Avoid lists.
 - `decisions/`: an Accepted record is settled, a Proposed one is not. Read the records before changing what one covers.
 - `UNDECIDED.md`: open questions and working assumptions. Read it before building on a choice; build on an open question only after the user decides it.
-- `ARCHITECTURE.md`: true to the commit it names. Read it to find where something lives, and before changing how the code is structured.
+- `ARCHITECTURE.md`: true to the commit it names. Read it to find where something lives, and before changing how the code is structured. When `find-area` also gives a package's own one, treat it the same way for that package.
 - `research/`: sourced reports on outside facts, evidence rather than decisions. Read the report on a topic before researching it again.
 
 ## Answers
