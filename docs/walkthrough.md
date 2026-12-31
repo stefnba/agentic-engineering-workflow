@@ -40,7 +40,7 @@ An idea often comes up during other work. You ask the agent to note it for later
 
 When you are ready for something new, you pick a work item by its issue number or ask the agent to triage. The one you pick moves to [Shape](#shape).
 
-TBD: whether v2 gets a triage skill, which is Q-23 in `docs/UNDECIDED.md`. It would compare the backlog with the code, recommend one work item and say why.
+**The agent recommends one work item and says why.** Through the `triage-backlog` skill, it orders the backlog by priority, then by the roadmap and what other work depends on each item. It checks items against the code until it finds one that is still needed, and names any it finds already built or duplicated. It changes nothing: you pick.
 
 - **An idea is already built or no longer wanted:** the agent closes its issue once you name it, and never on its own. [Where work stands](#where-work-stands) says how a dropped work item closes.
 
@@ -307,5 +307,5 @@ The agent runs the checks of that area and of every area that uses it, so a chan
 
 Remove a bullet when it is done.
 
-- **To decide:** Q-20 in `docs/UNDECIDED.md`, on where a shared package keeps its `ARCHITECTURE.md`; Q-22, on what the [Shortcut](#shortcut) is, and Q-23, on whether v2 gets a triage skill for the [Backlog](#backlog).
+- **To decide:** Q-20 in `docs/UNDECIDED.md`, on where a shared package keeps its `ARCHITECTURE.md`; and Q-22, on what the [Shortcut](#shortcut) is.
 - **Test:** whether agents in both harnesses read issue comments reliably.

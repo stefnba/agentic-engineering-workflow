@@ -13,6 +13,7 @@ Each skill is one folder under `skills/`.
 | [`setup-workflow`](skills/setup-workflow/SKILL.md) | Records a repository's target branch, check commands, tracker labels and the model for each kind of work in `docs/workflow/`, for the other skills to read |
 | [`describe-project`](skills/describe-project/SKILL.md) | Writes a project's knowledge docs in `docs/`, new or from existing code, by running the skills below, after an interview you start |
 | [`interview-me`](skills/interview-me/SKILL.md) | Runs only when you start it. Questions you until every point is marked decided, assumed or open, and writes nothing |
+| [`triage-backlog`](skills/triage-backlog/SKILL.md) | Recommends one work item from the backlog, checked against the code, and changes nothing |
 | [`write-spec`](skills/write-spec/SKILL.md) | Runs only when you start it. Drafts a work item's spec with you and cuts it into slices |
 | [`review-spec`](skills/review-spec/SKILL.md) | Runs only when you start it. Has one fresh subagent per angle review the spec draft and another check their findings, then makes the clear fixes and those you accept |
 | [`publish-spec`](skills/publish-spec/SKILL.md) | Runs only when you start it, which approves the spec. Moves the draft to the GitHub issue and creates a ticket per slice when there is more than one |

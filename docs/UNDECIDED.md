@@ -4,10 +4,6 @@ Nothing in this file is settled. Build on a working assumption and say that you 
 
 ## Open questions
 
-### Backlog
-
-- **Q-23: Does v2 get a triage skill?** Options: a skill that compares the backlog with the code, recommends one work item and says why; or no skill, and the user picks from the list `track-work` prints. Settles it: real use, once a backlog is too long to pick from by eye. Blocks: the Backlog section of `docs/walkthrough.md`.
-
 ### Shaping
 
 - **Q-22: What is the shortcut?** It does not depend on whether the work is small or large, and the work has a spec, as every work item does. Options: a work item that has a spec and a review but is always built as one slice; or no shortcut. Settles it: not given. Blocks: the Shortcut section of `docs/walkthrough.md`.
