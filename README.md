@@ -2,7 +2,7 @@
 
 Agent skills for one engineering loop: shape work, implement, review and ship. A skill is a folder you install into your own repository, and each one runs under both Claude Code and Codex. Its main references are [Matt Pocock's skills](https://github.com/mattpocock/skills) and the [Elephant Goldfish Model](https://github.com/google/elephant-goldfish-model).
 
-Status: version 2 is in design and not ready for use. The skills for implementing, reviewing code and shipping do not exist yet, and the way to install a skill is still to come.
+Status: version 2 is in design and not ready for use. The skills for the whole loop exist, but none has been used on real work, and the way to install a skill is still to come.
 
 ## Skills
 
@@ -14,14 +14,19 @@ Each skill is one folder under `skills/`.
 | [`describe-project`](skills/describe-project/SKILL.md) | Writes a project's knowledge docs in `docs/`, new or from existing code, by running the skills below, after an interview you start |
 | [`interview-me`](skills/interview-me/SKILL.md) | Runs only when you start it. Questions you until every point is marked decided, assumed or open, and writes nothing |
 | [`write-spec`](skills/write-spec/SKILL.md) | Runs only when you start it. Drafts a work item's spec with you and cuts it into slices |
-| [`review-spec`](skills/review-spec/SKILL.md) | Runs only when you start it. Has one fresh subagent per angle review the spec draft and another check their findings, then applies the fixes you accept |
+| [`review-spec`](skills/review-spec/SKILL.md) | Runs only when you start it. Has one fresh subagent per angle review the spec draft and another check their findings, then makes the clear fixes and those you accept |
 | [`publish-spec`](skills/publish-spec/SKILL.md) | Runs only when you start it, which approves the spec. Moves the draft to the GitHub issue and creates a ticket per slice when there is more than one |
+| [`prototype`](skills/prototype/SKILL.md) | Answers one question that talking cannot settle, with variants to try on a branch that is never merged |
+| [`implement`](skills/implement/SKILL.md) | Builds a work item or slice with its tests, has it reviewed, and hands you a pull request ready for review |
+| [`review-code`](skills/review-code/SKILL.md) | Has one fresh subagent per angle compare a change with its spec, and reports what it found |
+| [`ship`](skills/ship/SKILL.md) | Runs only when you start it, which approves the merge. Merges the pull request, closes its issue and cleans up |
+| [`coding-principles`](skills/coding-principles/SKILL.md) | Rules for a code change and for reporting what was verified |
 | [`slice-rule`](skills/slice-rule/SKILL.md) | Holds the rule for cutting work into slices, for the other skills |
 | [`update-project`](skills/update-project/SKILL.md) | Keeps `docs/PROJECT.md`: problem, users, use cases, constraints, non-goals and roadmap |
 | [`write-architecture`](skills/write-architecture/SKILL.md) | Writes `docs/ARCHITECTURE.md` from the code, each claim citing the code that shows it |
 | [`update-glossary`](skills/update-glossary/SKILL.md) | Keeps `docs/GLOSSARY.md`, one meaning per term |
 | [`record-decision`](skills/record-decision/SKILL.md) | Writes a decision record in `docs/decisions/` for a choice that meets its bar |
-| [`check-record-ids`](skills/check-record-ids/SKILL.md) | Finds a decision, use case, question or assumption ID that two branches both took, before the pull request and before the merge |
+| [`check-record-ids`](skills/check-record-ids/SKILL.md) | Finds a decision, use case, question or assumption ID that two branches both took, before the pull request is marked ready and before the merge |
 | [`track-work`](skills/track-work/SKILL.md) | Holds the commands that create, list, claim and close work items on GitHub, and a script that prints the status of one or all of them; the other skills run it |
 | [`find-area`](skills/find-area/SKILL.md) | Names the area a piece of work belongs to and that area's docs folder, from the rows of `docs/workflow/areas.md`; the skills above run it before they read or write a project doc |
 | [`update-undecided`](skills/update-undecided/SKILL.md) | Experimental. Keeps open questions and working assumptions in `docs/UNDECIDED.md`, and removes each one when it is decided |

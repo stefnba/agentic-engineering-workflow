@@ -7,7 +7,7 @@ date: 2026-11-29
 
 ## Context
 
-Several skills need the same procedure or the same rules, such as questioning the user or the format of a doc. The owner's first design draft of 2026-11-25 ruled out one skill depending on another, because plugin namespaces differ between Claude Code and Codex. The skills written since do depend on each other: `describe-project` runs `interview-me`, `write-architecture` and the skills that write each doc. A research report on cross-harness support, written for the owner on 2026-11-28, found that a flag limiting a skill to the user also blocks calls to it: in mattpocock/skills, `disable-model-invocation: true` on `grill-me` blocks the call its own body asks for ([#1052](https://github.com/mattpocock/skills/issues/1052)). On 2026-11-29 the owner accepted that the skills are modular and call each other.
+Several skills need the same procedure or the same rules, such as questioning the user or the format of a doc. The owner's first design draft of 2026-11-25 ruled out one skill depending on another, because plugin namespaces differ between Claude Code and Codex. The skills written since do depend on each other: `describe-project` runs `write-architecture` and the skills that write each doc. A research report on cross-harness support, written for the owner on 2026-11-28, found that a flag limiting a skill to the user also blocks calls to it: in mattpocock/skills, `disable-model-invocation: true` on `grill-me` blocks the call its own body asks for ([#1052](https://github.com/mattpocock/skills/issues/1052)). On 2026-11-29 the owner accepted that the skills are modular and call each other.
 
 The owner had that report tested in this repository on 2026-11-29, on Claude Code 2.1.332 and Codex CLI 0.159.2, with three or more headless runs per case.
 
@@ -16,6 +16,8 @@ On Claude Code, a skill flagged with `disable-model-invocation: true` ran in 1 o
 On Codex, `policy.allow_implicit_invocation: false` in `agents/openai.yaml` only removed the skill from that list: the skill still ran in 3 of 3 runs when another skill or the prompt named it. Codex ignored `disable-model-invocation`.
 
 This record first banned the flag on every skill. The owner narrowed the ban on 2026-11-29, after the test, and allowed this edit to a committed record.
+
+On 2026-12-30 `interview-me` was dropped from the example of calls above, because `describe-project` now asks the user to start it.
 
 ## Decision
 

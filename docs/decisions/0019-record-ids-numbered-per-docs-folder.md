@@ -7,7 +7,7 @@ date: 2026-12-05
 
 ## Context
 
-Decisions, use cases, open questions and working assumptions carry IDs that code, work items and other records cite, so a reused number points a citation at the wrong record. With a docs folder per app (D-0017), apps worked in parallel would take the same numbers from one series. The owner settled the design in an interview from 2026-11-30 to 2026-12-05, and tests on 2026-12-05 shaped the lookup.
+Decisions, use cases, open questions and working assumptions carry IDs that code, work items and other records cite, so a reused number points a citation at the wrong record. With a docs folder per app (D-0017), apps worked in parallel would take the same numbers from one series. The owner settled the design in an interview from 2026-11-30 to 2026-12-05, and tests on 2026-12-05 shaped the lookup. On 2026-12-30 the time of the first check changed from before the pull request to before it is marked ready, because a draft now opens with the first pushed commit.
 
 ## Decision
 
@@ -15,7 +15,7 @@ Each docs folder numbers its own records, one series per ID kind. The root keeps
 
 The next number is one above the highest the folder or file has ever held, so a number stays taken after a delete or a move. It is read from the git history of the branch and of the target branch, merges included, plus the files as they stand, and no number is taken until that history is complete.
 
-Two branches can still take one number. The `check-record-ids` skill runs before the pull request and again when the user approves the merge, and the later branch renumbers its draft, because a record counts as a draft until it is on the target branch.
+Two branches can still take one number. The `check-record-ids` skill runs before the pull request is marked ready and again when the user approves the merge, and the later branch renumbers its draft, because a record counts as a draft until it is on the target branch.
 
 This binds step 2 of `skills/record-decision/SKILL.md`, `skills/update-undecided/SKILL.md` and `skills/update-project/SKILL.md`, which take every number from `skills/check-record-ids/SKILL.md`, and the scripts `check-record-ids.sh` and `next-id.sh` in `skills/check-record-ids/scripts/`.
 

@@ -11,6 +11,8 @@ UC-11 has a user run the workflow in a monorepo. The skills named fixed paths su
 
 On 2026-12-30 the owner changed one point, after a debate between two subagents, and had this record edited in place on that day. Until then a shared package had no project docs of its own. Now it may hold its own `ARCHITECTURE.md`, and its other docs stay where this record already put them.
 
+On 2026-12-30 the record also stopped placing the area lookup in step 1 of each skill, because `write-spec` and `implement` run it later.
+
 ## Decision
 
 `docs/workflow/areas.md` holds a Layout line, one of `single area`, `one product`, `independent apps` or `mixed`, and one row per area with the cells Area, Path, Label, Checks, Run from, Setup, Used by and Docs. Every repository with more than one row has a `.` row named `root`. A skill takes the innermost row whose path holds the files it works on and reads that row's Docs cell; no skill names a fixed docs path or branches on the Layout line. It asks the user which area only when the work touches no row's files, or rows with different docs folders.
@@ -20,7 +22,7 @@ On 2026-12-30 the owner changed one point, after a debate between two subagents,
 - **Single area and one product:** every row names the root `docs/`, and records keep bare IDs.
 - **Independent apps:** each app's row names a folder of its own, such as `apps/rca/docs/`, holding the full set of knowledge docs. The root `docs/` keeps only what binds more than one app or belongs to no app, and no `PROJECT.md`.
 - **Mixed:** each row inside a product names that product's docs folder, and each product folder gets a row of its own.
-- **An area that is not an app,** such as a shared package or `infra/`, names the folder its Used by areas share, otherwise the root `docs/`. No row's Docs cell is `none`.
+- **An area that is not an app,** such as a shared package or `infra/`, names the folder its Used by areas share or, when no area uses it, the folder of the one app it serves, otherwise the root `docs/`. No row's Docs cell is `none`.
 
 A shared package may hold its own `ARCHITECTURE.md` in a docs folder inside the package, such as `packages/ui/docs/ARCHITECTURE.md`, and no other project doc there. Its decisions, terms and open questions go to the folder its row names. A choice about a package's API, or a term it introduces, binds every app that uses it, so it belongs where the agents of those apps read. How the package is built inside binds no other area, so its description belongs next to the code. This covers shared packages only, not other areas that are not apps, such as `infra/`.
 
@@ -28,7 +30,7 @@ Apart from a package's own `ARCHITECTURE.md`, a skill writes to its row's folder
 
 A rerun of `setup-workflow` works out the rows again and shows each drift for the user to confirm. `docs/workflow/`, `docs/conventions/` and the workflow block in the root `AGENTS.md` exist once, at the root, in every layout. A session may start in any folder of the repository.
 
-This binds `skills/setup-workflow/templates/workflow/areas.md`, `skills/setup-workflow/templates/agents-block.md`, `skills/setup-workflow/SKILL.md`, `skills/find-area/SKILL.md` and the area lookup that opens step 1 of every skill that reads or writes a knowledge doc.
+This binds `skills/setup-workflow/templates/workflow/areas.md`, `skills/setup-workflow/templates/agents-block.md`, `skills/setup-workflow/SKILL.md`, `skills/find-area/SKILL.md` and the area lookup in every skill that reads or writes a knowledge doc.
 
 ## Alternatives
 

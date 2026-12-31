@@ -18,6 +18,8 @@ The words this project uses in its own sense, one meaning each. In code, docs an
 
 **Package**: a shared library that apps import, in a folder of its own with its own manifest, usually under `packages/`, such as `packages/ui`. Not an **App**, and not every workspace member, which npm and pnpm also call a package.
 
+**Prototype**: a throwaway answer to one question about what to build, such as which of several layouts works best, which the **User** picks by trying it.
+
 **Reference repository**: one of the agent-workflow skill repositories this project compares itself with in `docs/research/`, such as Matt Pocock's skills, the Elephant Goldfish Model, Spec Kit, OpenSpec, GSD, BMAD and superpowers.
 
 **Shaping**: turning a chosen **Work item** into a **Spec** the **User** has approved. Not Shape Up's shaping, which comes before work is chosen. Avoid: planning, refinement, grooming, specifying.
