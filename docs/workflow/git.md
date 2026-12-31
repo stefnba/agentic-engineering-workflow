@@ -9,13 +9,15 @@ Branches and worktrees the workflow skills create. Written by the `setup-workflo
 - Work branch: `work/<number>-<slug>`, one for every work item, cut from the target branch. A work item with one slice is built on it.
 - Slice branch: `slice/<number>-<slug>/<ticket>-<slice slug>`, cut from its work branch, such as `slice/123-invoice-export/124-export-one-invoice`
 - Spec draft: `.work/spec.md`, with `request.md` and `reviews/` beside it, committed on the work branch in its worktree until the spec is published
+- Prototype branch: `prototype/<slug>`, cut from the target branch and never merged
 
-`<number>` is the number of the work item, and `<slug>` is two to four words of its title in lowercase kebab-case, the same in every branch and path of the work item. `<ticket>` is the number of the slice's ticket, and `<slice slug>` is two to four words of the ticket's title in the same form.
+`<number>` is the number of the work item, and `<slug>` is two to four words of its title in lowercase kebab-case, the same in every branch and path of the work item. For a prototype, `<slug>` names its question in the same form. `<ticket>` is the number of the slice's ticket, and `<slice slug>` is two to four words of the ticket's title in the same form.
 
 ## Worktrees
 
 - Worktree path: `.worktrees/<number>-<slug>`, relative to the root of the main checkout
 - Slice worktree path: `.worktrees/<number>-<ticket>-<slice slug>`, relative to the root of the main checkout. It sits beside the work item's worktree, never inside it: from a `.worktrees/` folder in there, removing the work item's worktree deletes the slice's uncommitted files without a warning
+- Prototype worktree path: `.worktrees/prototype-<slug>`, relative to the root of the main checkout
 
 **Create and remove worktrees with plain `git worktree` commands.** `.gitignore` holds `/.worktrees/`, so the worktrees stay untracked; its leading slash anchors the pattern to the repository root, not the filesystem root.
 
