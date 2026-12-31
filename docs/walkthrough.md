@@ -175,7 +175,7 @@ Where it starts depends on the repository:
 
 The agent writes the settings, such as the target branch and the commands that check the code, into the [workflow docs](#workflow-docs). It also adds starting rules for commits and names in `docs/conventions/` when the repository has none. You look at the files, and the agent commits and pushes them once you agree. Setup never opens a pull request.
 
-Setup does not write the [project docs](#project-docs). It recommends that you run each skill.
+Setup does not write the [project docs](#project-docs). It recommends `describe-project`, which runs the skills that write all of them but `research/`.
 
 ### Work item tracking on GitHub
 
