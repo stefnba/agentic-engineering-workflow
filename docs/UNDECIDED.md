@@ -21,7 +21,6 @@ Nothing in this file is settled. Build on a working assumption and say that you 
 ### Tracker and setup
 
 - **Q-7: Are a work item's type and priority GitHub issue fields or labels?** Options: issue types and fields, with GitHub's default fields Priority (Urgent, High, Medium, Low), Effort, Start date and Target date, which every account, personal or organization, has had since 2026-11-11; or the labels `P0` to `P3` that the `setup-workflow` templates write, with type labels when the account has no issue types. Settles it: not given; report `docs/research/0001-github-native-issue-tracking.md` holds the facts. Blocks: the tracker templates of `setup-workflow`.
-- **Q-9: Does `setup-workflow` write issue forms, a pull request template and `.github/labels.yml`?** Options: issue forms for Backlog item, Task and Bug with blank issues disabled, a pull request template holding `Closes #N`, what changed, whether spec sections changed and how it was verified, and a `labels.yml` that an Action syncs; or none of these. Settles it: not given. Blocks: `setup-workflow`.
 - **Q-20: How does a row of `docs/workflow/areas.md` record where a shared package keeps its `ARCHITECTURE.md`?** A row has one Docs cell, and D-0017 lets a shared package hold that one file in a docs folder of its own. Options: not given. Settles it: not given. Blocks: `setup-workflow` and `find-area` handling a shared package's `ARCHITECTURE.md`.
 
 ### This file and assumptions
