@@ -14,7 +14,7 @@ The repository has a `docs/workflow/` folder that holds the facts the workflow s
 
 ## Guardrails
 
-**Write only these:** the files in `docs/workflow/`, the files the next rule allows in `docs/conventions/`, the workflow block in `AGENTS.md`, the import line in `CLAUDE.md`, the `/.worktrees/` line in `.gitignore`, and the label of each new area. Every other line of those files belongs to the user. Write nothing inside an app, and no knowledge doc: a doc in the wrong folder is reported, and the skill that writes it moves it.
+**Write only these:** the files in `docs/workflow/`, the files the next rule allows in `docs/conventions/`, the workflow block in `AGENTS.md`, the import line in `CLAUDE.md`, the `/.worktrees/` line in `.gitignore`, the label of each new area, and the priorities that `references/rerun.md` copies. Every other line of those files belongs to the user. Write nothing inside an app, and no knowledge doc: a doc in the wrong folder is reported, and the skill that writes it moves it.
 
 **In `docs/conventions/`, create a missing file and leave an existing one as it is.** An existing file holds the user's rules, which outlive the workflow. Report a conflict with `docs/workflow/` instead of editing it. The one exception is the hand-written Scope table of `docs/conventions/git.md` on a rerun, which the seed step covers.
 
@@ -95,6 +95,12 @@ Done when every line is `✅`, or the user has the report and the commands.
 
   ```bash
   gh api graphql -F owner='{owner}' -F name='{repo}' -f query='query($owner: String!, $name: String!) { repository(owner: $owner, name: $name) { issueTypes(first: 25) { nodes { name } } } }'
+  ```
+
+- **Priority field:** whether the query below prints `Urgent`, `High`, `Medium` and `Low`. GitHub gives every account this field. When it is missing or lacks one of them, ask the user in the confirm step to add it in the account's settings, under Planning.
+
+  ```bash
+  gh api graphql -F owner='{owner}' -F name='{repo}' -f query='query($owner: String!, $name: String!) { repository(owner: $owner, name: $name) { issueFields(first: 25) { nodes { ... on IssueFieldSingleSelect { name options { name } } } } } }' --jq '.data.repository.issueFields.nodes[] | select(.name == "Priority") | .options[].name'
   ```
 
 - **Default branch protection:** run both commands below, with the default branch in place of `<branch>`. Read the result from this table; a result it does not name falls to its last row. confirm: what the first returns for a caller without admin rights was not checked when this skill was written.
@@ -219,7 +225,6 @@ I write these files without committing, so you can look at them before I commit.
 
 **Labels**
 
-- `P0` — Drops other work
 - `area:web` — Work in apps/web
 - `area:root` — Work anywhere in the repository
 - `needs-decision` — Waits on a decision
@@ -256,7 +261,7 @@ Done when the message held a numbered question for each row of the table that ap
 
 **Write the Layout line, one row per confirmed area, the `.` row named `root` when the repository has more than one row, and the "Not areas" line from the confirm step.** Every row names a docs folder; `none` is not a value, and a repository with one area has one row naming `docs/`.
 
-**On a rerun, change only the values and texts named as a drift, and only those the user confirmed.** Take the file's values as the starting point, add each column the file lacks with the confirmed value, add each `- <Name>:` line that the template has and the file lacks, as the confirm message listed them, and keep every line the user added.
+**On a rerun, change only the values and texts named as a drift, and only those the user confirmed.** Take the file's values as the starting point, add each column the file lacks with the confirmed value, add each `- <Name>:` line that the template has and the file lacks, as the confirm message listed them, and keep every line the user added. Then follow "After writing `docs/workflow/`" in `references/rerun.md`.
 
 **Add the line `/.worktrees/` at the end of `.gitignore`, unless `git check-ignore` already reported `.worktrees/` as ignored.** Create `.gitignore` if it is missing.
 
@@ -326,7 +331,7 @@ Done when the user has answered, and `gh label list --limit 200` no longer shows
 - `AGENTS.md` — workflow block added at the end
 - `CLAUDE.md` — created with `@AGENTS.md`
 - `.gitignore` — added `/.worktrees/`
-- Labels — created `P0`, `P1`, `P2`, `P3`, `area:web`, `area:api`, `area:ui`, `area:root`, `needs-decision`, `blocked`
+- Labels — created `area:web`, `area:api`, `area:ui`, `area:root`, `needs-decision`, `blocked`
 - Existing labels — deleted `wontfix`, as you asked; kept `bug` and `enhancement`
 
 **Open**

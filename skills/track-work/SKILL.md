@@ -5,7 +5,7 @@ description: Use before creating, listing, reading, claiming, unassigning, chang
 
 # Track work
 
-Work items and tickets are GitHub issues. Reach them only with the commands and the script below.
+Work items and tickets are GitHub issues. Reach them only with the commands and the scripts below.
 
 ## Path conventions
 
@@ -14,24 +14,25 @@ Work items and tickets are GitHub issues. Reach them only with the commands and 
 
 ## Repository facts
 
-**Read `docs/workflow/tracker.md` before the first command.** It names the repository, the types, and the labels with their meanings. When the file is missing or lacks one of these, tell the user to run `setup-workflow` and stop.
+**Read `docs/workflow/tracker.md` before the first command.** It names the repository, and the types, priorities and labels with their meanings. When the file is missing or lacks one of these, tell the user to run `setup-workflow` and stop.
 
-**Add `--repo <owner>/<repo>` to every command, with the repository that file names.**
+**Add `--repo <owner>/<repo>` to every `gh issue` command, with the repository that file names.** A `gh api` command names it in its path.
 
 ## Commands
 
 | Action | Command |
 | --- | --- |
 | Create a work item | `gh issue create --title "<title>" --body "<body>" --type "<type>" --label "<labels>"` |
+| Set or change the priority of a work item | `sh <absolute path of scripts/set-priority.sh> <number> <priority>` |
 | Create the ticket of a slice | `gh issue create --title "<title>" --body "<body>" --type Task --parent <work item number>` |
 | List open work items | `gh issue list --state open --limit 1000` |
-| List open work items with labels and bodies | `gh issue list --state open --limit 1000 --json number,title,labels,body` |
+| List open work items with priorities, labels and bodies | The command below this table |
 | List the open work items of one area | `gh issue list --state open --label area:<name> --limit 1000` |
 | Read a work item | `gh issue view <number> --json title,body,state,assignees,comments` |
 | Claim a work item | `gh issue edit <number> --add-assignee @me` |
 | Unassign a work item | `gh issue edit <number> --remove-assignee @me` |
 | Replace the title and body of a work item or a ticket | `gh issue edit <number> --title "<title>" --body-file <file>` |
-| Add or remove labels, such as a flag or a changed priority | `gh issue edit <number> --add-label "<labels>" --remove-label "<labels>"`, with only the option that applies |
+| Add or remove labels, such as a flag | `gh issue edit <number> --add-label "<labels>" --remove-label "<labels>"`, with only the option that applies |
 | Comment on a work item | `gh issue comment <number> --body-file <file>` |
 | Mark a ticket as blocked by another | `gh issue edit <number> --add-blocked-by <number of the other ticket>` |
 | Close a ticket after its slice's pull request merges into the work branch | `gh issue close <number>` |
@@ -39,13 +40,19 @@ Work items and tickets are GitHub issues. Reach them only with the commands and 
 | Close a work item the user no longer wants | `gh issue close <number> --reason "not planned"` |
 | Close a work item that another issue covers | `gh issue close <number> --duplicate-of <number of the other issue>` |
 
+```bash
+gh api --paginate "repos/<owner>/<repo>/issues?state=open&per_page=100" --jq '.[] | select(.pull_request | not)
+  | {number, title, labels: [.labels[].name], body,
+     priority: ([.issue_field_values[]? | select(.issue_field_name == "Priority") | .single_select_option.name][0])}'
+```
+
 **When `docs/workflow/tracker.md` lists the types as `type:` labels, pass the type as a label.** For a work item, drop `--type` and put the type label first in `--label`. For a ticket, replace `--type Task` with `--label "type:task"`.
 
 ## Classification
 
-**Give every work item one type, one priority and the area label of every area it touches.** Add a flag label, such as `blocked`, only while the flag holds.
+**Give every work item one type, one priority and the area label of every area it touches.** Create it first, then set its priority. Add a flag label, such as `blocked`, only while the flag holds.
 
-**When `docs/workflow/tracker.md` says the labels are not created on GitHub yet, create the work item with its type alone.**
+**When `docs/workflow/tracker.md` says the labels are not created on GitHub yet, leave out `--label`.**
 
 ## Drop a work item
 

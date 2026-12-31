@@ -19,7 +19,7 @@ Recommend one work item from the backlog, checked against the code, and say why.
 
 ### 1. Read the backlog
 
-**Run the `track-work` skill.** Run its status script without a number, and its row that lists open work items with labels and bodies.
+**Run the `track-work` skill.** Run its status script without a number, and its row that lists open work items with priorities, labels and bodies.
 
 **Keep the items whose status is Backlog.** Pass over each that has an open blocking issue or the label `blocked` or `needs-decision`. When none is left, say why each was passed over, and stop.
 
@@ -27,11 +27,11 @@ Done when each open item is kept or passed over.
 
 ### 2. Order the items
 
-**Order by the priority label first.** `docs/workflow/tracker.md` names the priority labels and their order.
+**Order by priority first.** `docs/workflow/tracker.md` names the priorities, the highest first.
 
-**Within one priority, or without labels, judge by the roadmap and by what other work depends on the item.** Run the `find-area` skill once for each area label on the kept items, naming that area; with no area label, run it once without a name. Read the roadmap in the `PROJECT.md` of each docs folder it gives.
+**Within one priority, or without one, judge by the roadmap and by what other work depends on the item.** Run the `find-area` skill once for each area label on the kept items, naming that area; with no area label, run it once without a name. Read the roadmap in the `PROJECT.md` of each docs folder it gives.
 
-**Place the items with no priority label after all the labelled ones, ordered by the same judgment, and mark each `no priority`.**
+**Place the items with no priority after all the others, ordered by the same judgment, and mark each `no priority`.**
 
 Done when the kept items are in one order.
 
@@ -50,7 +50,7 @@ Done when one item is confirmed as still needed, or every kept item is checked.
 **Report in this shape, and leave out a line with nothing to say.** The content is invented.
 
 ```markdown
-**Work on #41, send reminders for late invoices.** P1, and #48 is blocked by it.
+**Work on #41, send reminders for late invoices.** High, and #48 is blocked by it.
 **Code:** partly built. `src/billing/overdue.ts:12-40` finds late invoices; nothing sends a message.
 
 **Already built:** #37, CSV export: `src/export/csv.ts:8-52` covers the download and every column it asks for.
