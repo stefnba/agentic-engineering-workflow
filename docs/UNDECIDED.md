@@ -4,11 +4,13 @@ Nothing in this file is settled. Build on a working assumption and say that you 
 
 ## Open questions
 
+### Backlog
+
+- **Q-23: Does v2 get a triage skill?** Options: a skill that compares the backlog with the code, recommends one work item and says why; or no skill, and the user picks from the list `track-work` prints. Settles it: real use, once a backlog is too long to pick from by eye. Blocks: the Backlog section of `docs/walkthrough.md`.
+
 ### Shaping
 
-The other open points of shaping sit under "Not settled" in the files of `docs/skill-rationale/`, such as `write-spec.md`.
-
-- **Q-22: What is the shortcut?** It does not depend on whether the work is small or large. Options: a work item that has a spec and a review but is always built as one slice; or no shortcut, as `docs/skill-rationale/write-spec.md` records. Settles it: not given. Blocks: the Shortcut section of `docs/walkthrough.md`, and whether Build may start from a request without a spec.
+- **Q-22: What is the shortcut?** It does not depend on whether the work is small or large, and the work has a spec, as every work item does. Options: a work item that has a spec and a review but is always built as one slice; or no shortcut. Settles it: not given. Blocks: the Shortcut section of `docs/walkthrough.md`.
 
 ### Distribution
 
@@ -18,12 +20,11 @@ The other open points of shaping sit under "Not settled" in the files of `docs/s
 
 ### Branches and shipping
 
-- **Q-5: Does the workflow support work landing on `dev`, with releases from `dev` to `main`?** Options: yes, with a temporary dev branch, or a long-lived `dev` that is the default branch or whose release pull request closes the work items; or no, with work landing on the default branch. Settles it: not given. Blocks: the shipping skill.
+- **Q-5: Does the workflow support work landing on `dev`, with releases from `dev` to `main`?** Options: yes, with a temporary dev branch, or a long-lived `dev` that is the default branch or whose release pull request closes the work items; or no, with work landing on the default branch. Settles it: not given. Blocks: releases from `dev`, which the `ship` skill does not cover.
 
 ### Tracker and setup
 
 - **Q-7: Are a work item's type and priority GitHub issue fields or labels?** Options: issue types and fields, with GitHub's default fields Priority (Urgent, High, Medium, Low), Effort, Start date and Target date, which every account, personal or organization, has had since 2026-11-11; or the labels `P0` to `P3` that the `setup-workflow` templates write, with type labels when the account has no issue types. Settles it: not given; report `docs/research/0001-github-native-issue-tracking.md` holds the facts. Blocks: the tracker templates of `setup-workflow`.
-- **Q-8: Does the tracker read GitHub's native issue status?** Options: the native status, in public preview since 2026-11-23, whose fixed set has no Shaping or Ready and which `gh` cannot set yet; or the status derived from the issue and its pull request, as the `track-work` skill does now. Settles it: not given; report `docs/research/0001-github-native-issue-tracking.md` holds the facts, in its sections on issue status. Blocks: the `track-work` skill.
 - **Q-9: Does `setup-workflow` write issue forms, a pull request template and `.github/labels.yml`?** Options: issue forms for Backlog item, Task and Bug with blank issues disabled, a pull request template holding `Closes #N`, what changed, whether spec sections changed and how it was verified, and a `labels.yml` that an Action syncs; or none of these. Settles it: not given. Blocks: `setup-workflow`.
 - **Q-20: How does a row of `docs/workflow/areas.md` record where a shared package keeps its `ARCHITECTURE.md`?** A row has one Docs cell, and D-0017 lets a shared package hold that one file in a docs folder of its own. Options: not given. Settles it: not given. Blocks: `setup-workflow` and `find-area` handling a shared package's `ARCHITECTURE.md`.
 
