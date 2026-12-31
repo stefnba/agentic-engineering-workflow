@@ -62,7 +62,7 @@ Skip when the work branch exists.
 
 **On stop, unassign the work item with the unassign row, run the status sync on it, and end.**
 
-**On merge, ask which work item stays.** When it is the other one, do as on stop.
+**On merge, ask which work item stays, and offer to close the other one as its duplicate.** On a yes, follow "Drop a work item" of `track-work` for the one that goes. When this work item is the one that goes, end as on stop, whatever the answer.
 
 Done when the user has settled each overlap, or you found none.
 
