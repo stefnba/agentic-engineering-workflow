@@ -82,7 +82,7 @@ The drafts are in the `.work/` folder of the new worktree:
 
 The agent commits these files on the branch, so you can see how the draft changes. Publishing the spec keeps this worktree and its branch. The branch becomes the [work branch](#branches-worktrees-and-pull-requests) that the slices merge into.
 
-**Fresh subagents review the spec.** Through the `review-spec` skill, they check it against your request and the code, each from one angle: purpose, simplicity, clarity, fit with the code, risks, security and slices. The agent fixes the clear problems by itself, such as a line that contradicts what you asked for, and shows you what it changed. You decide the rest, such as preferences, scope and any choice between options.
+**Fresh subagents review the spec.** Through the `review-spec` skill, they check it against your request and the code, each from one angle: purpose, simplicity, clarity, fit with the code, risks, security and slices. Another fresh subagent, the validator, then tries to disprove each finding and keeps only what holds and matters. The agent fixes the clear problems by itself, such as a line that contradicts what you asked for, and shows you what it changed. You decide the rest, such as preferences, scope and any choice between options. A last fresh subagent then checks only the fixes. The findings and your decisions are saved in `reviews/`, so you can pause a review and continue it later.
 
 **You approve the reviewed spec through the `publish-spec` skill.** The final text then replaces the body of the work item's issue. The findings you rejected go into a comment on that issue, each with your reason, so the code reviewers in [Build](#build) do not raise them again. The agent then removes `.work/` from the branch, because the issue now holds what the build needs.
 
@@ -114,9 +114,11 @@ Build is a loop: the agent writes the code, fresh subagents review it, and the a
 
 **The agent builds.** Through the `implement` skill, it works from the approved [spec](#shape). It writes each test before the code that makes it pass, and then runs the checks. The work happens on the branch of the work item or the slice, in a worktree, and shows up as a [draft pull request](#branches-worktrees-and-pull-requests).
 
-**Fresh subagents review the code.** Through the `review-code` skill, they check it, each from one angle: whether it matches the spec, whether it is correct and secure, whether the tests prove it, and whether it is simple and follows the repository's rules. The agent fixes the clear problems, runs the checks again, and the code goes back to review. The review is clean when it finds no clear problem any more. Then the agent marks the pull request ready for review.
+**Fresh subagents review the code.** Through the `review-code` skill, they check it, each from one angle: whether it matches the spec, whether it is correct and secure, whether the tests prove it, and whether it is simple and follows the repository's rules. As in the spec review, a fresh validator tries to disprove each finding, so the agent that wrote the code never judges findings on its own work. The findings stay in the agent's session, because it fixes the clear problems at once.
 
-**What is not a clear problem is yours to decide.** The agent lists such findings in the pull request's body, for example a choice the spec left open. When clear problems are left after three rounds, it stops and shows them to you.
+**After the first round, only the fixes are checked.** The agent fixes the clear problems and runs the checks again. One fresh subagent then reads the fixes and the findings behind them, and says whether each problem is solved and what a fix broke. Reviewing the whole change again would mostly bring up new, smaller points. The review is clean when no clear problem is left. Then the agent marks the pull request ready for review.
+
+**What is not a clear problem is yours to decide.** The agent lists such findings in the pull request's body, for example a choice the spec left open. When clear problems are left after three rounds, the first one included, it stops and shows them to you.
 
 **Each [slice](#shape) goes through this loop on its own.** When a work item has several slices, each one comes back to you as its own small pull request. One last pull request brings them all to the target branch, and you approve that one too. The subagents do not review it again, because they reviewed every slice.
 
@@ -133,7 +135,7 @@ Such a problem gets one line at the end of the pull request's body, with its pro
 
 Review is your turn. The agent has finished its part and waits while you read the pull request.
 
-**You say what to change.** The pull request becomes a draft again, what you ask for goes back through the [Build](#build) loop, and you wait for the agent. Once the subagents' review is clean, the pull request returns to you. When you have nothing left to change, the work moves on to [Ship](#ship).
+**You say what to change.** The pull request becomes a draft again, what you ask for goes back through the [Build](#build) loop, and you wait for the agent. The loop starts with a full review again, because your changes are new work. Once the subagents' review is clean, the pull request returns to you. When you have nothing left to change, the work moves on to [Ship](#ship).
 
 **When your request changes what the spec says, the agent first changes the spec in the issue and shows you the new wording.** The reviewers and later slices then work from what you now want. A short comment on the issue says what changed and why.
 
