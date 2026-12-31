@@ -25,6 +25,7 @@ Work items and tickets are GitHub issues. Reach them only with the commands and 
 | Create a work item | `gh issue create --title "<title>" --body "<body>" --type "<type>" --label "<labels>"` |
 | Create the ticket of a slice | `gh issue create --title "<title>" --body "<body>" --type Task --parent <work item number>` |
 | List open work items | `gh issue list --state open --limit 1000` |
+| List open work items with labels and bodies | `gh issue list --state open --limit 1000 --json number,title,labels,body` |
 | List the open work items of one area | `gh issue list --state open --label area:<name> --limit 1000` |
 | Read a work item | `gh issue view <number> --json title,body,state,assignees,comments` |
 | Claim a work item | `gh issue edit <number> --add-assignee @me` |
