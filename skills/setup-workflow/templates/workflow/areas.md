@@ -21,7 +21,8 @@ row; a file belongs to its innermost row. Columns:
   `uv sync --all-packages` for a uv workspace; `none` when the area has nothing to install.
 - Used by: the areas that import this one directly, or `none`.
 - Docs: the area's docs folder, never `none`, ending in a slash. In one product every row names `docs/`.
-  An area that is not an app names the folder that every area in its Used by cell shares, otherwise `docs/`.
+  An area that is not an app names the folder that every area in its Used by cell shares. When no area uses it,
+  it names the folder of the one app it serves. Otherwise it names `docs/`.
 Example rows:
 | rca | `apps/rca` | `area:rca` | `uv run pytest` | `apps/rca` | `uv sync --all-packages` | none | `apps/rca/docs/` |
 | root | `.` | `area:root` | `none` | `none` | `none` | none | `docs/` | -->
