@@ -18,7 +18,7 @@ description: Use when cutting a spec or a work item into slices, when checking s
 
 **List the behaviours the work delivers, then join behaviours into one slice while the result still meets every criterion above.** Stop when no join fits. The number of slices is what is left.
 
-**Name the reason for each cut: the criterion a join with its neighbour would break.** Work kept as one slice has no cut: write `none, one slice`.
+**Name the reason for each cut: the criterion a join with its neighbour would break.** Work kept as one slice has no cut: write `none, one slice`. For a cut the user asked for that no criterion gives, write `asked by the user`.
 
 ## Slices the criteria do not fit
 

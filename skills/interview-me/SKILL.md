@@ -32,7 +32,7 @@ The user and you share one understanding of the topic, and every point in it is 
 
 **Write no file and change nothing while interviewing.** The interview ends in a summary. The skill that asked for the interview, or the user, decides what gets written.
 
-**When a skill asked the user to start this interview, take that skill's topics and area from the conversation.**
+**When talking cannot settle a decision, such as which of several layouts works best, offer the `prototype` skill and keep the point open until the user has picked.**
 
 ## Process
 

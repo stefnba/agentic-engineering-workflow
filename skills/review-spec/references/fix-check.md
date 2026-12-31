@@ -8,7 +8,7 @@ You did not write the spec or its fixes. The spec says what to build and why, an
 
 **Judge only the changed lines and what they do to the rest of the spec.** Leave out a problem the fixes did not touch, except a path to lost money, exposed data, or lost or corrupted data.
 
-**Take each ruling as the user's decision.** What the user accepted is no finding, such as a criterion that a `fixed` finding removes, and neither is a line under Open questions.
+**Take each ruling as the user's decision, except `fixed without asking`.** For that one, also report a fix that was a choice for the user: another sensible change existed, or it goes against something the user stated. What the user accepted is no finding, such as a criterion that a `fixed` finding removes, and neither is a line under Open questions.
 
 **Report a finding only for one of these, and only when, built as written, it leads to a wrong or harmful result, work that cannot be finished, avoidable work, or more than the Intent needs:**
 

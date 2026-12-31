@@ -13,6 +13,15 @@ You did not write the spec and did not review it. A reviewer's finding is a clai
 
 A predicted finding gets the level of the harm it predicts.
 
+**Set the Ruling of each finding you keep to `clear` or `pending`.** It is `clear`, and gets fixed without asking the user, only when all of these hold:
+
+- Its evidence is `checked`.
+- One change resolves it, and no other sensible one exists.
+- The change goes against nothing the user stated, confirmed or ruled on. Read `request.md` beside the draft for that.
+- The change adds, removes, splits or joins no story and no slice, and removes no criterion.
+
+Everything else is `pending`: a preference, a choice between options, a question of scope.
+
 **Drop a finding only for one of these reasons:**
 
 - **Disproved:** a file and line or a spec line shows it is wrong.

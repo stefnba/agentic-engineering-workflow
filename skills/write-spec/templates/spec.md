@@ -68,7 +68,7 @@ Example:
 ## Slices
 
 <!-- One line per slice. Its slots: the name, the IDs of the criteria it delivers, the reason for its cut, what it needs to exist first, and its flags.
-Cut: the criterion a join with a neighbouring slice would break, which is vertical, working, fitting or revertable. A spec with one slice has no cut: write "none, one slice".
+Cut: the criterion a join with a neighbouring slice would break, which is vertical, working, fitting or revertable. For a cut the user asked for that no criterion gives, write "asked by the user". A spec with one slice has no cut: write "none, one slice".
 Needs: the name of each slice that must land first, or "nothing".
 Flags: a few words that say why the slice cannot be vertical, working, fitting or revertable as the `slice-rule` skill asks, or "none". That skill lists the cases that get one.
 
@@ -80,7 +80,7 @@ Example:
 
 ## Open questions
 
-<!-- One line per question not settled yet, with whether it blocks. A question blocks when its answer can change a story, an acceptance criterion or a constraint, so it must be answered before the slices are cut. Keep the line about unconfirmed slices until the user confirms them.
+<!-- One line per question not settled yet, with whether it blocks. A question blocks when its answer can change a story, an acceptance criterion or a constraint, so it must be answered before the slices are confirmed. Keep the line about unconfirmed slices until the user confirms them.
 
 Example:
 - Does the bookkeepers' spreadsheet need a byte order mark to open the file correctly? Blocks: yes, the answer adds a criterion to the first story.

@@ -6,13 +6,13 @@ description: Use when the user types the review-spec command to have the spec dr
 
 # Review a spec
 
-The spec draft holds every fix the user accepted, and each angle's file records what its reviewer found, how the user ruled, or that the user skipped it.
+The spec draft holds every clear fix and every fix the user accepted, and each angle's file records what its reviewer found, how the user ruled, or that the user skipped it.
 
 ## Path conventions
 
 - `references/` and `templates/` paths are relative to this skill's folder, the folder holding this file.
 - `docs/workflow/` and `docs/conventions/` paths start at the repository root, `git rev-parse --show-toplevel`.
-- The `Spec draft` line of `docs/workflow/git.md` gives the draft's path and its worktree, which is relative to the main checkout, the first entry of `git worktree list`. The review files are `reviews/<angle>.md` in the draft's folder, and a round's reports `reports/<angle>.md` in a folder next to `reviews/` until the user has ruled. Run their git commands in that worktree with `git -C`.
+- `docs/workflow/git.md` gives the draft's path in its `Spec draft` line, and its worktree in the `Worktree path` line, relative to the main checkout, the first entry of `git worktree list`. Find the work branch by the work item's number, and the worktree as the one that has it checked out. The review files are `reviews/<angle>.md` in the draft's folder, and a round's reports `reports/<angle>.md` in a folder next to `reviews/` until the user has ruled. Run their git commands in that worktree with `git -C`.
 
 ## Guardrails
 
@@ -20,7 +20,7 @@ The spec draft holds every fix the user accepted, and each angle's file records 
 
 **Spawn every subagent fresh, never as a fork or copy of this conversation.**
 
-**Never drop, soften or re-level a finding yourself.** You may have written the spec, so a fresh validator sorts and the user rules.
+**Never drop, soften or re-level a finding yourself.** You may have written the spec, so a fresh validator sorts and marks the clear fixes, and the user rules on the rest.
 
 **Only the user skips an angle.** Suggest no skip and infer none.
 
@@ -30,13 +30,13 @@ The spec draft holds every fix the user accepted, and each angle's file records 
 
 **Commit by path, with `git add -f -- <files>` then `git commit -m "<message>" -- <files>`,** as `.work/` may be ignored. Follow `docs/conventions/git.md` for the message when it exists, else the style of the last commits.
 
-**When `docs/workflow/git.md` has no `Spec draft` line, or `docs/workflow/models.md` is missing, tell the user to run `setup-workflow` and stop.**
+**When `docs/workflow/git.md` has no `Spec draft`, `Work branch` or `Worktree path` line, or `docs/workflow/models.md` is missing, tell the user to run `setup-workflow` and stop.**
 
 ## Process
 
 ### 1. Open the draft
 
-**Take the work item's number from the user or the current `spec/<number>` branch.** When neither gives it and there are several drafts, ask. When there is no draft, tell the user to type the `write-spec` command and stop.
+**Take the work item's number from the user or the current work branch.** When neither gives it and there are several drafts, ask. When there is no draft, tell the user to type the `write-spec` command and stop.
 
 **Read the draft and every review file.** When `reports/` is committed and its last commit is newer than the last commit that touched `reviews/`, the sort was interrupted and the round is in no commit: restore the review files to their last commit, then redo "Sort and write" from the committed reports before anything else. Its start hash is `git hash-object` of the draft, which does not change before the rulings. Otherwise, a round under `Status: pending` was interrupted. All files with one belong to it: commit them when they are uncommitted, then finish it from the first step left open, the rulings, the check of the fixes or the record, before anything else. Its start hash is their `Spec reviewed`. A `pending` file without a round has not been reviewed yet.
 
@@ -81,7 +81,7 @@ Done when the angles to run are named and the files committed.
 - the worktree root, unless its angle file says the draft only
 - `reports/<angle>.md`, to write its report to
 - for the slices angle, the `SKILL.md` of the `slice-rule` skill
-- for the purpose angle, `request.md` and `change.md` beside the draft, each when it exists
+- for the purpose angle, `request.md` beside the draft, when it exists
 
 Pass no earlier findings, no rulings and no reasons of yours.
 
@@ -112,9 +112,11 @@ Done when each reviewed angle's file holds the committed round.
 
 **Open your message with the `Understood:` line of `reports/clarity.md`, word for word, as "A fresh reader understood: …", also when no finding was kept.** A reviewer can misread the spec without noticing, and only the user can tell. Leave it out when clarity did not run, and wait for no answer about it. When the user says it is wrong, ask what they meant if they did not say, add a blocker with the next free number to the clarity review file, naming the line that was misread or what the spec leaves out, in place of `No findings.` when that stands there. Fix it like an accepted finding.
 
-**Show the kept findings in the shape of the file, blockers first, with the ruling you recommend and why in place of the Ruling line.** For a finding with options, recommend one, say so when it is not the one the file recommends, and ask for any fact the choice needs that only the user knows. Show them all in one message, and name each ruling that would add, remove, split or join slices, and each that would bring dropped findings back. When the validator dropped any, say how many and that the review files list them. Take each answer for the finding it names, by number or subject; a bare "yes" to several accepts nothing, and "fix all" accepts every one with the option you recommend.
+**First fix each finding whose Ruling is `clear`, without asking,** as the paragraph on accepted findings below says, and set its Ruling to `fixed without asking`. Show these fixes first in your message, one line each: what was wrong and what the draft says now. When the user wants one undone, restore the old text and set `rejected, <the user's reason>`.
 
-**Change nothing in the draft before the user has ruled.**
+**Then show the findings whose Ruling is `pending`, in the shape of the file, blockers first, with the ruling you recommend and why in place of the Ruling line.** For a finding with options, recommend one, say so when it is not the one the file recommends, and ask for any fact the choice needs that only the user knows. Show them all in one message, and name each ruling that would add, remove, split or join slices, and each that would bring dropped findings back. When the validator dropped any, say how many and that the review files list them. Take each answer for the finding it names, by number or subject; a bare "yes" to several accepts nothing, and "fix all" accepts every one with the option you recommend.
+
+**Make no other change to the draft before the user has ruled on it.**
 
 **When the user questions a finding, open its evidence again.** Withdraw it only for a fact you can name, as `withdrawn, <the fact>`; the user's doubt alone is not one.
 
@@ -122,7 +124,7 @@ Done when each reviewed angle's file holds the committed round.
 
 **For each accepted finding, change the draft, then set its Ruling to `fixed`, or `fixed, <the option the user chose>`.** State the wanted behaviour as a criterion or constraint, so the code review can check it. When a fix adds, changes or removes a criterion, update the Slices section in the same change, so each criterion sits in one slice. For each rejected one, set `rejected, <the user's reason>`. When a fix settles a choice that meets the bar of `record-decision`, `update-undecided` or `update-glossary`, run that skill from inside the spec worktree and, once the user has seen its files, commit them apart, touching nothing under `.work/`. When that skill stops without writing, put the choice in Open questions as a blocking line and tell the user.
 
-Done when no Ruling reads `pending`.
+Done when no Ruling reads `clear` or `pending`.
 
 ### 7. Check the fixes
 
