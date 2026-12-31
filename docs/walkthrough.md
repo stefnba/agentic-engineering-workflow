@@ -36,7 +36,19 @@ A work item moves through these stages:
 
 The backlog holds the ideas you have not started yet. Each one is a work item, kept as an open GitHub issue. A line such as "customers want reminders on late invoices" is enough, because the details come later.
 
-An idea often comes up during other work. You ask the agent to note it for later, it creates the issue, and the other work goes on.
+An idea often comes up during other work. You type the `add-backlog` command with the idea, the agent creates the issue, and the other work goes on.
+
+**The agent checks the open issues before it adds one.** Two cases differ from a plain new one:
+
+- **The idea is already there:** it adds nothing and names the issue.
+- **A similar one exists:** it adds yours and names the other.
+
+Each new issue gets a title you can recognise in a list. Its body holds your own words, or the line you picked from a list. The agent marks any context it adds as its own.
+
+**Only you start `add-backlog`, so the backlog holds what you chose.** The agent adds nothing on its own and suggests nothing while it works on something else. Other skills also find or need new items, such as these:
+
+- **`describe-project` only lists the work it found.** You add the ones you want with `add-backlog`.
+- **`write-spec` creates an issue itself, after the same check.** It does so when you start from an idea that has no issue, and when you agree to split off a question too big for the spec. If an issue already covers your idea, it asks whether to go on with that one.
 
 When you are ready for something new, you pick a work item by its issue number or ask the agent to triage. The one you pick moves to [Shape](#shape).
 
@@ -55,7 +67,7 @@ Shaping starts in one of two ways:
 
 **The idea is usually big or vague, so the agent offers to interview you.** The `interview-me` skill runs that interview. When you skip it, the agent asks you to write down everything you have in mind, in any order. If that is enough, it drafts the spec. If not, it first asks for what is missing.
 
-**When you ask for the spec, the agent drafts it in a worktree of its own.** If you started from a conversation, the agent first creates the issue, with what you asked for as its body. The `write-spec` skill then creates the worktree and its branch from the [target branch](#branches-worktrees-and-pull-requests) and names both after the issue number. Your own checkout can stay on any branch.
+**When you ask for the spec, the agent drafts it in a worktree of its own.** If you started from a conversation, the `write-spec` skill first checks that [no open issue covers your idea](#backlog), then creates one itself, with what you asked for as its body. You do not need `add-backlog` for this. The skill then creates the worktree and its branch from the [target branch](#branches-worktrees-and-pull-requests) and names both after the issue number. Your own checkout can stay on any branch.
 
 **The agent cuts the work into slices as part of the draft.** A slice is one part of a work item that runs through every layer its behaviour needs and leaves the system working. The agent makes as few as possible, and you see the cut with the draft.
 
@@ -183,13 +195,13 @@ Setup does not write the [project docs](#project-docs). It recommends `describe-
 
 A work item is one GitHub issue from the first idea to the merge. Its body holds your request at first and the spec once you approve it. Its comments hold what comes up on the way, such as rejected findings and changes to the spec.
 
-Each work item gets a type, a priority and the label of every [area](#monorepos) it touches. The type says what kind of work it is:
+Each work item gets a type and the label of every [area](#monorepos) it touches. A priority is optional. The type says what kind of work it is:
 
 - **Feature:** adds or changes what the product does.
 - **Bug:** the product does something wrong.
 - **Task:** any other work, and the ticket of a slice.
 
-The priority is GitHub's own Priority field: Urgent, High, Medium or Low. You can set it on the issue yourself or have the agent do it. A ticket has none.
+The priority is GitHub's own Priority field: Urgent, High, Medium or Low. You can set it on the issue yourself or have the agent do it. The agent never picks one unasked, and a work item without one comes after the others in triage. A ticket has none.
 
 The agent reaches the issues through the `track-work` skill, which also derives [where work stands](#where-work-stands).
 
