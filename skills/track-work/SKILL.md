@@ -35,6 +35,8 @@ Work items and tickets are GitHub issues. Reach them only with the commands and 
 | Mark a ticket as blocked by another | `gh issue edit <number> --add-blocked-by <number of the other ticket>` |
 | Close a ticket after its slice's pull request merges into the work branch | `gh issue close <number>` |
 | Close a work item | `gh issue close <number>`, after its pull request merges into the target branch |
+| Close a work item the user no longer wants | `gh issue close <number> --reason "not planned"` |
+| Close a work item that another issue covers | `gh issue close <number> --duplicate-of <number of the other issue>` |
 
 **When `docs/workflow/tracker.md` lists the types as `type:` labels, pass the type as a label.** For a work item, drop `--type` and put the type label first in `--label`. For a ticket, replace `--type Task` with `--label "type:task"`.
 
@@ -43,6 +45,16 @@ Work items and tickets are GitHub issues. Reach them only with the commands and 
 **Give every work item one type, one priority and the area label of every area it touches.** Add a flag label, such as `blocked`, only while the flag holds.
 
 **When `docs/workflow/tracker.md` says the labels are not created on GitHub yet, create the work item with its type alone.**
+
+## Drop a work item
+
+**Drop a work item only when the user names it.** Show what would be lost first: its open pull requests, branches, worktrees and uncommitted changes, and the same for the prototype its spec names. Go on only after the user's yes.
+
+1. Close its open pull requests with `gh pr close <number>`.
+2. Remove its slice and work worktrees and branches, by the names in `docs/workflow/git.md`, and the prototype its spec names, local and on the remote. The user's yes covers `git worktree remove --force` and `git branch -D`, for what you showed them and nothing else.
+3. Close its open tickets and then the work item with the row that fits. Use no label for it and delete no issue.
+
+Done when the status script prints Done for the work item and each ticket.
 
 ## Status
 
@@ -58,3 +70,5 @@ The states, from first to last: Backlog, Shaping, Ready to build, Building, Read
 **When a line says `Merged, not closed`, tell the user that only the close and the cleanup are left, and build nothing for it.**
 
 **When the user asks where all the work stands, show every open work item in one table, the state nearest to Done first, with each ticket under its parent.**
+
+**For a work item with several slices, add how many are merged, such as "2 of 3 slices merged".** Read its tickets, closed ones included, with `gh issue view <number> --json subIssues`: a closed ticket is a merged slice.

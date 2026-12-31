@@ -20,7 +20,7 @@ description: Use when a repository with code has no `ARCHITECTURE.md` in its doc
 
 **Describe the code as it is.** Plans, intentions and choices the code does not show belong in decision records or in the area's `PROJECT.md`.
 
-**Change an existing file only after the user approves the change.** Show the lines you would change, each with the cite that makes it true.
+**Change an existing file only after the user approves the change.** Show the lines you would change, each with the cite that makes it true. When `implement` runs this skill, write the change without asking: the user reviews it in the pull request.
 
 **Write no secret and no private data, such as a token or a customer's email address: everything in a docs folder must be safe to publish.**
 
@@ -60,9 +60,11 @@ Done when every cite and link resolves.
 
 ### 4. Write the file
 
-**When a read of the file's exact path fails, fill `templates/ARCHITECTURE.md` into it, and delete its comments as you fill.** When it exists, show the changes and wait for approval.
+**When a read of the file's exact path fails, fill `templates/ARCHITECTURE.md` into it, and delete its comments as you fill.** When it exists, get the approval the guardrail asks for, then change it.
 
 **Set the "Built from" line to the output of `git rev-parse --short HEAD`.** An uncommitted change in a cited file makes the line false; say so in the report.
+
+**When `implement` runs this skill, write the commit where the branch left the target branch instead, and the work item:** ``Built from commit `<sha>`, with the changes of #<number>.`` `git merge-base HEAD origin/<target branch>` prints that commit. A squash merge drops the branch's own commits, so the next run would not find them.
 
 Done when every claim in the file carries a cite.
 

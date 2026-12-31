@@ -1,6 +1,6 @@
 ---
 name: check-record-ids
-description: Use before opening a pull request, again when the user approves a merge, and after renumbering a record, in a repository with `docs/workflow/`. Also use when a decision, use case, question or assumption ID may have been taken on two branches at once, or the user asks "is this number free" or "check the record IDs". Also use when another skill or the user needs the next free decision, use case, question or assumption ID.
+description: Use before marking a pull request ready for review, again when the user approves a merge, and after renumbering a record, in a repository with `docs/workflow/`. Also use when a decision, use case, question or assumption ID may have been taken on two branches at once, or the user asks "is this number free" or "check the record IDs". Also use when another skill or the user needs the next free decision, use case, question or assumption ID.
 ---
 
 # Check record IDs
@@ -44,14 +44,14 @@ Done when the script has exited and you have its output.
 ### 2. Act on the result
 
 - **Exit 0 and no output:** no clash. Report that the IDs are free.
-- **A line starting "cannot compare":** the script could not see the whole history, so a clash could still be there. Do not open the pull request. Take the action for the reason after the colon, then run the script again:
+- **A line starting "cannot compare":** the script could not see the whole history, so a clash could still be there. Do not mark the pull request ready or merge it. Take the action for the reason after the colon, then run the script again:
   - **"this clone is shallow":** ask the user to run `git fetch --unshallow`.
   - **"not inside a git repository":** run the script from a folder of the repository.
   - **"no remote named origin":** ask the user to add the remote, or which remote holds the target branch.
   - **"origin has no branch <name>, push it first":** ask the user to push that branch. When the name is the target branch, ask which branch `docs/workflow/git.md` should name.
   - **"fetching from origin failed":** ask the user to check the network and their access to origin.
   - **"no merge base" or "ref missing":** the history of the branch and of origin is unrelated or incomplete. Ask the user.
-- **"No target branch in docs/workflow/git.md":** the file is missing or has no `- Target branch:` line. Run `setup-workflow`, or ask the user, and do not open the pull request.
+- **"No target branch in docs/workflow/git.md":** the file is missing or has no `- Target branch:` line. Run `setup-workflow`, or ask the user, and do not mark the pull request ready or merge it.
 - **"Used twice on this branch" or "Also added on <ref>", then lines like `D-0007 (docs)` or `UC-rca-1 (apps/rca/docs)`:** each line is an ID and the docs folder that holds it. An ID that the target branch added and later deleted still counts as added, because a number stays taken. Renumber each of them in the renumber step.
 
 Done when the script exits 0 with no output, the user has the "cannot compare" or "No target branch" line and how to fix it, or you have the list of IDs to renumber.
@@ -62,9 +62,9 @@ Done when the script exits 0 with no output, the user has the "cannot compare" o
 
 **Find every citation of each old ID with `git grep -n --untracked '<old ID>'`, and change each one.**
 
-**List the open work items with the List row of the `track-work` skill, adding the `number`, `title` and `body` fields, and name to the user each one whose body cites an old ID.** `git grep` does not see an issue body, and only `publish-spec` writes a published spec's body: tell the user to type the `write-spec` command and then `publish-spec` for each, written the way this harness has the user type one.
+**List the open work items with the List row of the `track-work` skill, adding the `number`, `title` and `body` fields, and name to the user each one whose body cites an old ID.** `git grep` does not see an issue body. For each, show the user the new wording, get their yes, then replace the body with the Replace row of `track-work`. For a published spec, keep its `## Review` section and post a short comment on what changed and why.
 
-Done when every listed ID has a new number, `git grep -n --untracked '<old ID>'` finds no citation of it, and the user has each open work item whose body cites it. Then go back to the run-the-script step.
+Done when every listed ID has a new number, `git grep -n --untracked '<old ID>'` finds no citation of it, and each open work item whose body cites it has the new ID, or the user declined the change. Then go back to the run-the-script step.
 
 ## Checklist
 
@@ -72,4 +72,4 @@ Done when every listed ID has a new number, `git grep -n --untracked '<old ID>'`
 - [ ] The last run exited 0 with no output, or the user has the "cannot compare" or "No target branch" line.
 - [ ] Each renumbered record was added on this branch or slice, and took its number from `scripts/next-id.sh`.
 - [ ] `git grep -n --untracked '<old ID>'` finds no citation of a renumbered record's old ID.
-- [ ] The user has each open work item whose body cites a renumbered record's old ID, with `write-spec` and then `publish-spec` to type.
+- [ ] Each open work item whose body cited a renumbered record's old ID was changed after the user's yes, or the user declined.
