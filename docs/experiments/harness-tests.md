@@ -324,6 +324,13 @@ Not tested: interactive sessions; a fork in Claude Code; Codex under `approval_p
 - A read chained with a listing of a missing directory exits non-zero and looks like a failed read. Check that a path exists before reading or listing it.
 - A judge that searches the trace for a command's name can report a lookup that ran inside a longer chain as skipped, and the reverse. Read the command and its output.
 
+**GitHub issue artifacts**, tested on 2027-01-02 with `gh` 2.106.1, and the names with 2.108.0:
+
+- Claude Code and Codex CLI 0.174.0, the latter in its `workspace-write` sandbox with network access, each created, listed, read and edited a Markdown artifact with `gh issue artifact`.
+- The text came back unchanged, also at 93,706 bytes, except for one more line break that `gh issue artifact view --json body --jq .body` prints at the end.
+- GitHub refuses a name with a colon, a slash or parentheses. Its error says that a name must start and end with a letter or number, and may hold only letters, numbers, spaces, periods, hyphens and underscores.
+- `gh issue artifact --help` still calls the commands a preview that can change without notice.
+
 ## From earlier research, not retested
 
 - An install or update replaces a skill's folder, so a script must write state elsewhere.
