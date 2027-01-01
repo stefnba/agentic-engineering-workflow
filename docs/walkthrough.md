@@ -76,11 +76,15 @@ The drafts are in the `.work/` folder of the new worktree:
 ```text
 .worktrees/123-invoice-export/.work/
   spec.md       the draft of the spec
-  request.md    what you asked for, from the issue or the chat
+  request.md    what you asked for, and what the interview found
   reviews/      what the reviewers found, and what you decided
 ```
 
 Each work item has a worktree of its own, so `.work/` needs no subfolder named after the work item.
+
+**You can start a new session between the steps, because each one reads these files.** An interview fills the session with documents and search results that the spec no longer needs. So `write-spec` first saves your confirmed summary in `request.md`, with the reasons and facts behind it, and recommends a new session before it drafts.
+
+Type `write-spec` with the issue number there, or say "go on" to stay. The agent recommends a new session again before the review and before publishing.
 
 The agent commits these files on the branch, so you can see how the draft changes. Publishing the spec keeps this worktree and its branch. The branch becomes the [work branch](#branches-worktrees-and-pull-requests) that the slices merge into.
 
