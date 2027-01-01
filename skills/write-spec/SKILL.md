@@ -133,6 +133,8 @@ Done when the draft exists, a new draft has its `request.md` committed beside it
 - **Too big for this work item:** after the user's yes, a new work item through the Create row, compared with every open work item but this one. When one is the same, use its number instead. Write the question and this work item's number in the new one's body, and the new or existing number in a non-goal line of the spec.
 - **Hard to reverse:** the user answers it. It never becomes a working assumption.
 
+**When `<request>` holds choices the user settled that only later work needs, ask below the draft whether to put them all in the backlog as one work item.** On a yes, follow "Too big for this work item", with their entries from `<request>`, labels included, in place of the question. When that work item exists already, add them as a comment.
+
 Done when Open questions holds no line except, at most, the one about unconfirmed slices, and the user has reviewed and you have committed the last revision.
 
 ### 5. Slice
