@@ -48,7 +48,7 @@ Each new issue gets a title you can recognise in a list. Its body holds your own
 **Only you start `add-backlog`, so the backlog holds what you chose.** The agent adds nothing on its own and suggests nothing while it works on something else. Other skills also find or need new items, such as these:
 
 - **`describe-project` only lists the work it found.** You add the ones you want with `add-backlog`.
-- **`write-spec` creates an issue itself, after the same check.** It does so when you start from an idea that has no issue, and when you agree to split off a question too big for the spec. If an issue already covers your idea, it asks whether to go on with that one.
+- **`write-spec` creates an issue itself, after the same check.** It does so when you start from an idea that has no issue, and when you agree to split off a question too big for the spec, or to keep choices you settled for later work. If an issue already covers your idea, it asks whether to go on with that one.
 
 When you are ready for something new, you pick a work item by its issue number or ask the agent to triage. The one you pick moves to [Shape](#shape).
 
