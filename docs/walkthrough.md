@@ -67,7 +67,7 @@ Shaping starts in one of two ways:
 
 **The idea is usually big or vague, so the agent offers to interview you.** The `interview-me` skill runs that interview. When you skip it, the agent asks you to write down everything you have in mind, in any order. If that is enough, it drafts the spec. If not, it first asks for what is missing.
 
-**When you ask for the spec, the agent drafts it in a worktree of its own.** If you started from a conversation, the `write-spec` skill first checks that [no open issue covers your idea](#backlog), then creates one itself, with what you asked for as its body. You do not need `add-backlog` for this. The skill then creates the worktree and its branch from the [target branch](#branches-worktrees-and-pull-requests) and names both after the issue number. Your own checkout can stay on any branch.
+**When you ask for the spec, the agent drafts it in a worktree of its own.** If you started from a conversation, the `write-spec` skill first checks that [no open issue covers your idea](#backlog), then creates one itself, with a body like that of any [new issue](#backlog). You do not need `add-backlog` for this. The skill then creates the worktree and its branch from the [target branch](#branches-worktrees-and-pull-requests) and names both after the issue number. Your own checkout can stay on any branch.
 
 **The agent cuts the work into slices as part of the draft.** A slice is one part of a work item that runs through every layer its behaviour needs and leaves the system working. The agent makes as few as possible, and you see the cut with the draft.
 
@@ -79,6 +79,8 @@ The drafts are in the `.work/` folder of the new worktree:
   request.md    what you asked for, from the issue or the chat
   reviews/      what the reviewers found, and what you decided
 ```
+
+Each work item has a worktree of its own, so `.work/` needs no subfolder named after the work item.
 
 The agent commits these files on the branch, so you can see how the draft changes. Publishing the spec keeps this worktree and its branch. The branch becomes the [work branch](#branches-worktrees-and-pull-requests) that the slices merge into.
 
