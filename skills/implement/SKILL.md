@@ -1,6 +1,6 @@
 ---
 name: implement
-description: Use when the user asks to implement, build or continue a work item or a ticket, asks to change a published spec, or asks for changes to a pull request of a work item, such as "build #12" or "change this in PR 30".
+description: 'Use when the user asks to implement, build or continue a work item or a ticket, asks to change a published spec, or asks for changes to a pull request of a work item, such as "build #12" or "change this in PR 30".'
 ---
 
 # Implement
