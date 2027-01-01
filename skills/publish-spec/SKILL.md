@@ -67,7 +67,7 @@ Done when every angle, and the design when there is one, is reviewed and current
 
 Skip this step when there is no `design.md`.
 
-**Create the artifact `Design - <title>` on the work item's issue from `design.md`, with the rows of `track-work`.** The title is the spec's, with only its letters, digits, spaces and the characters `.`, `-` and `_`, because GitHub refuses some others in a name. When an earlier run left an artifact, replace its name and text instead.
+**Create the artifact `Design - <title>` on the work item's issue from `design.md`, with the rows of `track-work`.** The title is the spec's. When an earlier run left an artifact, replace its name and text instead.
 
 **Read it back.** It must equal `design.md`, except for one more line break that the read command prints at the end. Correct a mismatch once and read again.
 

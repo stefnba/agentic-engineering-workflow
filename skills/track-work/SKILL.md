@@ -50,6 +50,8 @@ gh api --paginate "repos/<owner>/<repo>/issues?state=open&per_page=100" --jq '.[
      priority: ([.issue_field_values[]? | select(.issue_field_name == "Priority") | .single_select_option.name][0])}'
 ```
 
+**In the name of a design, keep only the title's letters, digits, spaces and the characters `.`, `-` and `_`, and end it with a letter or digit.** GitHub refuses any other name, such as one with a colon.
+
 **When `docs/workflow/tracker.md` lists the types as `type:` labels, pass the type as a label.** For a work item, drop `--type` and put the type label first in `--label`. For a ticket, replace `--type Task` with `--label "type:task"`.
 
 **Create a work item only where a skill's step says to, and only one the user asked for or said yes to by itself.** Outside such a step, suggest none. When the user wants to keep an idea for later, name the `add-backlog` command for them to type.
