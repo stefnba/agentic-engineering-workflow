@@ -65,7 +65,8 @@ Done when the user picked or stopped.
 **Hand back the pick in words, the prototype branch name and its link on GitHub, for the spec's Constraints.** The words say what was chosen and what to keep, so the spec reads without the branch.
 
 - **A spec draft exists** in the work item's worktree: add this to its Constraints. When the work has a `design.md` and the pick is about structure, the words go into their choice in that file instead. The branch and its link stay in Constraints, where `implement` and `ship` look for them. Commit the changed files there.
-- **No spec draft yet:** leave the result in the conversation for `write-spec`.
+- **No spec draft yet, but its `request.md` exists** in that worktree: add this to "Later answers" there and commit the file.
+- **Neither exists:** leave the result in the conversation for `write-spec`.
 
 Keep the branch and worktree; `ship` deletes them.
 

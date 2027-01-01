@@ -80,42 +80,44 @@ Done when the user has settled each overlap, or you found none.
 
 ### 3. Open or resume the draft
 
-**Take the first case that matches.** `<worktree>`, `<work branch>` and `<draft>` come from the lines named in "Path conventions", `<target>` from the Target branch line. Run the commands in the main checkout.
+**Take the first case that matches.** `<worktree>`, `<work branch>` and `<draft>` come from the lines named in "Path conventions", `<target>` from the Target branch line, and `<request>` is the file `request.md` beside `<draft>`. Run the commands in the main checkout.
 
 | Case | Do |
 | --- | --- |
-| `<draft>` exists | Resume it |
-| `<worktree>` exists, no draft | `git -C <worktree> switch <work branch>`, then use it |
+| `<draft>` or `<request>` exists | Resume it |
+| `<worktree>` exists, neither file | `git -C <worktree> switch <work branch>`, then use it |
 | The work branch exists | `git worktree prune`, then `git worktree add <worktree> <work branch>` |
 | Neither exists | `git worktree add -b <work branch> <worktree> <target>` |
 
 **Before the command of "Neither exists", run `git fetch`, and when `git rev-list --count <target>..<target>@{upstream}` prints more than 0, tell the user that number and ask whether to update `<target>` first or go on.** A draft cut from a stale target rests on old code and old project docs. When the fetch fails or `<target>` has no upstream, say so and go on.
 
-**When the draft exists, never copy the template over it.** Read it, and `request.md`, `design.md` and the files in `reviews/` beside it, and `git status` in the worktree. Tell the user what is open, and continue at the first of these that holds something unfinished:
+**When `<draft>` or `<request>` exists, never copy a template over it.** Read those that exist, `design.md` and the files in `reviews/` beside them, and `git status` in the worktree. Tell the user what is open, and continue at the first of these that holds something unfinished:
 
-- **"Settle what and why":** an unfilled slot outside Slices, a story without criteria, a blocking question other than the unconfirmed slices, or a design the user asks for. With a `design.md`, also one that is not settled, one that is not reviewed unless `request.md` records the user's answer to go on without a review, and an unfilled Slices section, because the criteria are still to be checked against the design.
+- **"Settle what and why":** no draft yet, an unfilled slot outside Slices, a story without criteria, a blocking question other than the unconfirmed slices, or a design the user asks for. With a `design.md`, also one that is not settled, one that is not reviewed unless `request.md` records the user's answer to go on without a review, and an unfilled Slices section, because the criteria are still to be checked against the design.
 - **"Slice":** an unfilled Slices section or a criterion in no slice.
 - **"Confirm the slices":** unconfirmed slices.
 
 For a complete draft, ask what to change, or hand over.
 
-**When there is no draft, copy `templates/spec.md` to `<draft>` and `templates/request.md` to `<request>`, the file `request.md` beside it.** The later steps fill the draft; delete a comment once its section is filled.
+**When neither file exists, copy `templates/request.md` to `<request>`.** "Settle what and why" creates the draft.
 
-**Fill `<request>` so completely that a new session with only the files can draft the spec, and its reviewers can tell the user's words from yours.** Add the Read row's output with the command itself, never retyped. Show the user the file, then commit it and the draft by path, with `git add -f` and `git commit -m "<message>" --`.
+**Fill `<request>` so completely that a new session with only the files can draft the spec, and its reviewers can tell the user's words from yours.** Add the Read row's output with the command itself, never retyped. Show the user the file, then commit it by its path, with `git add -f` and `git commit -m "<message>" --`.
 
 **Add what the user confirms or says later, such as an interview summary with the answers, refused options and facts behind each point, or a no to a proposal, to its section of `<request>`, and commit it by its path.** Leave out an answer that the draft shows, unless it changes something in `<request>`: the reviewers take the user's words from there.
 
-**When you have added an interview summary to `<request>` and the draft is not filled yet, recommend that the user types the `write-spec` command with the number in a new session, and wait.** On "go on", draft here.
+**When you have added an interview summary to `<request>` and there is no draft yet, recommend that the user types the `write-spec` command with the number in a new session, and wait.** On "go on", draft here.
 
 **Run the `find-area` skill once for each area label of the work item, read by adding the `labels` field to the Read row, naming that area, and read each area's project docs, all in the spec worktree.** With no area label, run it once without a name. Records that exist only on the work branch are missing from the main checkout.
 
-Done when the draft exists, a new draft has its `request.md` committed beside it, the project docs are read in the spec worktree, and you know which part comes next.
+Done when a new `<request>` is filled and committed, the project docs are read in the spec worktree, and you know which part comes next.
 
 ### 4. Settle what and why
 
 **When the idea is big or vague and `<request>` holds no interview summary, offer that the user types the `interview-me` command, and wait.** When they skip it, ask them to write down everything they have in mind, in any order, and wait. Add the answer to `<request>`, word for word. When it is not enough to write the Intent and say what is in and out, ask for what is missing before you draft, and add those answers too.
 
 **Ask the user about each working assumption that bears on the work item, in the `UNDECIDED.md` of each area read and in the root one: keep it as an assumption, decide it, or change it.** Hand a decided or changed one to `update-undecided` with its area.
+
+**When there is no draft, copy `templates/spec.md` to `<draft>`.** Delete a comment once its section is filled.
 
 **Fill the title, Intent, Non-goals, Constraints, Open questions and each story's sentence, without its criteria, from `<request>`, the work item, its comments and the project docs.** Each question you cannot answer yourself is a line of Open questions.
 
@@ -190,7 +192,7 @@ Done when the user has that message.
 
 **Drop only a draft that is not published.** When the work item's body holds a published spec, its work branch may hold built slices: stop, and use "Drop a work item" of `track-work` when the user no longer wants the work.
 
-**List what would be lost, and ask once:** the draft, its design, their reviews, uncommitted changes, any tickets already created, which stay open, and the commits outside `.work/`, which `git log --oneline <target>..<work branch> -- :/ ':(top,exclude).work'` prints.
+**List what would be lost, and ask once:** the draft, `request.md` with the interview, the design, the reviews, uncommitted changes, any tickets already created, which stay open, and the commits outside `.work/`, which `git log --oneline <target>..<work branch> -- :/ ':(top,exclude).work'` prints.
 
 **On a yes, run these in the main checkout, the first one only when the worktree exists:**
 
