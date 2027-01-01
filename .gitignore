@@ -30,5 +30,8 @@ npm-debug.log*
 # Workflow worktrees
 /.worktrees/
 
+# Working files of a research run
+**/research/.work/
+
 # Session handovers
 /.handovers/
