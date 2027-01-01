@@ -34,8 +34,10 @@ Each skill is one folder under `skills/`.
 | [`add-backlog`](skills/add-backlog/SKILL.md) | Runs only when you start it. Notes an idea as a work item, after checking whether an open one already covers it |
 | [`triage-backlog`](skills/triage-backlog/SKILL.md) | Recommends one work item from the backlog, checked against the code, and changes nothing |
 | [`write-spec`](skills/write-spec/SKILL.md) | Runs only when you start it. Drafts a work item's spec with you and cuts it into slices |
+| [`write-design`](skills/write-design/SKILL.md) | Settles a work item's open choices about structure, names and API shape with you, one at a time and each with an example |
+| [`review-design`](skills/review-design/SKILL.md) | Has one fresh subagent attack the design and another check its findings, then makes the clear fixes and asks you about the rest |
 | [`review-spec`](skills/review-spec/SKILL.md) | Runs only when you start it. Has one fresh subagent per angle review the spec draft and another check their findings, then makes the clear fixes and those you accept |
-| [`publish-spec`](skills/publish-spec/SKILL.md) | Runs only when you start it, which approves the spec. Moves the draft to the GitHub issue and creates a ticket per slice when there is more than one |
+| [`publish-spec`](skills/publish-spec/SKILL.md) | Runs only when you start it, which approves the spec. Moves the draft to the GitHub issue, attaches the design to it, and creates a ticket per slice when there is more than one |
 | [`prototype`](skills/prototype/SKILL.md) | Answers one question that talking cannot settle, with variants to try on a branch that is never merged |
 | [`implement`](skills/implement/SKILL.md) | Builds a work item or slice with its tests, has it reviewed, and hands you a pull request ready for review |
 | [`review-code`](skills/review-code/SKILL.md) | Has one fresh subagent per angle compare a change with its spec, and reports what it found |

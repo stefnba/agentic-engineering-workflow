@@ -10,6 +10,8 @@ The words this project uses in its own sense, one meaning each. In code, docs an
 
 **Consuming repository**: a repository the skills are installed into.
 
+**Design**: the document that says how the code of a **Work item** is structured where its **Spec** leaves that open, such as its folders, names, interfaces and shared screen patterns. Not the **Spec**, which says what a user can observe, and not how a screen looks. Avoid: design doc, technical design.
+
 **Layout**: the shape of a repository: single area, one product, independent apps or mixed. Avoid: monorepo type, repository kind.
 
 **Open question**: a choice not made yet. Not a **Working assumption**, which is made for now.
@@ -26,7 +28,7 @@ The words this project uses in its own sense, one meaning each. In code, docs an
 
 **Slice**: one part of a **Work item** that runs end to end through every layer its behaviour needs and leaves the system working. Not a **Ticket**, which is the slice's entry in the **Tracker**. Avoid: task.
 
-**Spec**: the document that says what a **Work item** should build and why. Not a test file such as `*.spec.ts`, and not the plan of a harness's plan mode. Avoid: plan, design doc, PRD, brief, proposal.
+**Spec**: the document that says what a **Work item** should build and why. Not the **Design**, which says how its code is structured, not a test file such as `*.spec.ts`, and not the plan of a harness's plan mode. Avoid: plan, PRD, brief, proposal.
 
 **Subagent**: an agent that a skill starts with a fresh context window, so it sees only what its brief gives it. Avoid: sub-agent.
 

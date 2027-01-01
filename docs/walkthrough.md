@@ -87,13 +87,13 @@ Each work item has a worktree of its own, so `.work/` needs no subfolder named a
 
 **You can start a new session between the steps, because each one reads these files.** An interview fills the session with documents and search results that the spec no longer needs. So `write-spec` first saves your confirmed summary in `request.md`, with the reasons and facts behind it, and recommends a new session before it drafts.
 
-Type `write-spec` with the issue number there, or say "go on" to stay. The agent recommends a new session again after the review of a long design, before the review of the spec and before publishing.
+Type `write-spec` with the issue number there, or say "go on" to stay. The agent recommends a new session again after the review of a design, before the review of the spec and before publishing.
 
 The agent commits these files on the branch, so you can see how the draft changes. Publishing the spec keeps this worktree and its branch. The branch becomes the [work branch](#branches-worktrees-and-pull-requests) that the slices merge into.
 
 **Fresh subagents review the spec.** Through the `review-spec` skill, they check it against your request and the code, each from one angle: purpose, simplicity, clarity, fit with the code, risks, security and slices. When there is a [design](#design), they also check that it can deliver each criterion and that the spec does not contradict it. Another fresh subagent, the validator, then tries to disprove each finding and keeps only what holds and matters. The agent fixes the clear problems by itself, such as a line that contradicts what you asked for, and shows you what it changed. Such a fix never changes a choice you settled. You decide the rest, such as preferences, scope and any choice between options. A last fresh subagent then checks only the fixes. The findings and your decisions are saved in `reviews/`, so you can pause a review and continue it later.
 
-**You approve the reviewed spec through the `publish-spec` skill.** The final text then replaces the body of the work item's issue. The findings you rejected, those on the design included, go into a comment on that issue, each with your reason, so the code reviewers in [Build](#build) do not raise them again. When there is a [design](#design), publishing gives it an issue of its own. The agent then removes `.work/` from the branch, because GitHub now holds what the build needs.
+**You approve the reviewed spec through the `publish-spec` skill.** The final text then replaces the body of the work item's issue. The findings you rejected, those on the design included, go into a comment on that issue, each with your reason, so the code reviewers in [Build](#build) do not raise them again. When there is a [design](#design), publishing attaches it to that issue. The agent then removes `.work/` from the branch, because GitHub now holds what the build needs.
 
 When a work item has several slices, publishing also gives each one a ticket, which is a child issue of the work item's issue.
 
@@ -116,13 +116,13 @@ export const invoiceExport = defineExport({
 
 - **The code, a convention or an earlier decision record already answers the choices:** the agent names the pattern it follows.
 - **Choices are open, but do not meet both conditions:** the agent asks you about each one while it drafts the spec.
-- **You say no:** the agent does not ask again, and the build settles the open choices.
+- **You say no:** the agent does not ask again, and the build settles the open choices. You can still ask for a design until the spec is published.
 
-**You can also ask how to structure something before there is a work item.** The agent answers in chat with an example, then asks what you want to build with it first. You type `write-spec` with that idea, and the offer above applies to it.
+**You can also ask how to structure something before there is a work item.** The agent answers in chat with an example, then asks what you want to build with it first. You type `write-spec` with that idea in the same session, so that your answers are kept, and the offer above applies to it.
 
 **You settle one choice at a time.** Through the `write-design` skill, the agent shows each choice with an example, an alternative and its recommendation. Here the alternative is one export service that knows every list, and it loses because each new list would have to change it. You can add an option at any time. A new option for a settled choice opens that choice again, and the agent names the settled choices that depend on it.
 
-**The design is a living document that outlasts your sessions.** `design.md` holds each open choice with its options, what was tried and what you refused, and each settled one with its reason. The agent saves as you go, also before you have answered. Stop whenever you like, and type `write-spec` with the issue number in a new session to go on.
+**The design is a living document that outlasts your sessions.** `design.md` holds each open choice with its options, what was tried and what you refused, and each settled one with its reason. Once no choice is open, its first section shows how the result fits together: the folder tree, and one user action followed through the parts. The agent saves as you go, also before you have answered. Stop whenever you like, and type `write-spec` with the issue number in a new session to go on.
 
 **Fresh subagents attack the design.** Through the `review-design` skill, one looks for what breaks, such as a login that the dev proxy refuses, and for a simpler structure. The rest works as in the [review of the spec](#shape), from the validator to the check of the fixes. You decide the other findings one at a time, because one answer can change the next. The agent then goes on with the criteria and the slices.
 
@@ -130,7 +130,7 @@ export const invoiceExport = defineExport({
 
 **A design covers planned features, but builds nothing for them.** What is expensive to change later is settled now, such as one file per list, because the export of customers needs it too. For what can wait, such as an Excel format, the agent asks whether to keep it in the [backlog](#backlog). Ideas nobody planned are left out. The design is built with the first feature that uses it, and the export of customers then follows that code.
 
-**Publishing puts the design in a closed issue of its own,** labelled `design` and linked from the spec's issue. It is closed because nobody builds it, and it is not a child issue, because each of those is the ticket of a slice.
+**Publishing attaches the design to the work item's issue as an artifact,** a Markdown document named after it, such as `Design - Invoice export`. There it stays with the issue it belongs to and adds no extra issue, and GitHub keeps its earlier versions. Agents read it with `gh`, which shows an artifact only when asked. So the issue's body has a `## Design` section that links the design and says to read it before building, and so has each slice's ticket.
 
 #### Prototype
 
@@ -209,7 +209,7 @@ Every work item has a status that shows how far it is through the stages above. 
 
 When several signs fit, the lowest row in the table counts. A work item with both an approved spec and an open draft pull request is therefore Building. Between the start of the build and the first pushed commit, it still reads as Ready to build.
 
-**Filter and group by the status on GitHub, but do not change it there on an open issue.** The agent never reads it, and its next sync sets it back. The sync runs after each step that changes the status, and for all open issues when you ask where the work stands. After you change a pull request by hand, GitHub can show an old status until then. Add `no:parent-issue -label:design` to a search on GitHub to see work items without their tickets and [designs](#design).
+**Filter and group by the status on GitHub, but do not change it there on an open issue.** The agent never reads it, and its next sync sets it back. The sync runs after each step that changes the status, and for all open issues when you ask where the work stands. After you change a pull request by hand, GitHub can show an old status until then. Add `no:parent-issue` to a search on GitHub to see work items without their tickets.
 
 A work item with several slices shows the status of each slice and the progress of the whole, such as "2 of 3 slices merged".
 
@@ -239,7 +239,7 @@ Setup does not write the [project docs](#project-docs). It recommends `describe-
 
 ### Work item tracking on GitHub
 
-A work item is one GitHub issue from the first idea to the merge. Its body holds your request at first and the spec once you approve it. Its comments hold what comes up on the way, such as rejected findings, and what changed in the spec or the design and why. The [design](#design) has a linked issue of its own.
+A work item is one GitHub issue from the first idea to the merge. Its body holds your request at first and the spec once you approve it. Its comments hold what comes up on the way, such as rejected findings, and what changed in the spec or the design and why. The [design](#design) is attached to it as an artifact.
 
 Each work item gets a type and the label of every [area](#monorepos) it touches. A priority is optional. The type says what kind of work it is:
 
@@ -372,4 +372,4 @@ The agent runs the checks of that area and of every area that uses it, so a chan
 Remove a bullet when it is done.
 
 - **To decide:** Q-22 in `docs/UNDECIDED.md`, on what the [Shortcut](#shortcut) is.
-- **Test:** whether agents in both harnesses follow the link from the spec's issue to the issue of the [design](#design), also when they start from a slice's ticket.
+- **Test:** whether agents in both harnesses read the [design](#design) that the `## Design` section links, also when they start from a slice's ticket.
