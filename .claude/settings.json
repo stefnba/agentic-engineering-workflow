@@ -23,6 +23,7 @@
       "Read(config/credentials.json)"
     ]
   },
+  "attribution": false,
   "outputStyle": "crisp",
   "disableBundledSkills": true,
   "disableWorkflows": true,
