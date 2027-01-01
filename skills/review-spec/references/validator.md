@@ -19,7 +19,7 @@ A predicted finding gets the level of the harm it predicts.
 
 - Its evidence is `checked`.
 - One change resolves it, and no other sensible one exists.
-- The change goes against nothing the user stated, confirmed or ruled on. Read `request.md` beside the draft for that.
+- The change goes against nothing the user stated, confirmed or ruled on. Read `request.md` and, when it exists, `design.md` beside the draft for that.
 - The change adds, removes, splits or joins no story and no slice, and removes no criterion.
 
 Everything else is `pending`: a preference, a choice between options, a question of scope.
@@ -30,7 +30,7 @@ Everything else is `pending`: a preference, a choice between options, a question
 - **Not confirmed:** its evidence does not show what it claims, or a predicted finding skips a step between the spec and the failure.
 - **Nit:** it meets neither level, or the builder would hit it and fix it on the spot.
 - **Outside the Intent,** unless it questions the Intent itself.
-- **Rejected before:** a finding ruled `rejected` in a review file covers it, or the user said no to the same proposal in `request.md`.
+- **Rejected before:** a finding ruled `rejected` in a review file covers it, or the user said no to the same proposal in `request.md` or `design.md`.
 - **Duplicate of a number:** it names the same wrong result, and the same change to the spec resolves both. Keep the one from the angle whose question it answers, and move into it any fact or part of the change only the other has. A finding may be a duplicate of several numbers. Two different wrong results are no duplicates, even when one change resolves both.
 - **Depends on a number:** the change of that finding removes what this one is about, so it stands only if the user rejects it, such as a missing address for an email the other finding removes.
 

@@ -33,7 +33,9 @@ Fresh subagents review a change, one per angle. A fresh validator then tries to 
 
 **Take the spec from the issue the change's `Refs: #<number>` line names, with its comments, read through the `track-work` skill.** For a ticket, take the spec and comments of its parent too, and the criteria of that slice. With no issue, the spec is the user's request, word for word.
 
-Done when you have the diff, the spec or request, the comments and, when the spec links one, the prototype branch.
+**When the issue has a `## Design` section, read the design it links too, through `track-work`. Its text counts as part of the spec in every brief below.**
+
+Done when you have the diff, the spec or request, the comments and, when the spec links them, the design and the prototype branch.
 
 ### 2. Start the reviewers
 

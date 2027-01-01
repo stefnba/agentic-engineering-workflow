@@ -25,6 +25,10 @@ Work items and tickets are GitHub issues. Reach them only with the commands and 
 | Create a work item | Read `references/create.md` and follow it; it holds the check for an existing one and the command |
 | Set or change the priority of a work item | `sh <absolute path of scripts/set-priority.sh> <number> <priority>` |
 | Create the ticket of a slice | `gh issue create --title "<title>" --body "<body>" --type Task --parent <work item number>` |
+| Find the design of a work item, the artifact whose name starts with `Design -` | `gh issue artifact list <number> --json number,name,url` |
+| Create the design of a work item, when the row above finds none | `gh issue artifact create <number> --name "Design - <title>" --body-file <file>` |
+| Read a design | `gh issue artifact view <number> <artifact number> --json body --jq .body`, or with the artifact's URL in place of both numbers |
+| Replace the text of a design, which keeps the earlier versions | `gh issue artifact edit <number> <artifact number> --name "Design - <title>" --body-file <file>` |
 | List open work items | `gh issue list --state open --limit 1000` |
 | List open work items with priorities, labels and bodies | The command below this table |
 | List the open work items of one area | `gh issue list --state open --label area:<name> --limit 1000` |

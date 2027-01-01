@@ -21,6 +21,7 @@ Return one entry per finding:
 ## Spec
 
 - Check each criterion, the Intent, each constraint and each non-goal, or each part of the request, against the code. Report each one not met.
+- When the spec has a design, report where the code departs from it. A part this slice does not use yet is no finding. On a conflict, the spec wins on behaviour and the design on structure.
 - Report behaviour the change adds that the spec or request does not ask for.
 - When a prototype branch is given, read it there and report where the build differs from the picked variant, such as a screen's structure or an API's shape.
 
@@ -37,4 +38,4 @@ Return one entry per finding:
 ## Simplicity and rules
 
 - Report what breaks a rule of the `coding-principles` skill or of the repository, and name the rule.
-- List each choice the code made that changes behaviour and that neither the spec, the request nor a decision record settled, such as a default copied from the platform or from other code. Give the main alternative and what the choice rests on, and say so when it rests only on precedent, meaning that others do it that way. List it even when it looks right.
+- List each choice the code made that changes behaviour and that neither the spec, its design, the request nor a decision record settled, such as a default copied from the platform or from other code. Give the main alternative and what the choice rests on, and say so when it rests only on precedent, meaning that others do it that way. List it even when it looks right.

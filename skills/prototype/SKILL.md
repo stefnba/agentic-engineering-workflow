@@ -1,6 +1,6 @@
 ---
 name: prototype
-description: Use when the user asks to prototype, mock up or try out a screen, a user flow, an API, an architecture or a piece of logic before building it, or says "show me some variants" or "which layout works better", and when a question about what to build cannot be settled by talking.
+description: Use when the user asks to prototype, mock up or try out a screen, a user flow, an API, an architecture or a piece of logic before building it, or says "show me some variants" or "which layout works better", and when a question about what to build cannot be settled by talking. Not for settling structure, names or the shape of an API by talking, which is `write-design`.
 ---
 
 # Prototype
@@ -44,7 +44,7 @@ Keep standalone files in `prototype/` at the worktree root.
 
 **For a screen or user flow, start with three variants that differ in structure, not only in colour or wording.** Go up to five only when the further ones really differ in structure. When the app has a real page for it, put the variants on that page behind a `?variant=` switch. Else write one standalone HTML file that switches between them.
 
-**For an API or architecture, write three to five designs in one document, each with an example of its use and its trade-offs.** End with a comparison and your recommendation. Build only the designs the user wants to try.
+**For an API or architecture, write three to five versions in one document, each with an example of its use and its trade-offs.** End with a comparison and your recommendation. Build only the versions the user wants to try.
 
 **For logic, make one small HTML page on which the user clicks through the cases.**
 
@@ -64,7 +64,7 @@ Done when the user picked or stopped.
 
 **Hand back the pick in words, the prototype branch name and its link on GitHub, for the spec's Constraints.** The words say what was chosen and what to keep, so the spec reads without the branch.
 
-- **A spec draft exists** in the work item's worktree: add this to its Constraints and commit the draft there.
+- **A spec draft exists** in the work item's worktree: add this to its Constraints. When the work has a `design.md` and the pick is about structure, the words go into their choice in that file instead. The branch and its link stay in Constraints, where `implement` and `ship` look for them. Commit the changed files there.
 - **No spec draft yet:** leave the result in the conversation for `write-spec`.
 
 Keep the branch and worktree; `ship` deletes them.

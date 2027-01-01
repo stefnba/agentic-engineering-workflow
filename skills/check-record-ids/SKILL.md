@@ -62,9 +62,9 @@ Done when the script exits 0 with no output, the user has the "cannot compare" o
 
 **Find every citation of each old ID with `git grep -n --untracked '<old ID>'`, and change each one.**
 
-**List the open work items with the List row of the `track-work` skill, adding the `number`, `title` and `body` fields, and name to the user each one whose body cites an old ID.** `git grep` does not see an issue body. For each, show the user the new wording, get their yes, then replace the body with the Replace row of `track-work`. For a published spec, keep its `## Review` section and post a short comment on what changed and why.
+**List the open work items with the List row of the `track-work` skill, adding the `number`, `title` and `body` fields, and name to the user each one whose body, or the design its `## Design` section links, cites an old ID.** `git grep` sees neither. For each, show the user the new wording, get their yes, then replace the text with its Replace row of `track-work`. For a published spec, keep its `## Review` section and post a short comment on what changed and why.
 
-Done when every listed ID has a new number, `git grep -n --untracked '<old ID>'` finds no citation of it, and each open work item whose body cites it has the new ID, or the user declined the change. Then go back to the run-the-script step.
+Done when every listed ID has a new number, `git grep -n --untracked '<old ID>'` finds no citation of it, and each open work item whose body or design cites it has the new ID, or the user declined the change. Then go back to the run-the-script step.
 
 ## Checklist
 
@@ -72,4 +72,4 @@ Done when every listed ID has a new number, `git grep -n --untracked '<old ID>'`
 - [ ] The last run exited 0 with no output, or the user has the "cannot compare" or "No target branch" line.
 - [ ] Each renumbered record was added on this branch or slice, and took its number from `scripts/next-id.sh`.
 - [ ] `git grep -n --untracked '<old ID>'` finds no citation of a renumbered record's old ID.
-- [ ] Each open work item whose body cited a renumbered record's old ID was changed after the user's yes, or the user declined.
+- [ ] Each open work item whose body or design cited a renumbered record's old ID was changed after the user's yes, or the user declined.

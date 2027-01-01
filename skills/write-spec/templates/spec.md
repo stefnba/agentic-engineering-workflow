@@ -1,4 +1,4 @@
-<!-- Keep every section and delete these comments as you fill. Write "None." in a section with nothing to say. The spec holds what to build and why: name no file path, and leave how a slice is built to its build. Open questions reads "None." in a published spec.
+<!-- Keep every section and delete these comments as you fill. Write "None." in a section with nothing to say. The spec holds what to build and why: name no file path, and leave how a slice is built to its build, except for a structure choice the user settled when there is no `design.md`, which goes into Constraints. Open questions reads "None." in a published spec.
 
 The running example is invented: bookkeepers export a month's invoices as a CSV file. -->
 
@@ -30,7 +30,7 @@ Example:
 
 ## Constraints
 
-<!-- What binds the build, one line each, with its reason. Two kinds of line go here: what is given from outside, such as a platform, a law or code other work depends on, and each choice made during shaping, technical or not. A behaviour or interface the work must leave as it is goes here too, with who relies on it. A constraint that binds one slice only goes here too. A choice that has a decision record cites its ID and does not repeat the record. A line that neither the user stated nor a cited project doc gives ends with `(not confirmed by the user)` until the user answers it.
+<!-- What binds the build, one line each, with its reason. Two kinds of line go here: what is given from outside, such as a platform, a law or code other work depends on, and each choice made during shaping, technical or not, that `design.md` does not hold. A behaviour or interface the work must leave as it is goes here too, with who relies on it. A constraint that binds one slice only goes here too. A choice that has a decision record cites its ID and does not repeat the record. A line that neither the user stated nor a cited project doc gives ends with `(not confirmed by the user)` until the user answers it.
 
 Example:
 - Fields are separated by semicolons, because the bookkeepers' spreadsheet reads a comma as the decimal mark.

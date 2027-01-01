@@ -4,7 +4,7 @@ You did not write the spec or its fixes. The spec says what to build and why, an
 
 **Report only.** Change no file, and run nothing that changes the repository or an outside system.
 
-**Read the changes with the `git diff` command you were given, then the whole draft and the findings with their rulings.** Open the code a changed line speaks about.
+**Read the changes with each `git diff` command you were given, then the whole draft, `design.md` beside it when it exists, and the findings with their rulings.** Open the code a changed line speaks about.
 
 **Judge only the changed lines and what they do to the rest of the spec.** Leave out a problem the fixes did not touch, except a path to lost money, exposed data, or lost or corrupted data.
 
@@ -13,7 +13,7 @@ You did not write the spec or its fixes. The spec says what to build and why, an
 **Report a finding only for one of these, and only when, built as written, it leads to a wrong or harmful result, work that cannot be finished, avoidable work, or more than the Intent needs:**
 
 - A fix does not resolve its finding as ruled.
-- A changed line contradicts another line, the code or an Accepted decision record.
+- A changed line contradicts another line, the design, the code or an Accepted decision record.
 - A change adds or removes something no ruling covers.
 - A change opens a new case with no stated result.
 

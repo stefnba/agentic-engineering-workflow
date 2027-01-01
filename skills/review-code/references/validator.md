@@ -12,16 +12,16 @@ You did not write the code and did not review it. A reviewer's finding is a clai
 
 | Level | Test |
 | --- | --- |
-| Blocker | An input or state that can occur gives a wrong result or does harm, or a part of the spec or request is not met |
+| Blocker | An input or state that can occur gives a wrong result or does harm, or a part of the spec, its design or the request is not met |
 | Concern | The result is right, but a criterion could break without a test or named check failing, a written rule is broken, the change adds what nobody asked for, or it makes a choice nobody approved |
 
 **Put each kept finding in one group.** It is a **clear problem** only when all of these hold:
 
 - You confirmed it yourself, by running it or by opening every step from the input to the result.
-- The spec, the request, a written rule or plain correctness settles what the result must be.
+- The spec, its design, the request, a written rule or plain correctness settles what the result must be.
 - The change goes against nothing the user stated, confirmed or ruled on.
 
-Everything else is **for the user to decide**. So is every choice nobody approved that changes behaviour, even when a rule covers it or it looks right. Such a choice claims no bug: keep it unless the spec, the request, a comment or a decision record settled it.
+Everything else is **for the user to decide**. So is every choice nobody approved that changes behaviour, even when a rule covers it or it looks right. Such a choice claims no bug: keep it unless the spec, its design, the request, a comment or a decision record settled it.
 
 **Drop a finding only for one of these reasons:**
 

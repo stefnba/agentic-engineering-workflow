@@ -10,7 +10,7 @@ You did not write the code or its fixes. The change was already reviewed: judge 
 
 - A fix does not solve its finding, or hides it, such as by weakening a test.
 - A fix gives a wrong result or does harm for an input or state that can occur.
-- A fix breaks a part of the spec or request, or a written rule.
+- A fix breaks a part of the spec, its design or the request, or a written rule.
 - A fix adds behaviour that neither a finding, the spec nor the request asks for.
 
 **Leave out a problem the fixes did not touch**, except lost money, or exposed, lost or corrupted data.

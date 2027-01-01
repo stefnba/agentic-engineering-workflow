@@ -12,7 +12,7 @@ The spec draft holds every clear fix and every fix the user accepted, and each a
 
 - `references/` and `templates/` paths are relative to this skill's folder, the folder holding this file.
 - `docs/workflow/` and `docs/conventions/` paths start at the repository root, `git rev-parse --show-toplevel`.
-- `docs/workflow/git.md` gives the draft's path in its `Spec draft` line, and its worktree in the `Worktree path` line, relative to the main checkout, the first entry of `git worktree list`. Find the work branch by the work item's number, and the worktree as the one that has it checked out. The review files are `reviews/<angle>.md` in the draft's folder, and a round's reports `reports/<angle>.md` in a folder next to `reviews/` until the user has ruled. Run their git commands in that worktree with `git -C`.
+- `docs/workflow/git.md` gives the draft's path in its `Spec draft` line, and its worktree in the `Worktree path` line, relative to the main checkout, the first entry of `git worktree list`. Find the work branch by the work item's number, and the worktree as the one that has it checked out. The review files are `reviews/<angle>.md` in the draft's folder, where `reviews/design.md` belongs to `review-design` and counts as no angle, and a round's reports `reports/<angle>.md` in a folder next to `reviews/` until the user has ruled. Run their git commands in that worktree with `git -C`.
 
 ## Guardrails
 
@@ -80,6 +80,7 @@ Done when the angles to run are named and the files committed.
 - the draft
 - the worktree root, unless its angle file says the draft only
 - `reports/<angle>.md`, to write its report to
+- for the fit angle, `design.md` beside the draft, when it exists
 - for the slices angle, the `SKILL.md` of the `slice-rule` skill
 - for the purpose angle, `request.md` beside the draft, when it exists
 
@@ -122,7 +123,7 @@ Done when each reviewed angle's file holds the committed round.
 
 **When the user keeps what a finding would remove, set it to `rejected, <the user's reason>`, and have a new validator bring back what the removal would have solved.** Brief it as in step 5, and add the finding's number and the user's words. Show what it brings back, and take those rulings before you change the draft.
 
-**For each accepted finding, change the draft, then set its Ruling to `fixed`, or `fixed, <the option the user chose>`.** State the wanted behaviour as a criterion or constraint, so the code review can check it. When a fix adds, changes or removes a criterion, update the Slices section in the same change, so each criterion sits in one slice. For each rejected one, set `rejected, <the user's reason>`. When a fix settles a choice that meets the bar of `record-decision`, `update-undecided` or `update-glossary`, run that skill from inside the spec worktree and, once the user has seen its files, commit them apart, touching nothing under `.work/`. When that skill stops without writing, put the choice in Open questions as a blocking line and tell the user.
+**For each accepted finding, change the draft, then set its Ruling to `fixed`, or `fixed, <the option the user chose>`.** State the wanted behaviour as a criterion or constraint, so the code review can check it. Make a fix about structure in `design.md` when there is one, its "How it fits together" included. When a fix adds, changes or removes a criterion, update the Slices section in the same change, so each criterion sits in one slice. For each rejected one, set `rejected, <the user's reason>`. When a fix settles a choice that meets the bar of `record-decision`, `update-undecided` or `update-glossary`, run that skill from inside the spec worktree and, once the user has seen its files, commit them apart, touching nothing under `.work/`. When that skill stops without writing, put the choice in Open questions as a blocking line and tell the user.
 
 Done when no Ruling reads `clear` or `pending`.
 
@@ -130,17 +131,18 @@ Done when no Ruling reads `clear` or `pending`.
 
 **Skip this step when no finding was fixed.** Otherwise check the fixes, and only them: you wrote them, and no fresh reader has seen them.
 
-**Store the fixed draft with `git hash-object -w`, and spawn one fresh subagent on the Spec review row of `docs/workflow/models.md`.** Tell it to follow the first file, and give it only this, with absolute paths:
+**Store the fixed draft, and `design.md` when a fix changed it, with `git hash-object -w`, and spawn one fresh subagent on the Spec review row of `docs/workflow/models.md`.** Tell it to follow the first file, and give it only this, with absolute paths:
 
 - `references/fix-check.md` and `templates/review.md`, to read
 - the draft, the worktree root and the `reviews/` folder
 - the command `git -C <worktree> diff <start hash> <hash of the fixed draft>`
+- when a fix changed `design.md`, its path and the command `git -C <worktree> diff HEAD -- <design.md>`
 
 **When it reports nothing, tell the user that the fixes hold, and go on.**
 
 **Add each finding it reports, word for word, to the round in the file of the angle whose question it answers,** with the next free number and "(fix check 1)" at the end of its heading. Then take the rulings and fix as in step 6.
 
-**When that changed the draft, check once more, with the diff from the last checked version, and mark its findings "(fix check 2)".** Take the rulings and fix as in step 6, name those last fixes to the user as unchecked, and run no third check.
+**When that changed the draft or `design.md`, check once more, with the diff from the last checked version, and mark its findings "(fix check 2)".** Take the rulings and fix as in step 6, name those last fixes to the user as unchecked, and run no third check.
 
 **When a check fails, retry it once, then tell the user that the fixes are unchecked and go on.**
 
@@ -153,11 +155,13 @@ For each angle of this round, and each other reviewed file whose `Spec after fix
 1. Set `Spec after fixes` to `git hash-object -w` of the fixed draft, which stores that version for `git diff`.
 2. For an angle of this round, set `Status: reviewed, <n> rounds`, counting its rounds (`1 round` for one). Add `, fixes unchecked` when you told the user in this round that fixes are unchecked.
 
+When a fix changed `design.md` and `Design after fixes` in `reviews/design.md` was the hash before that fix, set it to the new one.
+
 Leave any other file's value: its reviewer never read an earlier change.
 
 **When a fix added, removed, split or joined slices, or left it unclear which slice a criterion belongs to, then put `- Slices not confirmed by the user. Blocks: yes.` in Open questions, in place of `None.` or below the lines there.** Leave the hashes, so confirming an unchanged cut keeps the review current.
 
-**Delete `reports/`, commit that with the draft and review files in one commit, and show the user the draft's diff from the start hash.**
+**Delete `reports/`, commit that with the draft, `design.md` and the review files in one commit, and show the user the diff of the draft and the design since the start of the round.**
 
 Done when no angle of this round reads `Status: pending`, and `git status --porcelain` in the worktree prints nothing.
 

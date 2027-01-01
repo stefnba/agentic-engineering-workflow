@@ -32,7 +32,8 @@ Example:
 
 Example:
 - Replaces Q2: "no, take SQLite".
-- A decision record for the address of the export page? "doesn't need one". -->
+- A decision record for the address of the export page? "doesn't need one".
+- Agent: for later work, an Excel format, needed by UC-5. -->
 
 - {{QUESTION_PROPOSAL_OR_POINT}}: "{{ANSWER}}"
 

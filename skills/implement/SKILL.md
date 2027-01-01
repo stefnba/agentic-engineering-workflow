@@ -1,6 +1,6 @@
 ---
 name: implement
-description: 'Use when the user asks to implement, build or continue a work item or a ticket, asks to change a published spec, or asks for changes to a pull request of a work item, such as "build #12" or "change this in PR 30".'
+description: 'Use when the user asks to implement, build or continue a work item or a ticket, asks to change a published spec or design, or asks for changes to a pull request of a work item, such as "build #12" or "change this in PR 30".'
 ---
 
 # Implement
@@ -30,7 +30,7 @@ Build in this session until one pull request is ready for review.
 | A work item whose published spec has several slices | The next ticket, in the spec's order, that is Ready to build or Building and not blocked. With none, report where each ticket stands and stop |
 | A work item with no published spec | Nothing. Name the `write-spec` command for the user to type and stop, also when they ask to build without a spec |
 
-A published spec ends the issue body with a `## Review` section. When the user only asks to change it, follow "When the spec is wrong or a slice does not fit", then stop. When the status is Done or Merged, not closed, say what is left and stop.
+A published spec ends the issue body with a `## Review` section. When the user only asks to change it or its design, follow "When the spec is wrong or a slice does not fit", then stop. When the status is Done or Merged, not closed, say what is left and stop.
 
 **When there is no issue for the work, stop the same way.** Every work item has a spec before it is built.
 
@@ -51,6 +51,8 @@ Done when the slice's branch is checked out in its worktree. Work there from now
 ### 3. Read
 
 **Read the issue and its comments, for a ticket the work item's too.** Build the slice's criteria only.
+
+**When the issue has a `## Design` section, read the design it links, through `track-work`, and build as it says,** as far as this slice uses it. On a conflict, the spec wins on behaviour and the design on structure. Try each claim it calls Untested that this slice uses, and name in the pull request each one you could not try.
 
 **Run `find-area`, and read the area's project docs that `AGENTS.md` names.**
 
@@ -116,7 +118,7 @@ Done when the user has the pull request, its open points and the next command to
 
 **Run `gh pr ready --undo <pull request number>` and the status sync of `track-work` on the issue**, then set up its branch and read as in the steps above.
 
-**When a request changes the spec, change the spec first**, as the section below says.
+**When a request changes the spec or the design, change that first**, as the section below says.
 
 **When `ship` sent the pull request back, fetch and merge `origin/<base branch>` into its branch first.**
 
@@ -124,14 +126,14 @@ Then go on from "Build", with a full review as the first round again. The final 
 
 ## When the spec is wrong or a slice does not fit
 
-**Stop building when a criterion cannot be met or would be wrong as written, or the slice is too big for one pull request.** Show the evidence and a proposed change. For a new cut, take it from the `slice-rule` skill.
+**Stop building when a criterion cannot be met or would be wrong as written, the design does not work as written, or the slice is too big for one pull request.** Show the evidence and a proposed change. For a new cut, take it from the `slice-rule` skill.
 
 **After the user's yes to the new wording:**
 
-1. Replace the issue body with `track-work`, keeping its `## Review` section.
-2. Post a short comment on the issue: what changed and why.
-3. When the cut changed, create or rewrite tickets so each slice has one, with the body `Slice "<slice name>" of the spec in #<number>` and the blocked-by links its Needs names. When the work branch already holds code of the old cut, ask the user how to divide it first. Run the status sync of `track-work` on each new ticket.
+1. Put it into the published text with `track-work`: for the spec, the body of the work item's issue, keeping its `## Design` and `## Review` sections; for the design, its artifact on that issue, where a changed choice also updates "How it fits together".
+2. Post a short comment on the work item's issue: what changed and why.
+3. When the cut changed, create or rewrite tickets so each slice has one, with the body `Slice "<slice name>" of the spec in #<number>`, the work item's `## Design` section when it has one, and the blocked-by links its Needs names. When the work branch already holds code of the old cut, ask the user how to divide it first. Run the status sync of `track-work` on each new ticket.
 
 **Never reopen a closed ticket.** Put a criterion you add to or change in its slice into a new slice with its own ticket. Name to the user each open ticket that no slice matches any more.
 
-Done when the issue reads back with the new wording. Then go on.
+Done when the changed text reads back with the new wording. Then go on.

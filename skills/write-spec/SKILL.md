@@ -16,7 +16,7 @@ A work item the user chose gets a spec draft: what to build, why, and the slices
 
 ## Guardrails
 
-**Write no file path and no step of how to build in the spec.** The build agent finds the files when the build starts.
+**Write no file path and no step of how to build in the spec.** The build agent finds the files when the build starts. A structure choice the user settled is the exception: it goes into `design.md`, or into Constraints when the work has no design, and never into both.
 
 **Open no pull request for the spec, and never merge or push the work branch.**
 
@@ -91,7 +91,13 @@ Done when the user has settled each overlap, or you found none.
 
 **Before the command of "Neither exists", run `git fetch`, and when `git rev-list --count <target>..<target>@{upstream}` prints more than 0, tell the user that number and ask whether to update `<target>` first or go on.** A draft cut from a stale target rests on old code and old project docs. When the fetch fails or `<target>` has no upstream, say so and go on.
 
-**When the draft exists, never copy the template over it.** Read it, `request.md` and the files in `reviews/` beside it, and `git status` in the worktree. Tell the user what is open, and continue at the first unfinished part: an unfilled slot outside Slices, or a blocking question other than the unconfirmed slices, goes to "Settle what and why", an unfilled Slices section or a criterion in no slice to "Slice", and unconfirmed slices to "Confirm the slices". For a complete draft, ask what to change, or hand over.
+**When the draft exists, never copy the template over it.** Read it, and `request.md`, `design.md` and the files in `reviews/` beside it, and `git status` in the worktree. Tell the user what is open, and continue at the first of these that holds something unfinished:
+
+- **"Settle what and why":** an unfilled slot outside Slices, a story without criteria, a blocking question other than the unconfirmed slices, or a design the user asks for. With a `design.md`, also one that is not settled, one that is not reviewed unless `request.md` records the user's answer to go on without a review, and an unfilled Slices section, because the criteria are still to be checked against the design.
+- **"Slice":** an unfilled Slices section or a criterion in no slice.
+- **"Confirm the slices":** unconfirmed slices.
+
+For a complete draft, ask what to change, or hand over.
 
 **When there is no draft, copy `templates/spec.md` to `<draft>` and `templates/request.md` to `<request>`, the file `request.md` beside it.** The later steps fill the draft; delete a comment once its section is filled.
 
@@ -111,7 +117,19 @@ Done when the draft exists, a new draft has its `request.md` committed beside it
 
 **Ask the user about each working assumption that bears on the work item, in the `UNDECIDED.md` of each area read and in the root one: keep it as an assumption, decide it, or change it.** Hand a decided or changed one to `update-undecided` with its area.
 
-**Fill the title, Intent, Non-goals, Constraints, Stories and Open questions from `<request>`, the work item, its comments and the project docs. Then cut the slices as "Slice" says, and show the user the whole draft, Slices included, the first time and the diff after that.** Each question you cannot answer yourself is a line of Open questions.
+**Fill the title, Intent, Non-goals, Constraints, Open questions and each story's sentence, without its criteria, from `<request>`, the work item, its comments and the project docs.** Each question you cannot answer yourself is a line of Open questions.
+
+**Then look at the choices the stories need about how the code is structured and named, the shape of an API, or a screen pattern that several screens share. Offer a design when some of them depend on each other and later code will copy or call the result.** Count the choices the user has settled already, and leave out what the code, a convention or a decision record answers. With the offer, show only the Intent and the stories, name the choices, and wait. Make no offer when `design.md` exists or `<request>` holds a no to one. A user who asks for a design has said yes, also after an earlier no.
+
+**On a yes, or when `design.md` exists, go on only once the design is settled and reviewed as it stands now.** Run the `write-design` skill until `design.md` holds no `Status: open` and no unfilled slot, then the `review-design` skill until `reviews/design.md` reads `Status: reviewed` and its `Design after fixes` equals `git hash-object <design.md>`. Going on without a review, or without a new one after a change, is the user's choice: ask, and write the answer into `<request>`.
+
+**After the review of a design, recommend that the user types the `write-spec` command with the number in a new session, and wait.** On "go on", continue here.
+
+**Without a design, tell the user what happens to each open structure choice.** Name the pattern the draft follows where the code, a convention or a decision record answers it, and make each other one a line of Open questions. When the user said no to a design, write the no into `<request>` and ask about none of them: the build settles them.
+
+**When a story needs a criterion that the design cannot deliver, show the user the conflict and let them choose** between another criterion and opening that choice of the design again.
+
+**Now write the criteria, cut the slices as "Slice" says, and show the user the whole draft, Slices included, the first time and the diff after that.**
 
 **End each non-goal and each constraint that neither the user stated nor a cited project doc gives with `(not confirmed by the user)`.** A line without the mark reads as the user's own, so a forgotten mark passes your choice off as theirs.
 
@@ -123,7 +141,7 @@ Done when the draft exists, a new draft has its `request.md` committed beside it
 - **Dropped:** delete the line.
 - **"You choose", or no answer:** leave the line and its mark.
 
-**List each blocking question with your recommendation, and tell the user they can answer here or type the `interview-me` command themselves.** Never run `interview-me`. When a question needs building to answer, propose the `prototype` skill and wait: the pick goes into Constraints, in words and with the prototype's branch and link.
+**List each blocking question with your recommendation, and tell the user they can answer here or type the `interview-me` command themselves.** Never run `interview-me`. When a question needs building to answer, propose the `prototype` skill and wait.
 
 **Send each question out by one of these exits, and take its line off Open questions:**
 
@@ -133,7 +151,7 @@ Done when the draft exists, a new draft has its `request.md` committed beside it
 - **Too big for this work item:** after the user's yes, a new work item through the Create row, compared with every open work item but this one. When one is the same, use its number instead. Write the question and this work item's number in the new one's body, and the new or existing number in a non-goal line of the spec.
 - **Hard to reverse:** the user answers it. It never becomes a working assumption.
 
-**When `<request>` holds choices the user settled that only later work needs, ask below the draft whether to put them all in the backlog as one work item.** On a yes, follow "Too big for this work item", with their entries from `<request>`, labels included, in place of the question. When that work item exists already, add them as a comment.
+**When `<request>` holds choices the user settled, or parts of the design, that only later work needs, ask below the draft whether to put them all in the backlog as one work item.** On a yes, follow "Too big for this work item", with their entries from `<request>`, labels included, in place of the question. When that work item exists already, add them as a comment.
 
 Done when Open questions holds no line except, at most, the one about unconfirmed slices, and the user has reviewed and you have committed the last revision.
 
@@ -172,7 +190,7 @@ Done when the user has that message.
 
 **Drop only a draft that is not published.** When the work item's body holds a published spec, its work branch may hold built slices: stop, and use "Drop a work item" of `track-work` when the user no longer wants the work.
 
-**List what would be lost, and ask once:** the draft, its reviews, uncommitted changes, any tickets already created, which stay open, and the commits outside `.work/`, which `git log --oneline <target>..<work branch> -- :/ ':(top,exclude).work'` prints.
+**List what would be lost, and ask once:** the draft, its design, their reviews, uncommitted changes, any tickets already created, which stay open, and the commits outside `.work/`, which `git log --oneline <target>..<work branch> -- :/ ':(top,exclude).work'` prints.
 
 **On a yes, run these in the main checkout, the first one only when the worktree exists:**
 
