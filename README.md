@@ -2,7 +2,25 @@
 
 Agent skills for one engineering loop: shape work, implement, review and ship. A skill is a folder you install into your own repository, and each one runs under both Claude Code and Codex. Its main references are [Matt Pocock's skills](https://github.com/mattpocock/skills) and the [Elephant Goldfish Model](https://github.com/google/elephant-goldfish-model).
 
-Status: version 2 is in design and not ready for use. The skills for the whole loop exist, but none has been used on real work, and the way to install a skill is still to come.
+Status: version 2 is being tested and not ready for use. The skills for the whole loop exist, but none has been through a full work item. The install command below is for trying it out and may change.
+
+## Try it in a repository
+
+You need a GitHub repository and the `gh` CLI, logged in. From the repository root:
+
+```bash
+npx skills add https://github.com/stefnba/agentic-engineering-workflow/tree/v2 --skill '*' -a claude-code -a codex -p -y
+```
+
+Commit the installed files, then run `/setup-workflow` in Claude Code or `$setup-workflow` in Codex.
+
+To take in later changes, including new skills:
+
+```bash
+npx skills update -p -y --discover
+```
+
+An update overwrites a skill you edited when that skill also changed here.
 
 ## Skills
 
