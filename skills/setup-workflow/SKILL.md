@@ -14,7 +14,7 @@ The repository has a `docs/workflow/` folder that holds the facts the workflow s
 
 ## Guardrails
 
-**Write only these:** the files in `docs/workflow/`, the files the next rule allows in `docs/conventions/`, the workflow block in `AGENTS.md`, the import line in `CLAUDE.md`, the `/.worktrees/` line in `.gitignore`, the label of each new area, and the priorities that `references/rerun.md` copies. Every other line of those files belongs to the user. Write nothing inside an app, and no knowledge doc: a doc in the wrong folder is reported, and the skill that writes it moves it.
+**Write only these:** the files in `docs/workflow/`, the files the next rule allows in `docs/conventions/`, the workflow block in `AGENTS.md`, the import line in `CLAUDE.md`, the lines `/.worktrees/` and `**/research/.work/` in `.gitignore`, the label of each new area, and the priorities that `references/rerun.md` copies. Every other line of those files belongs to the user. Write nothing inside an app, and no knowledge doc: a doc in the wrong folder is reported, and the skill that writes it moves it.
 
 **In `docs/conventions/`, create a missing file and leave an existing one as it is.** An existing file holds the user's rules, which outlive the workflow. Report a conflict with `docs/workflow/` instead of editing it. The one exception is the hand-written Scope table of `docs/conventions/git.md` on a rerun, which the seed step covers.
 
@@ -130,6 +130,7 @@ Done when every line is `✅`, or the user has the report and the commands.
 - **Commit style**, only when `docs/conventions/git.md` is missing: how many of the last 30 subjects of `git log --format=%s` match `type(scope): summary` or `type: summary`. The history follows the template's style when at least 80% match. With fewer than 10 commits, report it as too short to judge, such as `6 commits, too short to judge`, and use the template's style.
 - **File names**, only when `docs/conventions/naming.md` is missing: the case style of the directory and file names in `git ls-files`, leaving out names a tool requires, such as `package.json`.
 - **Skills:** whether any `SKILL.md` file exists in the repository outside `.agents/skills/` and `.claude/skills/`, which hold the installed workflow skills. Only then do the `<skill>` and `skills` scope rows of `templates/conventions/git.md` apply.
+- **Research working files:** whether `git check-ignore -q docs/research/.work/x` reports the working folder of the `research` skill as ignored.
 - **Worktrees:**
   - Whether `git check-ignore -q .worktrees/x` reports `.worktrees/` as ignored.
   - Each test, lint or type-check config whose file patterns reach `.worktrees/` and do not respect `.gitignore`, because such a tool scans every worktree's copy of the code. A pattern resolves from its config's folder, so only a config at the repository root, or one whose pattern climbs to it with `../`, can reach it. An example is a root `tsconfig.json` whose `include` is `**/*.ts` and whose `exclude` lacks `.worktrees`.
@@ -219,7 +220,7 @@ Every area sets up with `pnpm install --frozen-lockfile` from the root. Not area
 - `docs/conventions/naming.md` — create: the template's file-name rules
 - `AGENTS.md` — add the workflow block at the end: when to read each file above, how to find the project docs, and how to answer
 - `CLAUDE.md` — create with the line `@AGENTS.md`, so Claude Code reads `AGENTS.md`
-- `.gitignore` — add `/.worktrees/`
+- `.gitignore` — add `/.worktrees/` and `**/research/.work/`, the working files of a research run
 
 I write these files without committing, so you can look at them before I commit.
 
@@ -263,9 +264,9 @@ Done when the message held a numbered question for each row of the table that ap
 
 **On a rerun, change only the values and texts named as a drift, and only those the user confirmed.** Take the file's values as the starting point, add each column the file lacks with the confirmed value, add each `- <Name>:` line that the template has and the file lacks, as the confirm message listed them, and keep every line the user added. Then follow "After writing `docs/workflow/`" in `references/rerun.md`.
 
-**Add the line `/.worktrees/` at the end of `.gitignore`, unless `git check-ignore` already reported `.worktrees/` as ignored.** Create `.gitignore` if it is missing.
+**Add the lines `/.worktrees/` and `**/research/.work/` at the end of `.gitignore`, on a rerun too, each unless `git check-ignore` already reported its folder as ignored.** Create `.gitignore` if it is missing. Keep `research/` in the second pattern: a plain `.work/` would also ignore the spec drafts, which are committed.
 
-Done when every file in `docs/workflow/` exists, holds no comment and no `{{...}}` marker, every `TODO` in it is one the user accepted, every row of `areas.md` holds a value in every column, and `git check-ignore -q .worktrees/x` succeeds.
+Done when every file in `docs/workflow/` exists, holds no comment and no `{{...}}` marker, every `TODO` in it is one the user accepted, every row of `areas.md` holds a value in every column, and `git check-ignore -q` succeeds for `.worktrees/x` and for `docs/research/.work/x`.
 
 ### 5. Seed `docs/conventions/`
 
@@ -330,7 +331,7 @@ Done when the user has answered, and `gh label list --limit 200` no longer shows
 - `docs/conventions/naming.md` — written from template
 - `AGENTS.md` — workflow block added at the end
 - `CLAUDE.md` — created with `@AGENTS.md`
-- `.gitignore` — added `/.worktrees/`
+- `.gitignore` — added `/.worktrees/` and `**/research/.work/`
 - Labels — created `area:web`, `area:api`, `area:ui`, `area:root`, `needs-decision`, `blocked`
 - Existing labels — deleted `wontfix`, as you asked; kept `bug` and `enhancement`
 
@@ -372,10 +373,10 @@ Done when the commit holds every file this run wrote and no other and is pushed,
 - [ ] Every area name is unique, was confirmed, and the user was told a rename later changes labels and IDs.
 - [ ] Every row of `docs/workflow/areas.md` has a value in every column, a docs folder other than `none`, and a Setup command that runs from the worktree root; a repository with more than one row has the `root` row.
 - [ ] Every manifest folder is a row, on the "Not areas" line, or below a folder on it.
-- [ ] On a rerun, the user confirmed each drift one by one, and the only files written are in `docs/workflow/`, the workflow block between the markers in `AGENTS.md`, the confirmed Scope table, and the label of a new area.
+- [ ] On a rerun, the user confirmed each drift one by one, and the only files written are in `docs/workflow/`, the workflow block between the markers in `AGENTS.md`, the missing `.gitignore` lines, the confirmed Scope table, and the label of a new area.
 - [ ] No file in `docs/conventions/` that existed before was changed, except by the seed step's Scope table rule.
 - [ ] `AGENTS.md` has one workflow block naming every file in both folders and every project doc, and `CLAUDE.md` imports `AGENTS.md`.
 - [ ] Every label in `docs/workflow/tracker.md` and `docs/workflow/areas.md` exists in the tracker, or the user declined it.
-- [ ] `.gitignore` ignores `.worktrees/`.
+- [ ] `.gitignore` ignores `.worktrees/` and `docs/research/.work/`.
 - [ ] Every deleted label was named by the user in the step "Ask about existing labels".
 - [ ] Nothing was committed before the user said yes in the step "Commit after the review", and the commit is pushed or the user knows it is only local.
