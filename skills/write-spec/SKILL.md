@@ -40,7 +40,17 @@ A work item the user chose gets a spec draft: what to build, why, and the slices
 
 **Run the `track-work` skill.** It holds each tracker row and the status script that the steps below name.
 
-**When the user gave an idea and no work item, follow the Create row, tell the user the new number, title and type, and go on with that number.** When an open work item is the same as the idea, create nothing yet: show it and ask whether to go on with that one. Create a new one only when the user says theirs is different. Its body holds only the user's words until `publish-spec` writes the spec into it.
+**When the user gave an idea and no work item, follow the Create row, tell the user the new number, title and type, and go on with that number.** When an open work item is the same as the idea, create nothing yet: show it and ask whether to go on with that one. Create a new one only when the user says theirs is different.
+
+**Give the new work item this body, which stays until `publish-spec` writes the spec into it.** Leave out a line you have nothing for.
+
+```markdown
+<the idea in the user's own words, word for word>
+
+**Why:** <the reason the user gave>
+
+**Context, added by the agent:** <what the words above need to make sense outside this conversation: what "this" stands for, or the question they answer>
+```
 
 **Read the work item with the Read row, comments included.**
 
