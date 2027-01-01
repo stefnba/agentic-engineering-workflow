@@ -38,7 +38,7 @@ The spec draft holds every clear fix and every fix the user accepted, and each a
 
 **Take the work item's number from the user or the current work branch.** When neither gives it and there are several drafts, ask. When there is no draft, tell the user to type the `write-spec` command and stop.
 
-**Read the draft and every review file.** When `reports/` is committed and its last commit is newer than the last commit that touched `reviews/`, the sort was interrupted and the round is in no commit: restore the review files to their last commit, then redo "Sort and write" from the committed reports before anything else. Its start hash is `git hash-object` of the draft, which does not change before the rulings. Otherwise, a round under `Status: pending` was interrupted. All files with one belong to it: commit them when they are uncommitted, then finish it from the first step left open, the rulings, the check of the fixes or the record, before anything else. Its start hash is their `Spec reviewed`. A `pending` file without a round has not been reviewed yet.
+**Read the draft, `request.md` beside it and every review file.** When `reports/` is committed and its last commit is newer than the last commit that touched `reviews/`, the sort was interrupted and the round is in no commit: restore the review files to their last commit, then redo "Sort and write" from the committed reports before anything else. Its start hash is `git hash-object` of the draft, which does not change before the rulings. Otherwise, a round under `Status: pending` was interrupted. All files with one belong to it: commit them when they are uncommitted, then finish it from the first step left open, the rulings, the check of the fixes or the record, before anything else. Its start hash is their `Spec reviewed`. A `pending` file without a round has not been reviewed yet.
 
 **Stop when Open questions holds a blocking line**, such as "Slices not confirmed by the user.", and tell the user to type the `write-spec` command.
 
@@ -163,7 +163,7 @@ Done when no angle of this round reads `Status: pending`, and `git status --porc
 
 ### 9. Report and hand back
 
-Give each angle's status, what was fixed, how the check of the fixes ended and which reviewer failed. When nothing was kept, say the spec is fine as it is by these angles, and suggest no further round. When purpose or simplicity ran and kept nothing, add that models catch little on whether this is the right problem and the right scope, so the user's judgement decides there. Then name the command the user can type next, written the way this harness has them type it. When both of the first two cases hold, name both, the slices first:
+Give each angle's status, what was fixed, how the check of the fixes ended and which reviewer failed. When nothing was kept, say the spec is fine as it is by these angles, and suggest no further round. When purpose or simplicity ran and kept nothing, add that models catch little on whether this is the right problem and the right scope, so the user's judgement decides there. Then name the command the user can type next, in a new session, written the way this harness has them type it. When both of the first two cases hold, name both, the slices first:
 
 - **Cut reopened:** the `write-spec` command, which resumes at the slices.
 - **Another blocking line added:** the `write-spec` command, which resumes at that question.

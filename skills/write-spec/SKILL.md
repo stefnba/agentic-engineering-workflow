@@ -34,6 +34,8 @@ A work item the user chose gets a spec draft: what to build, why, and the slices
 
 ### 1. Open and claim the work item
 
+**When this conversation holds an interview that is not saved yet, first show its summary and ask the user to confirm it for this work item.**
+
 **Take the work item's number from the user.** When they gave neither a number nor an idea, take it from the current work branch, or ask.
 
 **Read `docs/workflow/git.md`.** When it is missing or lacks a line this skill uses, tell the user to run `setup-workflow` and stop.
@@ -89,29 +91,27 @@ Done when the user has settled each overlap, or you found none.
 
 **Before the command of "Neither exists", run `git fetch`, and when `git rev-list --count <target>..<target>@{upstream}` prints more than 0, tell the user that number and ask whether to update `<target>` first or go on.** A draft cut from a stale target rests on old code and old project docs. When the fetch fails or `<target>` has no upstream, say so and go on.
 
-**When the draft exists, never copy the template over it.** Read it, the files in `reviews/` beside it and `git status` in the worktree. Tell the user what is open, and continue at the first unfinished part: an unfilled slot outside Slices, or a blocking question other than the unconfirmed slices, goes to "Settle what and why", an unfilled Slices section or a criterion in no slice to "Slice", and unconfirmed slices to "Confirm the slices". For a complete draft, ask what to change, or hand over.
+**When the draft exists, never copy the template over it.** Read it, `request.md` and the files in `reviews/` beside it, and `git status` in the worktree. Tell the user what is open, and continue at the first unfinished part: an unfilled slot outside Slices, or a blocking question other than the unconfirmed slices, goes to "Settle what and why", an unfilled Slices section or a criterion in no slice to "Slice", and unconfirmed slices to "Confirm the slices". For a complete draft, ask what to change, or hand over.
+
+**When there is no draft, copy `templates/spec.md` to `<draft>` and `templates/request.md` to `<request>`, the file `request.md` beside it.** The later steps fill the draft; delete a comment once its section is filled.
+
+**Fill `<request>` so completely that a new session with only the files can draft the spec, and its reviewers can tell the user's words from yours.** Add the Read row's output with the command itself, never retyped. Show the user the file, then commit it and the draft by path, with `git add -f` and `git commit -m "<message>" --`.
+
+**Add what the user confirms or says later, such as an interview summary with the answers, refused options and facts behind each point, or a no to a proposal, to its section of `<request>`, and commit it by its path.** Leave out an answer that the draft shows, unless it changes something in `<request>`: the reviewers take the user's words from there.
+
+**When you have added an interview summary to `<request>` and the draft is not filled yet, recommend that the user types the `write-spec` command with the number in a new session, and wait.** On "go on", draft here.
 
 **Run the `find-area` skill once for each area label of the work item, read by adding the `labels` field to the Read row, naming that area, and read each area's project docs, all in the spec worktree.** With no area label, run it once without a name. Records that exist only on the work branch are missing from the main checkout.
-
-**When there is no draft, copy `templates/spec.md` to `<draft>`, write `<request>` as below, and commit both by path, with `git add -f` and `git commit -m "<message>" --`.** The later steps fill the draft; delete a comment once its section is filled.
-
-**Write `request.md` beside `<draft>`; `<request>` is its path.** It keeps what was asked, word for word, for the purpose reviewer of `review-spec`:
-
-1. Run the Read row with its output added straight to `<request>`, never retyped.
-2. Ask the user which interview summary they confirmed in this conversation belongs to this work item, or none. Add the one they name below the output, word for word. When the user went on with an existing work item for their idea, add the idea too, as they typed it.
-3. Show the user `<request>` before the commit.
-
-**When the user confirms an interview summary for this work item after `<request>` was written, add it to the end of `<request>`, word for word, and commit that file by its path.**
 
 Done when the draft exists, a new draft has its `request.md` committed beside it, the project docs are read in the spec worktree, and you know which part comes next.
 
 ### 4. Settle what and why
 
-**When the idea is big or vague and `<request>` holds no interview summary, offer that the user types the `interview-me` command, and wait.** When they skip it, ask them to write down everything they have in mind, in any order, and wait. Add the answer to the end of `<request>`, word for word, and commit it by its path. When it is not enough to write the Intent and say what is in and out, ask for what is missing before you draft, and add those answers too.
+**When the idea is big or vague and `<request>` holds no interview summary, offer that the user types the `interview-me` command, and wait.** When they skip it, ask them to write down everything they have in mind, in any order, and wait. Add the answer to `<request>`, word for word. When it is not enough to write the Intent and say what is in and out, ask for what is missing before you draft, and add those answers too.
 
 **Ask the user about each working assumption that bears on the work item, in the `UNDECIDED.md` of each area read and in the root one: keep it as an assumption, decide it, or change it.** Hand a decided or changed one to `update-undecided` with its area.
 
-**Fill the title, Intent, Non-goals, Constraints, Stories and Open questions from the work item, its comments, the project docs, any interview summary or ideas of the user in `<request>` and any prototype pick from the conversation. Then cut the slices as "Slice" says, and show the user the whole draft, Slices included, the first time and the diff after that.** Each question you cannot answer yourself is a line of Open questions.
+**Fill the title, Intent, Non-goals, Constraints, Stories and Open questions from `<request>`, the work item, its comments and the project docs. Then cut the slices as "Slice" says, and show the user the whole draft, Slices included, the first time and the diff after that.** Each question you cannot answer yourself is a line of Open questions.
 
 **End each non-goal and each constraint that neither the user stated nor a cited project doc gives with `(not confirmed by the user)`.** A line without the mark reads as the user's own, so a forgotten mark passes your choice off as theirs.
 
@@ -158,7 +158,7 @@ Done when Open questions reads "None.", no template comment is left, and `git st
 ```markdown
 The draft of #12 is complete: 2 slices, confirmed, no open question. This draft is not in the tracker, and nothing gets built from it yet.
 
-Next, for you to type:
+Next, in a new session, for you to type:
 
 - `review-spec 12` to review the draft
 - `publish-spec 12` to publish it, which also approves it
