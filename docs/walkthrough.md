@@ -67,7 +67,7 @@ Shaping starts in one of two ways:
 
 **The idea is usually big or vague, so the agent offers to interview you.** The `interview-me` skill runs that interview. When you skip it, the agent asks you to write down everything you have in mind, in any order. If that is enough, it drafts the spec. If not, it first asks for what is missing.
 
-**When you ask for the spec, the agent drafts it in a worktree of its own.** If you started from a conversation, the `write-spec` skill first checks that [no open issue covers your idea](#backlog), then creates one itself, with a body like that of any [new issue](#backlog). You do not need `add-backlog` for this. The skill then creates the worktree and its branch from the [target branch](#branches-worktrees-and-pull-requests) and names both after the issue number. Your own checkout can stay on any branch.
+**When you ask for the spec, the agent drafts it in a worktree of its own.** If you started from a conversation, the `write-spec` skill first checks that [no open issue covers your idea](#backlog), then creates one itself, with a body like that of any [new issue](#backlog). The skill then creates the worktree and its branch from the [target branch](#branches-worktrees-and-pull-requests) and names both after the issue number. Your own checkout can stay on any branch.
 
 **The agent offers a [design](#design) when the work needs one,** and that section says when. With the offer, you see only the intent and the stories. A story is one sentence on who does what. The criteria, which say how each story is checked, come after the design, or after you say no. When the agent offers no design, you see the whole draft at once.
 
@@ -79,22 +79,21 @@ The drafts are in the `.work/` folder of the new worktree:
 .worktrees/123-invoice-export/.work/
   spec.md            the draft of the spec
   request.md         what you asked for, and what the interview found
-  reviews/           what the reviewers of the spec found, and what you decided
   design.md          the design, when there is one
-  design-review.md   what the reviewers of the design found, and what you decided
+  reviews/           what the reviewers of the design and the spec found, and what you decided
 ```
 
 Each work item has a worktree of its own, so `.work/` needs no subfolder named after the work item.
 
 **You can start a new session between the steps, because each one reads these files.** An interview fills the session with documents and search results that the spec no longer needs. So `write-spec` first saves your confirmed summary in `request.md`, with the reasons and facts behind it, and recommends a new session before it drafts.
 
-Type `write-spec` with the issue number there, or say "go on" to stay. The agent recommends a new session again after a long design, before the review of the spec and before publishing.
+Type `write-spec` with the issue number there, or say "go on" to stay. The agent recommends a new session again after the review of a long design, before the review of the spec and before publishing.
 
 The agent commits these files on the branch, so you can see how the draft changes. Publishing the spec keeps this worktree and its branch. The branch becomes the [work branch](#branches-worktrees-and-pull-requests) that the slices merge into.
 
-**Fresh subagents review the spec.** Through the `review-spec` skill, they check it against your request and the code, each from one angle: purpose, simplicity, clarity, fit with the code, risks, security and slices. When there is a [design](#design), they also check that it can deliver each criterion and that the spec does not contradict it. Another fresh subagent, the validator, then tries to disprove each finding and keeps only what holds and matters. The agent fixes the clear problems by itself, such as a line that contradicts what you asked for, and shows you what it changed. You decide the rest, such as preferences, scope and any choice between options. A last fresh subagent then checks only the fixes. The findings and your decisions are saved in `reviews/`, so you can pause a review and continue it later.
+**Fresh subagents review the spec.** Through the `review-spec` skill, they check it against your request and the code, each from one angle: purpose, simplicity, clarity, fit with the code, risks, security and slices. When there is a [design](#design), they also check that it can deliver each criterion and that the spec does not contradict it. Another fresh subagent, the validator, then tries to disprove each finding and keeps only what holds and matters. The agent fixes the clear problems by itself, such as a line that contradicts what you asked for, and shows you what it changed. Such a fix never changes a choice you settled. You decide the rest, such as preferences, scope and any choice between options. A last fresh subagent then checks only the fixes. The findings and your decisions are saved in `reviews/`, so you can pause a review and continue it later.
 
-**You approve the reviewed spec through the `publish-spec` skill.** The final text then replaces the body of the work item's issue. The findings you rejected go into a comment on that issue, each with your reason, so the code reviewers in [Build](#build) do not raise them again. When there is a [design](#design), publishing gives it an issue of its own. The agent then removes `.work/` from the branch, because GitHub now holds what the build needs.
+**You approve the reviewed spec through the `publish-spec` skill.** The final text then replaces the body of the work item's issue. The findings you rejected, those on the design included, go into a comment on that issue, each with your reason, so the code reviewers in [Build](#build) do not raise them again. When there is a [design](#design), publishing gives it an issue of its own. The agent then removes `.work/` from the branch, because GitHub now holds what the build needs.
 
 When a work item has several slices, publishing also gives each one a ticket, which is a child issue of the work item's issue.
 
@@ -113,11 +112,11 @@ export const invoiceExport = defineExport({
 });
 ```
 
-**The agent offers a design when such choices depend on each other and later code will copy or call the result.** Choices you settled in the interview count too: they go into the design as settled, and are tried and attacked with the rest. When there is no design, the reason decides what happens:
+**The agent offers a design when such choices depend on each other and later code will copy or call the result.** Choices you already settled count too, such as those from the interview: they go into the design as settled, and are tried and attacked with the rest. When there is no design, the spec holds the structure choices you settled, and the reason decides what happens to the open ones:
 
 - **The code, a convention or an earlier decision record already answers the choices:** the agent names the pattern it follows.
 - **Choices are open, but do not meet both conditions:** the agent asks you about each one while it drafts the spec.
-- **You say no:** the agent does not ask again, and the build settles the choices.
+- **You say no:** the agent does not ask again, and the build settles the open choices.
 
 **You can also ask how to structure something before there is a work item.** The agent answers in chat with an example, then asks what you want to build with it first. You type `write-spec` with that idea, and the offer above applies to it.
 
@@ -125,13 +124,13 @@ export const invoiceExport = defineExport({
 
 **The design is a living document that outlasts your sessions.** `design.md` holds each open choice with its options, what was tried and what you refused, and each settled one with its reason. The agent saves as you go, also before you have answered. Stop whenever you like, and type `write-spec` with the issue number in a new session to go on.
 
-**Fresh subagents attack the design.** Through the `review-design` skill, one looks for what breaks, such as a login that the dev proxy refuses. The rest works as in the [review of the spec](#shape), from the validator to the check of the fixes. A fix made without asking never changes a choice you settled. You decide the other findings one at a time, because one answer can change the next. The agent then goes on with the criteria and the slices.
+**Fresh subagents attack the design.** Through the `review-design` skill, one looks for what breaks, such as a login that the dev proxy refuses, and for a simpler structure. The rest works as in the [review of the spec](#shape), from the validator to the check of the fixes. You decide the other findings one at a time, because one answer can change the next. The agent then goes on with the criteria and the slices.
 
 **`write-design` and `review-design` try out what they cannot be sure of,** such as whether a login works through the dev proxy. They do so in a throwaway copy of your repository, a temporary worktree that is never committed or pushed. The result goes into the design, and the trial's code is deleted. A trial answers "does it work?", while a [prototype](#prototype) answers "which do you want?".
 
 **A design covers planned features, but builds nothing for them.** What is expensive to change later is settled now, such as one file per list, because the export of customers needs it too. For what can wait, such as an Excel format, the agent asks whether to keep it in the [backlog](#backlog). Ideas nobody planned are left out. The design is built with the first feature that uses it, and the export of customers then follows that code.
 
-**Publishing puts the design in an issue of its own,** because its examples would make the spec's issue too long. It is titled "Design: " and the work item's title, and the spec's issue links to it. It gets the label `design`, which tells it apart from finished work in a list of closed issues. The agent closes it right away, because nobody builds it, so it never shows as open work. It is not a child issue, because each of those is the ticket of a slice. When the design changes, the agent replaces the text in that same issue.
+**Publishing puts the design in a closed issue of its own,** labelled `design` and linked from the spec's issue. It is closed because nobody builds it, and it is not a child issue, because each of those is the ticket of a slice.
 
 #### Prototype
 
@@ -182,7 +181,7 @@ Review is your turn. The agent has finished its part and waits while you read th
 
 **You say what to change.** The pull request becomes a draft again, what you ask for goes back through the [Build](#build) loop, and you wait for the agent. The loop starts with a full review again, because your changes are new work. Once the subagents' review is clean, the pull request returns to you. When you have nothing left to change, the work moves on to [Ship](#ship).
 
-**When your request changes what the spec or the [design](#design) says, the agent first shows you the new wording, and changes the text on its issue once you agree.** The reviewers and later slices then work from what you now want. A short comment on the issue says what changed and why.
+**When your request changes what the spec or the [design](#design) says, the agent first shows you the new wording, and changes the text on its issue once you agree.** The reviewers and later slices then work from what you now want. A short comment on the work item's issue says what changed and why.
 
 ### Ship
 
