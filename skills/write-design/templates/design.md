@@ -32,6 +32,7 @@ A bookkeeper clicks Export for May. The browser requests `/invoices.csv?month=20
 
 <!-- Status is "open", "settled", or "settled (not confirmed by the user)" for a choice you made because the user left it to you.
 Depends on names the choices whose answer this one rests on.
+Common form names the option that the official docs, a published convention or widely used repositories use, with links, or reads "none, only this product has this choice".
 Leave out a line or a heading with nothing to say.
 
 An open choice has one heading per option, so that the user can compare them and answer with a letter. Keep a letter with its option, and give a new option the next one. Under each, show how it looks in use, with whatever shows it best: code, a call, a folder tree, an API response, a table or a screen sketch. Then say what it gains and what it costs.
@@ -42,6 +43,7 @@ Example of an open choice:
 
 Status: open
 Depends on: D1
+Common form: option A, in the [example-orm guide on exports](https://example.com/guide/exports)
 
 An export has to hold the same invoices the user sees in the list.
 
@@ -91,6 +93,7 @@ src/invoices/
 
 Status: {{open | settled | settled (not confirmed by the user)}}
 Depends on: {{D<N>}}
+Common form: {{OPTION_AND_LINKS}}
 
 {{WHAT THE CHOICE HAS TO ACHIEVE, while open | THE CHOICE, ITS REASON AND AN EXAMPLE, once settled}}
 

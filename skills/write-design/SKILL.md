@@ -16,7 +16,7 @@ The structure choices of a work item are settled with the user, one at a time an
 
 ## Guardrails
 
-**Keep your context for the choices and the talk with the user: leave the trials and the research reports to subagents.** Start each one fresh, never as a fork or copy of this conversation, on the Interview and shape row of `docs/workflow/models.md`.
+**Keep your context for the choices and the talk with the user: leave the trials, the research reports and the lookups of common practice to subagents.** Start each one fresh, never as a fork or copy of this conversation, on the Interview and shape row of `docs/workflow/models.md`.
 
 **Only the user settles a choice or changes a settled one.** When something speaks against a settled choice, show it to them and ask.
 
@@ -50,11 +50,17 @@ Done when `write-spec` is running, or the user has the answer and the command.
 
 **Cover the features that `PROJECT.md` plans or the user named, and no others.** What is expensive to change later for one of them is a choice now, with that feature as a reason. What can wait is a line in "Later answers" of `request.md`, "Agent: for later work, <what>, needed by <feature>", from which `write-spec` asks the user about the backlog.
 
-Done when `design.md` holds every choice, and the user has seen the list.
+**Before you write the options of the open choices, find out how others solve them.** Have one subagent look it up for all of them at once: what the official docs recommend for the version this repository uses, the published convention, and how a few widely used repositories do it. Ask for links, and for where these sources disagree. Leave out a choice that only this product has, and one that a research report answers.
+
+**When a choice has a common form, make it one of the options,** and name it with its links in the choice's "Common form" line.
+
+Done when `design.md` holds every choice, each open one with its "Common form" line, and the user has seen the list.
 
 ### 3. Settle the choices
 
-**Put one choice to the user per message, with its options as they stand in `design.md`, and wait for the answer.** They see an example, at least one alternative, and what you recommend and why. One option is the smallest: change nothing, or reuse what is there. Recommend a larger one only when you can name what fails with the smallest.
+**Put one choice to the user per message, with its options as they stand in `design.md`, and wait for the answer.** They see an example, at least one alternative, and what you recommend and why. One option is the smallest: change nothing, or reuse what is there. Another is the common form, when there is one and it is not the smallest too. Recommend one of these two, and name what fails or is missing here with the other. Recommend a third only when you can name that for both.
+
+**Before you show an option, take out each new function, type, file and package that no story or planned feature needs.** Say in a few words what each remaining one is for.
 
 **Before you recommend, try each claim that could change the choice and that you cannot be sure of,** such as whether a login works through the dev proxy. The claims behind choices settled before the design count too. Give one subagent every untried claim you can name that rests on no other open choice, each with the number of its choice, and the paths of the worktree root, `design.md` and `references/trial.md`, which it follows. Write its results under the "Trials" of their choices, with what it could not run.
 
