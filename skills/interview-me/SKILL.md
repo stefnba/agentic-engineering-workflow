@@ -14,7 +14,7 @@ The user and you share one understanding of the topic, and every point in it is 
 
 ## Guardrails
 
-**Ask the user for decisions and look up facts yourself.** A fact sits in the repository, its history or a tool's output; a decision is a choice between options. Asking the user for a fact you could read wastes their attention.
+**Ask the user for decisions and look up facts yourself.** A fact sits in the repository, its history, a tool's output or documentation, or published practice; a decision is a choice between options. Asking the user for a fact you could read wastes their attention.
 
 **Name the source of every fact you state**, such as the area's `PROJECT.md`, Users, or say you could not verify it. A decision that rests on an unverified fact stays open.
 
@@ -40,7 +40,7 @@ The user and you share one understanding of the topic, and every point in it is 
 
 **Run the `find-area` skill, and pass it the area that a skill's request for this interview named, when it named one.** It gives the area and its docs folder, or stops the work.
 
-**Read `PROJECT.md`, `GLOSSARY.md`, `ARCHITECTURE.md`, `UNDECIDED.md`, `decisions/` and `research/` in the docs folder in your area's row, and the root set, when they exist.** The root set is the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md`. Check an open question in either `UNDECIDED.md` before asking it again. Use the glossary's terms in your questions. When the user uses a term in a different sense than the glossary, ask about it as a decision.
+**Read `PROJECT.md`, `GLOSSARY.md`, `ARCHITECTURE.md`, `UNDECIDED.md`, `decisions/` and `research/` in the docs folder in your area's row, and the root set, when they exist.** The root set is the root `docs/decisions/`, `docs/research/`, `docs/UNDECIDED.md`, and `docs/GLOSSARY.md`. Of a report in `research/`, read only the "Answer" section. Check an open question in either `UNDECIDED.md` before asking it again. Use the glossary's terms in your questions. When the user uses a term in a different sense than the glossary, ask about it as a decision.
 
 Done when you have named the area and read each of these that exists, or found that none does.
 
@@ -60,7 +60,9 @@ Done when every decision on the list either has its prerequisites named or has n
 
 **Put a contradiction first**, quoting both sides, when an answer conflicts with the repository or an earlier answer. Then pick the decisions whose answers unblock the most others.
 
-**Before sending a round, look up the facts its questions need**, in a fresh context window when one is available and directly otherwise. Move a question whose fact is still missing to the next round.
+**When the questions of a round need facts you do not have, have one fresh subagent look them up before you send it,** so that your context stays free for the interview. Give it the questions, the absolute path of the repository root and the paths of the research reports that bear on them. Tell it to change nothing, and ask for short answers, each with its file and line or its link, and for what it did not find. Start it without this conversation, never as a fork of it, on the Interview and shape row of `docs/workflow/models.md` when that file exists.
+
+**Look a fact up yourself only when it sits in one short file you can name.** Move a question whose fact is still missing to the next round.
 
 **Number each question, say why its answer matters, and for a choice between options give your recommended answer, worded so "yes" accepts it.** End the round with how to reply. The example shows the format; its content is invented:
 
